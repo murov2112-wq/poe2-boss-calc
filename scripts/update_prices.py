@@ -32,7 +32,6 @@ EXCHANGE_TYPES = [
     "UniqueFlask",
 ]
 
-# Ключ в data/prices.json -> возможные id/name с poe.ninja (в нижнем регистре)
 ITEM_ALIASES: dict[str, list[str]] = {
     "divine": ["divine", "divine-orb"],
     "exalted": ["exalted", "exalted-orb"],
@@ -76,7 +75,7 @@ def load_existing() -> dict:
         except Exception:
             pass
     return {
-        "divRate": 20,
+        "divRate": None,
         "entryCost": 3.6,
         "entryCurr": "div",
         "prices": {},
@@ -104,13 +103,11 @@ def pick_number(row: dict, keys: tuple[str, ...]) -> float | None:
 
 def main() -> None:
     prev = load_existing()
-    prices: dict[str, dict[str, float]] = {}
-
     prev_div = pick_number(prev, ("divRate",))
-    div_rate = prev_div if (prev_div and prev_div > 1.0) else 20.0
 
     matched_league: str | None = None
     rows_by_id: dict[str, dict] = {}
+    rates_map: dict[str, float] = {}
 
     for league in LEAGUE_CANDIDATES:
         q_league = urllib.parse.quote_plus(league)
@@ -122,6 +119,11 @@ def main() -> None:
                 f"?league={q_league}&type={entity_type}"
             )
             data = fetch_json(url)
+            if isinstance(data, dict) and isinstance(data.get("rates"), dict):
+                for k, v in data["rates"].items():
+                    if isinstance(v, (int, float)) and not isinstance(v, bool) and v > 0:
+                        rates_map[str(k).lower()] = float(v)
+
             rows = extract_rows(data)
             if rows:
                 league_rows.extend(rows)
@@ -136,17 +138,43 @@ def main() -> None:
                 rows_by_id[row_id] = row
         break
 
-    # Определяем курс Divine -> Chaos
-    div_row = rows_by_id.get("divine") or rows_by_id.get("divine-orb")
-    if div_row:
-        raw_div = pick_number(div_row, ("primaryValue", "chaosValue", "value"))
-        if raw_div:
-            if raw_div > 1.0:
-                div_rate = round(raw_div, 2)
-            elif str(div_row.get("maxVolumeCurrency") or "").lower() == "chaos":
-                div_rate = round(1.0 / raw_div, 2)
+    debug_rows = {
+        k: rows_by_id[k]
+        for k in ("chaos", "chaos-orb", "divine", "divine-orb", "exalted", "exalted-orb")
+        if k in rows_by_id
+    }
 
-    # Собираем цены по нужным ключам
+    live_div_rate: float | None = None
+
+    chaos_r = rates_map.get("chaos") or rates_map.get("chaos-orb")
+    div_r = rates_map.get("divine") or rates_map.get("divine-orb")
+    if chaos_r and div_r and chaos_r > 0:
+        ratio = div_r / chaos_r
+        live_div_rate = ratio if ratio >= 1.0 else (1.0 / ratio)
+
+    if live_div_rate is None:
+        chaos_row = rows_by_id.get("chaos") or rows_by_id.get("chaos-orb")
+        div_row = rows_by_id.get("divine") or rows_by_id.get("divine-orb")
+
+        if chaos_row and str(chaos_row.get("maxVolumeCurrency") or "").lower() == "divine":
+            c_val = pick_number(chaos_row, ("primaryValue", "value"))
+            if c_val and 0 < c_val < 1.0:
+                live_div_rate = 1.0 / c_val
+        elif div_row and str(div_row.get("maxVolumeCurrency") or "").lower() == "chaos":
+            d_val = pick_number(div_row, ("primaryValue", "chaosValue", "value"))
+            if d_val and d_val > 1.0:
+                live_div_rate = d_val
+
+    print("DEBUG_RATES_KEYS:", list(rates_map.items())[:15])
+    print("DEBUG_CURRENCY_ROWS:", json.dumps(debug_rows, ensure_ascii=False))
+
+    if live_div_rate and live_div_rate > 1.0:
+        div_rate = round(live_div_rate, 2)
+    else:
+        div_rate = prev_div
+        print("WARNING: could not compute live divRate from poe.ninja; keeping previous value.")
+
+    prices: dict[str, dict[str, float]] = {}
     for out_key, aliases in ITEM_ALIASES.items():
         row = None
         for alias in aliases:
@@ -163,17 +191,16 @@ def main() -> None:
         curr = str(row.get("maxVolumeCurrency") or "chaos").lower()
         if curr == "divine":
             div_val = round(val, 4)
-            chaos_val = round(val * div_rate, 2)
+            chaos_val = round(val * div_rate, 2) if div_rate else 0.0
         else:
             chaos_val = round(val, 2)
-            div_val = round(val / div_rate, 4) if div_rate > 0 else 0.0
+            div_val = round(val / div_rate, 4) if (div_rate and div_rate > 0) else 0.0
 
         prices[out_key] = {
             "chaos": chaos_val,
             "div": div_val,
         }
 
-    # Сохраняем предыдущие ручные ключи, если их нет в новом ответе
     prev_prices = prev.get("prices")
     if isinstance(prev_prices, dict):
         for k, v in prev_prices.items():
