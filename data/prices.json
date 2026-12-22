@@ -1,7 +1,7 @@
 {
-  "updatedAt": "2026-12-22T09:39:48.610297+00:00",
+  "updatedAt": "2026-12-22T10:38:04.024631+00:00",
   "league": "Conquerors of Wraeclast",
-  "divRate": 27.54,
+  "divRate": 27.52,
   "entryCost": 3.6,
   "entryCurr": "div",
   "prices": {
@@ -18,28 +18,28 @@
       "div": 0.0363
     },
     "audience_with_the_king": {
-      "chaos": 0.99,
-      "div": 0.036
+      "chaos": 1.01,
+      "div": 0.0367
     },
     "call_of_the_shadows": {
       "chaos": 0.01,
       "div": 0.0005
     },
     "kulemaks_invitation": {
-      "chaos": 2.74,
-      "div": 0.0995
+      "chaos": 2.76,
+      "div": 0.1003
     },
     "against_the_darkness": {
-      "chaos": 755.97,
-      "div": 27.45
+      "chaos": 765.33,
+      "div": 27.81
     },
     "fracturing_orb": {
-      "chaos": 2.47,
-      "div": 0.0897
+      "chaos": 2.52,
+      "div": 0.0916
     },
     "annul": {
-      "chaos": 9.66,
-      "div": 0.3506
+      "chaos": 9.89,
+      "div": 0.3595
     }
   }
 }
