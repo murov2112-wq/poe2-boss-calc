@@ -1,23 +1,22 @@
 import json
 import os
 import urllib.error
+import urllib.parse
 import urllib.request
 from datetime import datetime, timezone
 from pathlib import Path
 
 OUT_PATH = Path("data/prices.json")
 
-# Можно переопределить через env в workflow, иначе пробуем список лиг PoE 2
 LEAGUE_CANDIDATES = [
     x.strip()
     for x in os.environ.get(
         "POE2_LEAGUES",
-        "Dawn of the Hunt,Standard",
+        "Conquerors of Wraeclast,Standard",
     ).split(",")
     if x.strip()
 ]
 
-# Типы таблиц poe.ninja для PoE 2 (часть может вернуть 404 — это нормально)
 CURRENCY_TYPES = ["Currency", "Fragments"]
 ITEM_TYPES = [
     "UniqueJewel",
@@ -28,9 +27,8 @@ ITEM_TYPES = [
     "Relics",
 ]
 
-# Сюда потом добавим ключи из твоего калькулятора (и алиасы названий с poe.ninja)
+# Сюда впишем ключи из твоего калькулятора и названия с poe.ninja
 ITEM_ALIASES: dict[str, list[str]] = {
-    # Пример:
     # "split_personality": ["Split Personality"],
     # "horrors_flight": ["Horror's Flight"],
 }
@@ -40,8 +38,8 @@ def fetch_json(url: str) -> dict | list | None:
     req = urllib.request.Request(
         url,
         headers={
-            "User-Agent": "Mozilla/5.0 (compatible; poe2-boss-calc/1.0)",
-            "Accept": "application/json",
+            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36",
+            "Accept": "application/json, text/plain, */*",
         },
     )
     try:
@@ -91,17 +89,12 @@ def pick_number(row: dict, keys: tuple[str, ...]) -> float | None:
     return None
 
 
-def build_urls(league: str, kind: str, entity_type: str) -> list[str]:
-    q_league = urllib.parse.quote(league) if "urllib.parse" in globals() else league.replace(" ", "%20")
-    base = "https://poe.ninja/poe2/api/economy"
-    if kind == "currency":
-        return [
-            f"{base}/swap/current/overview?league={q_league}&type={entity_type}",
-            f"{base}/currency/overview?league={q_league}&type={entity_type}",
-        ]
+def build_urls(league: str, entity_type: str) -> list[str]:
+    q_league = urllib.parse.quote_plus(league)
+    base = "https://poe.ninja/poe2/api/economy/exchange/current/overview"
     return [
-        f"{base}/stash/current/overview?league={q_league}&type={entity_type}",
-        f"{base}/item/overview?league={q_league}&type={entity_type}",
+        f"{base}?league={q_league}&type={entity_type}",
+        f"https://poe.ninja/poe2/api/economy/stash/current/overview?league={q_league}&type={entity_type}",
     ]
 
 
@@ -122,16 +115,8 @@ def main() -> None:
     for league in LEAGUE_CANDIDATES:
         league_rows: list[dict] = []
 
-        for c_type in CURRENCY_TYPES:
-            for url in build_urls(league, "currency", c_type):
-                data = fetch_json(url)
-                rows = extract_rows(data)
-                if rows:
-                    league_rows.extend(rows)
-                    break
-
-        for i_type in ITEM_TYPES:
-            for url in build_urls(league, "item", i_type):
+        for entity_type in CURRENCY_TYPES + ITEM_TYPES:
+            for url in build_urls(league, entity_type):
                 data = fetch_json(url)
                 rows = extract_rows(data)
                 if rows:
@@ -143,19 +128,22 @@ def main() -> None:
 
         matched_league = league
         for row in league_rows:
-            name = str(row.get("name") or row.get("detailsId") or row.get("id") or "").strip()
+            name = str(
+                row.get("name")
+                or row.get("detailsId")
+                or row.get("id")
+                or ""
+            ).strip()
             if not name:
                 continue
             seen_names.append(name)
             low = name.lower()
 
-            # Курс Divine -> Chaos (если отдаётся)
             if low in ("divine orb", "divine"):
                 val = pick_number(row, ("chaosValue", "primaryValue", "value"))
                 if val:
                     div_rate = val
 
-            # Сопоставление с нужными предметами
             for out_key, aliases in ITEM_ALIASES.items():
                 alias_lows = {a.lower() for a in aliases}
                 if low in alias_lows:
@@ -183,11 +171,14 @@ def main() -> None:
     )
 
     unique_names = sorted(set(seen_names))
-    print(f"league={payload['league']} divRate={div_rate} total_items_seen={len(unique_names)} matched={len(found_by_alias)}")
+    print(
+        f"league={payload['league']} divRate={div_rate} "
+        f"total_items_seen={len(unique_names)} matched={len(found_by_alias)}"
+    )
     if unique_names:
         print("sample_names:", unique_names[:40])
     else:
-        print("WARNING: poe.ninja returned 0 rows for all candidate leagues/endpoints.")
+        print("WARNING: 0 rows returned.")
 
 
 if __name__ == "__main__":
