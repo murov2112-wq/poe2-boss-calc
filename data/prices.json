@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-22T13:50:18.712914+00:00",
+  "updatedAt": "2026-12-22T14:39:28.293616+00:00",
   "league": "Conquerors of Wraeclast",
   "divRate": 27.48,
   "entryCost": 3.6,
@@ -30,16 +30,16 @@
       "div": 0.1012
     },
     "against_the_darkness": {
-      "chaos": 831.0,
-      "div": 30.24
+      "chaos": 837.04,
+      "div": 30.46
     },
     "fracturing_orb": {
-      "chaos": 2.6,
-      "div": 0.0946
+      "chaos": 2.58,
+      "div": 0.0939
     },
     "annul": {
-      "chaos": 10.25,
-      "div": 0.3731
+      "chaos": 10.24,
+      "div": 0.3728
     }
   }
 }
