@@ -471,7 +471,6 @@
             <span class="ignore-count" id="ignoredCountHint"></span>
           </div>
           <div class="ignore-presets" id="ignorePresets">
-            <button type="button" class="ignore-preset-btn" data-threshold="0">0 Chaos</button>
             <button type="button" class="ignore-preset-btn" data-threshold="1">1 Chaos</button>
             <button type="button" class="ignore-preset-btn" data-threshold="3">3 Chaos</button>
             <button type="button" class="ignore-preset-btn" data-threshold="5">5 Chaos</button>
@@ -701,15 +700,14 @@
       const c = parseFloat(chaosVal) || 0;
       return curr === "chaos" ? round1(c) : round1(c / getRate());
     };
-      const isLow = (item) => {
+    const isLow = (item) => {
       if (item.manualState === "disabled") return true;
       if (item.manualState === "enabled") return false;
-      const t = Math.max(0, parseFloat(state.dimThresholdChaos) || 0);
-      if (t <= 0) return false;
       const p = parseFloat(item.priceChaos) || 0;
-      return p < t;
+      if (p <= 0) return true;
+      const t = Math.max(0, parseFloat(state.dimThresholdChaos) || 0);
+      return t > 0 && p < t;
     };
-
     const getEff = (item) => {
       const base = parseFloat(item.chance) || 0;
       if (item.group !== "extra" && state.masters.doryani) return { base, eff: base * 1.25, boosted: true };
@@ -1129,30 +1127,13 @@
     });
 
     document.getElementById("dimThreshold").addEventListener("input", e => {
-      const raw = e.target.value.trim();
-      if (raw === "") {
-        state.dimThresholdChaos = 0;
-        recalc();
-        return;
-      }
-      state.dimThresholdChaos = round1(raw);
-      if (state.dimThresholdChaos === 0) {
-        state.items.forEach(it => { it.manualState = null; });
-      }
-      sortItems(); renderTable(); recalc();
+      state.dimThresholdChaos = round1(e.target.value);
+      recalc();
     });
 
     document.getElementById("ignorePresets").addEventListener("click", e => {
       const btn = e.target.closest(".ignore-preset-btn");
       if (!btn) return;
-      state.dimThresholdChaos = round1(btn.dataset.threshold);
-      document.getElementById("dimThreshold").value = state.dimThresholdChaos;
-      if (state.dimThresholdChaos === 0) {
-        state.items.forEach(it => { it.manualState = null; });
-      }
-      sortItems(); renderTable(); recalc();
-    });
-
       state.dimThresholdChaos = round1(btn.dataset.threshold);
       document.getElementById("dimThreshold").value = state.dimThresholdChaos;
       sortItems(); renderTable(); recalc();
