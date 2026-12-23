@@ -108,8 +108,8 @@ body {
   margin-bottom: 12px; padding-bottom: 9px; border-bottom: 1px solid var(--border);
 }
 .panel-title { font-family: Georgia, "Times New Roman", serif; font-size: 16px; color: var(--gold); letter-spacing: 0.3px; }
-.panel-title.boss-hero-title { font-size: 18px; color: var(--gold-bright); letter-spacing: 0.35px; line-height: 1.25; text-shadow: 0 2px 10px rgba(0, 0, 0, 0.85); }
-.boss-subtitle { font-size: 11px; color: #c4bab0; margin-top: 2px; text-shadow: 0 1px 6px rgba(0, 0, 0, 0.9); }
+.panel-title.boss-hero-title { font-size: 19px; color: var(--gold-bright); letter-spacing: 0.35px; line-height: 1.25; text-shadow: 0 2px 12px rgba(0, 0, 0, 0.95); }
+.boss-subtitle { font-size: 11.5px; color: #d0c6bc; margin-top: 2px; text-shadow: 0 1px 8px rgba(0, 0, 0, 0.95); }
 
 aside > .panel { padding: 12px; }
 aside > .panel .panel-header { margin-bottom: 9px; padding-bottom: 7px; }
@@ -149,20 +149,20 @@ aside > .panel .panel-title { font-size: 14.5px; }
 
 /* Boss bar & equal-width entry fragments with boss background art */
 .boss-bar-panel {
-  position: relative; overflow: hidden; padding: 14px 16px;
+  position: relative; overflow: hidden; padding: 15px 16px;
   border-color: var(--border-gold);
 }
 .boss-bar-bg {
   position: absolute; inset: 0; z-index: 0;
-  background-repeat: no-repeat; background-size: cover; background-position: 22% 24%;
-  opacity: 0; filter: saturate(1.08) contrast(1.08);
+  background-repeat: no-repeat; background-size: cover; background-position: 28% 28%;
+  opacity: 0.78; filter: saturate(1.12) contrast(1.06);
   pointer-events: none; transition: opacity 0.3s ease;
 }
 .boss-bar-bg::after {
   content: ""; position: absolute; inset: 0;
   background:
-    linear-gradient(90deg, rgba(16, 13, 20, 0.65) 0%, rgba(18, 15, 22, 0.48) 38%, rgba(18, 15, 22, 0.86) 72%, rgba(16, 13, 20, 0.92) 100%),
-    linear-gradient(180deg, rgba(12, 11, 14, 0.16) 0%, rgba(12, 11, 14, 0.62) 100%);
+    linear-gradient(90deg, rgba(14, 11, 18, 0.48) 0%, rgba(16, 13, 20, 0.22) 38%, rgba(16, 13, 20, 0.74) 70%, rgba(14, 11, 18, 0.88) 100%),
+    linear-gradient(180deg, rgba(12, 11, 14, 0.08) 0%, rgba(12, 11, 14, 0.46) 100%);
 }
 .boss-bar-row {
   position: relative; z-index: 1;
@@ -176,8 +176,8 @@ aside > .panel .panel-title { font-size: 14.5px; }
 .entry-row {
   display: grid; grid-template-columns: auto minmax(0, 1fr) auto 98px;
   align-items: center; gap: 9px; width: 100%;
-  background: rgba(24, 21, 30, 0.84); backdrop-filter: blur(4px);
-  border: 1px solid rgba(94, 75, 44, 0.5); border-radius: 8px; padding: 6px 10px;
+  background: rgba(22, 19, 28, 0.84); backdrop-filter: blur(5px);
+  border: 1px solid rgba(94, 75, 44, 0.55); border-radius: 8px; padding: 6px 10px;
 }
 .entry-row .item-cell { min-width: 0; }
 .entry-row .item-name-text { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
@@ -192,8 +192,8 @@ aside > .panel .panel-title { font-size: 14.5px; }
 .entry-sub-hint { font-size: 10.5px; color: var(--chaos-color); line-height: 1.1; }
 .entry-sub-hint.is-div { color: var(--div-color); }
 .entry-total-line {
-  text-align: right; font-size: 11px; color: #c4bab0; font-variant-numeric: tabular-nums;
-  padding: 2px 4px 0; text-shadow: 0 1px 6px rgba(0, 0, 0, 0.9);
+  text-align: right; font-size: 11px; color: #d5cbc0; font-variant-numeric: tabular-nums;
+  padding: 2px 4px 0; text-shadow: 0 1px 6px rgba(0, 0, 0, 0.95);
 }
 .entry-total-line strong { color: var(--div-color); }
 @media (max-width: 680px) {
@@ -634,6 +634,92 @@ tbody tr.variants-row td { padding: 0 10px 0 34px; }
       return `https://www.poe2wiki.net/wiki/${encodeURIComponent(String(name || "").trim().replace(/\s+/g, "_")).replace(/'/g, "%27")}`;
     }
 
+function svgToDataUri(svg) {
+  return "data:image/svg+xml;utf8," + encodeURIComponent(svg.trim());
+}
+
+const BOSS_ART_SVG = {
+  tangmazu: svgToDataUri(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 260" preserveAspectRatio="xMidYMid slice">
+    <defs>
+      <radialGradient id="rvGlow" cx="28%" cy="46%" r="54%">
+        <stop offset="0%" stop-color="#8b4be8" stop-opacity="0.62"/>
+        <stop offset="45%" stop-color="#3c1f6e" stop-opacity="0.45"/>
+        <stop offset="100%" stop-color="#0d0a14" stop-opacity="0.96"/>
+      </radialGradient>
+      <linearGradient id="rvWing" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0%" stop-color="#2a1946" stop-opacity="0.95"/>
+        <stop offset="60%" stop-color="#140d22" stop-opacity="0.9"/>
+        <stop offset="100%" stop-color="#09070e" stop-opacity="0.2"/>
+      </linearGradient>
+      <linearGradient id="rvGold" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#e7c37a" stop-opacity="0.7"/>
+        <stop offset="100%" stop-color="#7c56b8" stop-opacity="0.15"/>
+      </linearGradient>
+    </defs>
+    <rect width="900" height="260" fill="#0d0b12"/>
+    <rect width="900" height="260" fill="url(#rvGlow)"/>
+    <!-- Delirium mirror rings -->
+    <g fill="none" stroke="url(#rvGold)" stroke-width="1.3" opacity="0.55">
+      <circle cx="248" cy="126" r="102"/>
+      <circle cx="248" cy="126" r="84" stroke-dasharray="6 5"/>
+      <polygon points="248,32 332,174 164,174" opacity="0.45"/>
+      <polygon points="248,220 332,78 164,78" opacity="0.35"/>
+    </g>
+    <!-- Spectral raven wings -->
+    <path d="M235 128 C175 74, 92 64, 18 96 C68 106, 108 124, 146 144 C104 142, 66 150, 34 168 C84 166, 128 168, 174 180 C142 188, 114 202, 92 222 C146 206, 194 192, 236 184 Z" fill="url(#rvWing)"/>
+    <path d="M262 128 C326 70, 416 62, 496 98 C442 106, 398 124, 356 144 C402 142, 442 150, 476 170 C424 166, 378 168, 328 180 C364 188, 392 204, 416 224 C360 206, 310 192, 262 184 Z" fill="url(#rvWing)"/>
+    <!-- Hooded Raven Trickster silhouette & beak mask -->
+    <path d="M248 44 C222 46, 204 70, 196 102 L176 260 L320 260 L300 102 C292 70, 274 46, 248 44 Z" fill="#0b0812"/>
+    <path d="M248 56 C230 58, 218 76, 216 98 C226 112, 238 124, 248 134 C258 124, 270 112, 280 98 C278 76, 266 58, 248 56 Z" fill="#1b122b" stroke="#9e6be8" stroke-width="1.2"/>
+    <path d="M236 96 L248 118 L260 96 L248 102 Z" fill="#d4af6a" opacity="0.85"/>
+    <ellipse cx="236" cy="88" rx="4.5" ry="2.4" fill="#d69cff"/>
+    <ellipse cx="260" cy="88" rx="4.5" ry="2.4" fill="#d69cff"/>
+    <!-- Delirium fog & feathers -->
+    <g fill="#b98cff" opacity="0.45">
+      <circle cx="132" cy="72" r="2.2"/><circle cx="364" cy="68" r="2.5"/><circle cx="395" cy="134" r="1.8"/>
+      <circle cx="110" cy="192" r="2.4"/><circle cx="318" cy="48" r="1.9"/><circle cx="182" cy="46" r="2"/>
+    </g>
+    <path d="M0 218 Q180 182 360 220 T720 212 T900 226 L900 260 L0 260 Z" fill="#181126" opacity="0.72"/>
+  </svg>`),
+  arbiter: svgToDataUri(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 260" preserveAspectRatio="xMidYMid slice">
+    <defs>
+      <radialGradient id="arbSun" cx="28%" cy="44%" r="56%">
+        <stop offset="0%" stop-color="#ff9436" stop-opacity="0.78"/>
+        <stop offset="36%" stop-color="#c93b18" stop-opacity="0.52"/>
+        <stop offset="72%" stop-color="#3b120d" stop-opacity="0.75"/>
+        <stop offset="100%" stop-color="#0d090a" stop-opacity="0.98"/>
+      </radialGradient>
+      <linearGradient id="arbBlade" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0%" stop-color="#fff0b8"/>
+        <stop offset="45%" stop-color="#ff8c24"/>
+        <stop offset="100%" stop-color="#9e1f0e"/>
+      </linearGradient>
+    </defs>
+    <rect width="900" height="260" fill="#0d090a"/>
+    <rect width="900" height="260" fill="url(#arbSun)"/>
+    <!-- Burning Monolith eclipse & solar rings -->
+    <circle cx="250" cy="122" r="92" fill="none" stroke="#ffae42" stroke-width="1.6" opacity="0.65"/>
+    <circle cx="250" cy="122" r="112" fill="none" stroke="#e05324" stroke-width="1" stroke-dasharray="10 6" opacity="0.5"/>
+    <path d="M126 260 L146 66 L172 52 L178 260 Z" fill="#170c0c" opacity="0.78"/>
+    <path d="M374 260 L354 66 L328 52 L322 260 Z" fill="#170c0c" opacity="0.78"/>
+    <!-- Molten Greatsword -->
+    <polygon points="336,24 348,30 278,248 266,244" fill="url(#arbBlade)" opacity="0.92"/>
+    <rect x="314" y="64" width="46" height="6" rx="2" transform="rotate(18 337 67)" fill="#f0cf8b"/>
+    <!-- The Arbiter of Ash armored silhouette & crown -->
+    <path d="M250 38 L234 58 L220 44 L224 72 L208 66 L218 92 L182 114 L164 176 L186 260 L314 260 L336 176 L318 114 L282 92 L292 66 L276 72 L280 44 L266 58 Z" fill="#120909" stroke="#d96b27" stroke-width="1.1"/>
+    <!-- Glowing ash visor & chest core -->
+    <polygon points="234,82 250,88 266,82 250,93" fill="#ffd27d"/>
+    <polygon points="250,118 262,144 250,174 238,144" fill="#ff7b24" opacity="0.88"/>
+    <!-- Rising embers -->
+    <g fill="#ffb84d" opacity="0.75">
+      <circle cx="152" cy="148" r="2.4"/><circle cx="192" cy="54" r="2"/><circle cx="312" cy="46" r="2.6"/>
+      <circle cx="368" cy="126" r="2.2"/><circle cx="398" cy="84" r="1.8"/><circle cx="122" cy="96" r="2"/>
+      <circle cx="294" cy="196" r="2.5"/><circle cx="204" cy="188" r="2.1"/>
+    </g>
+    <path d="M0 226 Q220 198 440 228 T900 220 L900 260 L0 260 Z" fill="#1c0b09" opacity="0.75"/>
+  </svg>`)
+};
+
 const DEFAULT_SPLIT_VARIANTS = [
   { id: "sp_shadow", cls: "cls-shadow", label: "Shadow Starting Point", modStat: "Can Allocate Passive Skills from the Shadow's starting point", tradeUrl: "https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAACiXL4QpAMBQG0Hf5fkuRjPsqkoarbq1ZdhWtvbvw-3QSolo9IyhhDyq7ByHych52doxcfB5BQ4LegUGwfkWBTZzy8YOsIPAVnCyi5Rumuq66xvSma5HHPOYHqTUdGGgAAAA" },
   { id: "sp_ranger", cls: "cls-ranger", label: "Ranger Starting Point", modStat: "Can Allocate Passive Skills from the Ranger's starting point", tradeUrl: "https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAACiXL0QpAQBAF0H-5z1KIZX5F0mLU1MZmR9G2_y48n05EUKtnAEXsXmXfQAg8n4edHCNlnwdQH6G3ZxDstiDDKk75-EEWEPjyTmbR_A1jVRRN2bXG1EhDGtIDGC-v52gAAAA" },
@@ -703,9 +789,9 @@ const BOSS_DEFS = {
     shortName: "Raven",
     title: "The Raven Trickster",
     subtitle: "Delirium Pinnacle · Withered Willow",
-    wikiPage: "The Raven Trickster",
-
-    bossImgUrl: "./raven.jpg", // Upload raven.jpg to repo root (or change filename / URL)
+    wikiPages: ["The Raven Trickster", "Tangmazu"],
+    localArt: "./raven.jpg",
+    bossImgUrl: BOSS_ART_SVG.tangmazu,
     iconUrl: "https://cdn.poe2db.tw/image/Art/2DItems/Maps/TangamazuKey.webp",
     killTimeSec: 120,
     simKills: 100,
@@ -736,9 +822,9 @@ const BOSS_DEFS = {
     shortName: "Arbiter of Ash",
     title: "The Arbiter of Ash",
     subtitle: "Burning Monolith · Uber (3 Crisis Fragments)",
-    wikiPage: "The Arbiter of Ash",
-
-    bossImgUrl: "./arbiter.jpg", // Upload arbiter.jpg to repo root (or change filename / URL)
+    wikiPages: ["The Arbiter of Ash"],
+    localArt: "./arbiter.jpg",
+    bossImgUrl: BOSS_ART_SVG.arbiter,
     iconUrl: "https://cdn.poe2db.tw/image/Art/2DItems/QuestItems/PinnacleKey1.webp",
     killTimeSec: 150,
     simKills: 100,
@@ -776,7 +862,6 @@ const BOSS_DEFS = {
       { id: "a5", group: "unique", rarity: "unique", imgUrl: "https://cdn.poe2db.tw/image/Art/2DItems/Armours/Boots/Uniques/AbAeterno.webp", name: "Ab Aeterno", wikiUrl: getWikiUrl("Ab Aeterno"), tradeUrl: TRADE_BASE_URL, priceChaos: 3, curr: "chaos", chance: 8.0, manualState: null },
       { id: "a6", group: "unique", rarity: "unique", imgUrl: "https://cdn.poe2db.tw/image/Art/2DItems/Armours/Gloves/Uniques/SineAequo.webp", name: "Sine Aequo", wikiUrl: getWikiUrl("Sine Aequo"), tradeUrl: TRADE_BASE_URL, priceChaos: 3, curr: "chaos", chance: 6.0, manualState: null },
       { id: "a8", group: "extra", rarity: "currency", imgUrl: "https://cdn.poe2db.tw/image/Art/2DItems/Maps/TwilightOrderReliquaryKeyPinnacle.webp", name: "The Arbiter's Reliquary Key", wikiUrl: getWikiUrl("The Arbiter's Reliquary Key"), ninjaUrl: "https://poe.ninja/poe2/economy/conquerorsofwraeclast/fragments/the-arbiters-reliquary-key", priceChaos: 11.5 * 27.6, curr: "div", chance: 0.5, manualState: null },
-
       { id: "a7", group: "extra", rarity: "gem", imgUrl: "https://cdn.poe2db.tw/image/Art/2DItems/Gems/New/NewSupport/Lineage/LineageArbiter.webp", name: "Arbiter's Ignition", wikiUrl: getWikiUrl("Arbiter's Ignition"), ninjaUrl: "https://poe.ninja/poe2/economy/conquerorsofwraeclast/lineage-support-gems/arbiters-ignition", priceChaos: 1.0 * 27.6, curr: "div", chance: 6.0, manualState: null }
     ]
   }
@@ -1039,15 +1124,26 @@ function showToast(msg) {
 function updateBossBackground() {
   if (!elBossBarBg) return;
   const def = getBossDef();
-  if (def.bossImgUrl) {
-    const safeUrl = def.bossImgUrl.replace(/["'()\\]/g, "\\$&");
+  const src = def.bossImgUrl || BOSS_ART_SVG[def.id] || "";
+  if (src) {
+    const safeUrl = src.replace(/["'()\\]/g, "\\$&");
     elBossBarBg.style.backgroundImage = `url("${safeUrl}")`;
-
-    elBossBarBg.style.opacity = "0.55";
+    elBossBarBg.style.opacity = src.startsWith("data:") ? "0.88" : "0.62";
   } else {
     elBossBarBg.style.backgroundImage = "none";
     elBossBarBg.style.opacity = "0";
   }
+}
+
+function probeImage(url) {
+  return new Promise(resolve => {
+    if (!url) { resolve(false); return; }
+    const img = new Image();
+    img.referrerPolicy = "no-referrer";
+    img.onload = () => resolve((img.naturalWidth || 0) >= 64);
+    img.onerror = () => resolve(false);
+    img.src = url;
+  });
 }
 
 async function fetchWikiPageImage(title) {
@@ -1078,97 +1174,54 @@ async function fetchWikiFilesInfo(fileTitles) {
   return out;
 }
 
-async function fetchWikiBossPortrait(pageTitle) {
-  try {
-    const direct = await fetchWikiPageImage(pageTitle);
-    if (direct) return direct;
-  } catch {}
-  try {
-    const url = `https://www.poe2wiki.net/w/api.php?action=query&redirects=1&titles=${encodeURIComponent(pageTitle)}&prop=images&imlimit=30&format=json&origin=*`;
-    const res = await fetch(url);
-    if (!res.ok) return null;
-    const data = await res.json();
-    const pages = data && data.query && data.query.pages ? Object.values(data.query.pages) : [];
-    const titles = [];
-    pages.forEach(p => {
-      (p.images || []).forEach(im => {
-        if (im && im.title && /\.(png|webp|jpg|jpeg)$/i.test(im.title) && !/(icon|logo|key|fragment|item|support|gem|wiki|button)/i.test(im.title)) {
-          titles.push(im.title);
-        }
+async function fetchWikiBossPortrait(pageTitles) {
+  for (const pageTitle of pageTitles) {
+    try {
+      const direct = await fetchWikiPageImage(pageTitle);
+      if (direct && await probeImage(direct)) return direct;
+    } catch {}
+    try {
+      const url = `https://www.poe2wiki.net/w/api.php?action=query&redirects=1&titles=${encodeURIComponent(pageTitle)}&prop=images&imlimit=30&format=json&origin=*`;
+      const res = await fetch(url);
+      if (!res.ok) continue;
+      const data = await res.json();
+      const pages = data && data.query && data.query.pages ? Object.values(data.query.pages) : [];
+      const titles = [];
+      pages.forEach(p => {
+        (p.images || []).forEach(im => {
+          if (im && im.title && /\.(png|webp|jpg|jpeg)$/i.test(im.title) && !/(icon|logo|key|fragment|item|support|gem|wiki|button)/i.test(im.title)) {
+            titles.push(im.title);
+          }
+        });
       });
-    });
-    const infos = await fetchWikiFilesInfo(titles);
-    infos.sort((a, b) => (b.width * b.height) - (a.width * a.height));
-    const big = infos.find(x => x.width >= 250);
-    return big ? big.url : (infos[0] ? infos[0].url : null);
-  } catch {}
-  return null;
-}
-
-async function fetchWikiItemIconFallback(pageTitle) {
-  try {
-    const direct = await fetchWikiPageImage(pageTitle);
-    if (direct) return direct;
-  } catch {}
-  try {
-    const url = `https://www.poe2wiki.net/w/api.php?action=query&redirects=1&titles=${encodeURIComponent(pageTitle)}&prop=images&imlimit=30&format=json&origin=*`;
-    const res = await fetch(url);
-    if (!res.ok) return null;
-    const data = await res.json();
-    const pages = data && data.query && data.query.pages ? Object.values(data.query.pages) : [];
-    const candidates = [];
-    pages.forEach(p => {
-      (p.images || []).forEach(im => {
-        if (im && im.title && /\.(png|webp|jpg|jpeg)$/i.test(im.title)) candidates.push(im.title);
-      });
-    });
-    const best = candidates.find(t => /ignition/i.test(t) && /icon/i.test(t))
-      || candidates.find(t => /ignition/i.test(t))
-      || candidates.find(t => /icon/i.test(t));
-    if (best) {
-      const infos = await fetchWikiFilesInfo([best]);
-      if (infos[0] && infos[0].url) return infos[0].url;
-    }
-  } catch {}
+      const infos = await fetchWikiFilesInfo(titles);
+      infos.sort((a, b) => (b.width * b.height) - (a.width * a.height));
+      for (const cand of infos) {
+        if (cand.width >= 200 && await probeImage(cand.url)) return cand.url;
+      }
+    } catch {}
+  }
   return null;
 }
 
 async function resolveWikiAssets() {
   await Promise.all(BOSS_ORDER.map(async bid => {
     const def = BOSS_DEFS[bid];
-    if (def.bossImgUrl || !def.wikiPage) return;
-    try {
-      const imgUrl = await fetchWikiBossPortrait(def.wikiPage);
-      if (imgUrl) {
-        def.bossImgUrl = imgUrl;
-        def.iconUrl = imgUrl;
-      }
-    } catch {}
+    if (def.localArt && await probeImage(def.localArt)) {
+      def.bossImgUrl = def.localArt;
+      def.iconUrl = def.localArt;
+      return;
+    }
+    const pages = Array.isArray(def.wikiPages) ? def.wikiPages : [];
+    if (!pages.length) return;
+    const wikiUrl = await fetchWikiBossPortrait(pages);
+    if (wikiUrl) {
+      def.bossImgUrl = wikiUrl;
+      def.iconUrl = wikiUrl;
+    }
   }));
   updateBossBackground();
   renderBossTabs();
-
-  for (const bid of BOSS_ORDER) {
-    const items = state.bosses[bid].items;
-    for (const it of items) {
-      if (!it.wikiPage) continue;
-      try {
-        const imgUrl = await fetchWikiItemIconFallback(it.wikiPage);
-        if (imgUrl) {
-          it.imgUrl = imgUrl;
-          const defItem = BOSS_DEFS[bid].items.find(x => x.id === it.id);
-          if (defItem) defItem.imgUrl = imgUrl;
-          if (bid === state.activeBoss) {
-            const imgEl = elLootBody.querySelector(`tr.item-row[data-id="${it.id}"] .item-thumb img`);
-            if (imgEl) {
-              imgEl.src = imgUrl;
-              imgEl.style.visibility = "visible";
-            }
-          }
-        }
-      } catch {}
-    }
-  }
 }
 
 function sortBossItems(bossState) {
