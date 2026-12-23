@@ -77,7 +77,7 @@
     }
     .rate-box label { color: var(--div-color); font-weight: 700; white-space: nowrap; font-size: 11.5px; }
     .rate-box input[type="number"] {
-      width: 48px; flex: 0 0 48px; background: var(--bg-input); border: 1px solid var(--border);
+      width: 52px; flex: 0 0 52px; background: var(--bg-input); border: 1px solid var(--border);
       color: var(--text); border-radius: 4px; padding: 2px 4px; font-size: 11.5px; font-weight: 600; text-align: right;
     }
     .rate-box .chaos-lbl { color: var(--chaos-color); font-weight: 600; font-size: 11px; white-space: nowrap; }
@@ -123,12 +123,12 @@
       border-radius: 5px; padding: 2px 5px;
     }
     .entry-price-stack { display: flex; flex-direction: column; align-items: flex-end; gap: 2px; }
-    .entry-price-stack .input-group { width: 96px; }
-    .entry-price-stack input { width: 50px; text-align: right; padding: 4px 5px; font-size: 13px; font-weight: 600; }
+    .entry-price-stack .input-group { width: 98px; }
+    .entry-price-stack input { width: 52px; text-align: right; padding: 4px 5px; font-size: 13px; font-weight: 600; }
     .entry-sub-hint { font-size: 10.5px; color: var(--chaos-color); line-height: 1.1; }
     .entry-sub-hint.is-div { color: var(--div-color); }
 
-    .masters-stack { display: flex; flex-direction: column; gap: 9px; margin-bottom: 14px; }
+    .masters-stack { display: flex; flex-direction: column; gap: 9px; }
     .master-btn {
       display: flex; align-items: center; gap: 11px; width: 100%; text-align: left;
       background: var(--bg-card); border: 1px solid var(--border); border-radius: 9px;
@@ -146,23 +146,39 @@
     .master-top-line { display: flex; align-items: baseline; gap: 6px; flex-wrap: wrap; }
     .master-name { font-family: Georgia, "Times New Roman", serif; font-size: 13.5px; font-weight: 700; color: var(--gold-bright); }
     .master-mod { font-size: 11.5px; color: var(--text-muted); }
-    .master-effect { font-size: 11px; color: var(--text-muted); margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .master-effect { font-size: 11px; color: var(--text-muted); margin-top: 2px; line-height: 1.3; }
     .master-status {
       font-size: 10px; font-weight: 800; letter-spacing: 0.6px; text-transform: uppercase;
       padding: 3px 7px; border-radius: 999px; background: rgba(255, 255, 255, 0.05); border: 1px solid var(--border); color: var(--text-muted);
+      flex-shrink: 0;
     }
     .master-btn.doryani.active .master-status { background: rgba(226, 153, 71, 0.2); border-color: rgba(226, 153, 71, 0.55); color: #f4b668; }
     .master-btn.jado.active .master-status { background: rgba(74, 216, 204, 0.2); border-color: rgba(74, 216, 204, 0.55); color: #6ef0e5; }
 
-    .settings-grid-right { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; }
-    .setting-card { background: var(--bg-card); border: 1px solid var(--border); border-radius: 8px; padding: 10px 11px; display: flex; flex-direction: column; gap: 6px; }
-    .setting-card-head { display: flex; justify-content: space-between; align-items: baseline; gap: 6px; font-size: 12px; font-weight: 600; }
-    .setting-card-head span.sub { font-size: 11px; color: var(--gold); font-weight: 500; }
-    .setting-input-unit { display: flex; align-items: center; gap: 6px; }
-    .setting-input-unit input { padding: 6px 8px; font-size: 13px; font-weight: 600; text-align: right; }
-    .setting-unit-tag { font-size: 12px; font-weight: 700; color: var(--text-muted); }
-    .setting-unit-tag.chaos { color: var(--chaos-color); }
-    .setting-help { font-size: 11px; color: var(--text-muted); }
+    /* Compact Ignore Drops widget inside Loot Table footer */
+    .ignore-compact {
+      margin-top: 10px; padding-top: 9px; border-top: 1px solid var(--border);
+      display: flex; flex-direction: column; align-items: flex-start; gap: 5px;
+    }
+    .ignore-top-row {
+      display: flex; align-items: center; gap: 6px; flex-wrap: wrap;
+      font-size: 11.5px; color: var(--text-muted);
+    }
+    .ignore-top-row label { font-weight: 600; color: var(--text); font-size: 11.5px; }
+    .ignore-top-row input[type="number"] {
+      width: 44px; flex: 0 0 44px; padding: 2px 4px; font-size: 11.5px; font-weight: 600;
+      text-align: center; border-radius: 5px;
+    }
+    .ignore-unit { font-size: 11px; font-weight: 700; color: var(--chaos-color); }
+    .ignore-count { font-size: 10.5px; color: var(--gold); margin-left: 4px; }
+    .ignore-presets { display: flex; align-items: center; gap: 4px; }
+    .ignore-preset-btn {
+      background: var(--bg-card); border: 1px solid var(--border); color: var(--text-muted);
+      font-size: 10.5px; font-weight: 600; padding: 2px 7px; border-radius: 5px; cursor: pointer;
+      transition: all 0.12s ease;
+    }
+    .ignore-preset-btn:hover { border-color: var(--gold-dim); color: var(--gold-bright); }
+    .ignore-preset-btn.active { background: rgba(212, 175, 106, 0.16); border-color: var(--gold); color: var(--gold-bright); }
 
     .input-group { display: flex; align-items: stretch; }
     input[type="text"], input[type="number"] {
@@ -206,8 +222,8 @@
 
     .td-price { white-space: nowrap; }
     .price-cell-wrap { display: inline-flex; align-items: center; gap: 5px; }
-    .price-cell-wrap .input-group { width: 86px; flex-shrink: 0; }
-    .price-cell-wrap input { width: 42px; padding: 4px 5px; font-size: 12.5px; text-align: right; }
+    .price-cell-wrap .input-group { width: 92px; flex-shrink: 0; }
+    .price-cell-wrap input { width: 48px; padding: 4px 5px; font-size: 12.5px; text-align: right; }
 
     .disable-btn {
       background: rgba(242, 92, 84, 0.05); border: 1px solid rgba(242, 92, 84, 0.42); color: #df8e89;
@@ -229,8 +245,8 @@
     tbody tr.item-row.low-value .item-thumb { width: 20px; height: 20px; }
     tbody tr.item-row.low-value .item-thumb img { max-width: 20px; max-height: 20px; filter: grayscale(95%) brightness(0.62); }
     tbody tr.item-row.low-value .item-name-text { color: #827b74 !important; font-size: 11.5px; }
-    tbody tr.item-row.low-value .price-cell-wrap .input-group { width: 82px; }
-    tbody tr.item-row.low-value .price-cell-wrap input { width: 40px; height: 22px; font-size: 11px; }
+    tbody tr.item-row.low-value .price-cell-wrap .input-group { width: 88px; }
+    tbody tr.item-row.low-value .price-cell-wrap input { width: 46px; height: 22px; font-size: 11px; }
     tbody tr.item-row.low-value .curr-toggle { height: 22px; font-size: 10px; min-width: 42px; }
     tbody tr.item-row.low-value .chance-base { display: none !important; }
     tbody tr.item-row.low-value .ev-main { display: none; }
@@ -301,7 +317,7 @@
     .sim-divider { height: 1px; background: var(--border); margin: 8px 0; }
     .sim-controls { display: flex; align-items: center; gap: 6px; margin-bottom: 7px; }
     .sim-controls input[type="range"] { flex: 1; accent-color: var(--gold); height: 4px; }
-    .sim-controls input[type="number"] { width: 58px; text-align: center; padding: 3px 5px; font-size: 12px; }
+    .sim-controls input[type="number"] { width: 62px; text-align: center; padding: 3px 5px; font-size: 12px; }
     .sim-summary {
       background: var(--bg-card); border: 1px solid var(--border); border-radius: 7px;
       padding: 6px 8px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px;
@@ -393,7 +409,7 @@
       <div class="topbar-controls">
         <div class="rate-box">
           <label for="divRate">1 Div =</label>
-          <input type="number" id="divRate" min="1" step="1" value="28" />
+          <input type="number" id="divRate" min="1" step="0.1" value="27.6" />
           <span class="chaos-lbl">Chaos</span>
         </div>
         <button class="btn btn-sync" id="btnSyncPrices"><span class="sync-icon">&#8635;</span> Sync Prices</button>
@@ -415,7 +431,7 @@
             <a class="item-trade-link" id="entryTradeLink" href="https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast" target="_blank" rel="noopener noreferrer">Trade &#8599;</a>
             <div class="entry-price-stack">
               <div class="input-group">
-                <input type="text" inputmode="numeric" id="entryCost" autocomplete="off" />
+                <input type="text" inputmode="decimal" id="entryCost" autocomplete="off" />
                 <button type="button" class="curr-toggle" id="entryCurrBtn">Div</button>
               </div>
               <span class="entry-sub-hint" id="entryDivHint"></span>
@@ -444,6 +460,20 @@
         <div class="table-footer">
           <div class="hint">Click item names for PoE2Wiki · Click <strong>Div / Chaos</strong> to convert · Press <strong>Enter</strong> or <strong>Sync Prices</strong> to sort.</div>
           <div class="hint" id="sumChanceHint"></div>
+        </div>
+
+        <div class="ignore-compact">
+          <div class="ignore-top-row">
+            <label for="dimThreshold">Ignore drops under</label>
+            <input type="number" id="dimThreshold" min="0" step="0.1" value="5" />
+            <span class="ignore-unit">Chaos</span>
+            <span class="ignore-count" id="ignoredCountHint"></span>
+          </div>
+          <div class="ignore-presets" id="ignorePresets">
+            <button type="button" class="ignore-preset-btn" data-threshold="1">1 Chaos</button>
+            <button type="button" class="ignore-preset-btn" data-threshold="3">3 Chaos</button>
+            <button type="button" class="ignore-preset-btn" data-threshold="5">5 Chaos</button>
+          </div>
         </div>
       </div>
     </section>
@@ -484,7 +514,7 @@
 
         <div class="sim-controls">
           <label for="simKills" style="font-size:12px;color:var(--text-muted);">Kills:</label>
-          <input type="range" id="simRange" min="1" max="250" step="1" value="100" />
+          <input type="range" id="simRange" min="1" max="1000" step="1" value="100" />
           <input type="number" id="simKills" min="1" max="5000" value="100" />
           <span class="hint" style="font-size:11px;" id="simDurationHint">≈ 3.3 h</span>
         </div>
@@ -505,14 +535,14 @@
 
       <div class="panel">
         <div class="panel-header">
-          <div class="panel-title">Run Setup &amp; Atlas Masters</div>
+          <div class="panel-title">Atlas Masters</div>
         </div>
         <div class="masters-stack">
           <button type="button" class="master-btn doryani" id="btnMasterDoryani" data-tooltip-id="master_doryani">
             <div class="master-avatar" id="avatarDoryani"></div>
             <div class="master-info">
               <div class="master-top-line"><span class="master-name">Doryani</span><span class="master-mod">Head of the Snake</span></div>
-              <div class="master-effect">Pinnacle Bosses: +25% additional Unique (pool only)</div>
+              <div class="master-effect">Pinnacle Bosses have 25% chance to drop an additional Unique item</div>
             </div>
             <span class="master-status" id="statusDoryani">OFF</span>
           </button>
@@ -520,20 +550,10 @@
             <div class="master-avatar" id="avatarJado"></div>
             <div class="master-info">
               <div class="master-top-line"><span class="master-name">Jado</span><span class="master-mod">Untold Histories</span></div>
-              <div class="master-effect">Pinnacle Bosses: +85% (35%+50%) Lineage Supports</div>
+              <div class="master-effect">35% increased chance to find Lineage Supports · Pinnacle Bosses have 50% increased chance to drop Lineage Supports</div>
             </div>
             <span class="master-status" id="statusJado">OFF</span>
           </button>
-        </div>
-        <div class="settings-grid-right">
-          <div class="setting-card">
-            <div class="setting-card-head"><label for="dimThreshold">Ignore Drops Under</label><span class="sub" id="ignoredCountHint"></span></div>
-            <div class="setting-input-unit">
-              <input type="number" id="dimThreshold" min="0" step="1" value="5" />
-              <span class="setting-unit-tag chaos">Chaos</span>
-            </div>
-            <div class="setting-help">Items below threshold are dimmed &amp; excluded.</div>
-          </div>
         </div>
       </div>
     </aside>
@@ -546,7 +566,7 @@
     const STORAGE_KEY = "poe2_boss_calc_v45_fixed";
     const TRADE_BASE_URL = "https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast";
     const PRICE_API_URL = "https://murov2112-wq.github.io/poe2-boss-calc/data/prices.json";
-    const JADO_MULT = 1.85; // 1 + 0.35 (increased chance to find) + 0.50 (Pinnacle Bosses)
+    const JADO_MULT = 1.85;
 
     function getWikiUrl(name) {
       return `https://www.poe2wiki.net/wiki/${encodeURIComponent(String(name || "").trim().replace(/\s+/g, "_")).replace(/'/g, "%27")}`;
@@ -570,14 +590,22 @@
         id: "master_doryani", rarity: "unique",
         imgUrl: "https://cdn.poe2db.tw/image/Art/2DArt/UIImages/InGame/AtlasScreen/AtlasIconContent/AtlasIconContentCorruption.webp",
         name: "Head of the Snake", base: "Doryani's Science", itemClass: "Atlas Master — Tier 4",
-        stats: ["Pinnacle Bosses have 25% chance to drop an additional Unique item (pool only, not extra drops)", "Players may not Revive during Pinnacle Boss Encounters", "Powerful Map Bosses have 5% chance when defeated to reveal a nearby Citadel"],
+        stats: [
+          "Pinnacle Bosses have 25% chance to drop an additional Unique item",
+          "Players may not Revive during Pinnacle Boss Encounters",
+          "Powerful Map Bosses have 5% chance when defeated to reveal a nearby Citadel"
+        ],
         source: "Doryani's Science (Atlas Master)"
       },
       master_jado: {
         id: "master_jado", rarity: "gem",
         imgUrl: "https://cdn.poe2db.tw/image/Art/2DArt/UIImages/InGame/AtlasScreen/AtlasIconContent/AtlasIconContentNamelessSeer.webp",
         name: "Untold Histories", base: "Jado's Spycraft", itemClass: "Atlas Master — Tier 4",
-        stats: ["35% increased chance to find Lineage Supports", "Pinnacle Bosses take 35% less Damage", "Pinnacle Bosses have a 50% increased chance to drop Lineage Supports", "Calc multiplier for Lineage Supports: ×1.85 (+35% + 50% additive; does not affect Raven-Touched Shard)"],
+        stats: [
+          "35% increased chance to find Lineage Supports",
+          "Pinnacle Bosses take 35% less Damage",
+          "Pinnacle Bosses have 50% increased chance to drop Lineage Supports"
+        ],
         source: "Jado's Spycraft (Atlas Master)"
       }
     };
@@ -590,7 +618,7 @@
       r5: { base: "Perching Staff", itemClass: "Staff", props: [], req: "Level 65, 114 Int", implicit: "Grants Skill: Spiralling Conspiracy", stats: ["(8-16)% increased Cast Speed", "+(20-30) to Intelligence", "Minions deal (80-120)% increased Damage", "Minions have (10-20)% chance to inflict Gruelling Madness on Hit", "(30-50)% increased Spirit Reservation Efficiency of Skills"], flavour: "\"Where the boy went, ravens gathered, feasting on misery. His vile influence spread, swift as the carnage they wrought.\"", source: "poe2wiki.net/wiki/The_Raven_Trickster (5%)" },
       r1: { base: "Amethyst Ring", itemClass: "Ring", props: [], req: "Level 20", implicit: "+(7-13)% to Chaos Resistance", stats: ["+(60-100) to maximum Mana", "+(15-25) to Intelligence", "Curses you inflict can affect Hexproof Enemies", "Curses you inflict spread to enemies within 3 metres when Cursed enemy dies", "Gain 1 Dark Whisper every second there is a Cursed Enemy in your Presence", "(20-40)% increased Damage with Hits against targets in your Presence"], flavour: "The tribe revelled wildly, unaware that each fruit they ate further bound their continuity to the fog's. In time, the merest touch could break their reality.", source: "poe2wiki.net/wiki/The_Raven_Trickster (35%)" },
       r2: { base: "Flanged Mace", itemClass: "One Hand Mace", props: ["Physical Damage: (196-230) to (294-346)", "Critical Hit Chance: (10-13)%", "Attacks per Second: (1.65-1.77)", "Weapon Range: 1.3"], req: "Level 67, 134 Str", implicit: "Grants Skill: Level 16 Harbinger of Madness", stats: ["(240-300)% increased Physical Damage", "+(5-8)% to Critical Hit Chance", "(14-22)% increased Attack Speed", "Hits with this Weapon inflict (2-5) Gruelling Madness", "Enemies in your Presence have additional Power equal to their Gruelling Madness"], flavour: "\"You mortals are insidious. You repress your evil, or deny it exists. Liars! When I open your heads, that violence floods out.\"", source: "poe2wiki.net/wiki/The_Raven_Trickster (30%)" },
-      r9: { base: "Congealed Mist", itemClass: "Augment", props: ["Stack Size: 1 / 10", "Limited to: 1"], req: "Level 60", implicit: "Socket-bound · Independent extra drop (Soul Core / Augment — unaffected by Doryani or Jado)", stats: ["Helmets: Raven-Touched", "Place into an empty Augment Socket in a Helmet to apply its effect to that item. Once socketed it cannot be retrieved or replaced."], flavour: "It reached out a long, horrific limb, and touched it to my forehead. Awareness grew there. The truth. A window into limitless darkness... and loneliness.", source: "poe2wiki.net/wiki/The_Raven_Trickster (~2.5%)" },
+      r9: { base: "Congealed Mist", itemClass: "Augment", props: ["Stack Size: 1 / 10", "Limited to: 1"], req: "Level 60", implicit: "Socket-bound", stats: ["Helmets: Raven-Touched", "Place into an empty Augment Socket in a Helmet to apply its effect to that item. Once socketed it cannot be retrieved or replaced."], flavour: "It reached out a long, horrific limb, and touched it to my forehead. Awareness grew there. The truth. A window into limitless darkness... and loneliness.", source: "poe2wiki.net/wiki/The_Raven_Trickster (~2.5%)" },
       r8: { base: "Lineage Support", itemClass: "Support — Lineage, Spell, Trigger, AoE, Duration", props: ["Category: Spell Echo"], req: "Level 65", implicit: "Supports non-instant Spells you cast yourself. Supported Spells will Trigger Fragment Self, creating a Fractured Mimic.", stats: ["Supported Spells Trigger Fragment Self", "Supported Spells deal 50% less Damage when cast by Fractured Mimics", "Fractured Mimics are created within 1.5 metres", "Fractured Mimic duration is 5 seconds", "Limit 4 Fractured Mimics"], flavour: "Upon his return, their fear was his weapon.", source: "poe2wiki.net/wiki/The_Raven_Trickster (~4.3%)" },
       r7: { base: "Lineage Support", itemClass: "Support — Lineage, Minion, Persistent", props: ["Category: Hulking Minions", "Additional Reservation: 30 Spirit"], req: "Level 65", implicit: "Supports Skills which summon Companions, causing them to be Gigantic and gain Evasion and Deflection based on your own.", stats: ["Companions from Supported Skills are Gigantic", "Companions from Supported Skills have +4 to Evasion Rating per 10 Evasion Rating you have", "Companions from Supported Skills have +4 to Deflection Rating per 10 Deflection Rating you have"], flavour: "In his roiling fog, their fear becomes form. Dark truths unveiled by a shroud. They see only their perception of him, and thus, he is remade.", source: "poe2wiki.net/wiki/The_Raven_Trickster (~3.5%)" }
     };
@@ -598,46 +626,55 @@
     const ENTRY_ITEM_DEF = { id: "entry_item", rarity: "currency", imgUrl: "https://cdn.poe2db.tw/image/Art/2DItems/Maps/TangamazuKey.webp", name: "Raven's Reflection", wikiUrl: getWikiUrl("Raven's Reflection"), tradeUrl: TRADE_BASE_URL, stats: ["Bring this to the Mirror in the Withered Willow."] };
 
     const DEFAULT_STATE = {
-      divRate: 28, dimThresholdChaos: 5, bossName: "Tangmazu, The Raven Trickster",
-      entryChaos: 3 * 28, entryCurr: "div", killTimeSec: 120, simKills: 100,
+      divRate: 27.6, dimThresholdChaos: 5, bossName: "Tangmazu, The Raven Trickster",
+      entryChaos: 3.3 * 27.6, entryCurr: "div", killTimeSec: 120, simKills: 100,
       masters: { doryani: false, jado: false },
       items: [
-        { id: "r6", group: "unique", rarity: "unique", imgUrl: "https://cdn.poe2db.tw/image/Art/2DItems/Jewels/Uniques/SplitPersonality.webp", name: "Split Personality", nameNote: "(Unidentified)", wikiUrl: getWikiUrl("Split Personality"), tradeUrl: "https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAAClWOQQoDIRRDr1Ky9gSeorTLMhRn_MIHR8X_XQzi3YuLAZtVXgIhHaJOm8B25KKcEyyEjlbdHgnDILmTYPEukfXxpCo5uch6wUCvMqtX2yfNIYH99Dt3ycMgcFSqs9jGtmDHyXJ8F14se0rKgcn_HQsuCmFM_QDCSGwHuQAAAA", priceChaos: 19 * 28, curr: "div", chance: 3.0, manualState: null, variantsOpen: true, variants: DEFAULT_SPLIT_VARIANTS },
+        { id: "r6", group: "unique", rarity: "unique", imgUrl: "https://cdn.poe2db.tw/image/Art/2DItems/Jewels/Uniques/SplitPersonality.webp", name: "Split Personality", nameNote: "(Unidentified)", wikiUrl: getWikiUrl("Split Personality"), tradeUrl: "https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAAClWOQQoDIRRDr1Ky9gSeorTLMhRn_MIHR8X_XQzi3YuLAZtVXgIhHaJOm8B25KKcEyyEjlbdHgnDILmTYPEukfXxpCo5uch6wUCvMqtX2yfNIYH99Dt3ycMgcFSqs9jGtmDHyXJ8F14se0rKgcn_HQsuCmFM_QDCSGwHuQAAAA", priceChaos: 19 * 27.6, curr: "div", chance: 3.0, manualState: null, variantsOpen: true, variants: DEFAULT_SPLIT_VARIANTS },
         { id: "r4", group: "unique", rarity: "unique", imgUrl: "https://cdn.poe2db.tw/image/Art/2DItems/Armours/Gloves/Uniques/ChokingMists.webp", name: "Horror's Flight", nameNote: "(Unidentified)", wikiUrl: getWikiUrl("Horror's Flight"), tradeUrl: "https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAAClWOwQrCMBBEf6XMxUu-IEdB8R9Kkdhs60KalN2tIKH_LhGEOqcZ5jFMhVqwTeErympcMjyUxk3CIxF2hxwWgsetiBQ5aXdNPD8NDvZeW3HJs4QXxe4sYSRRuO-kwvf1x4Qc4TBxsgb4ftiHQ6xYWMf7IR8sR8rGE1P8uziFpIS96QPr3isFwwAAAA", priceChaos: 3, curr: "chaos", chance: 10.0, manualState: null, variantsOpen: true, variants: DEFAULT_GLOVES_VARIANTS },
-        { id: "r3", group: "unique", rarity: "unique", imgUrl: "https://cdn.poe2db.tw/image/Art/2DItems/Armours/BodyArmours/Uniques/The%20Auspex.webp", name: "The Auspex", wikiUrl: getWikiUrl("The Auspex"), tradeUrl: TRADE_BASE_URL, priceChaos: 1, curr: "chaos", chance: 17.0, manualState: null },
+        { id: "r3", group: "unique", rarity: "unique", imgUrl: "https://cdn.poe2db.tw/image/Art/2DItems/Armours/BodyArmours/Uniques/The%20Auspex.webp", name: "The Auspex", wikiUrl: getWikiUrl("The Auspex"), tradeUrl: TRADE_BASE_URL, priceChaos: 0.2, curr: "chaos", chance: 17.0, manualState: null },
         { id: "r5", group: "unique", rarity: "unique", imgUrl: "https://cdn.poe2db.tw/image/Art/2DItems/Weapons/TwoHandWeapons/Staves/Uniques/RoostOfTheRavenKing.webp", name: "The Raven's Flock", wikiUrl: getWikiUrl("The Raven's Flock"), tradeUrl: TRADE_BASE_URL, priceChaos: 1, curr: "chaos", chance: 5.0, manualState: null },
-        { id: "r1", group: "unique", rarity: "unique", imgUrl: "https://cdn.poe2db.tw/image/Art/2DItems/Rings/Uniques/Veilpiercer.webp", name: "Veilpiercer", wikiUrl: getWikiUrl("Veilpiercer"), tradeUrl: TRADE_BASE_URL, priceChaos: 1, curr: "chaos", chance: 35.0, manualState: null },
-        { id: "r2", group: "unique", rarity: "unique", imgUrl: "https://cdn.poe2db.tw/image/Art/2DItems/Weapons/OneHandWeapons/OneHandMaces/Uniques/Murkmaw.webp", name: "Sadist's Mercy", wikiUrl: getWikiUrl("Sadist's Mercy"), tradeUrl: TRADE_BASE_URL, priceChaos: 1, curr: "chaos", chance: 30.0, manualState: null },
-        { id: "r9", group: "extra", rarity: "currency", imgUrl: "https://cdn.poe2db.tw/image/Art/2DItems/Currency/Delirium/DeliriumEndgameSocketable.webp", name: "Raven-Touched Shard", wikiUrl: getWikiUrl("Raven-Touched Shard"), tradeUrl: TRADE_BASE_URL, priceChaos: 126 * 28, curr: "div", chance: 2.5, manualState: null },
-        { id: "r8", group: "extra", rarity: "gem", imgUrl: "https://cdn.poe2db.tw/image/Art/2DItems/Gems/New/NewSupport/Lineage/TrickstersShard.webp", name: "Trickster's Shard", wikiUrl: getWikiUrl("Trickster's Shard"), tradeUrl: TRADE_BASE_URL, priceChaos: 7, curr: "chaos", chance: 4.3, manualState: null },
+        { id: "r1", group: "unique", rarity: "unique", imgUrl: "https://cdn.poe2db.tw/image/Art/2DItems/Rings/Uniques/Veilpiercer.webp", name: "Veilpiercer", wikiUrl: getWikiUrl("Veilpiercer"), tradeUrl: TRADE_BASE_URL, priceChaos: 0.2, curr: "chaos", chance: 35.0, manualState: null },
+        { id: "r2", group: "unique", rarity: "unique", imgUrl: "https://cdn.poe2db.tw/image/Art/2DItems/Weapons/OneHandWeapons/OneHandMaces/Uniques/Murkmaw.webp", name: "Sadist's Mercy", wikiUrl: getWikiUrl("Sadist's Mercy"), tradeUrl: TRADE_BASE_URL, priceChaos: 0.3, curr: "chaos", chance: 30.0, manualState: null },
+        { id: "r9", group: "extra", rarity: "currency", imgUrl: "https://cdn.poe2db.tw/image/Art/2DItems/Currency/Delirium/DeliriumEndgameSocketable.webp", name: "Raven-Touched Shard", wikiUrl: getWikiUrl("Raven-Touched Shard"), tradeUrl: TRADE_BASE_URL, priceChaos: 125.7 * 27.6, curr: "div", chance: 2.5, manualState: null },
+        { id: "r8", group: "extra", rarity: "gem", imgUrl: "https://cdn.poe2db.tw/image/Art/2DItems/Gems/New/NewSupport/Lineage/TrickstersShard.webp", name: "Trickster's Shard", wikiUrl: getWikiUrl("Trickster's Shard"), tradeUrl: TRADE_BASE_URL, priceChaos: 6.8, curr: "chaos", chance: 4.3, manualState: null },
         { id: "r7", group: "extra", rarity: "gem", imgUrl: "https://cdn.poe2db.tw/image/Art/2DItems/Gems/New/NewSupport/Lineage/TangmazusThurible.webp", name: "Tangmazu's Thurible", wikiUrl: getWikiUrl("Tangmazu's Thurible"), tradeUrl: TRADE_BASE_URL, priceChaos: 14, curr: "chaos", chance: 3.5, manualState: null }
       ]
     };
 
     const clone = (o) => (o === undefined ? undefined : JSON.parse(JSON.stringify(o)));
     const normCurr = (c) => (c === "chaos" ? "chaos" : "div");
-    const roundInt = (v) => Math.max(0, Math.round(parseFloat(v) || 0));
-    const sanitizeInt = (raw) => String(raw || "").replace(/[^0-9]/g, "");
-    const parseIntVal = (raw) => { const s = sanitizeInt(raw); return s === "" ? NaN : parseInt(s, 10); };
+    const round1 = (v) => Math.max(0, Math.round((parseFloat(v) || 0) * 10) / 10);
+    const sanitizeDec = (raw) => {
+      let s = String(raw || "").replace(/,/g, ".").replace(/[^0-9.]/g, "");
+      const idx = s.indexOf(".");
+      if (idx !== -1) s = s.slice(0, idx + 1) + s.slice(idx + 1).replace(/\./g, "");
+      return s;
+    };
+    const parseDecVal = (raw) => {
+      const s = sanitizeDec(raw);
+      return (s === "" || s === ".") ? NaN : parseFloat(s);
+    };
 
     function loadState() {
       try {
         const raw = localStorage.getItem(STORAGE_KEY);
         if (!raw) return clone(DEFAULT_STATE);
         const p = JSON.parse(raw);
-        const rate = Math.max(1, Math.round(parseFloat(p.divRate) || 28));
+        const rate = Math.max(1, round1(p.divRate) || 27.6);
         const m = {
           ...clone(DEFAULT_STATE),
           ...p,
           divRate: rate,
-          entryChaos: Number.isFinite(p.entryChaos) ? p.entryChaos : (Number.isFinite(p.entryCost) ? (p.entryCurr === "chaos" ? roundInt(p.entryCost) : roundInt(p.entryCost) * rate) : DEFAULT_STATE.entryChaos),
+          dimThresholdChaos: round1(p.dimThresholdChaos ?? DEFAULT_STATE.dimThresholdChaos),
+          entryChaos: Number.isFinite(p.entryChaos) ? p.entryChaos : (Number.isFinite(p.entryCost) ? (p.entryCurr === "chaos" ? round1(p.entryCost) : round1(p.entryCost) * rate) : DEFAULT_STATE.entryChaos),
           masters: { doryani: Boolean(p.masters && p.masters.doryani), jado: Boolean(p.masters && p.masters.jado) }
         };
         if (m.masters.doryani) m.masters.jado = false;
         const byId = Object.fromEntries((p.items || []).map(i => [i.id, i]));
         m.items = DEFAULT_STATE.items.map(def => {
           const s = byId[def.id];
-          const priceChaos = s && Number.isFinite(s.priceChaos) ? s.priceChaos : (s && Number.isFinite(s.price) ? (s.curr === "chaos" ? roundInt(s.price) : roundInt(s.price) * rate) : def.priceChaos);
+          const priceChaos = s && Number.isFinite(s.priceChaos) ? s.priceChaos : (s && Number.isFinite(s.price) ? (s.curr === "chaos" ? round1(s.price) : round1(s.price) * rate) : def.priceChaos);
           const manualState = s && (s.manualState === "disabled" || s.manualState === "enabled") ? s.manualState : null;
           return {
             ...clone(def),
@@ -656,11 +693,11 @@
 
     let state = loadState();
     const saveState = () => { try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch {} };
-    const getRate = () => Math.max(1, Math.round(parseFloat(state.divRate) || 28));
+    const getRate = () => Math.max(1, round1(state.divRate) || 27.6);
     const chaosToDiv = (c) => (parseFloat(c) || 0) / getRate();
     const displayPrice = (chaosVal, curr) => {
       const c = parseFloat(chaosVal) || 0;
-      return curr === "chaos" ? Math.round(c) : Math.round(c / getRate());
+      return curr === "chaos" ? round1(c) : round1(c / getRate());
     };
     const isLow = (item) => {
       if (item.manualState === "disabled") return true;
@@ -762,16 +799,24 @@
       document.getElementById("avatarJado").innerHTML = imgHtml(ATLAS_MASTERS.master_jado);
     }
 
+    function syncIgnorePresets() {
+      const cur = round1(state.dimThresholdChaos);
+      document.querySelectorAll("#ignorePresets .ignore-preset-btn").forEach(btn => {
+        btn.classList.toggle("active", parseFloat(btn.dataset.threshold) === cur);
+      });
+    }
+
     function syncTop() {
       document.getElementById("divRate").value = getRate();
-      document.getElementById("dimThreshold").value = state.dimThresholdChaos;
+      document.getElementById("dimThreshold").value = round1(state.dimThresholdChaos);
+      syncIgnorePresets();
       document.getElementById("entryCost").value = displayPrice(state.entryChaos, state.entryCurr);
       const eb = document.getElementById("entryCurrBtn");
       eb.textContent = state.entryCurr === "chaos" ? "Chaos" : "Div";
       eb.classList.toggle("chaos", state.entryCurr === "chaos");
       document.getElementById("killTime").value = state.killTimeSec;
       document.getElementById("simKills").value = state.simKills;
-      document.getElementById("simRange").value = Math.min(250, Math.max(1, state.simKills));
+      document.getElementById("simRange").value = Math.min(1000, Math.max(1, state.simKills));
       document.getElementById("btnMasterDoryani").classList.toggle("active", state.masters.doryani);
       document.getElementById("statusDoryani").textContent = state.masters.doryani ? "ON" : "OFF";
       document.getElementById("btnMasterJado").classList.toggle("active", state.masters.jado);
@@ -804,7 +849,7 @@
             </div></td>
             <td class="td-price"><div class="price-cell-wrap">
               <div class="input-group">
-                <input type="text" inputmode="numeric" autocomplete="off" value="${displayPrice(item.priceChaos, item.curr)}" data-field="price" />
+                <input type="text" inputmode="decimal" autocomplete="off" value="${displayPrice(item.priceChaos, item.curr)}" data-field="price" />
                 <button type="button" class="curr-toggle ${item.curr === "chaos" ? "chaos" : ""}" data-action="toggleCurr">${item.curr === "chaos" ? "Chaos" : "Div"}</button>
               </div>
               <button type="button" class="disable-btn ${low ? "enable-mode" : ""}" data-action="${low ? "enableItem" : "disableItem"}" data-ui-tip="${esc(uiTip)}">${low ? "Enable" : "Disable"}</button>
@@ -824,7 +869,7 @@
         });
       };
       addGroup(state.masters.doryani ? `Main Boss Unique Pool (<span class="group-boost-inline">1.25× pool EV</span>)` : `Main Boss Unique Pool (1 unique / kill)`, state.items.filter(i => i.group !== "extra"));
-      addGroup(state.masters.jado ? `Additional Drops (<span class="group-boost-inline">${JADO_MULT}× Lineage Supports</span> · independent, no Doryani)` : `Additional Drops (independent rolls · no Doryani)`, state.items.filter(i => i.group === "extra"));
+      addGroup(state.masters.jado ? `Additional Drops (<span class="group-boost-inline">${JADO_MULT}× Lineage Supports</span>)` : `Additional Drops`, state.items.filter(i => i.group === "extra"));
     }
 
     function computeEvPerKill() {
@@ -878,7 +923,7 @@
       const sec = Math.max(1, Math.round(parseFloat(state.killTimeSec) || 120));
       const kph = 3600 / sec;
       const hint = document.getElementById("entryDivHint");
-      hint.textContent = state.entryCurr === "chaos" ? `≈ ${Math.round(entryDiv)} Div` : `≈ ${Math.round(state.entryChaos)} Chaos`;
+      hint.textContent = state.entryCurr === "chaos" ? `≈ ${round1(entryDiv)} Div` : `≈ ${round1(state.entryChaos)} Chaos`;
       hint.classList.toggle("is-div", state.entryCurr === "chaos");
 
       const pool = state.items.filter(i => i.group !== "extra");
@@ -922,6 +967,7 @@
       });
 
       document.getElementById("ignoredCountHint").textContent = `${ignored} ignored`;
+      syncIgnorePresets();
       const { evTotal, poolSum: sumPool } = computeEvPerKill();
       const sumHint = document.getElementById("sumChanceHint");
       if (sumHint) sumHint.textContent = `Unique pool sum: ${sumPool.toFixed(1)}% (wiki)`;
@@ -1068,9 +1114,9 @@
 
     const divRateEl = document.getElementById("divRate");
     divRateEl.addEventListener("input", e => {
-      const v = parseInt(e.target.value, 10);
+      const v = parseFloat(e.target.value);
       if (Number.isFinite(v) && v >= 1) {
-        state.divRate = v;
+        state.divRate = round1(v);
         renderTable(); recalc();
       }
     });
@@ -1080,22 +1126,30 @@
     });
 
     document.getElementById("dimThreshold").addEventListener("input", e => {
-      state.dimThresholdChaos = Math.max(0, Math.round(parseFloat(e.target.value) || 0));
+      state.dimThresholdChaos = round1(e.target.value);
       recalc();
+    });
+
+    document.getElementById("ignorePresets").addEventListener("click", e => {
+      const btn = e.target.closest(".ignore-preset-btn");
+      if (!btn) return;
+      state.dimThresholdChaos = round1(btn.dataset.threshold);
+      document.getElementById("dimThreshold").value = state.dimThresholdChaos;
+      sortItems(); renderTable(); recalc();
     });
 
     const entryCostEl = document.getElementById("entryCost");
     entryCostEl.addEventListener("input", e => {
-      const clean = sanitizeInt(e.target.value);
+      const clean = sanitizeDec(e.target.value);
       if (e.target.value !== clean) e.target.value = clean;
-      const v = parseInt(clean, 10);
+      const v = parseDecVal(clean);
       const num = Number.isFinite(v) ? Math.max(0, v) : 0;
       state.entryChaos = state.entryCurr === "chaos" ? num : num * getRate();
       recalc();
     });
     entryCostEl.addEventListener("blur", e => {
-      const v = parseIntVal(e.target.value);
-      const num = Number.isFinite(v) ? Math.max(0, v) : 0;
+      const v = parseDecVal(e.target.value);
+      const num = Number.isFinite(v) ? round1(v) : 0;
       state.entryChaos = state.entryCurr === "chaos" ? num : num * getRate();
       e.target.value = String(displayPrice(state.entryChaos, state.entryCurr));
       recalc();
@@ -1117,9 +1171,9 @@
       const tr = e.target.closest("tr.item-row"); if (!tr) return;
       const item = state.items.find(x => x.id === tr.dataset.id); if (!item) return;
       if (e.target.dataset.field === "price") {
-        const clean = sanitizeInt(e.target.value);
+        const clean = sanitizeDec(e.target.value);
         if (e.target.value !== clean) e.target.value = clean;
-        const v = parseInt(clean, 10);
+        const v = parseDecVal(clean);
         const num = Number.isFinite(v) ? Math.max(0, v) : 0;
         item.priceChaos = item.curr === "chaos" ? num : num * getRate();
         recalc();
@@ -1129,7 +1183,8 @@
       if (!e.target.matches('input[data-field="price"]')) return;
       const tr = e.target.closest("tr.item-row"); if (!tr) return;
       const item = state.items.find(x => x.id === tr.dataset.id); if (!item) return;
-      const num = Math.max(0, parseIntVal(e.target.value) || 0);
+      const v = parseDecVal(e.target.value);
+      const num = Number.isFinite(v) ? round1(v) : 0;
       item.priceChaos = item.curr === "chaos" ? num : num * getRate();
       e.target.value = String(displayPrice(item.priceChaos, item.curr));
       recalc();
@@ -1177,10 +1232,10 @@
           const res = await fetch(PRICE_API_URL + "?t=" + Date.now(), { cache: "no-store" });
           if (res.ok) {
             const data = await res.json();
-            if (data.divRate) state.divRate = Math.max(1, Math.round(data.divRate));
+            if (data.divRate) state.divRate = Math.max(1, round1(data.divRate));
             if (data.entryCost != null) {
               const c = normCurr(data.entryCurr || "div");
-              const rounded = roundInt(data.entryCost);
+              const rounded = round1(data.entryCost);
               state.entryChaos = c === "chaos" ? rounded : rounded * getRate();
               state.entryCurr = c;
             }
@@ -1188,7 +1243,7 @@
               state.items.forEach(it => {
                 if (data.prices[it.id] != null) {
                   const c = normCurr(data.prices[it.id].curr);
-                  const rounded = roundInt(data.prices[it.id].price);
+                  const rounded = round1(data.prices[it.id].price);
                   it.priceChaos = c === "chaos" ? rounded : rounded * getRate();
                   it.curr = c;
                 }
