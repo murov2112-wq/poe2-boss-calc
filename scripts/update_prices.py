@@ -1,5 +1,6 @@
 import json
 import os
+import re
 import urllib.error
 import urllib.parse
 import urllib.request
@@ -17,40 +18,56 @@ LEAGUE_CANDIDATES = [
     if x.strip()
 ]
 
+# Биржа (валюта, проходка, Lineage-камни, Soul Core / Shard)
 EXCHANGE_TYPES = [
     "Currency",
     "Fragments",
-    "Omens",
-    "Essences",
-    "Runes",
+    "LineageSupportGems",
     "SoulCores",
-    "Relics",
-    "UniqueJewel",
-    "UniqueWeapon",
-    "UniqueArmour",
-    "UniqueAccessory",
-    "UniqueFlask",
+    "Runes",
+    "Idols",
 ]
 
-ITEM_ALIASES: dict[str, list[str]] = {
-    "divine": ["divine", "divine-orb"],
-    "exalted": ["exalted", "exalted-orb"],
-    "chaos": ["chaos", "chaos-orb"],
-    "hinekora_lock": ["hinekora-lock", "hinekora's-lock"],
-    "audience_with_the_king": ["an-audience-with-the-king"],
-    "call_of_the_shadows": ["call-of-the-shadows"],
-    "kulemaks_invitation": ["kulemaks-invitation"],
-    "against_the_darkness": ["against-the-darkness"],
-    "fracturing_orb": ["fracturing-orb"],
-    "annul": ["annul", "orb-of-annulment"],
+# Уники (оружие, броня, бижа, джевелы) — живут на /stash/current/item/overview
+STASH_ITEM_TYPES = [
+    "UniqueAccessory",
+    "UniqueAccessories",
+    "UniqueWeapon",
+    "UniqueWeapons",
+    "UniqueArmour",
+    "UniqueArmours",
+    "UniqueJewel",
+    "UniqueJewels",
+]
+
+# Ключи r1..r9 из index.html -> названия / slug'и на poe.ninja
+ITEM_TARGETS: dict[str, list[str]] = {
+    "r1": ["veilpiercer"],
+    "r2": ["sadist's mercy", "sadists-mercy"],
+    "r3": ["the auspex", "the-auspex"],
+    "r4": ["horror's flight", "horrors-flight"],
+    "r5": ["the raven's flock", "the-ravens-flock"],
+    "r6": ["split personality", "split-personality"],
+    "r7": ["tangmazu's thurible", "tangmazus-thurible"],
+    "r8": ["trickster's shard", "tricksters-shard"],
+    "r9": ["raven-touched shard", "raven-touched-shard"],
 }
+
+ENTRY_ALIASES = ["raven's reflection", "ravens-reflection"]
+
+
+def norm(text: str) -> str:
+    s = str(text or "").lower().strip()
+    s = s.replace("'", "").replace("’", "")
+    s = re.sub(r"[^a-z0-9]+", "-", s)
+    return s.strip("-")
 
 
 def fetch_json(url: str) -> dict | list | None:
     req = urllib.request.Request(
         url,
         headers={
-            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36",
+            "User-Agent": "poe2-boss-calc/1.0 (https://github.com/murov2112-wq/poe2-boss-calc)",
             "Accept": "application/json, text/plain, */*",
         },
     )
@@ -82,17 +99,6 @@ def load_existing() -> dict:
     }
 
 
-def extract_rows(payload: dict | list | None) -> list[dict]:
-    if isinstance(payload, list):
-        return [r for r in payload if isinstance(r, dict)]
-    if isinstance(payload, dict):
-        for key in ("lines", "items", "data", "economyData"):
-            val = payload.get(key)
-            if isinstance(val, list):
-                return [r for r in val if isinstance(r, dict)]
-    return []
-
-
 def pick_number(row: dict, keys: tuple[str, ...]) -> float | None:
     for k in keys:
         v = row.get(k)
@@ -101,118 +107,233 @@ def pick_number(row: dict, keys: tuple[str, ...]) -> float | None:
     return None
 
 
+def extract_core(payload: dict | list | None) -> tuple[str, dict[str, float]]:
+    primary = "divine"
+    rates: dict[str, float] = {}
+    if isinstance(payload, dict):
+        core = payload.get("core")
+        if isinstance(core, dict):
+            if isinstance(core.get("primary"), str) and core["primary"].strip():
+                primary = core["primary"].strip().lower()
+            raw_rates = core.get("rates")
+            if isinstance(raw_rates, dict):
+                for k, v in raw_rates.items():
+                    if isinstance(v, (int, float)) and not isinstance(v, bool) and v > 0:
+                        rates[str(k).lower()] = float(v)
+    return primary, rates
+
+
+def extract_lines(payload: dict | list | None) -> list[dict]:
+    if isinstance(payload, list):
+        return [r for r in payload if isinstance(r, dict)]
+    if isinstance(payload, dict):
+        lines = payload.get("lines")
+        if isinstance(lines, list):
+            return [r for r in lines if isinstance(r, dict)]
+    return []
+
+
+def row_to_div_and_chaos(
+    row: dict,
+    core_primary: str,
+    div_rate: float,
+) -> tuple[float, float] | None:
+    pv = pick_number(row, ("primaryValue", "value"))
+    if pv is not None:
+        if core_primary in ("divine", "divine-orb"):
+            return pv, pv * div_rate
+        if core_primary in ("chaos", "chaos-orb"):
+            return pv / div_rate, pv
+
+    dv = pick_number(row, ("divineValue",))
+    if dv is not None:
+        return dv, dv * div_rate
+
+    cv = pick_number(row, ("chaosValue",))
+    if cv is not None:
+        return cv / div_rate, cv
+
+    return None
+
+
+def format_price(div_val: float, chaos_val: float) -> dict:
+    if div_val >= 1.0:
+        return {"price": round(div_val, 2), "curr": "div"}
+    return {"price": round(chaos_val, 1), "curr": "chaos"}
+
+
+def match_target(row: dict, alias_norms: set[str], id_to_name: dict[str, str]) -> bool:
+    candidates = [
+        row.get("name"),
+        row.get("id"),
+        row.get("detailsId"),
+        id_to_name.get(str(row.get("id") or "")),
+    ]
+    for raw in candidates:
+        n = norm(raw)
+        if not n:
+            continue
+        if n in alias_norms:
+            return True
+        # Для уников detailsId часто вида "horrors-flight-engraved-bracers"
+        for a in alias_norms:
+            if n.startswith(a + "-"):
+                return True
+    return False
+
+
+def stash_sort_key(entry: tuple[dict, str]) -> tuple:
+    row, _ = entry
+    base = str(row.get("baseType") or "").lower()
+    is_foil = 1 if row.get("itemClass") == 9 else 0
+    is_corrupted = 1 if row.get("corrupted") else 0
+    is_special = 1 if ("runemastered" in base or row.get("mutatedModifiers")) else 0
+    listings = int(row.get("listingCount") or 0)
+    return (is_foil, is_corrupted, is_special, -listings)
+
+
 def main() -> None:
     prev = load_existing()
     prev_div = pick_number(prev, ("divRate",))
 
     matched_league: str | None = None
-    rows_by_id: dict[str, dict] = {}
-    rates_map: dict[str, float] = {}
+    exchange_entries: list[tuple[dict, str, dict[str, str]]] = []
+    stash_entries: list[tuple[dict, str]] = []
+    core_rates: dict[str, float] = {}
+    exchange_by_id: dict[str, tuple[dict, str]] = {}
 
     for league in LEAGUE_CANDIDATES:
         q_league = urllib.parse.quote_plus(league)
-        league_rows: list[dict] = []
+        got_any = False
 
+        # 1. Тянем биржу (Currency, Fragments, LineageSupportGems, SoulCores и т.д.)
         for entity_type in EXCHANGE_TYPES:
             url = (
                 "https://poe.ninja/poe2/api/economy/exchange/current/overview"
                 f"?league={q_league}&type={entity_type}"
             )
             data = fetch_json(url)
-            if isinstance(data, dict) and isinstance(data.get("rates"), dict):
-                for k, v in data["rates"].items():
-                    if isinstance(v, (int, float)) and not isinstance(v, bool) and v > 0:
-                        rates_map[str(k).lower()] = float(v)
+            lines = extract_lines(data)
+            if not lines:
+                continue
 
-            rows = extract_rows(data)
-            if rows:
-                league_rows.extend(rows)
+            got_any = True
+            primary, rates = extract_core(data)
+            core_rates.update(rates)
 
-        if not league_rows:
-            continue
+            id_to_name: dict[str, str] = {}
+            if isinstance(data, dict) and isinstance(data.get("items"), list):
+                for meta in data["items"]:
+                    if isinstance(meta, dict) and meta.get("id") and meta.get("name"):
+                        id_to_name[str(meta["id"])] = str(meta["name"])
 
-        matched_league = league
-        for row in league_rows:
-            row_id = str(row.get("id") or row.get("name") or "").strip().lower()
-            if row_id:
-                rows_by_id[row_id] = row
-        break
+            for row in lines:
+                exchange_entries.append((row, primary, id_to_name))
+                rid = norm(row.get("id") or row.get("name"))
+                if rid:
+                    exchange_by_id[rid] = (row, primary)
 
-    debug_rows = {
-        k: rows_by_id[k]
-        for k in ("chaos", "chaos-orb", "divine", "divine-orb", "exalted", "exalted-orb")
-        if k in rows_by_id
-    }
+        # 2. Тянем уники со стэш-эндпоинта /stash/current/item/overview
+        seen_stash_ids: set[str] = set()
+        for entity_type in STASH_ITEM_TYPES:
+            url = (
+                "https://poe.ninja/poe2/api/economy/stash/current/item/overview"
+                f"?league={q_league}&type={entity_type}"
+            )
+            data = fetch_json(url)
+            lines = extract_lines(data)
+            if not lines:
+                continue
 
+            got_any = True
+            primary, rates = extract_core(data)
+            for k, v in rates.items():
+                core_rates.setdefault(k, v)
+
+            for row in lines:
+                dedup_key = f"{row.get('id')}|{row.get('detailsId')}|{row.get('corrupted')}"
+                if dedup_key not in seen_stash_ids:
+                    seen_stash_ids.add(dedup_key)
+                    stash_entries.append((row, primary))
+
+        if got_any:
+            matched_league = league
+            break
+
+    # Вычисляем живой курс 1 Divine = X Chaos с poe.ninja
     live_div_rate: float | None = None
-
-    chaos_r = rates_map.get("chaos") or rates_map.get("chaos-orb")
-    div_r = rates_map.get("divine") or rates_map.get("divine-orb")
-    if chaos_r and div_r and chaos_r > 0:
-        ratio = div_r / chaos_r
-        live_div_rate = ratio if ratio >= 1.0 else (1.0 / ratio)
-
-    if live_div_rate is None:
-        chaos_row = rows_by_id.get("chaos") or rows_by_id.get("chaos-orb")
-        div_row = rows_by_id.get("divine") or rows_by_id.get("divine-orb")
-
-        if chaos_row and str(chaos_row.get("maxVolumeCurrency") or "").lower() == "divine":
-            c_val = pick_number(chaos_row, ("primaryValue", "value"))
-            if c_val and 0 < c_val < 1.0:
-                live_div_rate = 1.0 / c_val
-        elif div_row and str(div_row.get("maxVolumeCurrency") or "").lower() == "chaos":
-            d_val = pick_number(div_row, ("primaryValue", "chaosValue", "value"))
-            if d_val and d_val > 1.0:
-                live_div_rate = d_val
-
-    print("DEBUG_RATES_KEYS:", list(rates_map.items())[:15])
-    print("DEBUG_CURRENCY_ROWS:", json.dumps(debug_rows, ensure_ascii=False))
+    if "chaos" in core_rates and core_rates["chaos"] > 1.0:
+        live_div_rate = core_rates["chaos"]
+    elif "chaos" in exchange_by_id:
+        chaos_row, _ = exchange_by_id["chaos"]
+        raw_c = pick_number(chaos_row, ("primaryValue", "value"))
+        if raw_c and 0 < raw_c < 1.0:
+            live_div_rate = 1.0 / raw_c
 
     if live_div_rate and live_div_rate > 1.0:
         div_rate = round(live_div_rate, 2)
     else:
-        div_rate = prev_div
-        print("WARNING: could not compute live divRate from poe.ninja; keeping previous value.")
+        div_rate = prev_div if (prev_div and prev_div > 1.0) else 20.0
+        print("WARNING: live divRate not found, keeping previous value")
 
-    prices: dict[str, dict[str, float]] = {}
-    for out_key, aliases in ITEM_ALIASES.items():
-        row = None
-        for alias in aliases:
-            if alias.lower() in rows_by_id:
-                row = rows_by_id[alias.lower()]
+    # Ищем цену проходки (Raven's Reflection)
+    entry_cost = prev.get("entryCost", 3.6)
+    entry_curr = prev.get("entryCurr", "div")
+    entry_norms = {norm(a) for a in ENTRY_ALIASES}
+    for row, primary, id_to_name in exchange_entries:
+        if match_target(row, entry_norms, id_to_name):
+            pair = row_to_div_and_chaos(row, primary, div_rate)
+            if pair:
+                fmt = format_price(pair[0], pair[1])
+                entry_cost = fmt["price"]
+                entry_curr = fmt["curr"]
+                print(f"[entry] Raven's Reflection -> {entry_cost} {entry_curr}")
                 break
-        if not row:
-            continue
 
-        val = pick_number(row, ("primaryValue", "chaosValue", "divineValue", "value"))
-        if not val:
-            continue
+    # Собираем цены по всем предметам r1..r9
+    prices: dict[str, dict] = {}
+    for item_key, aliases in ITEM_TARGETS.items():
+        alias_norms = {norm(a) for a in aliases}
+        found_pair: tuple[float, float] | None = None
+        source_tag = ""
 
-        curr = str(row.get("maxVolumeCurrency") or "chaos").lower()
-        if curr == "divine":
-            div_val = round(val, 4)
-            chaos_val = round(val * div_rate, 2) if div_rate else 0.0
-        else:
-            chaos_val = round(val, 2)
-            div_val = round(val / div_rate, 4) if (div_rate and div_rate > 0) else 0.0
+        # Сначала ищем на бирже (Lineage gems, Soul Cores)
+        for row, primary, id_to_name in exchange_entries:
+            if match_target(row, alias_norms, id_to_name):
+                found_pair = row_to_div_and_chaos(row, primary, div_rate)
+                source_tag = f"exchange:{row.get('id')}"
+                break
 
-        prices[out_key] = {
-            "chaos": chaos_val,
-            "div": div_val,
-        }
+        # Если нет на бирже — ищем среди уников (берём обычный чистый не-foil вариант)
+        if found_pair is None:
+            matched_stash = [
+                (row, primary)
+                for row, primary in stash_entries
+                if match_target(row, alias_norms, {})
+            ]
+            if matched_stash:
+                matched_stash.sort(key=stash_sort_key)
+                best_row, best_primary = matched_stash[0]
+                found_pair = row_to_div_and_chaos(best_row, best_primary, div_rate)
+                source_tag = f"stash:{best_row.get('detailsId') or best_row.get('name')}"
 
+        if found_pair:
+            prices[item_key] = format_price(found_pair[0], found_pair[1])
+            print(f"[{item_key}] {prices[item_key]['price']} {prices[item_key]['curr']} ({source_tag})")
+
+    # Сохраняем прошлые валидные цены, если какой-то предмет временно не пришёл
     prev_prices = prev.get("prices")
     if isinstance(prev_prices, dict):
         for k, v in prev_prices.items():
-            if k not in prices and isinstance(v, dict):
+            if k not in prices and isinstance(v, dict) and "price" in v and "curr" in v:
                 prices[k] = v
 
     payload = {
         "updatedAt": datetime.now(timezone.utc).isoformat(),
         "league": matched_league or LEAGUE_CANDIDATES[0],
         "divRate": div_rate,
-        "entryCost": prev.get("entryCost", 3.6),
-        "entryCurr": prev.get("entryCurr", "div"),
+        "entryCost": entry_cost,
+        "entryCurr": entry_curr,
         "prices": prices,
     }
 
@@ -223,8 +344,10 @@ def main() -> None:
     )
 
     print(
-        f"league={payload['league']} divRate={div_rate} "
-        f"total_rows={len(rows_by_id)} matched_keys={len(prices)}"
+        f"DONE league={payload['league']} divRate={div_rate} "
+        f"entry={entry_cost} {entry_curr} "
+        f"exchange_rows={len(exchange_entries)} stash_rows={len(stash_entries)} "
+        f"matched_items={len(prices)}/9"
     )
 
 
