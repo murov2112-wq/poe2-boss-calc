@@ -18,7 +18,6 @@ LEAGUE_CANDIDATES = [
     if x.strip()
 ]
 
-# Биржа (валюта, проходка, Lineage-камни, Soul Core / Shard)
 EXCHANGE_TYPES = [
     "Currency",
     "Fragments",
@@ -26,9 +25,10 @@ EXCHANGE_TYPES = [
     "SoulCores",
     "Runes",
     "Idols",
+    "Jewels",
+    "UniqueJewels",
 ]
 
-# Уники (оружие, броня, бижа, джевелы) — живут на /stash/current/item/overview
 STASH_ITEM_TYPES = [
     "UniqueAccessory",
     "UniqueAccessories",
@@ -38,9 +38,18 @@ STASH_ITEM_TYPES = [
     "UniqueArmours",
     "UniqueJewel",
     "UniqueJewels",
+    "Jewel",
+    "Jewels",
+    "UniqueFlask",
+    "UniqueFlasks",
+    "UniqueRelic",
+    "UniqueRelics",
+    "UniqueCharm",
+    "UniqueCharms",
+    "TimeLostJewel",
+    "TimeLostJewels",
 ]
 
-# Ключи r1..r9 из index.html -> названия / slug'и на poe.ninja
 ITEM_TARGETS: dict[str, list[str]] = {
     "r1": ["veilpiercer"],
     "r2": ["sadist's mercy", "sadists-mercy"],
@@ -175,7 +184,6 @@ def match_target(row: dict, alias_norms: set[str], id_to_name: dict[str, str]) -
             continue
         if n in alias_norms:
             return True
-        # Для уников detailsId часто вида "horrors-flight-engraved-bracers"
         for a in alias_norms:
             if n.startswith(a + "-"):
                 return True
@@ -201,12 +209,12 @@ def main() -> None:
     stash_entries: list[tuple[dict, str]] = []
     core_rates: dict[str, float] = {}
     exchange_by_id: dict[str, tuple[dict, str]] = {}
+    stash_types_ok: dict[str, int] = {}
 
     for league in LEAGUE_CANDIDATES:
         q_league = urllib.parse.quote_plus(league)
         got_any = False
 
-        # 1. Тянем биржу (Currency, Fragments, LineageSupportGems, SoulCores и т.д.)
         for entity_type in EXCHANGE_TYPES:
             url = (
                 "https://poe.ninja/poe2/api/economy/exchange/current/overview"
@@ -233,7 +241,6 @@ def main() -> None:
                 if rid:
                     exchange_by_id[rid] = (row, primary)
 
-        # 2. Тянем уники со стэш-эндпоинта /stash/current/item/overview
         seen_stash_ids: set[str] = set()
         for entity_type in STASH_ITEM_TYPES:
             url = (
@@ -247,6 +254,7 @@ def main() -> None:
 
             got_any = True
             primary, rates = extract_core(data)
+            stash_types_ok[f"{entity_type}({primary})"] = len(lines)
             for k, v in rates.items():
                 core_rates.setdefault(k, v)
 
@@ -260,7 +268,6 @@ def main() -> None:
             matched_league = league
             break
 
-    # Вычисляем живой курс 1 Divine = X Chaos с poe.ninja
     live_div_rate: float | None = None
     if "chaos" in core_rates and core_rates["chaos"] > 1.0:
         live_div_rate = core_rates["chaos"]
@@ -276,7 +283,6 @@ def main() -> None:
         div_rate = prev_div if (prev_div and prev_div > 1.0) else 20.0
         print("WARNING: live divRate not found, keeping previous value")
 
-    # Ищем цену проходки (Raven's Reflection)
     entry_cost = prev.get("entryCost", 3.6)
     entry_curr = prev.get("entryCurr", "div")
     entry_norms = {norm(a) for a in ENTRY_ALIASES}
@@ -290,21 +296,19 @@ def main() -> None:
                 print(f"[entry] Raven's Reflection -> {entry_cost} {entry_curr}")
                 break
 
-    # Собираем цены по всем предметам r1..r9
     prices: dict[str, dict] = {}
+    debug_r4 = None
     for item_key, aliases in ITEM_TARGETS.items():
         alias_norms = {norm(a) for a in aliases}
         found_pair: tuple[float, float] | None = None
         source_tag = ""
 
-        # Сначала ищем на бирже (Lineage gems, Soul Cores)
         for row, primary, id_to_name in exchange_entries:
             if match_target(row, alias_norms, id_to_name):
                 found_pair = row_to_div_and_chaos(row, primary, div_rate)
                 source_tag = f"exchange:{row.get('id')}"
                 break
 
-        # Если нет на бирже — ищем среди уников (берём обычный чистый не-foil вариант)
         if found_pair is None:
             matched_stash = [
                 (row, primary)
@@ -314,6 +318,18 @@ def main() -> None:
             if matched_stash:
                 matched_stash.sort(key=stash_sort_key)
                 best_row, best_primary = matched_stash[0]
+                if item_key == "r4":
+                    debug_r4 = {
+                        "primary": best_primary,
+                        "pv": best_row.get("primaryValue"),
+                        "cv": best_row.get("chaosValue"),
+                        "dv": best_row.get("divineValue"),
+                        "count": len(matched_stash),
+                        "variants": [
+                            (r.get("detailsId"), r.get("primaryValue"), r.get("chaosValue"), r.get("divineValue"), r.get("mutatedModifiers"))
+                            for r, _ in matched_stash[:4]
+                        ],
+                    }
                 found_pair = row_to_div_and_chaos(best_row, best_primary, div_rate)
                 source_tag = f"stash:{best_row.get('detailsId') or best_row.get('name')}"
 
@@ -321,7 +337,17 @@ def main() -> None:
             prices[item_key] = format_price(found_pair[0], found_pair[1])
             print(f"[{item_key}] {prices[item_key]['price']} {prices[item_key]['curr']} ({source_tag})")
 
-    # Сохраняем прошлые валидные цены, если какой-то предмет временно не пришёл
+    print("STASH_TYPES_OK:", stash_types_ok)
+    if debug_r4:
+        print("DEBUG_R4:", json.dumps(debug_r4, ensure_ascii=False))
+    if "r6" not in prices:
+        split_hits = [
+            row.get("detailsId") or row.get("name") or row.get("id")
+            for row, _ in stash_entries
+            if "split" in norm(row.get("name")) or "split" in norm(row.get("detailsId"))
+        ]
+        print("DEBUG_SPLIT_HITS:", split_hits[:10])
+
     prev_prices = prev.get("prices")
     if isinstance(prev_prices, dict):
         for k, v in prev_prices.items():
