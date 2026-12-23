@@ -97,8 +97,8 @@
 
     .container {
       max-width: 1380px; margin: 22px auto 0; padding: 0 20px;
-      display: grid; grid-template-columns: minmax(0, 1.48fr) minmax(350px, 0.9fr);
-      gap: 20px; align-items: start;
+      display: grid; grid-template-columns: minmax(0, 1fr) 304px;
+      gap: 18px; align-items: start;
     }
     @media (max-width: 980px) { .container { grid-template-columns: 1fr; } }
 
@@ -110,6 +110,10 @@
     }
     .panel-title { font-family: Georgia, "Times New Roman", serif; font-size: 16px; color: var(--gold); letter-spacing: 0.3px; }
     .panel-title.boss-hero-title { font-size: 18px; color: var(--gold-bright); letter-spacing: 0.35px; line-height: 1.25; }
+
+    aside > .panel { padding: 12px; }
+    aside > .panel .panel-header { margin-bottom: 9px; padding-bottom: 7px; }
+    aside > .panel .panel-title { font-size: 14.5px; }
 
     .boss-bar-panel { padding: 13px 16px; }
     .boss-bar-row { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
@@ -128,34 +132,39 @@
     .entry-sub-hint { font-size: 10.5px; color: var(--chaos-color); line-height: 1.1; }
     .entry-sub-hint.is-div { color: var(--div-color); }
 
-    .masters-stack { display: flex; flex-direction: column; gap: 9px; }
+    /* Compact square Atlas Master buttons */
+    .masters-stack { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 8px 0; }
     .master-btn {
-      display: flex; align-items: center; gap: 11px; width: 100%; text-align: left;
+      position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center;
+      width: 100%; text-align: center; gap: 4px; padding: 10px 6px 8px; aspect-ratio: 1 / 1; min-height: 0;
       background: var(--bg-card); border: 1px solid var(--border); border-radius: 9px;
-      padding: 9px 12px; cursor: pointer; color: var(--text); transition: all 0.16s ease;
+      cursor: pointer; color: var(--text); transition: all 0.16s ease;
     }
     .master-btn.doryani.active { background: linear-gradient(135deg, rgba(163, 92, 42, 0.24), rgba(32, 20, 18, 0.92)); border-color: var(--poe-unique); }
     .master-btn.jado.active { background: linear-gradient(135deg, rgba(44, 143, 136, 0.25), rgba(16, 28, 32, 0.92)); border-color: var(--poe-gem); }
     .master-avatar {
-      width: 38px; height: 38px; border-radius: 8px; flex-shrink: 0; border: 1px solid var(--border);
+      width: 34px; height: 34px; border-radius: 8px; flex-shrink: 0; border: 1px solid var(--border);
       background: radial-gradient(circle at 50% 45%, #231e2c, #0e0c12); overflow: hidden;
-      display: flex; align-items: center; justify-content: center; padding: 3px;
+      display: flex; align-items: center; justify-content: center; padding: 2px;
     }
     .master-avatar img { max-width: 100%; max-height: 100%; object-fit: contain; }
-    .master-info { flex: 1; min-width: 0; }
-    .master-top-line { display: flex; align-items: baseline; gap: 6px; flex-wrap: wrap; }
-    .master-name { font-family: Georgia, "Times New Roman", serif; font-size: 13.5px; font-weight: 700; color: var(--gold-bright); }
-    .master-mod { font-size: 11.5px; color: var(--text-muted); }
-    .master-effect { font-size: 11px; color: var(--text-muted); margin-top: 2px; line-height: 1.3; }
+    .master-info { flex: 0 0 auto; width: 100%; min-width: 0; }
+    .master-top-line { display: flex; align-items: baseline; justify-content: center; gap: 4px; flex-wrap: wrap; }
+    .master-name { font-family: Georgia, "Times New Roman", serif; font-size: 12.5px; font-weight: 700; color: var(--gold-bright); }
+    .master-effect { font-size: 10px; color: var(--text-muted); margin-top: 1px; line-height: 1.2; white-space: normal; overflow: visible; }
+    .master-boost { display: block; font-size: 11.5px; font-weight: 800; color: var(--text); }
+    .master-btn.doryani.active .master-boost { color: #f4b668; }
+    .master-btn.jado.active .master-boost { color: #6ef0e5; }
+    .master-sub { display: block; font-size: 9.5px; color: var(--text-muted); }
     .master-status {
-      font-size: 10px; font-weight: 800; letter-spacing: 0.6px; text-transform: uppercase;
-      padding: 3px 7px; border-radius: 999px; background: rgba(255, 255, 255, 0.05); border: 1px solid var(--border); color: var(--text-muted);
-      flex-shrink: 0;
+      position: absolute; top: 5px; right: 5px;
+      font-size: 8.5px; font-weight: 800; letter-spacing: 0.5px; text-transform: uppercase;
+      padding: 1px 5px; border-radius: 999px; background: rgba(255, 255, 255, 0.05); border: 1px solid var(--border); color: var(--text-muted);
     }
     .master-btn.doryani.active .master-status { background: rgba(226, 153, 71, 0.2); border-color: rgba(226, 153, 71, 0.55); color: #f4b668; }
     .master-btn.jado.active .master-status { background: rgba(74, 216, 204, 0.2); border-color: rgba(74, 216, 204, 0.55); color: #6ef0e5; }
 
-    /* Compact Ignore Drops widget inside Loot Table footer */
+    /* Compact Ignore Drops widget inside Loot Table */
     .ignore-compact {
       margin-top: 10px; padding-top: 9px; border-top: 1px solid var(--border);
       display: flex; flex-direction: column; align-items: flex-start; gap: 5px;
@@ -219,6 +228,16 @@
     .item-note-inline { font-size: 11.5px; font-weight: 600; color: var(--gold); }
     .item-trade-link { font-size: 10.5px; color: var(--text-muted); text-decoration: none; }
     .item-trade-link:hover { color: var(--gold-bright); text-decoration: underline; }
+    .item-ninja-link {
+      font-size: 10px; font-weight: 700; color: #8fd3ff; text-decoration: none;
+      background: rgba(77, 136, 181, 0.14); border: 1px solid rgba(77, 136, 181, 0.45);
+      border-radius: 5px; padding: 1px 6px; line-height: 1.35; white-space: nowrap;
+      transition: background 0.14s ease, border-color 0.14s ease, color 0.14s ease;
+    }
+    .item-ninja-link:hover { background: rgba(77, 136, 181, 0.28); border-color: #7cc4fa; color: #ccebff; }
+    tbody tr.item-row.low-value .item-ninja-link {
+      opacity: 0.65; color: #9ab3c5; border-color: rgba(120, 140, 160, 0.35); background: rgba(77, 136, 181, 0.06);
+    }
 
     .td-price { white-space: nowrap; }
     .price-cell-wrap { display: inline-flex; align-items: center; gap: 5px; }
@@ -246,8 +265,8 @@
     tbody tr.item-row.low-value .item-thumb img { max-width: 20px; max-height: 20px; filter: grayscale(95%) brightness(0.62); }
     tbody tr.item-row.low-value .item-name-text { color: #827b74 !important; font-size: 11.5px; }
     tbody tr.item-row.low-value .price-cell-wrap .input-group { width: 88px; }
-    tbody tr.item-row.low-value .price-cell-wrap input { width: 46px; height: 22px; font-size: 10px; color: #827b74; }
-    tbody tr.item-row.low-value .curr-toggle { height: 22px; font-size: 10px; min-width: 42px; }
+    tbody tr.item-row.low-value .price-cell-wrap input { width: 46px; height: 22px; font-size: 10.5px; color: #827b74; }
+    tbody tr.item-row.low-value .curr-toggle { height: 22px; font-size: 10px; min-width: 42px; color: #827b74; }
     tbody tr.item-row.low-value .chance-base { display: none !important; }
     tbody tr.item-row.low-value .chance-main, tbody tr.item-row.low-value .chance-main.boosted { font-size: 10.5px; font-weight: 500; color: #827b74 !important; }
     tbody tr.item-row.low-value .ev-main { display: none; }
@@ -288,73 +307,75 @@
 
     .variant-toggle-btn { background: rgba(212, 175, 106, 0.07); border: 1px solid rgba(212, 175, 106, 0.22); color: var(--gold); font-size: 10px; padding: 1px 5px; border-radius: 4px; cursor: pointer; }
 
-    .table-footer { margin-top: 12px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; }
     .hint { font-size: 12px; color: var(--text-muted); }
 
-    .verdict-banner { border-radius: 9px; padding: 10px 13px; display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 9px; border: 1px solid var(--border); }
+    .verdict-banner { border-radius: 9px; padding: 8px 10px; display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 8px; border: 1px solid var(--border); }
     .verdict-banner.profit { background: var(--profit-bg); border-color: rgba(61, 220, 132, 0.4); }
     .verdict-banner.loss { background: var(--loss-bg); border-color: rgba(242, 92, 84, 0.4); }
     .verdict-banner.neutral { background: var(--warn-bg); border-color: rgba(244, 185, 66, 0.4); }
-    .verdict-label { font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.6px; color: var(--text-muted); font-weight: 600; }
-    .verdict-value { font-size: 20px; font-weight: 700; font-variant-numeric: tabular-nums; line-height: 1.2; }
+    .verdict-label { font-size: 9.5px; text-transform: uppercase; letter-spacing: 0.6px; color: var(--text-muted); font-weight: 600; }
+    .verdict-value { font-size: 17.5px; font-weight: 700; font-variant-numeric: tabular-nums; line-height: 1.2; }
     .verdict-banner.profit .verdict-value { color: var(--profit); }
     .verdict-banner.loss .verdict-value { color: var(--loss); }
     .verdict-banner.neutral .verdict-value { color: var(--warn); }
-    .verdict-pill { font-size: 10.5px; font-weight: 700; padding: 3px 8px; border-radius: 999px; text-transform: uppercase; }
+    .verdict-pill { font-size: 9.5px; font-weight: 700; padding: 2px 6px; border-radius: 999px; text-transform: uppercase; }
+    #hourlyTotalCostLine { font-size: 9.5px !important; }
 
-    .kpi-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 7px; margin-bottom: 8px; }
-    .kpi { background: var(--bg-card); border: 1px solid var(--border); border-radius: 8px; padding: 7px 8px; }
-    .kpi-label { font-size: 10px; font-weight: 600; color: var(--text-muted); }
-    .kpi-val { font-size: 13.5px; font-weight: 700; font-variant-numeric: tabular-nums; color: var(--div-color); margin-top: 2px; }
-    .kpi-sub { font-size: 10px; color: var(--text-muted); margin-top: 1px; font-variant-numeric: tabular-nums; }
-    .kpi-input-wrap { display: flex; align-items: center; gap: 4px; margin-top: 3px; }
-    .kpi-input-wrap input { width: 100%; padding: 3px 6px; font-size: 12px; font-weight: 600; text-align: right; border-radius: 5px; }
-    .kpi-unit { font-size: 10px; color: var(--text-muted); font-weight: 600; }
+    .kpi-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 5px; margin-bottom: 0; }
+    .kpi { background: var(--bg-card); border: 1px solid var(--border); border-radius: 8px; padding: 6px 5px; }
+    .kpi-label { font-size: 9.5px; font-weight: 600; color: var(--text-muted); }
+    .kpi-val { font-size: 11.5px; font-weight: 700; font-variant-numeric: tabular-nums; color: var(--div-color); margin-top: 2px; }
+    .kpi-sub { font-size: 9px; color: var(--text-muted); margin-top: 1px; font-variant-numeric: tabular-nums; }
+    .kpi-input-wrap { display: flex; align-items: center; gap: 3px; margin-top: 3px; }
+    .kpi-input-wrap input { width: 100%; min-width: 0; padding: 2px 4px; font-size: 11.5px; font-weight: 600; text-align: right; border-radius: 5px; }
+    .kpi-unit { font-size: 9.5px; color: var(--text-muted); font-weight: 600; flex-shrink: 0; }
     .pos { color: var(--profit) !important; }
     .neg { color: var(--loss) !important; }
     .div-txt { color: var(--div-color) !important; }
 
     /* Compact Session & Profit Chance section */
-    .sim-divider { height: 1px; background: var(--border); margin: 8px 0; }
-    .sim-controls { display: flex; align-items: center; gap: 6px; margin-bottom: 7px; }
-    .sim-controls input[type="range"] { flex: 1; accent-color: var(--gold); height: 4px; }
-    .sim-controls input[type="number"] { width: 62px; text-align: center; padding: 3px 5px; font-size: 12px; }
+    .sim-divider { height: 1px; background: var(--border); margin: 7px 0; }
+    .sim-controls { display: flex; align-items: center; gap: 5px; margin-bottom: 7px; }
+    .sim-controls input[type="range"] { flex: 1; min-width: 0; accent-color: var(--gold); height: 4px; }
+    .sim-controls input[type="number"] { width: 48px; flex: 0 0 48px; text-align: center; padding: 2px 3px; font-size: 11.5px; }
+    #simDurationHint { font-size: 10px !important; white-space: nowrap; }
     .sim-summary {
       background: var(--bg-card); border: 1px solid var(--border); border-radius: 7px;
-      padding: 6px 8px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px;
+      padding: 5px 5px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px;
       margin-bottom: 7px; text-align: center;
     }
-    .sim-summary .s-lbl { font-size: 10px; color: var(--text-muted); }
-    .sim-summary .s-val { font-size: 12.5px; font-weight: 700; font-variant-numeric: tabular-nums; margin-top: 1px; }
+    .sim-summary .s-lbl { font-size: 9px; color: var(--text-muted); }
+    .sim-summary .s-val { font-size: 10.5px; font-weight: 700; font-variant-numeric: tabular-nums; margin-top: 1px; white-space: nowrap; }
 
     .milestones-wrap { margin-top: 6px; }
     .milestones-head { display: flex; align-items: center; justify-content: space-between; gap: 6px; margin-bottom: 5px; }
-    .milestones-title { font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.5px; color: var(--text-muted); font-weight: 600; }
+    .milestones-title { font-size: 10px; text-transform: uppercase; letter-spacing: 0.45px; color: var(--text-muted); font-weight: 600; }
     .formula-btn {
       background: rgba(212, 175, 106, 0.08); border: 1px solid rgba(212, 175, 106, 0.35); color: var(--gold-bright);
-      font-size: 10px; font-weight: 600; padding: 2px 7px; border-radius: 999px; cursor: pointer;
-      transition: background 0.14s ease, border-color 0.14s ease;
+      font-size: 9.5px; font-weight: 600; padding: 2px 6px; border-radius: 999px; cursor: pointer;
+      transition: background 0.14s ease, border-color 0.14s ease; white-space: nowrap;
     }
     .formula-btn:hover, .formula-btn.active { background: rgba(212, 175, 106, 0.2); border-color: var(--gold); }
     .formula-box {
-      display: none; margin-bottom: 6px; padding: 8px 10px; border-radius: 7px;
-      background: #121017; border: 1px solid var(--border-gold); font-size: 11px; line-height: 1.45; color: #d7cfc4;
+      display: none; margin-bottom: 6px; padding: 7px 8px; border-radius: 7px;
+      background: #121017; border: 1px solid var(--border-gold); font-size: 10px; line-height: 1.4; color: #d7cfc4;
+      overflow-wrap: anywhere;
     }
     .formula-box.open { display: block; }
-    .formula-box code { color: var(--gold-bright); font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 10.5px; }
+    .formula-box code { color: var(--gold-bright); font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 9.5px; }
     .formula-row { margin-top: 4px; padding-top: 4px; border-top: 1px dashed rgba(94, 75, 44, 0.45); }
-    .formula-note { margin-top: 5px; font-size: 10px; color: var(--text-muted); }
+    .formula-note { margin-top: 3px; font-size: 9.5px; color: var(--text-muted); }
 
     .milestones-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px; }
     .milestone-card {
       background: var(--bg-card); border: 1px solid var(--border); border-radius: 6px;
-      padding: 4px 5px; text-align: center; cursor: pointer; transition: border-color 0.14s ease, background 0.14s ease;
+      padding: 4px 3px; text-align: center; cursor: pointer; transition: border-color 0.14s ease, background 0.14s ease;
     }
     .milestone-card:hover { border-color: var(--gold-dim); background: #23202b; }
     .milestone-card.active { border-color: var(--gold); background: rgba(212, 175, 106, 0.08); }
-    .milestone-top { font-size: 9.5px; color: var(--text-muted); font-weight: 600; white-space: nowrap; }
-    .milestone-net { font-size: 11.5px; font-weight: 700; font-variant-numeric: tabular-nums; margin-top: 1px; line-height: 1.2; }
-    .milestone-prob { font-size: 10px; font-weight: 600; color: var(--text-muted); font-variant-numeric: tabular-nums; line-height: 1.2; }
+    .milestone-top { font-size: 9px; color: var(--text-muted); font-weight: 600; white-space: nowrap; }
+    .milestone-net { font-size: 10.5px; font-weight: 700; font-variant-numeric: tabular-nums; margin-top: 1px; line-height: 1.2; }
+    .milestone-prob { font-size: 9.5px; font-weight: 600; color: var(--text-muted); font-variant-numeric: tabular-nums; line-height: 1.2; }
 
     .poe-tooltip {
       position: fixed; z-index: 999; width: 396px; max-width: calc(100vw - 24px); max-height: calc(100vh - 24px); overflow-y: auto;
@@ -429,7 +450,7 @@
           <div class="boss-bar-right">
             <span class="entry-qty">1×</span>
             <a class="item-cell" id="entryItemCell" href="https://www.poe2wiki.net/wiki/Raven%27s_Reflection" target="_blank" rel="noopener noreferrer" data-tooltip-id="entry_item"></a>
-            <a class="item-trade-link" id="entryTradeLink" href="https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast" target="_blank" rel="noopener noreferrer">Trade &#8599;</a>
+            <a class="item-ninja-link" id="entryNinjaLink" href="https://poe.ninja/poe2/economy/conquerors-of-wraeclast/fragments/ravens-reflection" target="_blank" rel="noopener noreferrer" data-ui-tip="Открыть на poe.ninja">Ninja &#8599;</a>
             <div class="entry-price-stack">
               <div class="input-group">
                 <input type="text" inputmode="decimal" id="entryCost" autocomplete="off" />
@@ -458,10 +479,6 @@
             <tbody id="lootBody"></tbody>
           </table>
         </div>
-        <div class="table-footer">
-          <div class="hint">Click item names for PoE2Wiki · Click <strong>Div / Chaos</strong> to convert · Press <strong>Enter</strong> or <strong>Sync Prices</strong> to sort.</div>
-          <div class="hint" id="sumChanceHint"></div>
-        </div>
 
         <div class="ignore-compact">
           <div class="ignore-top-row">
@@ -470,7 +487,7 @@
             <span class="ignore-unit">Chaos</span>
             <span class="ignore-count" id="ignoredCountHint"></span>
           </div>
-                  <div class="ignore-presets" id="ignorePresets">
+          <div class="ignore-presets" id="ignorePresets">
             <button type="button" class="ignore-preset-btn" data-threshold="0">0 Chaos</button>
             <button type="button" class="ignore-preset-btn" data-threshold="1">1 Chaos</button>
             <button type="button" class="ignore-preset-btn" data-threshold="3">3 Chaos</button>
@@ -512,13 +529,32 @@
           </div>
         </div>
 
+        <div class="masters-stack">
+          <button type="button" class="master-btn doryani" id="btnMasterDoryani" data-tooltip-id="master_doryani">
+            <span class="master-status" id="statusDoryani">OFF</span>
+            <div class="master-avatar" id="avatarDoryani"></div>
+            <div class="master-info">
+              <div class="master-top-line"><span class="master-name">Doryani</span></div>
+              <div class="master-effect"><span class="master-boost">+25%</span><span class="master-sub">Extra Unique</span></div>
+            </div>
+          </button>
+          <button type="button" class="master-btn jado" id="btnMasterJado" data-tooltip-id="master_jado">
+            <span class="master-status" id="statusJado">OFF</span>
+            <div class="master-avatar" id="avatarJado"></div>
+            <div class="master-info">
+              <div class="master-top-line"><span class="master-name">Jado</span></div>
+              <div class="master-effect"><span class="master-boost">+85%</span><span class="master-sub">Lineage Supp.</span></div>
+            </div>
+          </button>
+        </div>
+
         <div class="sim-divider"></div>
 
         <div class="sim-controls">
-          <label for="simKills" style="font-size:12px;color:var(--text-muted);">Kills:</label>
+          <label for="simKills" style="font-size:11.5px;color:var(--text-muted);">Kills:</label>
           <input type="range" id="simRange" min="1" max="1000" step="1" value="100" />
           <input type="number" id="simKills" min="1" max="5000" value="100" />
-          <span class="hint" style="font-size:11px;" id="simDurationHint">≈ 3.3 h</span>
+          <span class="hint" style="font-size:10px;" id="simDurationHint">≈ 3.3 h</span>
         </div>
         <div class="sim-summary">
           <div><div class="s-lbl">Total Cost</div><div class="s-val" id="simCost">0 Div</div></div>
@@ -527,35 +563,11 @@
         </div>
         <div class="milestones-wrap">
           <div class="milestones-head">
-            <div class="milestones-title">Profit &amp; Win Chance by Runs</div>
-            <button type="button" class="formula-btn" id="btnToggleFormula" data-ui-title="Profit Chance Formula" data-ui-tip="Нажми, чтобы раскрыть точную формулу с живыми цифрами, или наведи на любую карточку забегов ниже.">? Formula</button>
+            <div class="milestones-title">Profit &amp; Win Chance</div>
+            <button type="button" class="formula-btn" id="btnToggleFormula" data-ui-title="Profit Chance Formula" data-ui-tip="Нажми, чтобы раскрыть точные формулы с расшифровками и живыми цифрами, или наведи на любую карточку забегов ниже.">? Formula</button>
           </div>
           <div class="formula-box" id="formulaBox"></div>
           <div class="milestones-grid" id="milestonesGrid"></div>
-        </div>
-      </div>
-
-      <div class="panel">
-        <div class="panel-header">
-          <div class="panel-title">Atlas Masters</div>
-        </div>
-        <div class="masters-stack">
-          <button type="button" class="master-btn doryani" id="btnMasterDoryani" data-tooltip-id="master_doryani">
-            <div class="master-avatar" id="avatarDoryani"></div>
-            <div class="master-info">
-              <div class="master-top-line"><span class="master-name">Doryani</span><span class="master-mod">Head of the Snake</span></div>
-              <div class="master-effect">Pinnacle Bosses have 25% chance to drop an additional Unique item</div>
-            </div>
-            <span class="master-status" id="statusDoryani">OFF</span>
-          </button>
-          <button type="button" class="master-btn jado" id="btnMasterJado" data-tooltip-id="master_jado">
-            <div class="master-avatar" id="avatarJado"></div>
-            <div class="master-info">
-              <div class="master-top-line"><span class="master-name">Jado</span><span class="master-mod">Untold Histories</span></div>
-              <div class="master-effect">35% increased chance to find Lineage Supports · Pinnacle Bosses have 50% increased chance to drop Lineage Supports</div>
-            </div>
-            <span class="master-status" id="statusJado">OFF</span>
-          </button>
         </div>
       </div>
     </aside>
@@ -625,11 +637,19 @@
       r7: { base: "Lineage Support", itemClass: "Support — Lineage, Minion, Persistent", props: ["Category: Hulking Minions", "Additional Reservation: 30 Spirit"], req: "Level 65", implicit: "Supports Skills which summon Companions, causing them to be Gigantic and gain Evasion and Deflection based on your own.", stats: ["Companions from Supported Skills are Gigantic", "Companions from Supported Skills have +4 to Evasion Rating per 10 Evasion Rating you have", "Companions from Supported Skills have +4 to Deflection Rating per 10 Deflection Rating you have"], flavour: "In his roiling fog, their fear becomes form. Dark truths unveiled by a shroud. They see only their perception of him, and thus, he is remade.", source: "poe2wiki.net/wiki/The_Raven_Trickster (~3.5%)" }
     };
 
-    const ENTRY_ITEM_DEF = { id: "entry_item", rarity: "currency", imgUrl: "https://cdn.poe2db.tw/image/Art/2DItems/Maps/TangamazuKey.webp", name: "Raven's Reflection", wikiUrl: getWikiUrl("Raven's Reflection"), tradeUrl: TRADE_BASE_URL, stats: ["Bring this to the Mirror in the Withered Willow."] };
+    const ENTRY_ITEM_DEF = {
+      id: "entry_item", rarity: "currency",
+      imgUrl: "https://cdn.poe2db.tw/image/Art/2DItems/Maps/TangamazuKey.webp",
+      name: "Raven's Reflection",
+      wikiUrl: getWikiUrl("Raven's Reflection"),
+      ninjaUrl: "https://poe.ninja/poe2/economy/conquerors-of-wraeclast/fragments/ravens-reflection",
+      stats: ["Bring this to the Mirror in the Withered Willow."]
+    };
 
     const DEFAULT_STATE = {
       divRate: 27.6, dimThresholdChaos: 5, bossName: "Tangmazu, The Raven Trickster",
-      entryChaos: 3.3 * 27.6, entryCurr: "div", killTimeSec: 120, simKills: 100,
+      entryChaos: 3.3 * 27.6, entryCurr: "div", entryNinjaUrl: ENTRY_ITEM_DEF.ninjaUrl,
+      killTimeSec: 120, simKills: 100,
       masters: { doryani: false, jado: false },
       items: [
         { id: "r6", group: "unique", rarity: "unique", imgUrl: "https://cdn.poe2db.tw/image/Art/2DItems/Jewels/Uniques/SplitPersonality.webp", name: "Split Personality", nameNote: "(Unidentified)", wikiUrl: getWikiUrl("Split Personality"), tradeUrl: "https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAAClWOQQoDIRRDr1Ky9gSeorTLMhRn_MIHR8X_XQzi3YuLAZtVXgIhHaJOm8B25KKcEyyEjlbdHgnDILmTYPEukfXxpCo5uch6wUCvMqtX2yfNIYH99Dt3ycMgcFSqs9jGtmDHyXJ8F14se0rKgcn_HQsuCmFM_QDCSGwHuQAAAA", priceChaos: 19 * 27.6, curr: "div", chance: 3.0, manualState: null, variantsOpen: true, variants: DEFAULT_SPLIT_VARIANTS },
@@ -638,9 +658,9 @@
         { id: "r5", group: "unique", rarity: "unique", imgUrl: "https://cdn.poe2db.tw/image/Art/2DItems/Weapons/TwoHandWeapons/Staves/Uniques/RoostOfTheRavenKing.webp", name: "The Raven's Flock", wikiUrl: getWikiUrl("The Raven's Flock"), tradeUrl: TRADE_BASE_URL, priceChaos: 1, curr: "chaos", chance: 5.0, manualState: null },
         { id: "r1", group: "unique", rarity: "unique", imgUrl: "https://cdn.poe2db.tw/image/Art/2DItems/Rings/Uniques/Veilpiercer.webp", name: "Veilpiercer", wikiUrl: getWikiUrl("Veilpiercer"), tradeUrl: TRADE_BASE_URL, priceChaos: 0.2, curr: "chaos", chance: 35.0, manualState: null },
         { id: "r2", group: "unique", rarity: "unique", imgUrl: "https://cdn.poe2db.tw/image/Art/2DItems/Weapons/OneHandWeapons/OneHandMaces/Uniques/Murkmaw.webp", name: "Sadist's Mercy", wikiUrl: getWikiUrl("Sadist's Mercy"), tradeUrl: TRADE_BASE_URL, priceChaos: 0.3, curr: "chaos", chance: 30.0, manualState: null },
-        { id: "r9", group: "extra", rarity: "currency", imgUrl: "https://cdn.poe2db.tw/image/Art/2DItems/Currency/Delirium/DeliriumEndgameSocketable.webp", name: "Raven-Touched Shard", wikiUrl: getWikiUrl("Raven-Touched Shard"), tradeUrl: TRADE_BASE_URL, priceChaos: 125.7 * 27.6, curr: "div", chance: 2.5, manualState: null },
-        { id: "r8", group: "extra", rarity: "gem", imgUrl: "https://cdn.poe2db.tw/image/Art/2DItems/Gems/New/NewSupport/Lineage/TrickstersShard.webp", name: "Trickster's Shard", wikiUrl: getWikiUrl("Trickster's Shard"), tradeUrl: TRADE_BASE_URL, priceChaos: 6.8, curr: "chaos", chance: 4.3, manualState: null },
-        { id: "r7", group: "extra", rarity: "gem", imgUrl: "https://cdn.poe2db.tw/image/Art/2DItems/Gems/New/NewSupport/Lineage/TangmazusThurible.webp", name: "Tangmazu's Thurible", wikiUrl: getWikiUrl("Tangmazu's Thurible"), tradeUrl: TRADE_BASE_URL, priceChaos: 14, curr: "chaos", chance: 3.5, manualState: null }
+        { id: "r9", group: "extra", rarity: "currency", imgUrl: "https://cdn.poe2db.tw/image/Art/2DItems/Currency/Delirium/DeliriumEndgameSocketable.webp", name: "Raven-Touched Shard", wikiUrl: getWikiUrl("Raven-Touched Shard"), ninjaUrl: "https://poe.ninja/poe2/economy/conquerors-of-wraeclast/soul-cores/raven-touched-shard", priceChaos: 125.7 * 27.6, curr: "div", chance: 2.5, manualState: null },
+        { id: "r8", group: "extra", rarity: "gem", imgUrl: "https://cdn.poe2db.tw/image/Art/2DItems/Gems/New/NewSupport/Lineage/TrickstersShard.webp", name: "Trickster's Shard", wikiUrl: getWikiUrl("Trickster's Shard"), ninjaUrl: "https://poe.ninja/poe2/economy/conquerors-of-wraeclast/lineage-support-gems/tricksters-shard", priceChaos: 6.8, curr: "chaos", chance: 4.3, manualState: null },
+        { id: "r7", group: "extra", rarity: "gem", imgUrl: "https://cdn.poe2db.tw/image/Art/2DItems/Gems/New/NewSupport/Lineage/TangmazusThurible.webp", name: "Tangmazu's Thurible", wikiUrl: getWikiUrl("Tangmazu's Thurible"), ninjaUrl: "https://poe.ninja/poe2/economy/conquerors-of-wraeclast/lineage-support-gems/tangmazus-thurible", priceChaos: 14, curr: "chaos", chance: 3.5, manualState: null }
       ]
     };
 
@@ -669,11 +689,15 @@
           ...p,
           divRate: rate,
           dimThresholdChaos: round1(p.dimThresholdChaos ?? DEFAULT_STATE.dimThresholdChaos),
+          entryNinjaUrl: ENTRY_ITEM_DEF.ninjaUrl,
           entryChaos: Number.isFinite(p.entryChaos) ? p.entryChaos : (Number.isFinite(p.entryCost) ? (p.entryCurr === "chaos" ? round1(p.entryCost) : round1(p.entryCost) * rate) : DEFAULT_STATE.entryChaos),
+          killTimeSec: Math.max(1, parseInt(p.killTimeSec, 10) || DEFAULT_STATE.killTimeSec),
+          simKills: Math.max(1, parseInt(p.simKills, 10) || DEFAULT_STATE.simKills),
           masters: { doryani: Boolean(p.masters && p.masters.doryani), jado: Boolean(p.masters && p.masters.jado) }
         };
         if (m.masters.doryani) m.masters.jado = false;
-        const byId = Object.fromEntries((p.items || []).map(i => [i.id, i]));
+        const savedItems = Array.isArray(p.items) ? p.items : [];
+        const byId = Object.fromEntries(savedItems.map(i => [i.id, i]));
         m.items = DEFAULT_STATE.items.map(def => {
           const s = byId[def.id];
           const priceChaos = s && Number.isFinite(s.priceChaos) ? s.priceChaos : (s && Number.isFinite(s.price) ? (s.curr === "chaos" ? round1(s.price) : round1(s.price) * rate) : def.priceChaos);
@@ -694,6 +718,7 @@
     }
 
     let state = loadState();
+    let syncInFlight = false;
     const saveState = () => { try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch {} };
     const getRate = () => Math.max(1, round1(state.divRate) || 27.6);
     const chaosToDiv = (c) => (parseFloat(c) || 0) / getRate();
@@ -701,7 +726,25 @@
       const c = parseFloat(chaosVal) || 0;
       return curr === "chaos" ? round1(c) : round1(c / getRate());
     };
-     const isLow = (item) => {
+
+    // Preserve Div-denominated prices (e.g. Split Personality) when Div/Chaos rate changes
+    function applyDivRate(newRate) {
+      const oldRate = getRate();
+      const nextRate = Math.max(1, round1(newRate));
+      if (!Number.isFinite(nextRate) || nextRate === oldRate) return;
+      const ratio = nextRate / oldRate;
+      if (state.entryCurr === "div") {
+        state.entryChaos = (parseFloat(state.entryChaos) || 0) * ratio;
+      }
+      state.items.forEach(it => {
+        if (it.curr === "div") {
+          it.priceChaos = (parseFloat(it.priceChaos) || 0) * ratio;
+        }
+      });
+      state.divRate = nextRate;
+    }
+
+    const isLow = (item) => {
       if (item.manualState === "disabled") return true;
       if (item.manualState === "enabled") return false;
       const t = Math.max(0, parseFloat(state.dimThresholdChaos) || 0);
@@ -812,6 +855,8 @@
       document.getElementById("divRate").value = getRate();
       document.getElementById("dimThreshold").value = round1(state.dimThresholdChaos);
       syncIgnorePresets();
+      const enl = document.getElementById("entryNinjaLink");
+      if (enl) enl.href = state.entryNinjaUrl || ENTRY_ITEM_DEF.ninjaUrl;
       document.getElementById("entryCost").value = displayPrice(state.entryChaos, state.entryCurr);
       const eb = document.getElementById("entryCurrBtn");
       eb.textContent = state.entryCurr === "chaos" ? "Chaos" : "Div";
@@ -839,6 +884,9 @@
           tr.dataset.id = item.id;
           const curDisp = `${displayPrice(item.priceChaos, item.curr)} ${item.curr === "chaos" ? "Chaos" : "Div"}`;
           const uiTip = low ? `Включить обратно в расчёт (${curDisp})` : `Исключить из расчёта (цена ${curDisp} сохранится)`;
+          const actionLink = item.ninjaUrl
+            ? `<a class="item-ninja-link" href="${esc(item.ninjaUrl)}" target="_blank" rel="noopener noreferrer" data-ninja-id="${item.id}" data-ui-tip="Открыть на poe.ninja">Ninja &#8599;</a>`
+            : `<a class="item-trade-link" href="${esc(item.tradeUrl)}" target="_blank" rel="noopener noreferrer">Trade &#8599;</a>`;
           tr.innerHTML = `
             <td class="td-name"><div class="name-row-flex">
               <a class="item-cell" href="${esc(item.wikiUrl)}" target="_blank" rel="noopener noreferrer" data-tooltip-id="${item.id}">
@@ -846,7 +894,7 @@
                 <span class="item-name-text rarity-${item.rarity}">${esc(item.name)}</span>
                 ${item.nameNote ? `<span class="item-note-inline">${esc(item.nameNote)}</span>` : ""}
               </a>
-              <a class="item-trade-link" href="${esc(item.tradeUrl)}" target="_blank" rel="noopener noreferrer">Trade &#8599;</a>
+              ${actionLink}
               ${hasVar ? `<button type="button" class="variant-toggle-btn" data-action="toggleVariants">${item.variants.length} variants ${openVar ? "&#9662;" : "&#9656;"}</button>` : ""}
             </div></td>
             <td class="td-price"><div class="price-cell-wrap">
@@ -905,18 +953,19 @@
       const box = document.getElementById("formulaBox");
       if (!box) return;
       box.innerHTML = `
-        <div><strong>1. Средний лут за 1 килл (EV):</strong></div>
-        <div><code>EV = EV_pool × ${st.doryaniMult.toFixed(2)} + EV_extra</code> = <strong>${st.poolMeanPerKill.toFixed(2)} + ${st.extraMeanPerKill.toFixed(2)} = ${st.evPerKill.toFixed(2)} Div</strong></div>
-        <div><code>Net EV = EV − Entry</code> = ${st.evPerKill.toFixed(2)} − ${entryDiv.toFixed(2)} = <strong>${(st.evPerKill - entryDiv) >= 0 ? "+" : ""}${(st.evPerKill - entryDiv).toFixed(2)} Div</strong></div>
-        <div class="formula-row"><strong>2. Разброс за 1 килл (дисперсия Var):</strong></div>
-        <div><code>Var_pool = E[R]·Var(X) + Var(R)·E[X]²</code> = ${st.poolVarPerKill.toFixed(2)}</div>
-        <div><code>Var_extra = Σ pᵢ(1−pᵢ)·vᵢ²</code> (Jado: ×${st.jadoMult.toFixed(2)} на Lineage) = ${st.extraVarPerKill.toFixed(2)}</div>
-        <div><code>σ₁ = √(Var_pool + Var_extra)</code> = <strong>${Math.sqrt(st.varPerKill).toFixed(2)} Div</strong></div>
-        <div class="formula-row"><strong>3. Шанс выйти в плюс за N = ${n} забегов:</strong></div>
-        <div><code>σ_N = √(${n} × ${st.varPerKill.toFixed(2)}) = ${st.totalSd.toFixed(2)} Div</code></div>
+        <div><strong>1. Средний доход за 1 килл:</strong></div>
+        <div><code>EV = EV_pool + EV_extra</code> = <strong>${st.poolMeanPerKill.toFixed(2)} + ${st.extraMeanPerKill.toFixed(2)} = ${st.evPerKill.toFixed(2)} Div</strong></div>
+        <div class="formula-note">EV_pool — осн. пул уников (Doryani: ×${st.doryaniMult.toFixed(2)}); EV_extra — доп. дроп (Jado: ×${st.jadoMult.toFixed(2)} на Lineage, без шарда).</div>
+        <div><code>Net = EV − Entry</code> = ${st.evPerKill.toFixed(2)} − ${entryDiv.toFixed(2)} = <strong>${(st.evPerKill - entryDiv) >= 0 ? "+" : ""}${(st.evPerKill - entryDiv).toFixed(2)} Div</strong></div>
+        <div class="formula-row"><strong>2. Разброс дропа (дисперсия Var):</strong></div>
+        <div><code>Var = Var_pool + Var_extra</code> = ${st.poolVarPerKill.toFixed(2)} + ${st.extraVarPerKill.toFixed(2)} = ${st.varPerKill.toFixed(2)}</div>
+        <div><code>σ₁ = √Var</code> = <strong>${Math.sqrt(st.varPerKill).toFixed(2)} Div</strong></div>
+        <div class="formula-note">σ₁ — на сколько Div обычно «скачет» лут за 1 килл из-за редкого дорогого дропа.</div>
+        <div class="formula-row"><strong>3. Шанс плюса за N = ${n} забегов:</strong></div>
+        <div><code>σ_N = √N × σ₁</code> = √${n} × ${Math.sqrt(st.varPerKill).toFixed(2)} = <strong>${st.totalSd.toFixed(2)} Div</strong></div>
         <div><code>Z = (Cost − Loot) / σ_N</code> = (${st.totalCost.toFixed(1)} − ${st.totalMean.toFixed(1)}) / ${st.totalSd.toFixed(2)} = <strong>${st.z.toFixed(2)}</strong></div>
         <div><code>Win % = (1 − Φ(Z)) × 100%</code> = <strong>${st.winPct.toFixed(1)}%</strong></div>
-        <div class="formula-note">Нормальная аппроксимация (ЦПТ). На короткой дистанции (1–20 забегов) оценка приблизительная из-за редких джекпотов.</div>
+        <div class="formula-note">Z — на сколько разбросов безубыточность далеко от среднего лута (минус = в плюсе). Φ(Z) — функция норм. распределения. На 1–20 ранах оценка примерная из-за редкого шарда.</div>
       `;
     }
 
@@ -936,6 +985,8 @@
       state.items.forEach(item => {
         const low = isLow(item); if (low) ignored++;
         const isExtra = item.group === "extra";
+        const hasVar = Array.isArray(item.variants) && item.variants.length > 0;
+        const openVar = hasVar && item.variantsOpen !== false;
         const baseChance = parseFloat(item.chance) || 0;
         const effChance = isExtra
           ? (item.rarity === "gem" && state.masters.jado ? Math.min(100, baseChance * JADO_MULT) : baseChance)
@@ -951,6 +1002,7 @@
         const tr = elLootBody.querySelector(`tr.item-row[data-id="${item.id}"]`);
         if (tr) {
           tr.classList.toggle("low-value", low);
+          tr.classList.toggle("has-variants", openVar && !low);
           const btn = tr.querySelector(".disable-btn");
           const curDisp = `${displayPrice(item.priceChaos, item.curr)} ${item.curr === "chaos" ? "Chaos" : "Div"}`;
           btn.textContent = low ? "Enable" : "Disable";
@@ -970,9 +1022,7 @@
 
       document.getElementById("ignoredCountHint").textContent = `${ignored} ignored`;
       syncIgnorePresets();
-      const { evTotal, poolSum: sumPool } = computeEvPerKill();
-      const sumHint = document.getElementById("sumChanceHint");
-      if (sumHint) sumHint.textContent = `Unique pool sum: ${sumPool.toFixed(1)}% (wiki)`;
+      const { evTotal } = computeEvPerKill();
 
       const netPerKill = evTotal - entryDiv;
       const n = Math.max(1, parseInt(state.simKills, 10) || 1);
@@ -1118,7 +1168,7 @@
     divRateEl.addEventListener("input", e => {
       const v = parseFloat(e.target.value);
       if (Number.isFinite(v) && v >= 1) {
-        state.divRate = round1(v);
+        applyDivRate(v);
         renderTable(); recalc();
       }
     });
@@ -1127,7 +1177,8 @@
       syncTop(); renderTable(); recalc();
     });
 
- document.getElementById("dimThreshold").addEventListener("input", e => {
+    const dimThresholdEl = document.getElementById("dimThreshold");
+    dimThresholdEl.addEventListener("input", e => {
       const raw = e.target.value.trim();
       if (raw === "") {
         state.dimThresholdChaos = 0;
@@ -1140,21 +1191,27 @@
       }
       sortItems(); renderTable(); recalc();
     });
+    dimThresholdEl.addEventListener("blur", e => {
+      e.target.value = String(round1(state.dimThresholdChaos));
+      syncIgnorePresets();
+    });
 
     document.getElementById("ignorePresets").addEventListener("click", e => {
       const btn = e.target.closest(".ignore-preset-btn");
       if (!btn) return;
       state.dimThresholdChaos = round1(btn.dataset.threshold);
-      document.getElementById("dimThreshold").value = state.dimThresholdChaos;
+      dimThresholdEl.value = state.dimThresholdChaos;
       if (state.dimThresholdChaos === 0) {
         state.items.forEach(it => { it.manualState = null; });
       }
       sortItems(); renderTable(); recalc();
     });
+
     const entryCostEl = document.getElementById("entryCost");
     entryCostEl.addEventListener("input", e => {
       const clean = sanitizeDec(e.target.value);
       if (e.target.value !== clean) e.target.value = clean;
+      if (clean === "" || clean === ".") return;
       const v = parseDecVal(clean);
       const num = Number.isFinite(v) ? Math.max(0, v) : 0;
       state.entryChaos = state.entryCurr === "chaos" ? num : num * getRate();
@@ -1171,14 +1228,43 @@
       state.entryCurr = state.entryCurr === "div" ? "chaos" : "div";
       syncTop(); recalc();
     });
-    document.getElementById("killTime").addEventListener("input", e => {
+
+    const killTimeEl = document.getElementById("killTime");
+    killTimeEl.addEventListener("input", e => {
       const d = e.target.value.replace(/[^\d]/g, "");
-      e.target.value = d;
+      if (e.target.value !== d) e.target.value = d;
       const v = parseInt(d, 10);
       if (v >= 1) { state.killTimeSec = v; recalc(); }
     });
-    document.getElementById("simRange").addEventListener("input", e => { state.simKills = parseInt(e.target.value, 10) || 100; syncTop(); recalc(); });
-    document.getElementById("simKills").addEventListener("input", e => { state.simKills = Math.max(1, parseInt(e.target.value, 10) || 1); syncTop(); recalc(); });
+    killTimeEl.addEventListener("blur", e => {
+      state.killTimeSec = Math.max(1, parseInt(state.killTimeSec, 10) || 120);
+      e.target.value = String(state.killTimeSec);
+      recalc();
+    });
+
+    const simRangeEl = document.getElementById("simRange");
+    const simKillsEl = document.getElementById("simKills");
+    simRangeEl.addEventListener("input", e => {
+      state.simKills = Math.max(1, parseInt(e.target.value, 10) || 100);
+      simKillsEl.value = state.simKills;
+      recalc();
+    });
+    simKillsEl.addEventListener("input", e => {
+      const raw = e.target.value.trim();
+      if (raw === "") return;
+      const v = parseInt(raw, 10);
+      if (Number.isFinite(v) && v >= 1) {
+        state.simKills = v;
+        simRangeEl.value = Math.min(1000, v);
+        recalc();
+      }
+    });
+    simKillsEl.addEventListener("blur", e => {
+      state.simKills = Math.max(1, parseInt(e.target.value, 10) || state.simKills || 1);
+      e.target.value = String(state.simKills);
+      simRangeEl.value = Math.min(1000, state.simKills);
+      recalc();
+    });
 
     elLootBody.addEventListener("input", e => {
       const tr = e.target.closest("tr.item-row"); if (!tr) return;
@@ -1186,6 +1272,7 @@
       if (e.target.dataset.field === "price") {
         const clean = sanitizeDec(e.target.value);
         if (e.target.value !== clean) e.target.value = clean;
+        if (clean === "" || clean === ".") return;
         const v = parseDecVal(clean);
         const num = Number.isFinite(v) ? Math.max(0, v) : 0;
         item.priceChaos = item.curr === "chaos" ? num : num * getRate();
@@ -1220,7 +1307,7 @@
       } else if (a === "enableItem") {
         const p = parseFloat(item.priceChaos) || 0;
         const t = Math.max(0, parseFloat(state.dimThresholdChaos) || 0);
-        item.manualState = (p <= 0 || (t > 0 && p < t)) ? "enabled" : null;
+        item.manualState = (t > 0 && p < t) ? "enabled" : null;
         renderTable(); recalc();
         showToast(`${item.name} enabled (${displayPrice(item.priceChaos, item.curr)} ${item.curr === "chaos" ? "Chaos" : "Div"})`);
       } else if (a === "toggleVariants") {
@@ -1237,28 +1324,43 @@
     });
 
     async function syncLivePrices(silent = false) {
+      if (syncInFlight) return;
+      syncInFlight = true;
       const btn = document.getElementById("btnSyncPrices");
       btn.classList.add("spinning");
       setTimeout(() => btn.classList.remove("spinning"), 400);
-      if (PRICE_API_URL) {
-        try {
+      try {
+        if (PRICE_API_URL) {
           const res = await fetch(PRICE_API_URL + "?t=" + Date.now(), { cache: "no-store" });
           if (res.ok) {
             const data = await res.json();
-            if (data.divRate) state.divRate = Math.max(1, round1(data.divRate));
-            if (data.entryCost != null) {
-              const c = normCurr(data.entryCurr || "div");
-              const rounded = round1(data.entryCost);
-              state.entryChaos = c === "chaos" ? rounded : rounded * getRate();
-              state.entryCurr = c;
+            const rawRate = parseFloat(data && data.divRate);
+            if (Number.isFinite(rawRate) && rawRate >= 1) {
+              applyDivRate(rawRate);
             }
-            if (data.prices) {
+            if (data && typeof data.entryNinjaUrl === "string" && data.entryNinjaUrl) {
+              state.entryNinjaUrl = data.entryNinjaUrl;
+            }
+            const rawEntry = data && data.entryCost != null ? parseFloat(data.entryCost) : NaN;
+            if (Number.isFinite(rawEntry) && rawEntry >= 0) {
+              const c = normCurr(data.entryCurr || "div");
+              const rounded = round1(rawEntry);
+              state.entryChaos = c === "chaos" ? rounded : rounded * getRate();
+              if (!silent) state.entryCurr = c;
+            }
+            if (data && data.prices && typeof data.prices === "object") {
               state.items.forEach(it => {
-                if (data.prices[it.id] != null) {
-                  const c = normCurr(data.prices[it.id].curr);
-                  const rounded = round1(data.prices[it.id].price);
+                const entry = data.prices[it.id];
+                if (!entry || typeof entry !== "object") return;
+                if (typeof entry.ninjaUrl === "string" && entry.ninjaUrl && it.ninjaUrl) {
+                  it.ninjaUrl = entry.ninjaUrl;
+                }
+                const rawP = parseFloat(entry.price);
+                if (Number.isFinite(rawP) && rawP >= 0) {
+                  const c = normCurr(entry.curr);
+                  const rounded = round1(rawP);
                   it.priceChaos = c === "chaos" ? rounded : rounded * getRate();
-                  it.curr = c;
+                  if (!silent) it.curr = c;
                 }
               });
             }
@@ -1266,7 +1368,11 @@
             if (!silent) showToast("Prices synced from live API");
             return;
           }
-        } catch {}
+        }
+      } catch {
+        // fallback below
+      } finally {
+        syncInFlight = false;
       }
       sortItems(); renderTable(); recalc();
       if (!silent) showToast("Sorted by value (live API unavailable)");
