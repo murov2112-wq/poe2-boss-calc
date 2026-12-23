@@ -35,7 +35,19 @@ STASH_ITEM_TYPES = [
     "UniqueJewels",
 ]
 
+ENTRY_TARGETS: dict[str, dict[str, list[str]]] = {
+    "tangmazu": {
+        "ef_tang_1": ["raven's reflection", "ravens-reflection"],
+    },
+    "arbiter": {
+        "ef_arb_1": ["ancient crisis fragment", "ancient-crisis-fragment"],
+        "ef_arb_2": ["faded crisis fragment", "faded-crisis-fragment"],
+        "ef_arb_3": ["weathered crisis fragment", "weathered-crisis-fragment"],
+    },
+}
+
 ITEM_TARGETS: dict[str, list[str]] = {
+    # Tangmazu, The Raven Trickster
     "r1": ["veilpiercer"],
     "r2": ["sadist's mercy", "sadists-mercy"],
     "r3": ["the auspex", "the-auspex"],
@@ -45,9 +57,16 @@ ITEM_TARGETS: dict[str, list[str]] = {
     "r7": ["tangmazu's thurible", "tangmazus-thurible"],
     "r8": ["trickster's shard", "tricksters-shard"],
     "r9": ["raven-touched shard", "raven-touched-shard"],
+    # The Arbiter of Ash (Repeatable Lv 82)
+    "a1": ["prism of belief", "prism-of-belief"],
+    "a2": ["morior invictus", "morior-invictus"],
+    "a3": ["sacred flame", "sacred-flame"],
+    "a4": ["solus ipse", "solus-ipse"],
+    "a5": ["ab aeterno", "ab-aeterno"],
+    "a6": ["sine aequo", "sine-aequo"],
+    "a7": ["arbiter's ignition", "arbiters-ignition"],
+    "a8": ["the arbiter's reliquary key", "the-arbiters-reliquary-key"],
 }
-
-ENTRY_ALIASES = ["raven's reflection", "ravens-reflection"]
 
 
 def norm(text: str) -> str:
@@ -61,7 +80,7 @@ def fetch_json(url: str) -> dict | list | None:
     req = urllib.request.Request(
         url,
         headers={
-            "User-Agent": "poe2-boss-calc/1.0 (https://github.com/murov2112-wq/poe2-boss-calc)",
+            "User-Agent": "poe2-boss-calc/1.1 (https://github.com/murov2112-wq/poe2-boss-calc)",
             "Accept": "application/json, text/plain, */*",
         },
     )
@@ -84,7 +103,7 @@ def load_existing() -> dict:
                 return data
         except Exception:
             pass
-    return {"divRate": None, "entryCost": 3.6, "entryCurr": "div", "prices": {}}
+    return {"divRate": None, "entryCost": 3.3, "entryCurr": "div", "entries": {}, "prices": {}}
 
 
 def pick_number(row: dict, keys: tuple[str, ...]) -> float | None:
@@ -168,6 +187,35 @@ def stash_sort_key(entry: tuple[dict, str]) -> tuple:
     is_special = 1 if ("runemastered" in base or row.get("mutatedModifiers")) else 0
     listings = int(row.get("listingCount") or 0)
     return (is_foil, is_corrupted, is_special, -listings)
+
+
+def find_price(
+    aliases: list[str],
+    exchange_entries: list[tuple[dict, str, dict[str, str]]],
+    stash_entries: list[tuple[dict, str]],
+    div_rate: float,
+) -> tuple[dict | None, str]:
+    alias_norms = {norm(a) for a in aliases}
+
+    for row, primary, id_to_name in exchange_entries:
+        if match_target(row, alias_norms, id_to_name):
+            pair = row_to_div_and_chaos(row, primary, div_rate)
+            if pair:
+                return format_price(pair[0], pair[1]), f"exchange:{row.get('id')}"
+
+    matched_stash = [
+        (row, primary)
+        for row, primary in stash_entries
+        if match_target(row, alias_norms, {})
+    ]
+    if matched_stash:
+        matched_stash.sort(key=stash_sort_key)
+        best_row, best_primary = matched_stash[0]
+        pair = row_to_div_and_chaos(best_row, best_primary, div_rate)
+        if pair:
+            return format_price(pair[0], pair[1]), f"stash:{best_row.get('detailsId') or best_row.get('name')}"
+
+    return None, ""
 
 
 def main() -> None:
@@ -254,46 +302,35 @@ def main() -> None:
         print("ERROR: no live or previous divRate available; skipping write")
         sys.exit(1)
 
-    entry_cost = prev.get("entryCost", 3.6)
-    entry_curr = prev.get("entryCurr", "div")
-    entry_norms = {norm(a) for a in ENTRY_ALIASES}
-    for row, primary, id_to_name in exchange_entries:
-        if match_target(row, entry_norms, id_to_name):
-            pair = row_to_div_and_chaos(row, primary, div_rate)
-            if pair:
-                fmt = format_price(pair[0], pair[1])
-                entry_cost = fmt["price"]
-                entry_curr = fmt["curr"]
-                print(f"[entry] Raven's Reflection -> {entry_cost} {entry_curr}")
-                break
+    prev_entries = prev.get("entries") if isinstance(prev.get("entries"), dict) else {}
+    entries: dict[str, dict[str, dict]] = {}
+    matched_entries = 0
+    total_entries = 0
+
+    for boss_id, frag_map in ENTRY_TARGETS.items():
+        entries[boss_id] = {}
+        prev_boss_entries = prev_entries.get(boss_id) if isinstance(prev_entries.get(boss_id), dict) else {}
+        for frag_id, aliases in frag_map.items():
+            total_entries += 1
+            fmt, tag = find_price(aliases, exchange_entries, stash_entries, div_rate)
+            if fmt:
+                entries[boss_id][frag_id] = fmt
+                matched_entries += 1
+                print(f"[entry:{boss_id}:{frag_id}] {fmt['price']} {fmt['curr']} ({tag})")
+            elif isinstance(prev_boss_entries.get(frag_id), dict) and "price" in prev_boss_entries[frag_id]:
+                entries[boss_id][frag_id] = prev_boss_entries[frag_id]
+
+    # Backward-compatible top-level Tangmazu entry fields
+    tang_entry = entries.get("tangmazu", {}).get("ef_tang_1")
+    entry_cost = tang_entry["price"] if tang_entry else prev.get("entryCost", 3.3)
+    entry_curr = tang_entry["curr"] if tang_entry else prev.get("entryCurr", "div")
 
     prices: dict[str, dict] = {}
     for item_key, aliases in ITEM_TARGETS.items():
-        alias_norms = {norm(a) for a in aliases}
-        found_pair: tuple[float, float] | None = None
-        source_tag = ""
-
-        for row, primary, id_to_name in exchange_entries:
-            if match_target(row, alias_norms, id_to_name):
-                found_pair = row_to_div_and_chaos(row, primary, div_rate)
-                source_tag = f"exchange:{row.get('id')}"
-                break
-
-        if found_pair is None:
-            matched_stash = [
-                (row, primary)
-                for row, primary in stash_entries
-                if match_target(row, alias_norms, {})
-            ]
-            if matched_stash:
-                matched_stash.sort(key=stash_sort_key)
-                best_row, best_primary = matched_stash[0]
-                found_pair = row_to_div_and_chaos(best_row, best_primary, div_rate)
-                source_tag = f"stash:{best_row.get('detailsId') or best_row.get('name')}"
-
-        if found_pair:
-            prices[item_key] = format_price(found_pair[0], found_pair[1])
-            print(f"[{item_key}] {prices[item_key]['price']} {prices[item_key]['curr']} ({source_tag})")
+        fmt, tag = find_price(aliases, exchange_entries, stash_entries, div_rate)
+        if fmt:
+            prices[item_key] = fmt
+            print(f"[{item_key}] {fmt['price']} {fmt['curr']} ({tag})")
 
     prev_prices = prev.get("prices")
     if isinstance(prev_prices, dict):
@@ -307,6 +344,7 @@ def main() -> None:
         "divRate": div_rate,
         "entryCost": entry_cost,
         "entryCurr": entry_curr,
+        "entries": entries,
         "prices": prices,
     }
 
@@ -318,7 +356,8 @@ def main() -> None:
 
     print(
         f"DONE league={payload['league']} divRate={div_rate} "
-        f"entry={entry_cost} {entry_curr} matched_items={len(prices)}/9"
+        f"entries={matched_entries}/{total_entries} "
+        f"matched_items={len(prices)}/{len(ITEM_TARGETS)}"
     )
 
 
