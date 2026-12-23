@@ -1068,7 +1068,7 @@
       const btn = document.getElementById("btnSyncPrices"); btn.classList.add("spinning"); setTimeout(() => btn.classList.remove("spinning"), 400);
       if (PRICE_API_URL) {
         try {
-          const res = await fetch(PRICE_API_URL);
+          const res = await fetch(PRICE_API_URL + "?t=" + Date.now(), { cache: "no-store" });
           if (res.ok) {
             const data = await res.json();
             if (data.divRate) state.divRate = data.divRate;
@@ -1091,6 +1091,9 @@
     });
 
     sortItems(); renderStatic(); syncTop(); renderTable(); recalc();
+if (PRICE_API_URL) document.getElementById("btnSyncPrices").click();
+</script>
+
   </script>
 </body>
 </html>
