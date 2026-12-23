@@ -704,7 +704,8 @@ const BOSS_DEFS = {
     title: "The Raven Trickster",
     subtitle: "Delirium Pinnacle · Withered Willow",
     wikiPage: "The Raven Trickster",
-    bossImgUrl: "", // Auto-loaded from poe2wiki.net API, or paste a direct image URL here
+
+    bossImgUrl: "./raven.jpg", // Upload raven.jpg to repo root (or change filename / URL)
     iconUrl: "https://cdn.poe2db.tw/image/Art/2DItems/Maps/TangamazuKey.webp",
     killTimeSec: 120,
     simKills: 100,
@@ -736,7 +737,8 @@ const BOSS_DEFS = {
     title: "The Arbiter of Ash",
     subtitle: "Burning Monolith · Uber (3 Crisis Fragments)",
     wikiPage: "The Arbiter of Ash",
-    bossImgUrl: "", // Auto-loaded from poe2wiki.net API, or paste a direct image URL here
+
+    bossImgUrl: "./arbiter.jpg", // Upload arbiter.jpg to repo root (or change filename / URL)
     iconUrl: "https://cdn.poe2db.tw/image/Art/2DItems/QuestItems/PinnacleKey1.webp",
     killTimeSec: 150,
     simKills: 100,
@@ -774,7 +776,8 @@ const BOSS_DEFS = {
       { id: "a5", group: "unique", rarity: "unique", imgUrl: "https://cdn.poe2db.tw/image/Art/2DItems/Armours/Boots/Uniques/AbAeterno.webp", name: "Ab Aeterno", wikiUrl: getWikiUrl("Ab Aeterno"), tradeUrl: TRADE_BASE_URL, priceChaos: 3, curr: "chaos", chance: 8.0, manualState: null },
       { id: "a6", group: "unique", rarity: "unique", imgUrl: "https://cdn.poe2db.tw/image/Art/2DItems/Armours/Gloves/Uniques/SineAequo.webp", name: "Sine Aequo", wikiUrl: getWikiUrl("Sine Aequo"), tradeUrl: TRADE_BASE_URL, priceChaos: 3, curr: "chaos", chance: 6.0, manualState: null },
       { id: "a8", group: "extra", rarity: "currency", imgUrl: "https://cdn.poe2db.tw/image/Art/2DItems/Maps/TwilightOrderReliquaryKeyPinnacle.webp", name: "The Arbiter's Reliquary Key", wikiUrl: getWikiUrl("The Arbiter's Reliquary Key"), ninjaUrl: "https://poe.ninja/poe2/economy/conquerorsofwraeclast/fragments/the-arbiters-reliquary-key", priceChaos: 11.5 * 27.6, curr: "div", chance: 0.5, manualState: null },
-      { id: "a7", group: "extra", rarity: "gem", wikiPage: "Arbiter's Ignition", imgUrl: "https://cdn.poe2db.tw/image/Art/2DItems/Gems/New/NewSupport/Lineage/ArbitersIgnition.webp", name: "Arbiter's Ignition", wikiUrl: getWikiUrl("Arbiter's Ignition"), ninjaUrl: "https://poe.ninja/poe2/economy/conquerorsofwraeclast/lineage-support-gems/arbiters-ignition", priceChaos: 1.0 * 27.6, curr: "div", chance: 6.0, manualState: null }
+
+      { id: "a7", group: "extra", rarity: "gem", imgUrl: "https://cdn.poe2db.tw/image/Art/2DItems/Gems/New/NewSupport/Lineage/LineageArbiter.webp", name: "Arbiter's Ignition", wikiUrl: getWikiUrl("Arbiter's Ignition"), ninjaUrl: "https://poe.ninja/poe2/economy/conquerorsofwraeclast/lineage-support-gems/arbiters-ignition", priceChaos: 1.0 * 27.6, curr: "div", chance: 6.0, manualState: null }
     ]
   }
 };
@@ -1039,7 +1042,8 @@ function updateBossBackground() {
   if (def.bossImgUrl) {
     const safeUrl = def.bossImgUrl.replace(/["'()\\]/g, "\\$&");
     elBossBarBg.style.backgroundImage = `url("${safeUrl}")`;
-    elBossBarBg.style.opacity = "0.38";
+
+    elBossBarBg.style.opacity = "0.55";
   } else {
     elBossBarBg.style.backgroundImage = "none";
     elBossBarBg.style.opacity = "0";
