@@ -1,27 +1,27 @@
 {
-  "updatedAt": "2026-12-23T11:31:30.463935+00:00",
+  "updatedAt": "2026-12-23T12:39:44.891058+00:00",
   "league": "Conquerors of Wraeclast",
-  "divRate": 25.91,
-  "entryCost": 3.31,
+  "divRate": 25.7,
+  "entryCost": 3.29,
   "entryCurr": "div",
   "entries": {
     "tangmazu": {
       "ef_tang_1": {
-        "price": 3.31,
+        "price": 3.29,
         "curr": "div"
       }
     },
     "arbiter": {
       "ef_arb_1": {
-        "price": 2.69,
+        "price": 2.73,
         "curr": "div"
       },
       "ef_arb_2": {
-        "price": 2.47,
+        "price": 2.5,
         "curr": "div"
       },
       "ef_arb_3": {
-        "price": 2.29,
+        "price": 2.31,
         "curr": "div"
       }
     }
@@ -48,15 +48,15 @@
       "curr": "chaos"
     },
     "r7": {
-      "price": 4.5,
+      "price": 4.3,
       "curr": "chaos"
     },
     "r8": {
-      "price": 5.7,
+      "price": 7.9,
       "curr": "chaos"
     },
     "r9": {
-      "price": 141.1,
+      "price": 140.6,
       "curr": "div"
     },
     "a1": {
@@ -84,11 +84,11 @@
       "curr": "div"
     },
     "a7": {
-      "price": 10.1,
+      "price": 10.5,
       "curr": "chaos"
     },
     "a8": {
-      "price": 10.39,
+      "price": 10.14,
       "curr": "div"
     }
   }
