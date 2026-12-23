@@ -1,8 +1,8 @@
 {
-  "updatedAt": "2026-12-23T05:39:12.497922+00:00",
+  "updatedAt": "2026-12-23T06:44:02.181858+00:00",
   "league": "Conquerors of Wraeclast",
-  "divRate": 27.56,
-  "entryCost": 3.32,
+  "divRate": 27.39,
+  "entryCost": 3.33,
   "entryCurr": "div",
   "prices": {
     "r1": {
@@ -10,7 +10,7 @@
       "curr": "chaos"
     },
     "r2": {
-      "price": 0.3,
+      "price": 0.5,
       "curr": "chaos"
     },
     "r3": {
@@ -26,15 +26,15 @@
       "curr": "chaos"
     },
     "r7": {
-      "price": 10.4,
+      "price": 8.8,
       "curr": "chaos"
     },
     "r8": {
-      "price": 7.0,
+      "price": 7.1,
       "curr": "chaos"
     },
     "r9": {
-      "price": 129.0,
+      "price": 132.6,
       "curr": "div"
     }
   }
