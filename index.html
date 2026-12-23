@@ -1074,7 +1074,7 @@
             if (data.divRate) state.divRate = data.divRate;
             if (data.entryCost != null) { const c = normCurr(data.entryCurr || "div"); state.entryChaos = c === "chaos" ? data.entryCost : data.entryCost * getRate(); state.entryCurr = c; }
             if (data.prices) state.items.forEach(it => { if (data.prices[it.id] != null) { const c = normCurr(data.prices[it.id].curr); it.priceChaos = c === "chaos" ? data.prices[it.id].price : data.prices[it.id].price * getRate(); it.curr = c; } });
-            syncTop(); sortItems(); renderTable(); recalc(); showToast("Prices synced from live API"); return;
+            syncTop(); sortItems(); renderTable(); recalc(); saveState(); showToast("Prices synced from live API"); return;
           }
         } catch {}
       }
