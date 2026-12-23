@@ -1,6 +1,7 @@
 import json
 import os
 import re
+import sys
 import urllib.error
 import urllib.parse
 import urllib.request
@@ -25,29 +26,13 @@ EXCHANGE_TYPES = [
     "SoulCores",
     "Runes",
     "Idols",
-    "Jewels",
-    "UniqueJewels",
 ]
 
 STASH_ITEM_TYPES = [
-    "UniqueAccessory",
     "UniqueAccessories",
-    "UniqueWeapon",
     "UniqueWeapons",
-    "UniqueArmour",
     "UniqueArmours",
-    "UniqueJewel",
     "UniqueJewels",
-    "Jewel",
-    "Jewels",
-    "UniqueFlask",
-    "UniqueFlasks",
-    "UniqueRelic",
-    "UniqueRelics",
-    "UniqueCharm",
-    "UniqueCharms",
-    "TimeLostJewel",
-    "TimeLostJewels",
 ]
 
 ITEM_TARGETS: dict[str, list[str]] = {
@@ -82,8 +67,7 @@ def fetch_json(url: str) -> dict | list | None:
     )
     try:
         with urllib.request.urlopen(req, timeout=20) as resp:
-            raw = resp.read().decode("utf-8", errors="replace")
-            return json.loads(raw)
+            return json.loads(resp.read().decode("utf-8", errors="replace"))
     except urllib.error.HTTPError as e:
         if e.code != 404:
             print(f"[http {e.code}] {url}")
@@ -100,12 +84,7 @@ def load_existing() -> dict:
                 return data
         except Exception:
             pass
-    return {
-        "divRate": None,
-        "entryCost": 3.6,
-        "entryCurr": "div",
-        "prices": {},
-    }
+    return {"divRate": None, "entryCost": 3.6, "entryCurr": "div", "prices": {}}
 
 
 def pick_number(row: dict, keys: tuple[str, ...]) -> float | None:
@@ -135,18 +114,12 @@ def extract_core(payload: dict | list | None) -> tuple[str, dict[str, float]]:
 def extract_lines(payload: dict | list | None) -> list[dict]:
     if isinstance(payload, list):
         return [r for r in payload if isinstance(r, dict)]
-    if isinstance(payload, dict):
-        lines = payload.get("lines")
-        if isinstance(lines, list):
-            return [r for r in lines if isinstance(r, dict)]
+    if isinstance(payload, dict) and isinstance(payload.get("lines"), list):
+        return [r for r in payload["lines"] if isinstance(r, dict)]
     return []
 
 
-def row_to_div_and_chaos(
-    row: dict,
-    core_primary: str,
-    div_rate: float,
-) -> tuple[float, float] | None:
+def row_to_div_and_chaos(row: dict, core_primary: str, div_rate: float) -> tuple[float, float] | None:
     pv = pick_number(row, ("primaryValue", "value"))
     if pv is not None:
         if core_primary in ("divine", "divine-orb"):
@@ -182,11 +155,8 @@ def match_target(row: dict, alias_norms: set[str], id_to_name: dict[str, str]) -
         n = norm(raw)
         if not n:
             continue
-        if n in alias_norms:
+        if n in alias_norms or any(n.startswith(a + "-") for a in alias_norms):
             return True
-        for a in alias_norms:
-            if n.startswith(a + "-"):
-                return True
     return False
 
 
@@ -209,7 +179,6 @@ def main() -> None:
     stash_entries: list[tuple[dict, str]] = []
     core_rates: dict[str, float] = {}
     exchange_by_id: dict[str, tuple[dict, str]] = {}
-    stash_types_ok: dict[str, int] = {}
 
     for league in LEAGUE_CANDIDATES:
         q_league = urllib.parse.quote_plus(league)
@@ -254,7 +223,6 @@ def main() -> None:
 
             got_any = True
             primary, rates = extract_core(data)
-            stash_types_ok[f"{entity_type}({primary})"] = len(lines)
             for k, v in rates.items():
                 core_rates.setdefault(k, v)
 
@@ -279,9 +247,12 @@ def main() -> None:
 
     if live_div_rate and live_div_rate > 1.0:
         div_rate = round(live_div_rate, 2)
-    else:
-        div_rate = prev_div if (prev_div and prev_div > 1.0) else 20.0
+    elif prev_div and prev_div > 1.0:
+        div_rate = round(prev_div, 2)
         print("WARNING: live divRate not found, keeping previous value")
+    else:
+        print("ERROR: no live or previous divRate available; skipping write")
+        sys.exit(1)
 
     entry_cost = prev.get("entryCost", 3.6)
     entry_curr = prev.get("entryCurr", "div")
@@ -297,7 +268,6 @@ def main() -> None:
                 break
 
     prices: dict[str, dict] = {}
-    debug_r4 = None
     for item_key, aliases in ITEM_TARGETS.items():
         alias_norms = {norm(a) for a in aliases}
         found_pair: tuple[float, float] | None = None
@@ -318,35 +288,12 @@ def main() -> None:
             if matched_stash:
                 matched_stash.sort(key=stash_sort_key)
                 best_row, best_primary = matched_stash[0]
-                if item_key == "r4":
-                    debug_r4 = {
-                        "primary": best_primary,
-                        "pv": best_row.get("primaryValue"),
-                        "cv": best_row.get("chaosValue"),
-                        "dv": best_row.get("divineValue"),
-                        "count": len(matched_stash),
-                        "variants": [
-                            (r.get("detailsId"), r.get("primaryValue"), r.get("chaosValue"), r.get("divineValue"), r.get("mutatedModifiers"))
-                            for r, _ in matched_stash[:4]
-                        ],
-                    }
                 found_pair = row_to_div_and_chaos(best_row, best_primary, div_rate)
                 source_tag = f"stash:{best_row.get('detailsId') or best_row.get('name')}"
 
         if found_pair:
             prices[item_key] = format_price(found_pair[0], found_pair[1])
             print(f"[{item_key}] {prices[item_key]['price']} {prices[item_key]['curr']} ({source_tag})")
-
-    print("STASH_TYPES_OK:", stash_types_ok)
-    if debug_r4:
-        print("DEBUG_R4:", json.dumps(debug_r4, ensure_ascii=False))
-    if "r6" not in prices:
-        split_hits = [
-            row.get("detailsId") or row.get("name") or row.get("id")
-            for row, _ in stash_entries
-            if "split" in norm(row.get("name")) or "split" in norm(row.get("detailsId"))
-        ]
-        print("DEBUG_SPLIT_HITS:", split_hits[:10])
 
     prev_prices = prev.get("prices")
     if isinstance(prev_prices, dict):
@@ -371,9 +318,7 @@ def main() -> None:
 
     print(
         f"DONE league={payload['league']} divRate={div_rate} "
-        f"entry={entry_cost} {entry_curr} "
-        f"exchange_rows={len(exchange_entries)} stash_rows={len(stash_entries)} "
-        f"matched_items={len(prices)}/9"
+        f"entry={entry_cost} {entry_curr} matched_items={len(prices)}/9"
     )
 
 
