@@ -1,5 +1,4 @@
-<!DOCTYPE html>
-<html lang="en">
+<!DOCTYPE html><html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -39,384 +38,376 @@
       --shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
     }
 
-    * { box-sizing: border-box; margin: 0; padding: 0; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
 
-    body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
-      background:
-        radial-gradient(circle at 15% 0%, rgba(125, 86, 194, 0.14), transparent 38%),
-        radial-gradient(circle at 85% 10%, rgba(212, 175, 106, 0.08), transparent 35%),
-        var(--bg-main);
-      color: var(--text);
-      min-height: 100vh;
-      line-height: 1.45;
-      padding-bottom: 48px;
-    }
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+  background:
+    radial-gradient(circle at 15% 0%, rgba(125, 86, 194, 0.14), transparent 38%),
+    radial-gradient(circle at 85% 10%, rgba(212, 175, 106, 0.08), transparent 35%),
+    var(--bg-main);
+  color: var(--text);
+  min-height: 100vh;
+  line-height: 1.45;
+  padding-bottom: 48px;
+}
 
-    .topbar {
-      position: sticky; top: 0; z-index: 20;
-      background: rgba(12, 11, 14, 0.92); backdrop-filter: blur(10px);
-      border-bottom: 1px solid var(--border); padding: 12px 20px;
-    }
-    .topbar-inner { max-width: 1380px; margin: 0 auto; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
-    .brand { display: flex; align-items: center; gap: 10px; }
-    .brand-mark {
-      width: 34px; height: 34px; border-radius: 8px;
-      background: linear-gradient(135deg, #5e4b2c, #241931); border: 1px solid var(--gold);
-      display: grid; place-items: center; font-weight: 800; color: var(--gold-bright); font-family: Georgia, serif; font-size: 16px;
-    }
-    .brand h1 { font-family: Georgia, "Times New Roman", serif; font-size: 18px; letter-spacing: 0.4px; color: var(--gold-bright); }
-    .brand span { display: block; font-size: 11px; color: var(--text-muted); }
+.topbar {
+  position: sticky; top: 0; z-index: 20;
+  background: rgba(12, 11, 14, 0.92); backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--border); padding: 12px 20px;
+}
+.topbar-inner { max-width: 1380px; margin: 0 auto; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
+.brand { display: flex; align-items: center; gap: 10px; }
+.brand-mark {
+  width: 34px; height: 34px; border-radius: 8px;
+  background: linear-gradient(135deg, #5e4b2c, #241931); border: 1px solid var(--gold);
+  display: grid; place-items: center; font-weight: 800; color: var(--gold-bright); font-family: Georgia, serif; font-size: 16px;
+}
+.brand h1 { font-family: Georgia, "Times New Roman", serif; font-size: 18px; letter-spacing: 0.4px; color: var(--gold-bright); }
+.brand span { display: block; font-size: 11px; color: var(--text-muted); }
 
-    .topbar-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 9px; }
+.topbar-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 9px; }
 
-    .rate-box {
-      display: inline-flex; align-items: center; gap: 4px; flex: 0 0 auto; width: auto;
-      background: var(--bg-card); border: 1px solid var(--border-gold);
-      border-radius: 6px; padding: 3px 7px; font-size: 11.5px; line-height: 1.2;
-    }
-    .rate-box label { color: var(--div-color); font-weight: 700; white-space: nowrap; font-size: 11.5px; }
-    .rate-box input[type="number"] {
-      width: 52px; flex: 0 0 52px; background: var(--bg-input); border: 1px solid var(--border);
-      color: var(--text); border-radius: 4px; padding: 2px 4px; font-size: 11.5px; font-weight: 600; text-align: right;
-    }
-    .rate-box .chaos-lbl { color: var(--chaos-color); font-weight: 600; font-size: 11px; white-space: nowrap; }
+.rate-box {
+  display: inline-flex; align-items: center; gap: 4px; flex: 0 0 auto; width: auto;
+  background: var(--bg-card); border: 1px solid var(--border-gold);
+  border-radius: 6px; padding: 3px 7px; font-size: 11.5px; line-height: 1.2;
+}
+.rate-box label { color: var(--div-color); font-weight: 700; white-space: nowrap; font-size: 11.5px; }
+.rate-box input[type="number"] {
+  width: 52px; flex: 0 0 52px; background: var(--bg-input); border: 1px solid var(--border);
+  color: var(--text); border-radius: 4px; padding: 2px 4px; font-size: 11.5px; font-weight: 600; text-align: right;
+}
+.rate-box .chaos-lbl { color: var(--chaos-color); font-weight: 600; font-size: 11px; white-space: nowrap; }
 
-    .btn {
-      background: var(--bg-card); border: 1px solid var(--border); color: var(--text);
-      padding: 7px 12px; border-radius: 8px; font-size: 13px; font-weight: 500;
-      cursor: pointer; transition: all 0.15s ease; display: inline-flex; align-items: center; gap: 6px;
-      white-space: nowrap;
-    }
-    .btn:hover { border-color: var(--gold); color: var(--gold-bright); background: #24202c; }
-    .btn-sync { background: linear-gradient(180deg, #213748, #162431); border-color: #4d88b5; color: #a8dcff; font-weight: 600; }
-    .btn-sync .sync-icon { display: inline-block; transition: transform 0.35s ease; }
-    .btn-sync.spinning .sync-icon { transform: rotate(360deg); }
-    .btn-danger-soft { background: rgba(242, 92, 84, 0.06); border: 1px solid rgba(242, 92, 84, 0.42); color: #e29691; }
-    .btn-danger-soft:hover { background: rgba(242, 92, 84, 0.16); border-color: rgba(242, 92, 84, 0.75); color: #ffb4af; }
+.btn {
+  background: var(--bg-card); border: 1px solid var(--border); color: var(--text);
+  padding: 7px 12px; border-radius: 8px; font-size: 13px; font-weight: 500;
+  cursor: pointer; transition: all 0.15s ease; display: inline-flex; align-items: center; gap: 6px;
+  white-space: nowrap;
+}
+.btn:hover { border-color: var(--gold); color: var(--gold-bright); background: #24202c; }
+.btn-sync { background: linear-gradient(180deg, #213748, #162431); border-color: #4d88b5; color: #a8dcff; font-weight: 600; }
+.btn-sync .sync-icon { display: inline-block; transition: transform 0.35s ease; }
+.btn-sync.spinning .sync-icon { transform: rotate(360deg); }
+.btn-danger-soft { background: rgba(242, 92, 84, 0.06); border: 1px solid rgba(242, 92, 84, 0.42); color: #e29691; }
+.btn-danger-soft:hover { background: rgba(242, 92, 84, 0.16); border-color: rgba(242, 92, 84, 0.75); color: #ffb4af; }
 
-    .container {
-      max-width: 1380px; margin: 22px auto 0; padding: 0 20px;
-      display: grid; grid-template-columns: minmax(0, 1fr) 304px;
-      gap: 18px; align-items: start;
-    }
-    @media (max-width: 980px) { .container { grid-template-columns: 1fr; } }
+.container {
+  max-width: 1380px; margin: 22px auto 0; padding: 0 20px;
+  display: grid; grid-template-columns: minmax(0, 1fr) 304px;
+  gap: 18px; align-items: start;
+}
+@media (max-width: 980px) { .container { grid-template-columns: 1fr; } }
 
-    .panel { background: var(--bg-panel); border: 1px solid var(--border); border-radius: var(--radius); box-shadow: var(--shadow); padding: 16px; }
-    .panel + .panel { margin-top: 16px; }
-    .panel-header {
-      display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px;
-      margin-bottom: 12px; padding-bottom: 9px; border-bottom: 1px solid var(--border);
-    }
-    .panel-title { font-family: Georgia, "Times New Roman", serif; font-size: 16px; color: var(--gold); letter-spacing: 0.3px; }
-    .panel-title.boss-hero-title { font-size: 18px; color: var(--gold-bright); letter-spacing: 0.35px; line-height: 1.25; }
+.panel { background: var(--bg-panel); border: 1px solid var(--border); border-radius: var(--radius); box-shadow: var(--shadow); padding: 16px; }
+.panel + .panel { margin-top: 16px; }
+.panel-header {
+  display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px;
+  margin-bottom: 12px; padding-bottom: 9px; border-bottom: 1px solid var(--border);
+}
+.panel-title { font-family: Georgia, "Times New Roman", serif; font-size: 16px; color: var(--gold); letter-spacing: 0.3px; }
+.panel-title.boss-hero-title { font-size: 18px; color: var(--gold-bright); letter-spacing: 0.35px; line-height: 1.25; }
 
-    aside > .panel { padding: 12px; }
-    aside > .panel .panel-header { margin-bottom: 9px; padding-bottom: 7px; }
-    aside > .panel .panel-title { font-size: 14.5px; }
+aside > .panel { padding: 12px; }
+aside > .panel .panel-header { margin-bottom: 9px; padding-bottom: 7px; }
+aside > .panel .panel-title { font-size: 14.5px; }
 
-    .boss-bar-panel { padding: 13px 16px; }
-    .boss-bar-row { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
-    .boss-bar-right {
-      display: flex; align-items: center; gap: 9px; background: var(--bg-card);
-      border: 1px solid var(--border); border-radius: 8px; padding: 6px 10px; flex-wrap: wrap;
-    }
-    .entry-qty {
-      font-size: 11.5px; font-weight: 700; color: var(--gold);
-      background: rgba(212, 175, 106, 0.1); border: 1px solid rgba(212, 175, 106, 0.25);
-      border-radius: 5px; padding: 2px 5px;
-    }
-    .entry-price-stack { display: flex; flex-direction: column; align-items: flex-end; gap: 2px; }
-    .entry-price-stack .input-group { width: 98px; }
-    .entry-price-stack input { width: 52px; text-align: right; padding: 4px 5px; font-size: 13px; font-weight: 600; }
-    .entry-sub-hint { font-size: 10.5px; color: var(--chaos-color); line-height: 1.1; }
-    .entry-sub-hint.is-div { color: var(--div-color); }
+.boss-bar-panel { padding: 13px 16px; }
+.boss-bar-row { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
+.boss-bar-right {
+  display: flex; align-items: center; gap: 9px; background: var(--bg-card);
+  border: 1px solid var(--border); border-radius: 8px; padding: 6px 10px; flex-wrap: wrap;
+}
+.entry-qty {
+  font-size: 11.5px; font-weight: 700; color: var(--gold);
+  background: rgba(212, 175, 106, 0.1); border: 1px solid rgba(212, 175, 106, 0.25);
+  border-radius: 5px; padding: 2px 5px;
+}
+.entry-price-stack { display: flex; flex-direction: column; align-items: flex-end; gap: 2px; }
+.entry-price-stack .input-group { width: 98px; }
+.entry-price-stack input { width: 52px; text-align: right; padding: 4px 5px; font-size: 13px; font-weight: 600; }
+.entry-sub-hint { font-size: 10.5px; color: var(--chaos-color); line-height: 1.1; }
+.entry-sub-hint.is-div { color: var(--div-color); }
 
-    /* Compact square Atlas Master buttons */
-    .masters-stack { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 8px 0; }
-    .master-btn {
-      position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center;
-      width: 100%; text-align: center; gap: 4px; padding: 10px 6px 8px; aspect-ratio: 1 / 1; min-height: 0;
-      background: var(--bg-card); border: 1px solid var(--border); border-radius: 9px;
-      cursor: pointer; color: var(--text); transition: all 0.16s ease;
-    }
-    .master-btn.doryani.active { background: linear-gradient(135deg, rgba(163, 92, 42, 0.24), rgba(32, 20, 18, 0.92)); border-color: var(--poe-unique); }
-    .master-btn.jado.active { background: linear-gradient(135deg, rgba(44, 143, 136, 0.25), rgba(16, 28, 32, 0.92)); border-color: var(--poe-gem); }
-    .master-avatar {
-      width: 34px; height: 34px; border-radius: 8px; flex-shrink: 0; border: 1px solid var(--border);
-      background: radial-gradient(circle at 50% 45%, #231e2c, #0e0c12); overflow: hidden;
-      display: flex; align-items: center; justify-content: center; padding: 2px;
-    }
-    .master-avatar img { max-width: 100%; max-height: 100%; object-fit: contain; }
-    .master-info { flex: 0 0 auto; width: 100%; min-width: 0; }
-    .master-top-line { display: flex; align-items: baseline; justify-content: center; gap: 4px; flex-wrap: wrap; }
-    .master-name { font-family: Georgia, "Times New Roman", serif; font-size: 12.5px; font-weight: 700; color: var(--gold-bright); }
-    .master-effect { font-size: 10px; color: var(--text-muted); margin-top: 1px; line-height: 1.2; white-space: normal; overflow: visible; }
-    .master-boost { display: block; font-size: 11.5px; font-weight: 800; color: var(--text); }
-    .master-btn.doryani.active .master-boost { color: #f4b668; }
-    .master-btn.jado.active .master-boost { color: #6ef0e5; }
-    .master-sub { display: block; font-size: 9.5px; color: var(--text-muted); }
-    .master-status {
-      position: absolute; top: 5px; right: 5px;
-      font-size: 8.5px; font-weight: 800; letter-spacing: 0.5px; text-transform: uppercase;
-      padding: 1px 5px; border-radius: 999px; background: rgba(255, 255, 255, 0.05); border: 1px solid var(--border); color: var(--text-muted);
-    }
-    .master-btn.doryani.active .master-status { background: rgba(226, 153, 71, 0.2); border-color: rgba(226, 153, 71, 0.55); color: #f4b668; }
-    .master-btn.jado.active .master-status { background: rgba(74, 216, 204, 0.2); border-color: rgba(74, 216, 204, 0.55); color: #6ef0e5; }
+/* Compact square Atlas Master buttons */
+.masters-stack { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 8px 0; }
+.master-btn {
+  position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center;
+  width: 100%; text-align: center; gap: 4px; padding: 10px 6px 8px; aspect-ratio: 1 / 1; min-height: 0;
+  background: var(--bg-card); border: 1px solid var(--border); border-radius: 9px;
+  cursor: pointer; color: var(--text); transition: all 0.16s ease;
+}
+.master-btn.doryani.active { background: linear-gradient(135deg, rgba(163, 92, 42, 0.24), rgba(32, 20, 18, 0.92)); border-color: var(--poe-unique); }
+.master-btn.jado.active { background: linear-gradient(135deg, rgba(44, 143, 136, 0.25), rgba(16, 28, 32, 0.92)); border-color: var(--poe-gem); }
+.master-avatar {
+  width: 34px; height: 34px; border-radius: 8px; flex-shrink: 0; border: 1px solid var(--border);
+  background: radial-gradient(circle at 50% 45%, #231e2c, #0e0c12); overflow: hidden;
+  display: flex; align-items: center; justify-content: center; padding: 2px;
+}
+.master-avatar img { max-width: 100%; max-height: 100%; object-fit: contain; }
+.master-info { flex: 0 0 auto; width: 100%; min-width: 0; }
+.master-top-line { display: flex; align-items: baseline; justify-content: center; gap: 4px; flex-wrap: wrap; }
+.master-name { font-family: Georgia, "Times New Roman", serif; font-size: 12.5px; font-weight: 700; color: var(--gold-bright); }
+.master-effect { font-size: 10px; color: var(--text-muted); margin-top: 1px; line-height: 1.2; white-space: normal; overflow: visible; }
+.master-boost { display: block; font-size: 11.5px; font-weight: 800; color: var(--text); }
+.master-btn.doryani.active .master-boost { color: #f4b668; }
+.master-btn.jado.active .master-boost { color: #6ef0e5; }
+.master-sub { display: block; font-size: 9.5px; color: var(--text-muted); }
+.master-status {
+  position: absolute; top: 5px; right: 5px;
+  font-size: 8.5px; font-weight: 800; letter-spacing: 0.5px; text-transform: uppercase;
+  padding: 1px 5px; border-radius: 999px; background: rgba(255, 255, 255, 0.05); border: 1px solid var(--border); color: var(--text-muted);
+}
+.master-btn.doryani.active .master-status { background: rgba(226, 153, 71, 0.2); border-color: rgba(226, 153, 71, 0.55); color: #f4b668; }
+.master-btn.jado.active .master-status { background: rgba(74, 216, 204, 0.2); border-color: rgba(74, 216, 204, 0.55); color: #6ef0e5; }
 
-    /* Compact Ignore Drops widget inside Loot Table */
-    .ignore-compact {
-      margin-top: 10px; padding-top: 9px; border-top: 1px solid var(--border);
-      display: flex; flex-direction: column; align-items: flex-start; gap: 5px;
-    }
-    .ignore-top-row {
-      display: flex; align-items: center; gap: 6px; flex-wrap: wrap;
-      font-size: 11.5px; color: var(--text-muted);
-    }
-    .ignore-top-row label { font-weight: 600; color: var(--text); font-size: 11.5px; }
-    .ignore-top-row input[type="number"] {
-      width: 44px; flex: 0 0 44px; padding: 2px 4px; font-size: 11.5px; font-weight: 600;
-      text-align: center; border-radius: 5px;
-    }
-    .ignore-unit { font-size: 11px; font-weight: 700; color: var(--chaos-color); }
-    .ignore-count { font-size: 10.5px; color: var(--gold); margin-left: 4px; }
-    .ignore-presets { display: flex; align-items: center; gap: 4px; }
-    .ignore-preset-btn {
-      background: var(--bg-card); border: 1px solid var(--border); color: var(--text-muted);
-      font-size: 10.5px; font-weight: 600; padding: 2px 7px; border-radius: 5px; cursor: pointer;
-      transition: all 0.12s ease;
-    }
-    .ignore-preset-btn:hover { border-color: var(--gold-dim); color: var(--gold-bright); }
-    .ignore-preset-btn.active { background: rgba(212, 175, 106, 0.16); border-color: var(--gold); color: var(--gold-bright); }
+/* Compact Ignore Drops widget inside Loot Table */
+.ignore-compact {
+  margin-top: 10px; padding-top: 9px; border-top: 1px solid var(--border);
+  display: flex; flex-direction: column; align-items: flex-start; gap: 5px;
+}
+.ignore-top-row {
+  display: flex; align-items: center; gap: 6px; flex-wrap: wrap;
+  font-size: 11.5px; color: var(--text-muted);
+}
+.ignore-top-row label { font-weight: 600; color: var(--text); font-size: 11.5px; }
+.ignore-top-row input[type="number"] {
+  width: 44px; flex: 0 0 44px; padding: 2px 4px; font-size: 11.5px; font-weight: 600;
+  text-align: center; border-radius: 5px;
+}
+.ignore-unit { font-size: 11px; font-weight: 700; color: var(--chaos-color); }
+.ignore-count { font-size: 10.5px; color: var(--gold); margin-left: 4px; }
+.ignore-presets { display: flex; align-items: center; gap: 4px; }
+.ignore-preset-btn {
+  background: var(--bg-card); border: 1px solid var(--border); color: var(--text-muted);
+  font-size: 10.5px; font-weight: 600; padding: 2px 7px; border-radius: 5px; cursor: pointer;
+  transition: all 0.12s ease;
+}
+.ignore-preset-btn:hover { border-color: var(--gold-dim); color: var(--gold-bright); }
+.ignore-preset-btn.active { background: rgba(212, 175, 106, 0.16); border-color: var(--gold); color: var(--gold-bright); }
 
-    .input-group { display: flex; align-items: stretch; }
-    input[type="text"], input[type="number"] {
-      background: var(--bg-input); border: 1px solid var(--border); color: var(--text);
-      border-radius: 7px; padding: 7px 9px; font-size: 13px; width: 100%; font-family: inherit;
-    }
-    input[type="number"]::-webkit-outer-spin-button, input[type="number"]::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
-    input[type="number"] { -moz-appearance: textfield; }
-    .input-group input { border-top-right-radius: 0; border-bottom-right-radius: 0; }
+.input-group { display: flex; align-items: stretch; }
+input[type="text"], input[type="number"] {
+  background: var(--bg-input); border: 1px solid var(--border); color: var(--text);
+  border-radius: 7px; padding: 7px 9px; font-size: 13px; width: 100%; font-family: inherit;
+}
+input[type="number"]::-webkit-outer-spin-button, input[type="number"]::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+input[type="number"] { -moz-appearance: textfield; }
+.input-group input { border-top-right-radius: 0; border-bottom-right-radius: 0; }
 
-    .curr-toggle {
-      background: var(--bg-card); border: 1px solid var(--border); border-left: none;
-      border-top-right-radius: 7px; border-bottom-right-radius: 7px;
-      color: var(--div-color); font-weight: 700; font-size: 11px; padding: 0 6px; cursor: pointer; min-width: 44px;
-    }
-    .curr-toggle.chaos { color: var(--chaos-color); }
+.curr-toggle {
+  background: var(--bg-card); border: 1px solid var(--border); border-left: none;
+  border-top-right-radius: 7px; border-bottom-right-radius: 7px;
+  color: var(--div-color); font-weight: 700; font-size: 11px; padding: 0 6px; cursor: pointer; min-width: 44px;
+}
+.curr-toggle.chaos { color: var(--chaos-color); }
 
-    .table-wrap { overflow-x: auto; }
-    table { width: 100%; border-collapse: collapse; font-size: 13px; }
-    thead th { text-align: left; font-size: 11px; text-transform: uppercase; letter-spacing: 0.6px; color: var(--text-muted); padding: 8px 6px; border-bottom: 1px solid var(--border); }
-    tbody tr { border-bottom: 1px solid rgba(46, 40, 54, 0.55); }
-    tbody tr.group-row { background: rgba(212, 175, 106, 0.05); border-bottom: 1px solid var(--border); }
-    tbody tr.group-row td { padding: 7px 8px; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.7px; color: var(--gold); }
-    .group-boost-inline { color: var(--profit); font-weight: 800; }
-    tbody tr.item-row.has-variants { border-bottom: none; }
-    tbody td { padding: 8px 5px; vertical-align: middle; }
-    .td-name { min-width: 245px; }
-    .name-row-flex { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; }
+.table-wrap { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; font-size: 13px; }
+thead th { text-align: left; font-size: 11px; text-transform: uppercase; letter-spacing: 0.6px; color: var(--text-muted); padding: 8px 6px; border-bottom: 1px solid var(--border); }
+tbody tr { border-bottom: 1px solid rgba(46, 40, 54, 0.55); }
+tbody tr.group-row { background: rgba(212, 175, 106, 0.05); border-bottom: 1px solid var(--border); }
+tbody tr.group-row td { padding: 7px 8px; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.7px; color: var(--gold); }
+.group-boost-inline { color: var(--profit); font-weight: 800; }
+tbody tr.item-row.has-variants { border-bottom: none; }
+tbody td { padding: 8px 5px; vertical-align: middle; }
+.td-name { min-width: 245px; }
+.name-row-flex { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; }
 
-    .item-cell { display: inline-flex; align-items: center; gap: 9px; cursor: pointer; text-decoration: none; color: inherit; }
-    .item-thumb { width: 32px; height: 32px; flex-shrink: 0; display: flex; align-items: center; justify-content: center; overflow: hidden; }
-    .item-thumb img { max-width: 32px; max-height: 32px; object-fit: contain; }
-    .item-name-text { font-weight: 600; font-size: 13.5px; border-bottom: 1px solid transparent; transition: border-color 0.12s, filter 0.12s; }
-    .item-cell:hover .item-name-text { border-bottom-color: currentColor; filter: brightness(1.15); }
-    .item-name-text.rarity-unique { color: #9fc5f8; }
-    .item-name-text.rarity-gem { color: #7aeae0; }
-    .item-name-text.rarity-currency { color: #efd192; }
-    .item-note-inline { font-size: 11.5px; font-weight: 600; color: var(--gold); }
-    .item-trade-link { font-size: 10.5px; color: var(--text-muted); text-decoration: none; }
-    .item-trade-link:hover { color: var(--gold-bright); text-decoration: underline; }
-    .item-ninja-link {
-      font-size: 10px; font-weight: 700; color: #8fd3ff; text-decoration: none;
-      background: rgba(77, 136, 181, 0.14); border: 1px solid rgba(77, 136, 181, 0.45);
-      border-radius: 5px; padding: 1px 6px; line-height: 1.35; white-space: nowrap;
-      transition: background 0.14s ease, border-color 0.14s ease, color 0.14s ease;
-    }
-    .item-ninja-link:hover { background: rgba(77, 136, 181, 0.28); border-color: #7cc4fa; color: #ccebff; }
-    tbody tr.item-row.low-value .item-ninja-link {
-      opacity: 0.65; color: #9ab3c5; border-color: rgba(120, 140, 160, 0.35); background: rgba(77, 136, 181, 0.06);
-    }
+.item-cell { display: inline-flex; align-items: center; gap: 9px; cursor: pointer; text-decoration: none; color: inherit; }
+.item-thumb { width: 32px; height: 32px; flex-shrink: 0; display: flex; align-items: center; justify-content: center; overflow: hidden; }
+.item-thumb img { max-width: 32px; max-height: 32px; object-fit: contain; }
+.item-name-text { font-weight: 600; font-size: 13.5px; border-bottom: 1px solid transparent; transition: border-color 0.12s, filter 0.12s; }
+.item-cell:hover .item-name-text { border-bottom-color: currentColor; filter: brightness(1.15); }
+.item-name-text.rarity-unique { color: #9fc5f8; }
+.item-name-text.rarity-gem { color: #7aeae0; }
+.item-name-text.rarity-currency { color: #efd192; }
+.item-note-inline { font-size: 11.5px; font-weight: 600; color: var(--gold); }
+.item-trade-link { font-size: 10.5px; color: var(--text-muted); text-decoration: none; }
+.item-trade-link:hover { color: var(--gold-bright); text-decoration: underline; }
 
-    .td-price { white-space: nowrap; }
-    .price-cell-wrap { display: inline-flex; align-items: center; gap: 5px; }
-    .price-cell-wrap .input-group { width: 92px; flex-shrink: 0; }
-    .price-cell-wrap input { width: 48px; padding: 4px 5px; font-size: 12.5px; text-align: right; }
+.td-price { white-space: nowrap; }
+.price-cell-wrap { display: inline-flex; align-items: center; gap: 5px; }
+.price-cell-wrap .input-group { width: 92px; flex-shrink: 0; }
+.price-cell-wrap input { width: 48px; padding: 4px 5px; font-size: 12.5px; text-align: right; }
 
-    .disable-btn {
-      background: rgba(242, 92, 84, 0.05); border: 1px solid rgba(242, 92, 84, 0.42); color: #df8e89;
-      font-size: 10px; font-weight: 600; padding: 3px 6px; border-radius: 5px; cursor: pointer;
-    }
-    .disable-btn.enable-mode { background: rgba(61, 220, 132, 0.06); border-color: rgba(61, 220, 132, 0.36); color: #7cd8a5; }
+.disable-btn {
+  background: rgba(242, 92, 84, 0.05); border: 1px solid rgba(242, 92, 84, 0.42); color: #df8e89;
+  font-size: 10px; font-weight: 600; padding: 3px 6px; border-radius: 5px; cursor: pointer;
+}
+.disable-btn.enable-mode { background: rgba(61, 220, 132, 0.06); border-color: rgba(61, 220, 132, 0.36); color: #7cd8a5; }
 
-    .td-chance { width: 78px; text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
-    .chance-main { font-size: 12.5px; font-weight: 600; color: var(--text); }
-    .chance-main.boosted { color: var(--profit); }
-    .chance-base { display: block; font-size: 10px; color: var(--text-muted); }
+.td-chance { width: 78px; text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.chance-main { font-size: 12.5px; font-weight: 600; color: var(--text); }
+.chance-main.boosted { color: var(--profit); }
+.chance-base { display: block; font-size: 10px; color: var(--text-muted); }
 
-    .td-ev { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; min-width: 76px; }
-    .ev-main { font-weight: 500; font-size: 11.5px; color: var(--div-color); opacity: 0.88; }
-    .ev-ignored { font-size: 10px; color: #6b645e; font-weight: 500; letter-spacing: 0.2px; }
+.td-ev { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; min-width: 76px; }
+.ev-main { font-weight: 500; font-size: 11.5px; color: var(--div-color); opacity: 0.88; }
+.ev-ignored { font-size: 10px; color: #6b645e; font-weight: 500; letter-spacing: 0.2px; }
 
-    tbody tr.item-row.low-value { background: rgba(7, 6, 10, 0.62); opacity: 0.56; }
-    tbody tr.item-row.low-value td { padding: 3px 5px; }
-    tbody tr.item-row.low-value .item-thumb { width: 20px; height: 20px; }
-    tbody tr.item-row.low-value .item-thumb img { max-width: 20px; max-height: 20px; filter: grayscale(95%) brightness(0.62); }
-    tbody tr.item-row.low-value .item-name-text { color: #827b74 !important; font-size: 11.5px; }
-    tbody tr.item-row.low-value .price-cell-wrap .input-group { width: 88px; }
-    tbody tr.item-row.low-value .price-cell-wrap input { width: 46px; height: 22px; font-size: 10.5px; color: #827b74; }
-    tbody tr.item-row.low-value .curr-toggle { height: 22px; font-size: 10px; min-width: 42px; color: #827b74; }
-    tbody tr.item-row.low-value .chance-base { display: none !important; }
-    tbody tr.item-row.low-value .chance-main, tbody tr.item-row.low-value .chance-main.boosted { font-size: 10.5px; font-weight: 500; color: #827b74 !important; }
-    tbody tr.item-row.low-value .ev-main { display: none; }
+tbody tr.item-row.low-value { background: rgba(7, 6, 10, 0.62); opacity: 0.56; }
+tbody tr.item-row.low-value td { padding: 3px 5px; }
+tbody tr.item-row.low-value .item-thumb { width: 20px; height: 20px; }
+tbody tr.item-row.low-value .item-thumb img { max-width: 20px; max-height: 20px; filter: grayscale(95%) brightness(0.62); }
+tbody tr.item-row.low-value .item-name-text { color: #827b74 !important; font-size: 11.5px; }
+tbody tr.item-row.low-value .price-cell-wrap .input-group { width: 88px; }
+tbody tr.item-row.low-value .price-cell-wrap input { width: 46px; height: 22px; font-size: 10.5px; color: #827b74; }
+tbody tr.item-row.low-value .curr-toggle { height: 22px; font-size: 10px; min-width: 42px; color: #827b74; }
+tbody tr.item-row.low-value .chance-base { display: none !important; }
+tbody tr.item-row.low-value .chance-main, tbody tr.item-row.low-value .chance-main.boosted { font-size: 10.5px; font-weight: 500; color: #827b74 !important; }
+tbody tr.item-row.low-value .ev-main { display: none; }
 
-    tbody tr.variants-row { background: rgba(16, 14, 21, 0.62); }
-    tbody tr.variants-row.low-value { display: none; }
-    tbody tr.variants-row td { padding: 0 10px 0 34px; }
-    .variants-collapse {
-      display: grid; grid-template-rows: 1fr; opacity: 1; transform: translateY(0);
-      transition: grid-template-rows 0.26s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.22s ease, transform 0.26s cubic-bezier(0.22, 1, 0.36, 1), padding 0.26s ease;
-      padding: 2px 0 8px;
-    }
-    .variants-collapse.is-collapsed { grid-template-rows: 0fr; opacity: 0; transform: translateY(-6px); padding: 0; pointer-events: none; }
-    .variants-collapse-inner { overflow: hidden; }
-    .variants-list { display: flex; flex-direction: column; gap: 2px; border-left: 2px solid rgba(212, 175, 106, 0.25); padding-left: 9px; }
-    .variant-link {
-      display: flex; align-items: center; justify-content: space-between; gap: 10px;
-      padding: 3px 8px; border-radius: 4px; background: rgba(255, 255, 255, 0.018);
-      border: 1px solid rgba(46, 40, 54, 0.55); border-left-width: 2px;
-      color: #cfc7be; text-decoration: none; font-size: 11.5px;
-      transition: transform 0.16s ease, background 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease, color 0.16s ease;
-    }
-    .variant-link:hover { transform: translateX(4px); }
-    .variant-link.cls-shadow { border-left-color: #a870e0; color: #d2adf7; background: rgba(168, 112, 224, 0.05); }
-    .variant-link.cls-shadow:hover { background: rgba(168, 112, 224, 0.18); border-color: rgba(168, 112, 224, 0.68); color: #ecd9ff; box-shadow: 0 0 12px rgba(168, 112, 224, 0.25); }
-    .variant-link.cls-ranger { border-left-color: #46c478; color: #82e3a8; background: rgba(70, 196, 120, 0.045); }
-    .variant-link.cls-ranger:hover { background: rgba(70, 196, 120, 0.16); border-color: rgba(70, 196, 120, 0.65); color: #b8f5d0; box-shadow: 0 0 12px rgba(70, 196, 120, 0.22); }
-    .variant-link.cls-warrior { border-left-color: #d95d57; color: #f0958f; background: rgba(217, 93, 87, 0.045); }
-    .variant-link.cls-warrior:hover { background: rgba(217, 93, 87, 0.16); border-color: rgba(217, 93, 87, 0.65); color: #ffc2bd; box-shadow: 0 0 12px rgba(217, 93, 87, 0.22); }
-    .variant-link.cls-sorceress { border-left-color: #5b93f0; color: #9ec2ff; background: rgba(91, 147, 240, 0.05); }
-    .variant-link.cls-sorceress:hover { background: rgba(91, 147, 240, 0.18); border-color: rgba(91, 147, 240, 0.68); color: #d1e3ff; box-shadow: 0 0 12px rgba(91, 147, 240, 0.25); }
-    .variant-link.cls-mercenary { border-left-color: #e09145; color: #f2be83; background: rgba(224, 145, 69, 0.045); }
-    .variant-link.cls-mercenary:hover { background: rgba(224, 145, 69, 0.16); border-color: rgba(224, 145, 69, 0.65); color: #ffdfb8; box-shadow: 0 0 12px rgba(224, 145, 69, 0.22); }
-    .variant-link.cls-templar { border-left-color: #e6c677; color: #f3dc9e; background: rgba(230, 198, 119, 0.05); }
-    .variant-link.cls-templar:hover { background: rgba(230, 198, 119, 0.18); border-color: rgba(230, 198, 119, 0.68); color: #fff0c2; box-shadow: 0 0 12px rgba(230, 198, 119, 0.24); }
-    .variant-link.cls-raven { border-left-color: #c87dff; color: #e6c2ff; background: rgba(200, 125, 255, 0.08); }
-    .variant-link.cls-raven:hover { background: rgba(200, 125, 255, 0.22); border-color: rgba(200, 125, 255, 0.72); color: #f6e7ff; box-shadow: 0 0 14px rgba(200, 125, 255, 0.28); }
+tbody tr.variants-row { background: rgba(16, 14, 21, 0.62); }
+tbody tr.variants-row.low-value { display: none; }
+tbody tr.variants-row td { padding: 0 10px 0 34px; }
+.variants-collapse {
+  display: grid; grid-template-rows: 1fr; opacity: 1; transform: translateY(0);
+  transition: grid-template-rows 0.26s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.22s ease, transform 0.26s cubic-bezier(0.22, 1, 0.36, 1), padding 0.26s ease;
+  padding: 2px 0 8px;
+}
+.variants-collapse.is-collapsed { grid-template-rows: 0fr; opacity: 0; transform: translateY(-6px); padding: 0; pointer-events: none; }
+.variants-collapse-inner { overflow: hidden; }
+.variants-list { display: flex; flex-direction: column; gap: 2px; border-left: 2px solid rgba(212, 175, 106, 0.25); padding-left: 9px; }
+.variant-link {
+  display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  padding: 3px 8px; border-radius: 4px; background: rgba(255, 255, 255, 0.018);
+  border: 1px solid rgba(46, 40, 54, 0.55); border-left-width: 2px;
+  color: #cfc7be; text-decoration: none; font-size: 11.5px;
+  transition: transform 0.16s ease, background 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease, color 0.16s ease;
+}
+.variant-link:hover { transform: translateX(4px); }
+.variant-link.cls-shadow { border-left-color: #a870e0; color: #d2adf7; background: rgba(168, 112, 224, 0.05); }
+.variant-link.cls-shadow:hover { background: rgba(168, 112, 224, 0.18); border-color: rgba(168, 112, 224, 0.68); color: #ecd9ff; box-shadow: 0 0 12px rgba(168, 112, 224, 0.25); }
+.variant-link.cls-ranger { border-left-color: #46c478; color: #82e3a8; background: rgba(70, 196, 120, 0.045); }
+.variant-link.cls-ranger:hover { background: rgba(70, 196, 120, 0.16); border-color: rgba(70, 196, 120, 0.65); color: #b8f5d0; box-shadow: 0 0 12px rgba(70, 196, 120, 0.22); }
+.variant-link.cls-warrior { border-left-color: #d95d57; color: #f0958f; background: rgba(217, 93, 87, 0.045); }
+.variant-link.cls-warrior:hover { background: rgba(217, 93, 87, 0.16); border-color: rgba(217, 93, 87, 0.65); color: #ffc2bd; box-shadow: 0 0 12px rgba(217, 93, 87, 0.22); }
+.variant-link.cls-sorceress { border-left-color: #5b93f0; color: #9ec2ff; background: rgba(91, 147, 240, 0.05); }
+.variant-link.cls-sorceress:hover { background: rgba(91, 147, 240, 0.18); border-color: rgba(91, 147, 240, 0.68); color: #d1e3ff; box-shadow: 0 0 12px rgba(91, 147, 240, 0.25); }
+.variant-link.cls-mercenary { border-left-color: #e09145; color: #f2be83; background: rgba(224, 145, 69, 0.045); }
+.variant-link.cls-mercenary:hover { background: rgba(224, 145, 69, 0.16); border-color: rgba(224, 145, 69, 0.65); color: #ffdfb8; box-shadow: 0 0 12px rgba(224, 145, 69, 0.22); }
+.variant-link.cls-templar { border-left-color: #e6c677; color: #f3dc9e; background: rgba(230, 198, 119, 0.05); }
+.variant-link.cls-templar:hover { background: rgba(230, 198, 119, 0.18); border-color: rgba(230, 198, 119, 0.68); color: #fff0c2; box-shadow: 0 0 12px rgba(230, 198, 119, 0.24); }
+.variant-link.cls-raven { border-left-color: #c87dff; color: #e6c2ff; background: rgba(200, 125, 255, 0.08); }
+.variant-link.cls-raven:hover { background: rgba(200, 125, 255, 0.22); border-color: rgba(200, 125, 255, 0.72); color: #f6e7ff; box-shadow: 0 0 14px rgba(200, 125, 255, 0.28); }
 
-    .variant-toggle-btn { background: rgba(212, 175, 106, 0.07); border: 1px solid rgba(212, 175, 106, 0.22); color: var(--gold); font-size: 10px; padding: 1px 5px; border-radius: 4px; cursor: pointer; }
+.variant-toggle-btn { background: rgba(212, 175, 106, 0.07); border: 1px solid rgba(212, 175, 106, 0.22); color: var(--gold); font-size: 10px; padding: 1px 5px; border-radius: 4px; cursor: pointer; }
 
-    .hint { font-size: 12px; color: var(--text-muted); }
+.hint { font-size: 12px; color: var(--text-muted); }
 
-    .verdict-banner { border-radius: 9px; padding: 8px 10px; display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 8px; border: 1px solid var(--border); }
-    .verdict-banner.profit { background: var(--profit-bg); border-color: rgba(61, 220, 132, 0.4); }
-    .verdict-banner.loss { background: var(--loss-bg); border-color: rgba(242, 92, 84, 0.4); }
-    .verdict-banner.neutral { background: var(--warn-bg); border-color: rgba(244, 185, 66, 0.4); }
-    .verdict-label { font-size: 9.5px; text-transform: uppercase; letter-spacing: 0.6px; color: var(--text-muted); font-weight: 600; }
-    .verdict-value { font-size: 17.5px; font-weight: 700; font-variant-numeric: tabular-nums; line-height: 1.2; }
-    .verdict-banner.profit .verdict-value { color: var(--profit); }
-    .verdict-banner.loss .verdict-value { color: var(--loss); }
-    .verdict-banner.neutral .verdict-value { color: var(--warn); }
-    .verdict-pill { font-size: 9.5px; font-weight: 700; padding: 2px 6px; border-radius: 999px; text-transform: uppercase; }
-    #hourlyTotalCostLine { font-size: 9.5px !important; }
+.verdict-banner { border-radius: 9px; padding: 8px 10px; display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 8px; border: 1px solid var(--border); }
+.verdict-banner.profit { background: var(--profit-bg); border-color: rgba(61, 220, 132, 0.4); }
+.verdict-banner.loss { background: var(--loss-bg); border-color: rgba(242, 92, 84, 0.4); }
+.verdict-banner.neutral { background: var(--warn-bg); border-color: rgba(244, 185, 66, 0.4); }
+.verdict-label { font-size: 9.5px; text-transform: uppercase; letter-spacing: 0.6px; color: var(--text-muted); font-weight: 600; }
+.verdict-value { font-size: 17.5px; font-weight: 700; font-variant-numeric: tabular-nums; line-height: 1.2; }
+.verdict-banner.profit .verdict-value { color: var(--profit); }
+.verdict-banner.loss .verdict-value { color: var(--loss); }
+.verdict-banner.neutral .verdict-value { color: var(--warn); }
+.verdict-pill { font-size: 9.5px; font-weight: 700; padding: 2px 6px; border-radius: 999px; text-transform: uppercase; }
+#hourlyTotalCostLine { font-size: 9.5px !important; }
 
-    .kpi-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 5px; margin-bottom: 0; }
-    .kpi { background: var(--bg-card); border: 1px solid var(--border); border-radius: 8px; padding: 6px 5px; }
-    .kpi-label { font-size: 9.5px; font-weight: 600; color: var(--text-muted); }
-    .kpi-val { font-size: 11.5px; font-weight: 700; font-variant-numeric: tabular-nums; color: var(--div-color); margin-top: 2px; }
-    .kpi-sub { font-size: 9px; color: var(--text-muted); margin-top: 1px; font-variant-numeric: tabular-nums; }
-    .kpi-input-wrap { display: flex; align-items: center; gap: 3px; margin-top: 3px; }
-    .kpi-input-wrap input { width: 100%; min-width: 0; padding: 2px 4px; font-size: 11.5px; font-weight: 600; text-align: right; border-radius: 5px; }
-    .kpi-unit { font-size: 9.5px; color: var(--text-muted); font-weight: 600; flex-shrink: 0; }
-    .pos { color: var(--profit) !important; }
-    .neg { color: var(--loss) !important; }
-    .div-txt { color: var(--div-color) !important; }
+.kpi-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 5px; margin-bottom: 0; }
+.kpi { background: var(--bg-card); border: 1px solid var(--border); border-radius: 8px; padding: 6px 5px; }
+.kpi-label { font-size: 9.5px; font-weight: 600; color: var(--text-muted); }
+.kpi-val { font-size: 11.5px; font-weight: 700; font-variant-numeric: tabular-nums; color: var(--div-color); margin-top: 2px; }
+.kpi-sub { font-size: 9px; color: var(--text-muted); margin-top: 1px; font-variant-numeric: tabular-nums; }
+.kpi-input-wrap { display: flex; align-items: center; gap: 3px; margin-top: 3px; }
+.kpi-input-wrap input { width: 100%; min-width: 0; padding: 2px 4px; font-size: 11.5px; font-weight: 600; text-align: right; border-radius: 5px; }
+.kpi-unit { font-size: 9.5px; color: var(--text-muted); font-weight: 600; flex-shrink: 0; }
+.pos { color: var(--profit) !important; }
+.neg { color: var(--loss) !important; }
+.div-txt { color: var(--div-color) !important; }
 
-    /* Compact Session & Profit Chance section */
-    .sim-divider { height: 1px; background: var(--border); margin: 7px 0; }
-    .sim-controls { display: flex; align-items: center; gap: 5px; margin-bottom: 7px; }
-    .sim-controls input[type="range"] { flex: 1; min-width: 0; accent-color: var(--gold); height: 4px; }
-    .sim-controls input[type="number"] { width: 48px; flex: 0 0 48px; text-align: center; padding: 2px 3px; font-size: 11.5px; }
-    #simDurationHint { font-size: 10px !important; white-space: nowrap; }
-    .sim-summary {
-      background: var(--bg-card); border: 1px solid var(--border); border-radius: 7px;
-      padding: 5px 5px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px;
-      margin-bottom: 7px; text-align: center;
-    }
-    .sim-summary .s-lbl { font-size: 9px; color: var(--text-muted); }
-    .sim-summary .s-val { font-size: 10.5px; font-weight: 700; font-variant-numeric: tabular-nums; margin-top: 1px; white-space: nowrap; }
+/* Compact Session & Profit Chance section */
+.sim-divider { height: 1px; background: var(--border); margin: 7px 0; }
+.sim-controls { display: flex; align-items: center; gap: 5px; margin-bottom: 7px; }
+.sim-controls input[type="range"] { flex: 1; min-width: 0; accent-color: var(--gold); height: 4px; }
+.sim-controls input[type="number"] { width: 48px; flex: 0 0 48px; text-align: center; padding: 2px 3px; font-size: 11.5px; }
+#simDurationHint { font-size: 10px !important; white-space: nowrap; }
+.sim-summary {
+  background: var(--bg-card); border: 1px solid var(--border); border-radius: 7px;
+  padding: 5px 5px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px;
+  margin-bottom: 7px; text-align: center;
+}
+.sim-summary .s-lbl { font-size: 9px; color: var(--text-muted); }
+.sim-summary .s-val { font-size: 10.5px; font-weight: 700; font-variant-numeric: tabular-nums; margin-top: 1px; white-space: nowrap; }
 
-    .milestones-wrap { margin-top: 6px; }
-    .milestones-head { display: flex; align-items: center; justify-content: space-between; gap: 6px; margin-bottom: 5px; }
-    .milestones-title { font-size: 10px; text-transform: uppercase; letter-spacing: 0.45px; color: var(--text-muted); font-weight: 600; }
-    .formula-btn {
-      background: rgba(212, 175, 106, 0.08); border: 1px solid rgba(212, 175, 106, 0.35); color: var(--gold-bright);
-      font-size: 9.5px; font-weight: 600; padding: 2px 6px; border-radius: 999px; cursor: pointer;
-      transition: background 0.14s ease, border-color 0.14s ease; white-space: nowrap;
-    }
-    .formula-btn:hover, .formula-btn.active { background: rgba(212, 175, 106, 0.2); border-color: var(--gold); }
-    .formula-box {
-      display: none; margin-bottom: 6px; padding: 7px 8px; border-radius: 7px;
-      background: #121017; border: 1px solid var(--border-gold); font-size: 10px; line-height: 1.4; color: #d7cfc4;
-      overflow-wrap: anywhere;
-    }
-    .formula-box.open { display: block; }
-    .formula-box code { color: var(--gold-bright); font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 9.5px; }
-    .formula-row { margin-top: 4px; padding-top: 4px; border-top: 1px dashed rgba(94, 75, 44, 0.45); }
-    .formula-note { margin-top: 3px; font-size: 9.5px; color: var(--text-muted); }
+.milestones-wrap { margin-top: 6px; }
+.milestones-head { display: flex; align-items: center; justify-content: space-between; gap: 6px; margin-bottom: 5px; }
+.milestones-title { font-size: 10px; text-transform: uppercase; letter-spacing: 0.45px; color: var(--text-muted); font-weight: 600; }
+.formula-btn {
+  background: rgba(212, 175, 106, 0.08); border: 1px solid rgba(212, 175, 106, 0.35); color: var(--gold-bright);
+  font-size: 9.5px; font-weight: 600; padding: 2px 6px; border-radius: 999px; cursor: pointer;
+  transition: background 0.14s ease, border-color 0.14s ease; white-space: nowrap;
+}
+.formula-btn:hover, .formula-btn.active { background: rgba(212, 175, 106, 0.2); border-color: var(--gold); }
+.formula-box {
+  display: none; margin-bottom: 6px; padding: 7px 8px; border-radius: 7px;
+  background: #121017; border: 1px solid var(--border-gold); font-size: 10px; line-height: 1.4; color: #d7cfc4;
+  overflow-wrap: anywhere;
+}
+.formula-box.open { display: block; }
+.formula-box code { color: var(--gold-bright); font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 9.5px; }
+.formula-row { margin-top: 4px; padding-top: 4px; border-top: 1px dashed rgba(94, 75, 44, 0.45); }
+.formula-note { margin-top: 3px; font-size: 9.5px; color: var(--text-muted); }
 
-    .milestones-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px; }
-    .milestone-card {
-      background: var(--bg-card); border: 1px solid var(--border); border-radius: 6px;
-      padding: 4px 3px; text-align: center; cursor: pointer; transition: border-color 0.14s ease, background 0.14s ease;
-    }
-    .milestone-card:hover { border-color: var(--gold-dim); background: #23202b; }
-    .milestone-card.active { border-color: var(--gold); background: rgba(212, 175, 106, 0.08); }
-    .milestone-top { font-size: 9px; color: var(--text-muted); font-weight: 600; white-space: nowrap; }
-    .milestone-net { font-size: 10.5px; font-weight: 700; font-variant-numeric: tabular-nums; margin-top: 1px; line-height: 1.2; }
-    .milestone-prob { font-size: 9.5px; font-weight: 600; color: var(--text-muted); font-variant-numeric: tabular-nums; line-height: 1.2; }
+.milestones-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px; }
+.milestone-card {
+  background: var(--bg-card); border: 1px solid var(--border); border-radius: 6px;
+  padding: 4px 3px; text-align: center; cursor: pointer; transition: border-color 0.14s ease, background 0.14s ease;
+}
+.milestone-card:hover { border-color: var(--gold-dim); background: #23202b; }
+.milestone-card.active { border-color: var(--gold); background: rgba(212, 175, 106, 0.08); }
+.milestone-top { font-size: 9px; color: var(--text-muted); font-weight: 600; white-space: nowrap; }
+.milestone-net { font-size: 10.5px; font-weight: 700; font-variant-numeric: tabular-nums; margin-top: 1px; line-height: 1.2; }
+.milestone-prob { font-size: 9.5px; font-weight: 600; color: var(--text-muted); font-variant-numeric: tabular-nums; line-height: 1.2; }
 
-    .poe-tooltip {
-      position: fixed; z-index: 999; width: 396px; max-width: calc(100vw - 24px); max-height: calc(100vh - 24px); overflow-y: auto;
-      background: linear-gradient(180deg, rgba(35, 24, 18, 0.96) 0%, rgba(16, 13, 12, 0.97) 58%, rgba(13, 11, 11, 0.98) 100%);
-      border: 1px solid #9e713e; border-radius: 2px; pointer-events: none; opacity: 0; text-align: center;
-      box-shadow: 0 18px 50px rgba(0, 0, 0, 0.88), inset 0 0 0 1px rgba(0, 0, 0, 0.6);
-      transition: opacity 0.1s ease, transform 0.1s ease;
-    }
-    .poe-tooltip.visible { opacity: 1; }
-    .poe-tooltip.rarity-unique { border-color: var(--poe-unique-border); background: linear-gradient(180deg, rgba(46, 29, 19, 0.96) 0%, rgba(19, 14, 12, 0.97) 52%, rgba(14, 11, 10, 0.98) 100%); }
-    .poe-tooltip.rarity-gem { border-color: var(--poe-gem-border); background: linear-gradient(180deg, rgba(16, 40, 42, 0.96) 0%, rgba(11, 18, 20, 0.97) 52%, rgba(10, 13, 15, 0.98) 100%); }
-    .poe-tooltip.rarity-currency { border-color: var(--poe-currency-border); background: linear-gradient(180deg, rgba(44, 36, 21, 0.96) 0%, rgba(19, 16, 12, 0.97) 52%, rgba(13, 11, 10, 0.98) 100%); }
-    .poe-tooltip.rarity-ui { width: 330px; border-color: var(--poe-ui-border); background: linear-gradient(180deg, rgba(30, 26, 38, 0.97) 0%, rgba(15, 13, 19, 0.98) 100%); }
-    .tt-header { padding: 10px 18px 9px; border-bottom: 1px solid #9e713e; }
-    .poe-tooltip.rarity-unique .tt-header { background: linear-gradient(180deg, rgba(112, 68, 30, 0.42), rgba(74, 43, 18, 0.48)); border-bottom-color: var(--poe-unique-border); }
-    .poe-tooltip.rarity-gem .tt-header { background: linear-gradient(180deg, rgba(24, 92, 90, 0.42), rgba(14, 56, 56, 0.48)); border-bottom-color: var(--poe-gem-border); }
-    .poe-tooltip.rarity-currency .tt-header { background: linear-gradient(180deg, rgba(110, 88, 44, 0.42), rgba(66, 52, 24, 0.48)); border-bottom-color: var(--poe-currency-border); }
-    .poe-tooltip.rarity-ui .tt-header { background: linear-gradient(180deg, rgba(64, 54, 82, 0.45), rgba(36, 30, 48, 0.5)); border-bottom-color: var(--poe-ui-border); padding: 8px 14px; }
-    .tt-name { font-size: 17px; font-weight: 700; color: var(--poe-unique); }
-    .poe-tooltip.rarity-gem .tt-name { color: var(--poe-gem); }
-    .poe-tooltip.rarity-currency .tt-name { color: var(--poe-currency); }
-    .poe-tooltip.rarity-ui .tt-name { font-size: 13.5px; color: var(--gold-bright); }
-    .tt-content { padding: 11px 18px 16px; font-size: 13.5px; }
-    .tt-props { color: #a69d95; font-size: 13px; margin-bottom: 6px; }
-    .tt-req { margin-top: 7px; color: #a69d95; font-size: 13px; }
-    .tt-req strong { color: #ece6df; }
-    .tt-implicit { margin-top: 8px; color: var(--poe-mod); font-size: 13px; }
-    .tt-mods { margin-top: 8px; color: var(--poe-mod); }
-    .tt-mods .mod-corrupted { color: var(--poe-corrupted); font-weight: 600; margin-top: 4px; }
-    .tt-kw { text-decoration: underline; text-decoration-style: dotted; text-underline-offset: 2px; text-decoration-color: rgba(165, 165, 255, 0.55); }
-    .tt-source { margin-top: 8px; font-size: 11.5px; color: #a89f97; }
-    .tt-source span { text-decoration: underline; color: #c4bcb4; }
-    .tt-art-bottom { margin-top: 12px; display: flex; justify-content: center; }
-    .tt-art-bottom img { max-width: 110px; max-height: 110px; object-fit: contain; }
+.poe-tooltip {
+  position: fixed; z-index: 999; width: 396px; max-width: calc(100vw - 24px); max-height: calc(100vh - 24px); overflow-y: auto;
+  background: linear-gradient(180deg, rgba(35, 24, 18, 0.96) 0%, rgba(16, 13, 12, 0.97) 58%, rgba(13, 11, 11, 0.98) 100%);
+  border: 1px solid #9e713e; border-radius: 2px; pointer-events: none; opacity: 0; text-align: center;
+  box-shadow: 0 18px 50px rgba(0, 0, 0, 0.88), inset 0 0 0 1px rgba(0, 0, 0, 0.6);
+  transition: opacity 0.1s ease, transform 0.1s ease;
+}
+.poe-tooltip.visible { opacity: 1; }
+.poe-tooltip.rarity-unique { border-color: var(--poe-unique-border); background: linear-gradient(180deg, rgba(46, 29, 19, 0.96) 0%, rgba(19, 14, 12, 0.97) 52%, rgba(14, 11, 10, 0.98) 100%); }
+.poe-tooltip.rarity-gem { border-color: var(--poe-gem-border); background: linear-gradient(180deg, rgba(16, 40, 42, 0.96) 0%, rgba(11, 18, 20, 0.97) 52%, rgba(10, 13, 15, 0.98) 100%); }
+.poe-tooltip.rarity-currency { border-color: var(--poe-currency-border); background: linear-gradient(180deg, rgba(44, 36, 21, 0.96) 0%, rgba(19, 16, 12, 0.97) 52%, rgba(13, 11, 10, 0.98) 100%); }
+.poe-tooltip.rarity-ui { width: 330px; border-color: var(--poe-ui-border); background: linear-gradient(180deg, rgba(30, 26, 38, 0.97) 0%, rgba(15, 13, 19, 0.98) 100%); }
+.tt-header { padding: 10px 18px 9px; border-bottom: 1px solid #9e713e; }
+.poe-tooltip.rarity-unique .tt-header { background: linear-gradient(180deg, rgba(112, 68, 30, 0.42), rgba(74, 43, 18, 0.48)); border-bottom-color: var(--poe-unique-border); }
+.poe-tooltip.rarity-gem .tt-header { background: linear-gradient(180deg, rgba(24, 92, 90, 0.42), rgba(14, 56, 56, 0.48)); border-bottom-color: var(--poe-gem-border); }
+.poe-tooltip.rarity-currency .tt-header { background: linear-gradient(180deg, rgba(110, 88, 44, 0.42), rgba(66, 52, 24, 0.48)); border-bottom-color: var(--poe-currency-border); }
+.poe-tooltip.rarity-ui .tt-header { background: linear-gradient(180deg, rgba(64, 54, 82, 0.45), rgba(36, 30, 48, 0.5)); border-bottom-color: var(--poe-ui-border); padding: 8px 14px; }
+.tt-name { font-size: 17px; font-weight: 700; color: var(--poe-unique); }
+.poe-tooltip.rarity-gem .tt-name { color: var(--poe-gem); }
+.poe-tooltip.rarity-currency .tt-name { color: var(--poe-currency); }
+.poe-tooltip.rarity-ui .tt-name { font-size: 13.5px; color: var(--gold-bright); }
+.tt-content { padding: 11px 18px 16px; font-size: 13.5px; }
+.tt-props { color: #a69d95; font-size: 13px; margin-bottom: 6px; }
+.tt-req { margin-top: 7px; color: #a69d95; font-size: 13px; }
+.tt-req strong { color: #ece6df; }
+.tt-implicit { margin-top: 8px; color: var(--poe-mod); font-size: 13px; }
+.tt-mods { margin-top: 8px; color: var(--poe-mod); }
+.tt-mods .mod-corrupted { color: var(--poe-corrupted); font-weight: 600; margin-top: 4px; }
+.tt-kw { text-decoration: underline; text-decoration-style: dotted; text-underline-offset: 2px; text-decoration-color: rgba(165, 165, 255, 0.55); }
+.tt-source { margin-top: 8px; font-size: 11.5px; color: #a89f97; }
+.tt-source span { text-decoration: underline; color: #c4bcb4; }
+.tt-art-bottom { margin-top: 12px; display: flex; justify-content: center; }
+.tt-art-bottom img { max-width: 110px; max-height: 110px; object-fit: contain; }
 
-    .toast {
-      position: fixed; bottom: 20px; right: 20px; background: #231f2b; border: 1px solid var(--gold);
-      color: var(--gold-bright); padding: 10px 14px; border-radius: 8px; font-size: 13px; opacity: 0; pointer-events: none;
-    }
+.toast {
+  position: fixed; bottom: 20px; right: 20px; background: #231f2b; border: 1px solid var(--gold);
+  color: var(--gold-bright); padding: 10px 14px; border-radius: 8px; font-size: 13px; opacity: 0; pointer-events: none;
+}
+
     .toast.show { opacity: 1; }
   </style>
+
 </head>
 <body>
   <header class="topbar">
@@ -438,9 +429,7 @@
         <button class="btn btn-danger-soft" id="btnReset">Reset</button>
       </div>
     </div>
-  </header>
-
-  <main class="container">
+  </header>  <main class="container">
     <section>
       <div class="panel boss-bar-panel">
         <div class="boss-bar-row">
@@ -450,7 +439,7 @@
           <div class="boss-bar-right">
             <span class="entry-qty">1×</span>
             <a class="item-cell" id="entryItemCell" href="https://www.poe2wiki.net/wiki/Raven%27s_Reflection" target="_blank" rel="noopener noreferrer" data-tooltip-id="entry_item"></a>
-            <a class="item-ninja-link" id="entryNinjaLink" href="https://poe.ninja/poe2/economy/conquerors-of-wraeclast/fragments/ravens-reflection" target="_blank" rel="noopener noreferrer" data-ui-tip="Открыть на poe.ninja">Ninja &#8599;</a>
+            <a class="item-trade-link" id="entryNinjaLink" href="https://poe.ninja/poe2/economy/conquerorsofwraeclast/fragments/ravens-reflection" target="_blank" rel="noopener noreferrer">Ninja &#8599;</a>
             <div class="entry-price-stack">
               <div class="input-group">
                 <input type="text" inputmode="decimal" id="entryCost" autocomplete="off" />
@@ -462,121 +451,118 @@
         </div>
       </div>
 
-      <div class="panel">
-        <div class="panel-header">
-          <div class="panel-title">Loot Table</div>
-        </div>
-        <div class="table-wrap">
-          <table>
-            <thead>
-              <tr>
-                <th>Name</th>
-                <th>Price</th>
-                <th style="text-align:right;">Drop %</th>
-                <th style="text-align:right;">EV / Kill</th>
-              </tr>
-            </thead>
-            <tbody id="lootBody"></tbody>
-          </table>
-        </div>
+  <div class="panel">
+    <div class="panel-header">
+      <div class="panel-title">Loot Table</div>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Name</th>
+            <th>Price</th>
+            <th style="text-align:right;">Drop %</th>
+            <th style="text-align:right;">EV / Kill</th>
+          </tr>
+        </thead>
+        <tbody id="lootBody"></tbody>
+      </table>
+    </div>
 
-        <div class="ignore-compact">
-          <div class="ignore-top-row">
-            <label for="dimThreshold">Ignore drops under</label>
-            <input type="number" id="dimThreshold" min="0" step="0.1" value="5" />
-            <span class="ignore-unit">Chaos</span>
-            <span class="ignore-count" id="ignoredCountHint"></span>
-          </div>
-          <div class="ignore-presets" id="ignorePresets">
-            <button type="button" class="ignore-preset-btn" data-threshold="0">0 Chaos</button>
-            <button type="button" class="ignore-preset-btn" data-threshold="1">1 Chaos</button>
-            <button type="button" class="ignore-preset-btn" data-threshold="3">3 Chaos</button>
-            <button type="button" class="ignore-preset-btn" data-threshold="5">5 Chaos</button>
-          </div>
+    <div class="ignore-compact">
+      <div class="ignore-top-row">
+        <label for="dimThreshold">Ignore drops under</label>
+        <input type="number" id="dimThreshold" min="0" step="0.1" value="5" />
+        <span class="ignore-unit">Chaos</span>
+        <span class="ignore-count" id="ignoredCountHint"></span>
+      </div>
+      <div class="ignore-presets" id="ignorePresets">
+        <button type="button" class="ignore-preset-btn" data-threshold="0">0 Chaos</button>
+        <button type="button" class="ignore-preset-btn" data-threshold="1">1 Chaos</button>
+        <button type="button" class="ignore-preset-btn" data-threshold="3">3 Chaos</button>
+        <button type="button" class="ignore-preset-btn" data-threshold="5">5 Chaos</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<aside>
+  <div class="panel">
+    <div class="panel-header">
+      <div class="panel-title">Profit Summary &amp; Session</div>
+    </div>
+    <div class="verdict-banner profit" id="verdictBanner">
+      <div>
+        <div class="verdict-label">Total Profit / Hour</div>
+        <div class="verdict-value" id="divPerHourVal">+0.0 Div/h</div>
+        <div style="font-size:11px;color:var(--text-muted);margin-top:2px;font-variant-numeric:tabular-nums;" id="hourlyTotalCostLine"></div>
+      </div>
+      <div class="verdict-pill" id="verdictPill">Break-even</div>
+    </div>
+    <div class="kpi-grid">
+      <div class="kpi">
+        <div class="kpi-label">Net EV / Kill</div>
+        <div class="kpi-val" id="netProfitVal">+0.00 Div</div>
+        <div class="kpi-sub" id="grossEvSub">Gross: 0.00 Div</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-label">Entry Cost / Kill</div>
+        <div class="kpi-val div-txt" id="entryCostPerKillVal">0.00 Div</div>
+      </div>
+      <div class="kpi">
+        <label class="kpi-label" for="killTime">Time / Run</label>
+        <div class="kpi-input-wrap">
+          <input type="text" inputmode="numeric" pattern="[0-9]*" id="killTime" value="120" />
+          <span class="kpi-unit">sec</span>
         </div>
       </div>
-    </section>
+    </div>
 
-    <aside>
-      <div class="panel">
-        <div class="panel-header">
-          <div class="panel-title">Profit Summary &amp; Session</div>
+    <div class="masters-stack">
+      <button type="button" class="master-btn doryani" id="btnMasterDoryani" data-tooltip-id="master_doryani">
+        <span class="master-status" id="statusDoryani">OFF</span>
+        <div class="master-avatar" id="avatarDoryani"></div>
+        <div class="master-info">
+          <div class="master-top-line"><span class="master-name">Doryani</span></div>
+          <div class="master-effect"><span class="master-boost">+25%</span><span class="master-sub">Extra Unique</span></div>
         </div>
-        <div class="verdict-banner profit" id="verdictBanner">
-          <div>
-            <div class="verdict-label">Total Profit / Hour</div>
-            <div class="verdict-value" id="divPerHourVal">+0.0 Div/h</div>
-            <div style="font-size:11px;color:var(--text-muted);margin-top:2px;font-variant-numeric:tabular-nums;" id="hourlyTotalCostLine"></div>
-          </div>
-          <div class="verdict-pill" id="verdictPill">Break-even</div>
+      </button>
+      <button type="button" class="master-btn jado" id="btnMasterJado" data-tooltip-id="master_jado">
+        <span class="master-status" id="statusJado">OFF</span>
+        <div class="master-avatar" id="avatarJado"></div>
+        <div class="master-info">
+          <div class="master-top-line"><span class="master-name">Jado</span></div>
+          <div class="master-effect"><span class="master-boost">+85%</span><span class="master-sub">Lineage Supp.</span></div>
         </div>
-        <div class="kpi-grid">
-          <div class="kpi">
-            <div class="kpi-label">Net EV / Kill</div>
-            <div class="kpi-val" id="netProfitVal">+0.00 Div</div>
-            <div class="kpi-sub" id="grossEvSub">Gross: 0.00 Div</div>
-          </div>
-          <div class="kpi">
-            <div class="kpi-label">Entry Cost / Kill</div>
-            <div class="kpi-val div-txt" id="entryCostPerKillVal">0.00 Div</div>
-          </div>
-          <div class="kpi">
-            <label class="kpi-label" for="killTime">Time / Run</label>
-            <div class="kpi-input-wrap">
-              <input type="text" inputmode="numeric" pattern="[0-9]*" id="killTime" value="120" />
-              <span class="kpi-unit">sec</span>
-            </div>
-          </div>
-        </div>
+      </button>
+    </div>
 
-        <div class="masters-stack">
-          <button type="button" class="master-btn doryani" id="btnMasterDoryani" data-tooltip-id="master_doryani">
-            <span class="master-status" id="statusDoryani">OFF</span>
-            <div class="master-avatar" id="avatarDoryani"></div>
-            <div class="master-info">
-              <div class="master-top-line"><span class="master-name">Doryani</span></div>
-              <div class="master-effect"><span class="master-boost">+25%</span><span class="master-sub">Extra Unique</span></div>
-            </div>
-          </button>
-          <button type="button" class="master-btn jado" id="btnMasterJado" data-tooltip-id="master_jado">
-            <span class="master-status" id="statusJado">OFF</span>
-            <div class="master-avatar" id="avatarJado"></div>
-            <div class="master-info">
-              <div class="master-top-line"><span class="master-name">Jado</span></div>
-              <div class="master-effect"><span class="master-boost">+85%</span><span class="master-sub">Lineage Supp.</span></div>
-            </div>
-          </button>
-        </div>
+    <div class="sim-divider"></div>
 
-        <div class="sim-divider"></div>
-
-        <div class="sim-controls">
-          <label for="simKills" style="font-size:11.5px;color:var(--text-muted);">Kills:</label>
-          <input type="range" id="simRange" min="1" max="1000" step="1" value="100" />
-          <input type="number" id="simKills" min="1" max="5000" value="100" />
-          <span class="hint" style="font-size:10px;" id="simDurationHint">≈ 3.3 h</span>
-        </div>
-        <div class="sim-summary">
-          <div><div class="s-lbl">Total Cost</div><div class="s-val" id="simCost">0 Div</div></div>
-          <div><div class="s-lbl">Expected Loot</div><div class="s-val div-txt" id="simRev">0 Div</div></div>
-          <div><div class="s-lbl">Net Profit (N)</div><div class="s-val" id="simNet">0 Div</div></div>
-        </div>
-        <div class="milestones-wrap">
-          <div class="milestones-head">
-            <div class="milestones-title">Profit &amp; Win Chance</div>
-            <button type="button" class="formula-btn" id="btnToggleFormula" data-ui-title="Profit Chance Formula" data-ui-tip="Нажми, чтобы раскрыть точные формулы с расшифровками и живыми цифрами, или наведи на любую карточку забегов ниже.">? Formula</button>
-          </div>
-          <div class="formula-box" id="formulaBox"></div>
-          <div class="milestones-grid" id="milestonesGrid"></div>
-        </div>
+    <div class="sim-controls">
+      <label for="simKills" style="font-size:11.5px;color:var(--text-muted);">Kills:</label>
+      <input type="range" id="simRange" min="1" max="1000" step="1" value="100" />
+      <input type="number" id="simKills" min="1" max="5000" value="100" />
+      <span class="hint" style="font-size:10px;" id="simDurationHint">≈ 3.3 h</span>
+    </div>
+    <div class="sim-summary">
+      <div><div class="s-lbl">Total Cost</div><div class="s-val" id="simCost">0 Div</div></div>
+      <div><div class="s-lbl">Expected Loot</div><div class="s-val div-txt" id="simRev">0 Div</div></div>
+      <div><div class="s-lbl">Net Profit (N)</div><div class="s-val" id="simNet">0 Div</div></div>
+    </div>
+    <div class="milestones-wrap">
+      <div class="milestones-head">
+        <div class="milestones-title">Profit &amp; Win Chance</div>
+        <button type="button" class="formula-btn" id="btnToggleFormula" data-ui-title="Profit Chance Formula" data-ui-tip="Нажми, чтобы раскрыть точные формулы с расшифровками и живыми цифрами, или наведи на любую карточку забегов ниже.">? Formula</button>
       </div>
-    </aside>
-  </main>
+      <div class="formula-box" id="formulaBox"></div>
+      <div class="milestones-grid" id="milestonesGrid"></div>
+    </div>
+  </div>
+</aside>
 
-  <div class="poe-tooltip" id="poeTooltip" aria-hidden="true"></div>
-  <div class="toast" id="toast"></div>
-
-  <script>
+  </main>  <div class="poe-tooltip" id="poeTooltip" aria-hidden="true"></div>
+  <div class="toast" id="toast"></div>  <script>
     const STORAGE_KEY = "poe2_boss_calc_v45_fixed";
     const TRADE_BASE_URL = "https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast";
     const PRICE_API_URL = "https://murov2112-wq.github.io/poe2-boss-calc/data/prices.json";
@@ -586,815 +572,817 @@
       return `https://www.poe2wiki.net/wiki/${encodeURIComponent(String(name || "").trim().replace(/\s+/g, "_")).replace(/'/g, "%27")}`;
     }
 
-    const DEFAULT_SPLIT_VARIANTS = [
-      { id: "sp_shadow", cls: "cls-shadow", label: "Shadow Starting Point", modStat: "Can Allocate Passive Skills from the Shadow's starting point", tradeUrl: "https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAACiXL4QpAMBQG0Hf5fkuRjPsqkoarbq1ZdhWtvbvw-3QSolo9IyhhDyq7ByHych52doxcfB5BQ4LegUGwfkWBTZzy8YOsIPAVnCyi5Rumuq66xvSma5HHPOYHqTUdGGgAAAA" },
-      { id: "sp_ranger", cls: "cls-ranger", label: "Ranger Starting Point", modStat: "Can Allocate Passive Skills from the Ranger's starting point", tradeUrl: "https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAACiXL0QpAQBAF0H-5z1KIZX5F0mLU1MZmR9G2_y48n05EUKtnAEXsXmXfQAg8n4edHCNlnwdQH6G3ZxDstiDDKk75-EEWEPjyTmbR_A1jVRRN2bXG1EhDGtIDGC-v52gAAAA" },
-      { id: "sp_warrior", cls: "cls-warrior", label: "Warrior Starting Point", modStat: "Can Allocate Passive Skills from the Warrior's starting point", tradeUrl: "https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAACiXL3QpAQBAG0Hf5rqX8bcyrSFqMmtrY7Cja9t2F69OJCGr1DKCI3avsGwiB5_Owk2Ok7PMA6iP09gyC3RZkWMUpHz_IAgJf3sksmr9hLKqma01Z1AZpSEN6AF4JxVRoAAAA" },
-      { id: "sp_sorceress", cls: "cls-sorceress", label: "Sorceress Starting Point", modStat: "Can Allocate Passive Skills from the Sorceress's starting point", tradeUrl: "https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAACiXLSwqAMAwFwLu8tUjFD5iriEi1EQJFi42glN5d1PUwCVGtnhGUsAeVfQMh8nIedvaMXHweQUOC3oFBsJtDgVW88vGDOBD4Cl4W0fINU123fdN3xlTIYx7zAzcR6hpoAAAA" },
-      { id: "sp_mercenary", cls: "cls-mercenary", label: "Mercenary Starting Point", modStat: "Can Allocate Passive Skills from the Mercenary's starting point", tradeUrl: "https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAACiXL0QpAMBQG4Hf5r5cLwpxXkTQcdWqx7Chae3fh-utLiOr0jKCEPajsGwiR5_Nwk2dk83kE9Ql6BwbBbQsMVvHKxw-ygMBX8DKLFm8Y28rWXdlYizzkIT9qVB8tZwAAAA" },
-      { id: "sp_templar", cls: "cls-templar", label: "Templar Starting Point", modStat: "Can Allocate Passive Skills from the Templar's starting point", tradeUrl: "https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAACiXL4QpAMBQG0Hf5fktZEvdVJA1X3Vrbsqto7d2F36eTkdTqmUAZIaoED0Li9Tzs4hil-jyBxgy9I4Ng_YYKuzjl4wfZQOArOllF6zfMTdf3ZmgbY1CmMpUHf1_fS2gAAAA" }
-    ];
+const DEFAULT_SPLIT_VARIANTS = [
+  { id: "sp_shadow", cls: "cls-shadow", label: "Shadow Starting Point", modStat: "Can Allocate Passive Skills from the Shadow's starting point", tradeUrl: "https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAACiXL4QpAMBQG0Hf5fkuRjPsqkoarbq1ZdhWtvbvw-3QSolo9IyhhDyq7ByHych52doxcfB5BQ4LegUGwfkWBTZzy8YOsIPAVnCyi5Rumuq66xvSma5HHPOYHqTUdGGgAAAA" },
+  { id: "sp_ranger", cls: "cls-ranger", label: "Ranger Starting Point", modStat: "Can Allocate Passive Skills from the Ranger's starting point", tradeUrl: "https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAACiXL0QpAQBAF0H-5z1KIZX5F0mLU1MZmR9G2_y48n05EUKtnAEXsXmXfQAg8n4edHCNlnwdQH6G3ZxDstiDDKk75-EEWEPjyTmbR_A1jVRRN2bXG1EhDGtIDGC-v52gAAAA" },
+  { id: "sp_warrior", cls: "cls-warrior", label: "Warrior Starting Point", modStat: "Can Allocate Passive Skills from the Warrior's starting point", tradeUrl: "https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAACiXL3QpAQBAG0Hf5rqX8bcyrSFqMmtrY7Cja9t2F69OJCGr1DKCI3avsGwiB5_Owk2Ok7PMA6iP09gyC3RZkWMUpHz_IAgJf3sksmr9hLKqma01Z1AZpSEN6AF4JxVRoAAAA" },
+  { id: "sp_sorceress", cls: "cls-sorceress", label: "Sorceress Starting Point", modStat: "Can Allocate Passive Skills from the Sorceress's starting point", tradeUrl: "https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAACiXLSwqAMAwFwLu8tUjFD5iriEi1EQJFi42glN5d1PUwCVGtnhGUsAeVfQMh8nIedvaMXHweQUOC3oFBsJtDgVW88vGDOBD4Cl4W0fINU123fdN3xlTIYx7zAzcR6hpoAAAA" },
+  { id: "sp_mercenary", cls: "cls-mercenary", label: "Mercenary Starting Point", modStat: "Can Allocate Passive Skills from the Mercenary's starting point", tradeUrl: "https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAACiXL0QpAMBQG4Hf5r5cLwpxXkTQcdWqx7Chae3fh-utLiOr0jKCEPajsGwiR5_Nwk2dk83kE9Ql6BwbBbQsMVvHKxw-ygMBX8DKLFm8Y28rWXdlYizzkIT9qVB8tZwAAAA" },
+  { id: "sp_templar", cls: "cls-templar", label: "Templar Starting Point", modStat: "Can Allocate Passive Skills from the Templar's starting point", tradeUrl: "https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAACiXL4QpAMBQG0Hf5fktZEvdVJA1X3Vrbsqto7d2F36eTkdTqmUAZIaoED0Li9Tzs4hil-jyBxgy9I4Ng_YYKuzjl4wfZQOArOllF6zfMTdf3ZmgbY1CmMpUHf1_fS2gAAAA" }
+];
 
-    const DEFAULT_GLOVES_VARIANTS = [
-      { id: "hf_raven", cls: "cls-raven", label: "Raven-Touched", tradeUrl: "https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAAClWPQQrCMBBFr1L-xk0QSqG0WQqKd5BSYpLWQNqESSpKyN0lglBn9Yf3ZuAnhCjiFsATnI_GreAIWm4k7lYjM6xi0eC4OiJHh1BdrJkfEQzx7Qs4rzOJp1bViYTUFMC-LwP4Lf0csSowTMbGIhRgFDj0y1sjTTyWg7Gp-65um67tkYc87PyExQQ57vZdlI5o81GrvwqTsEEjl_kAAllaFeMAAAA" }
-    ];
+const DEFAULT_GLOVES_VARIANTS = [
+  { id: "hf_raven", cls: "cls-raven", label: "Raven-Touched", tradeUrl: "https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAAClWPQQrCMBBFr1L-xk0QSqG0WQqKd5BSYpLWQNqESSpKyN0lglBn9Yf3ZuAnhCjiFsATnI_GreAIWm4k7lYjM6xi0eC4OiJHh1BdrJkfEQzx7Qs4rzOJp1bViYTUFMC-LwP4Lf0csSowTMbGIhRgFDj0y1sjTTyWg7Gp-65um67tkYc87PyExQQ57vZdlI5o81GrvwqTsEEjl_kAAllaFeMAAAA" }
+];
 
-    const ATLAS_MASTERS = {
-      master_doryani: {
-        id: "master_doryani", rarity: "unique",
-        imgUrl: "https://cdn.poe2db.tw/image/Art/2DArt/UIImages/InGame/AtlasScreen/AtlasIconContent/AtlasIconContentCorruption.webp",
-        name: "Head of the Snake", base: "Doryani's Science", itemClass: "Atlas Master — Tier 4",
-        stats: [
-          "Pinnacle Bosses have 25% chance to drop an additional Unique item",
-          "Players may not Revive during Pinnacle Boss Encounters",
-          "Powerful Map Bosses have 5% chance when defeated to reveal a nearby Citadel"
-        ],
-        source: "Doryani's Science (Atlas Master)"
-      },
-      master_jado: {
-        id: "master_jado", rarity: "gem",
-        imgUrl: "https://cdn.poe2db.tw/image/Art/2DArt/UIImages/InGame/AtlasScreen/AtlasIconContent/AtlasIconContentNamelessSeer.webp",
-        name: "Untold Histories", base: "Jado's Spycraft", itemClass: "Atlas Master — Tier 4",
-        stats: [
-          "35% increased chance to find Lineage Supports",
-          "Pinnacle Bosses take 35% less Damage",
-          "Pinnacle Bosses have 50% increased chance to drop Lineage Supports"
-        ],
-        source: "Jado's Spycraft (Atlas Master)"
-      }
+const ATLAS_MASTERS = {
+  master_doryani: {
+    id: "master_doryani", rarity: "unique",
+    imgUrl: "https://cdn.poe2db.tw/image/Art/2DArt/UIImages/InGame/AtlasScreen/AtlasIconContent/AtlasIconContentCorruption.webp",
+    name: "Head of the Snake", base: "Doryani's Science", itemClass: "Atlas Master — Tier 4",
+    stats: [
+      "Pinnacle Bosses have 25% chance to drop an additional Unique item",
+      "Players may not Revive during Pinnacle Boss Encounters",
+      "Powerful Map Bosses have 5% chance when defeated to reveal a nearby Citadel"
+    ],
+    source: "Doryani's Science (Atlas Master)"
+  },
+  master_jado: {
+    id: "master_jado", rarity: "gem",
+    imgUrl: "https://cdn.poe2db.tw/image/Art/2DArt/UIImages/InGame/AtlasScreen/AtlasIconContent/AtlasIconContentNamelessSeer.webp",
+    name: "Untold Histories", base: "Jado's Spycraft", itemClass: "Atlas Master — Tier 4",
+    stats: [
+      "35% increased chance to find Lineage Supports",
+      "Pinnacle Bosses take 35% less Damage",
+      "Pinnacle Bosses have 50% increased chance to drop Lineage Supports"
+    ],
+    source: "Jado's Spycraft (Atlas Master)"
+  }
+};
+
+const RICH_ITEMS = {
+  entry_item: { base: "Map Fragments", itemClass: "Map Fragments", props: ["Stack Size: 1 / 10"], implicit: "Bring this to the Mirror in the Withered Willow.", flavour: "Witness the genesis of madness.", source: "Simulacrum (Delirium)" },
+  r6: { base: "Ruby", itemClass: "Jewel", props: ["Limited to: 1"], stats: ["Can Allocate Passive Skills from the Shadow / Ranger / Warrior / Sorceress / Mercenary / Templar starting point", "Corrupted"], flavour: "\"Try on another life. See how it fits. You'll find that your one life is utterly inadequate.\" — He of Many Names and Many Faces", source: "poe2wiki.net/wiki/The_Raven_Trickster (~3%)" },
+  r4: { base: "Engraved Bracers", itemClass: "Gloves", props: ["Evasion Rating: (417-555)", "Runic Ward: 30"], req: "Level 65, Dex 76", implicit: "Grants Skill: Level (18-20) Crushing Fear", stats: ["(200-299)% increased Evasion Rating", "(7-17)% increased Attack Speed", "+(13-23) to Dexterity", "Adds (19-23) to (31-37) Chaos Damage to Attacks", "Gain 1 Fear Incarnate when you Cull a target", "[ Raven-Touched ]"], flavour: "If fear doesn't kill you, I will.", source: "poe2wiki.net/wiki/The_Raven_Trickster (10%)" },
+  r3: { base: "Exquisite Vest", itemClass: "Body Armour", props: ["Evasion Rating: (1581-1734)", "Base Movement Speed: -0.03"], req: "Level 61, 226 Dex", implicit: "Grants Skill: Level 14 Mist Raven", stats: ["Ignore all Movement Penalties from Armour", "(210-240)% increased Evasion Rating", "+(70-120) to maximum Life", "100% increased Attribute Requirements", "Chance to Deflect is Lucky while on Low Life", "Enemies in your Presence gain 1 Gruelling Madness each second", "[ Raven-Touched ]"], flavour: "\"The boy is a bad omen,\" he cried. \"Ravens gather before him!\" That night, a new raven appeared, and shadowed the Auspex for the rest of his days.", source: "poe2wiki.net/wiki/The_Raven_Trickster (17%)" },
+  r5: { base: "Perching Staff", itemClass: "Staff", props: [], req: "Level 65, 114 Int", implicit: "Grants Skill: Spiralling Conspiracy", stats: ["(8-16)% increased Cast Speed", "+(20-30) to Intelligence", "Minions deal (80-120)% increased Damage", "Minions have (10-20)% chance to inflict Gruelling Madness on Hit", "(30-50)% increased Spirit Reservation Efficiency of Skills"], flavour: "\"Where the boy went, ravens gathered, feasting on misery. His vile influence spread, swift as the carnage they wrought.\"", source: "poe2wiki.net/wiki/The_Raven_Trickster (5%)" },
+  r1: { base: "Amethyst Ring", itemClass: "Ring", props: [], req: "Level 20", implicit: "+(7-13)% to Chaos Resistance", stats: ["+(60-100) to maximum Mana", "+(15-25) to Intelligence", "Curses you inflict can affect Hexproof Enemies", "Curses you inflict spread to enemies within 3 metres when Cursed enemy dies", "Gain 1 Dark Whisper every second there is a Cursed Enemy in your Presence", "(20-40)% increased Damage with Hits against targets in your Presence"], flavour: "The tribe revelled wildly, unaware that each fruit they ate further bound their continuity to the fog's. In time, the merest touch could break their reality.", source: "poe2wiki.net/wiki/The_Raven_Trickster (35%)" },
+  r2: { base: "Flanged Mace", itemClass: "One Hand Mace", props: ["Physical Damage: (196-230) to (294-346)", "Critical Hit Chance: (10-13)%", "Attacks per Second: (1.65-1.77)", "Weapon Range: 1.3"], req: "Level 67, 134 Str", implicit: "Grants Skill: Level 16 Harbinger of Madness", stats: ["(240-300)% increased Physical Damage", "+(5-8)% to Critical Hit Chance", "(14-22)% increased Attack Speed", "Hits with this Weapon inflict (2-5) Gruelling Madness", "Enemies in your Presence have additional Power equal to their Gruelling Madness"], flavour: "\"You mortals are insidious. You repress your evil, or deny it exists. Liars! When I open your heads, that violence floods out.\"", source: "poe2wiki.net/wiki/The_Raven_Trickster (30%)" },
+  r9: { base: "Congealed Mist", itemClass: "Augment", props: ["Stack Size: 1 / 10", "Limited to: 1"], req: "Level 60", implicit: "Socket-bound", stats: ["Helmets: Raven-Touched", "Place into an empty Augment Socket in a Helmet to apply its effect to that item. Once socketed it cannot be retrieved or replaced."], flavour: "It reached out a long, horrific limb, and touched it to my forehead. Awareness grew there. The truth. A window into limitless darkness... and loneliness.", source: "poe2wiki.net/wiki/The_Raven_Trickster (~2.5%)" },
+  r8: { base: "Lineage Support", itemClass: "Support — Lineage, Spell, Trigger, AoE, Duration", props: ["Category: Spell Echo"], req: "Level 65", implicit: "Supports non-instant Spells you cast yourself. Supported Spells will Trigger Fragment Self, creating a Fractured Mimic.", stats: ["Supported Spells Trigger Fragment Self", "Supported Spells deal 50% less Damage when cast by Fractured Mimics", "Fractured Mimics are created within 1.5 metres", "Fractured Mimic duration is 5 seconds", "Limit 4 Fractured Mimics"], flavour: "Upon his return, their fear was his weapon.", source: "poe2wiki.net/wiki/The_Raven_Trickster (~4.3%)" },
+  r7: { base: "Lineage Support", itemClass: "Support — Lineage, Minion, Persistent", props: ["Category: Hulking Minions", "Additional Reservation: 30 Spirit"], req: "Level 65", implicit: "Supports Skills which summon Companions, causing them to be Gigantic and gain Evasion and Deflection based on your own.", stats: ["Companions from Supported Skills are Gigantic", "Companions from Supported Skills have +4 to Evasion Rating per 10 Evasion Rating you have", "Companions from Supported Skills have +4 to Deflection Rating per 10 Deflection Rating you have"], flavour: "In his roiling fog, their fear becomes form. Dark truths unveiled by a shroud. They see only their perception of him, and thus, he is remade.", source: "poe2wiki.net/wiki/The_Raven_Trickster (~3.5%)" }
+};
+
+const ENTRY_ITEM_DEF = {
+  id: "entry_item", rarity: "currency",
+  imgUrl: "https://cdn.poe2db.tw/image/Art/2DItems/Maps/TangamazuKey.webp",
+  name: "Raven's Reflection",
+  wikiUrl: getWikiUrl("Raven's Reflection"),
+  ninjaUrl: "https://poe.ninja/poe2/economy/conquerorsofwraeclast/fragments/ravens-reflection",
+  stats: ["Bring this to the Mirror in the Withered Willow."]
+};
+
+const DEFAULT_STATE = {
+  divRate: 27.6, dimThresholdChaos: 5, bossName: "Tangmazu, The Raven Trickster",
+  entryChaos: 3.3 * 27.6, entryCurr: "div", entryNinjaUrl: ENTRY_ITEM_DEF.ninjaUrl,
+  killTimeSec: 120, simKills: 100,
+  masters: { doryani: false, jado: false },
+  items: [
+    { id: "r6", group: "unique", rarity: "unique", imgUrl: "https://cdn.poe2db.tw/image/Art/2DItems/Jewels/Uniques/SplitPersonality.webp", name: "Split Personality", nameNote: "(Unidentified)", wikiUrl: getWikiUrl("Split Personality"), tradeUrl: "https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAAClWOQQoDIRRDr1Ky9gSeorTLMhRn_MIHR8X_XQzi3YuLAZtVXgIhHaJOm8B25KKcEyyEjlbdHgnDILmTYPEukfXxpCo5uch6wUCvMqtX2yfNIYH99Dt3ycMgcFSqs9jGtmDHyXJ8F14se0rKgcn_HQsuCmFM_QDCSGwHuQAAAA", priceChaos: 19 * 27.6, curr: "div", chance: 3.0, manualState: null, variantsOpen: true, variants: DEFAULT_SPLIT_VARIANTS },
+    { id: "r4", group: "unique", rarity: "unique", imgUrl: "https://cdn.poe2db.tw/image/Art/2DItems/Armours/Gloves/Uniques/ChokingMists.webp", name: "Horror's Flight", nameNote: "(Unidentified)", wikiUrl: getWikiUrl("Horror's Flight"), tradeUrl: "https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAAClWOwQrCMBBEf6XMxUu-IEdB8R9Kkdhs60KalN2tIKH_LhGEOqcZ5jFMhVqwTeErympcMjyUxk3CIxF2hxwWgsetiBQ5aXdNPD8NDvZeW3HJs4QXxe4sYSRRuO-kwvf1x4Qc4TBxsgb4ftiHQ6xYWMf7IR8sR8rGE1P8uziFpIS96QPr3isFwwAAAA", priceChaos: 3, curr: "chaos", chance: 10.0, manualState: null, variantsOpen: true, variants: DEFAULT_GLOVES_VARIANTS },
+    { id: "r3", group: "unique", rarity: "unique", imgUrl: "https://cdn.poe2db.tw/image/Art/2DItems/Armours/BodyArmours/Uniques/The%20Auspex.webp", name: "The Auspex", wikiUrl: getWikiUrl("The Auspex"), tradeUrl: TRADE_BASE_URL, priceChaos: 0.2, curr: "chaos", chance: 17.0, manualState: null },
+    { id: "r5", group: "unique", rarity: "unique", imgUrl: "https://cdn.poe2db.tw/image/Art/2DItems/Weapons/TwoHandWeapons/Staves/Uniques/RoostOfTheRavenKing.webp", name: "The Raven's Flock", wikiUrl: getWikiUrl("The Raven's Flock"), tradeUrl: TRADE_BASE_URL, priceChaos: 1, curr: "chaos", chance: 5.0, manualState: null },
+    { id: "r1", group: "unique", rarity: "unique", imgUrl: "https://cdn.poe2db.tw/image/Art/2DItems/Rings/Uniques/Veilpiercer.webp", name: "Veilpiercer", wikiUrl: getWikiUrl("Veilpiercer"), tradeUrl: TRADE_BASE_URL, priceChaos: 0.2, curr: "chaos", chance: 35.0, manualState: null },
+    { id: "r2", group: "unique", rarity: "unique", imgUrl: "https://cdn.poe2db.tw/image/Art/2DItems/Weapons/OneHandWeapons/OneHandMaces/Uniques/Murkmaw.webp", name: "Sadist's Mercy", wikiUrl: getWikiUrl("Sadist's Mercy"), tradeUrl: TRADE_BASE_URL, priceChaos: 0.3, curr: "chaos", chance: 30.0, manualState: null },
+    { id: "r9", group: "extra", rarity: "currency", imgUrl: "https://cdn.poe2db.tw/image/Art/2DItems/Currency/Delirium/DeliriumEndgameSocketable.webp", name: "Raven-Touched Shard", wikiUrl: getWikiUrl("Raven-Touched Shard"), ninjaUrl: "https://poe.ninja/poe2/economy/conquerorsofwraeclast/soul-cores/raven-touched-shard", priceChaos: 125.7 * 27.6, curr: "div", chance: 2.5, manualState: null },
+    { id: "r8", group: "extra", rarity: "gem", imgUrl: "https://cdn.poe2db.tw/image/Art/2DItems/Gems/New/NewSupport/Lineage/TrickstersShard.webp", name: "Trickster's Shard", wikiUrl: getWikiUrl("Trickster's Shard"), ninjaUrl: "https://poe.ninja/poe2/economy/conquerorsofwraeclast/lineage-support-gems/tricksters-shard", priceChaos: 6.8, curr: "chaos", chance: 4.3, manualState: null },
+    { id: "r7", group: "extra", rarity: "gem", imgUrl: "https://cdn.poe2db.tw/image/Art/2DItems/Gems/New/NewSupport/Lineage/TangmazusThurible.webp", name: "Tangmazu's Thurible", wikiUrl: getWikiUrl("Tangmazu's Thurible"), ninjaUrl: "https://poe.ninja/poe2/economy/conquerorsofwraeclast/lineage-support-gems/tangmazus-thurible", priceChaos: 14, curr: "chaos", chance: 3.5, manualState: null }
+  ]
+};
+
+const clone = (o) => (o === undefined ? undefined : JSON.parse(JSON.stringify(o)));
+const normCurr = (c) => (c === "chaos" ? "chaos" : "div");
+const round1 = (v) => Math.max(0, Math.round((parseFloat(v) || 0) * 10) / 10);
+const sanitizeDec = (raw) => {
+  let s = String(raw || "").replace(/,/g, ".").replace(/[^0-9.]/g, "");
+  const idx = s.indexOf(".");
+  if (idx !== -1) s = s.slice(0, idx + 1) + s.slice(idx + 1).replace(/\./g, "");
+  return s;
+};
+const parseDecVal = (raw) => {
+  const s = sanitizeDec(raw);
+  return (s === "" || s === ".") ? NaN : parseFloat(s);
+};
+
+function loadState() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (!raw) return clone(DEFAULT_STATE);
+    const p = JSON.parse(raw);
+    const rate = Math.max(1, round1(p.divRate) || 27.6);
+    const m = {
+      ...clone(DEFAULT_STATE),
+      ...p,
+      divRate: rate,
+      dimThresholdChaos: round1(p.dimThresholdChaos ?? DEFAULT_STATE.dimThresholdChaos),
+      entryNinjaUrl: ENTRY_ITEM_DEF.ninjaUrl,
+      entryChaos: Number.isFinite(p.entryChaos) ? p.entryChaos : (Number.isFinite(p.entryCost) ? (p.entryCurr === "chaos" ? round1(p.entryCost) : round1(p.entryCost) * rate) : DEFAULT_STATE.entryChaos),
+      killTimeSec: Math.max(1, parseInt(p.killTimeSec, 10) || DEFAULT_STATE.killTimeSec),
+      simKills: Math.max(1, parseInt(p.simKills, 10) || DEFAULT_STATE.simKills),
+      masters: { doryani: Boolean(p.masters && p.masters.doryani), jado: Boolean(p.masters && p.masters.jado) }
     };
-
-    const RICH_ITEMS = {
-      entry_item: { base: "Map Fragments", itemClass: "Map Fragments", props: ["Stack Size: 1 / 10"], implicit: "Bring this to the Mirror in the Withered Willow.", flavour: "Witness the genesis of madness.", source: "Simulacrum (Delirium)" },
-      r6: { base: "Ruby", itemClass: "Jewel", props: ["Limited to: 1"], stats: ["Can Allocate Passive Skills from the Shadow / Ranger / Warrior / Sorceress / Mercenary / Templar starting point", "Corrupted"], flavour: "\"Try on another life. See how it fits. You'll find that your one life is utterly inadequate.\" — He of Many Names and Many Faces", source: "poe2wiki.net/wiki/The_Raven_Trickster (~3%)" },
-      r4: { base: "Engraved Bracers", itemClass: "Gloves", props: ["Evasion Rating: (417-555)", "Runic Ward: 30"], req: "Level 65, Dex 76", implicit: "Grants Skill: Level (18-20) Crushing Fear", stats: ["(200-299)% increased Evasion Rating", "(7-17)% increased Attack Speed", "+(13-23) to Dexterity", "Adds (19-23) to (31-37) Chaos Damage to Attacks", "Gain 1 Fear Incarnate when you Cull a target", "[ Raven-Touched ]"], flavour: "If fear doesn't kill you, I will.", source: "poe2wiki.net/wiki/The_Raven_Trickster (10%)" },
-      r3: { base: "Exquisite Vest", itemClass: "Body Armour", props: ["Evasion Rating: (1581-1734)", "Base Movement Speed: -0.03"], req: "Level 61, 226 Dex", implicit: "Grants Skill: Level 14 Mist Raven", stats: ["Ignore all Movement Penalties from Armour", "(210-240)% increased Evasion Rating", "+(70-120) to maximum Life", "100% increased Attribute Requirements", "Chance to Deflect is Lucky while on Low Life", "Enemies in your Presence gain 1 Gruelling Madness each second", "[ Raven-Touched ]"], flavour: "\"The boy is a bad omen,\" he cried. \"Ravens gather before him!\" That night, a new raven appeared, and shadowed the Auspex for the rest of his days.", source: "poe2wiki.net/wiki/The_Raven_Trickster (17%)" },
-      r5: { base: "Perching Staff", itemClass: "Staff", props: [], req: "Level 65, 114 Int", implicit: "Grants Skill: Spiralling Conspiracy", stats: ["(8-16)% increased Cast Speed", "+(20-30) to Intelligence", "Minions deal (80-120)% increased Damage", "Minions have (10-20)% chance to inflict Gruelling Madness on Hit", "(30-50)% increased Spirit Reservation Efficiency of Skills"], flavour: "\"Where the boy went, ravens gathered, feasting on misery. His vile influence spread, swift as the carnage they wrought.\"", source: "poe2wiki.net/wiki/The_Raven_Trickster (5%)" },
-      r1: { base: "Amethyst Ring", itemClass: "Ring", props: [], req: "Level 20", implicit: "+(7-13)% to Chaos Resistance", stats: ["+(60-100) to maximum Mana", "+(15-25) to Intelligence", "Curses you inflict can affect Hexproof Enemies", "Curses you inflict spread to enemies within 3 metres when Cursed enemy dies", "Gain 1 Dark Whisper every second there is a Cursed Enemy in your Presence", "(20-40)% increased Damage with Hits against targets in your Presence"], flavour: "The tribe revelled wildly, unaware that each fruit they ate further bound their continuity to the fog's. In time, the merest touch could break their reality.", source: "poe2wiki.net/wiki/The_Raven_Trickster (35%)" },
-      r2: { base: "Flanged Mace", itemClass: "One Hand Mace", props: ["Physical Damage: (196-230) to (294-346)", "Critical Hit Chance: (10-13)%", "Attacks per Second: (1.65-1.77)", "Weapon Range: 1.3"], req: "Level 67, 134 Str", implicit: "Grants Skill: Level 16 Harbinger of Madness", stats: ["(240-300)% increased Physical Damage", "+(5-8)% to Critical Hit Chance", "(14-22)% increased Attack Speed", "Hits with this Weapon inflict (2-5) Gruelling Madness", "Enemies in your Presence have additional Power equal to their Gruelling Madness"], flavour: "\"You mortals are insidious. You repress your evil, or deny it exists. Liars! When I open your heads, that violence floods out.\"", source: "poe2wiki.net/wiki/The_Raven_Trickster (30%)" },
-      r9: { base: "Congealed Mist", itemClass: "Augment", props: ["Stack Size: 1 / 10", "Limited to: 1"], req: "Level 60", implicit: "Socket-bound", stats: ["Helmets: Raven-Touched", "Place into an empty Augment Socket in a Helmet to apply its effect to that item. Once socketed it cannot be retrieved or replaced."], flavour: "It reached out a long, horrific limb, and touched it to my forehead. Awareness grew there. The truth. A window into limitless darkness... and loneliness.", source: "poe2wiki.net/wiki/The_Raven_Trickster (~2.5%)" },
-      r8: { base: "Lineage Support", itemClass: "Support — Lineage, Spell, Trigger, AoE, Duration", props: ["Category: Spell Echo"], req: "Level 65", implicit: "Supports non-instant Spells you cast yourself. Supported Spells will Trigger Fragment Self, creating a Fractured Mimic.", stats: ["Supported Spells Trigger Fragment Self", "Supported Spells deal 50% less Damage when cast by Fractured Mimics", "Fractured Mimics are created within 1.5 metres", "Fractured Mimic duration is 5 seconds", "Limit 4 Fractured Mimics"], flavour: "Upon his return, their fear was his weapon.", source: "poe2wiki.net/wiki/The_Raven_Trickster (~4.3%)" },
-      r7: { base: "Lineage Support", itemClass: "Support — Lineage, Minion, Persistent", props: ["Category: Hulking Minions", "Additional Reservation: 30 Spirit"], req: "Level 65", implicit: "Supports Skills which summon Companions, causing them to be Gigantic and gain Evasion and Deflection based on your own.", stats: ["Companions from Supported Skills are Gigantic", "Companions from Supported Skills have +4 to Evasion Rating per 10 Evasion Rating you have", "Companions from Supported Skills have +4 to Deflection Rating per 10 Deflection Rating you have"], flavour: "In his roiling fog, their fear becomes form. Dark truths unveiled by a shroud. They see only their perception of him, and thus, he is remade.", source: "poe2wiki.net/wiki/The_Raven_Trickster (~3.5%)" }
-    };
-
-    const ENTRY_ITEM_DEF = {
-      id: "entry_item", rarity: "currency",
-      imgUrl: "https://cdn.poe2db.tw/image/Art/2DItems/Maps/TangamazuKey.webp",
-      name: "Raven's Reflection",
-      wikiUrl: getWikiUrl("Raven's Reflection"),
-      ninjaUrl: "https://poe.ninja/poe2/economy/conquerors-of-wraeclast/fragments/ravens-reflection",
-      stats: ["Bring this to the Mirror in the Withered Willow."]
-    };
-
-    const DEFAULT_STATE = {
-      divRate: 27.6, dimThresholdChaos: 5, bossName: "Tangmazu, The Raven Trickster",
-      entryChaos: 3.3 * 27.6, entryCurr: "div", entryNinjaUrl: ENTRY_ITEM_DEF.ninjaUrl,
-      killTimeSec: 120, simKills: 100,
-      masters: { doryani: false, jado: false },
-      items: [
-        { id: "r6", group: "unique", rarity: "unique", imgUrl: "https://cdn.poe2db.tw/image/Art/2DItems/Jewels/Uniques/SplitPersonality.webp", name: "Split Personality", nameNote: "(Unidentified)", wikiUrl: getWikiUrl("Split Personality"), tradeUrl: "https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAAClWOQQoDIRRDr1Ky9gSeorTLMhRn_MIHR8X_XQzi3YuLAZtVXgIhHaJOm8B25KKcEyyEjlbdHgnDILmTYPEukfXxpCo5uch6wUCvMqtX2yfNIYH99Dt3ycMgcFSqs9jGtmDHyXJ8F14se0rKgcn_HQsuCmFM_QDCSGwHuQAAAA", priceChaos: 19 * 27.6, curr: "div", chance: 3.0, manualState: null, variantsOpen: true, variants: DEFAULT_SPLIT_VARIANTS },
-        { id: "r4", group: "unique", rarity: "unique", imgUrl: "https://cdn.poe2db.tw/image/Art/2DItems/Armours/Gloves/Uniques/ChokingMists.webp", name: "Horror's Flight", nameNote: "(Unidentified)", wikiUrl: getWikiUrl("Horror's Flight"), tradeUrl: "https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAAClWOwQrCMBBEf6XMxUu-IEdB8R9Kkdhs60KalN2tIKH_LhGEOqcZ5jFMhVqwTeErympcMjyUxk3CIxF2hxwWgsetiBQ5aXdNPD8NDvZeW3HJs4QXxe4sYSRRuO-kwvf1x4Qc4TBxsgb4ftiHQ6xYWMf7IR8sR8rGE1P8uziFpIS96QPr3isFwwAAAA", priceChaos: 3, curr: "chaos", chance: 10.0, manualState: null, variantsOpen: true, variants: DEFAULT_GLOVES_VARIANTS },
-        { id: "r3", group: "unique", rarity: "unique", imgUrl: "https://cdn.poe2db.tw/image/Art/2DItems/Armours/BodyArmours/Uniques/The%20Auspex.webp", name: "The Auspex", wikiUrl: getWikiUrl("The Auspex"), tradeUrl: TRADE_BASE_URL, priceChaos: 0.2, curr: "chaos", chance: 17.0, manualState: null },
-        { id: "r5", group: "unique", rarity: "unique", imgUrl: "https://cdn.poe2db.tw/image/Art/2DItems/Weapons/TwoHandWeapons/Staves/Uniques/RoostOfTheRavenKing.webp", name: "The Raven's Flock", wikiUrl: getWikiUrl("The Raven's Flock"), tradeUrl: TRADE_BASE_URL, priceChaos: 1, curr: "chaos", chance: 5.0, manualState: null },
-        { id: "r1", group: "unique", rarity: "unique", imgUrl: "https://cdn.poe2db.tw/image/Art/2DItems/Rings/Uniques/Veilpiercer.webp", name: "Veilpiercer", wikiUrl: getWikiUrl("Veilpiercer"), tradeUrl: TRADE_BASE_URL, priceChaos: 0.2, curr: "chaos", chance: 35.0, manualState: null },
-        { id: "r2", group: "unique", rarity: "unique", imgUrl: "https://cdn.poe2db.tw/image/Art/2DItems/Weapons/OneHandWeapons/OneHandMaces/Uniques/Murkmaw.webp", name: "Sadist's Mercy", wikiUrl: getWikiUrl("Sadist's Mercy"), tradeUrl: TRADE_BASE_URL, priceChaos: 0.3, curr: "chaos", chance: 30.0, manualState: null },
-        { id: "r9", group: "extra", rarity: "currency", imgUrl: "https://cdn.poe2db.tw/image/Art/2DItems/Currency/Delirium/DeliriumEndgameSocketable.webp", name: "Raven-Touched Shard", wikiUrl: getWikiUrl("Raven-Touched Shard"), ninjaUrl: "https://poe.ninja/poe2/economy/conquerors-of-wraeclast/soul-cores/raven-touched-shard", priceChaos: 125.7 * 27.6, curr: "div", chance: 2.5, manualState: null },
-        { id: "r8", group: "extra", rarity: "gem", imgUrl: "https://cdn.poe2db.tw/image/Art/2DItems/Gems/New/NewSupport/Lineage/TrickstersShard.webp", name: "Trickster's Shard", wikiUrl: getWikiUrl("Trickster's Shard"), ninjaUrl: "https://poe.ninja/poe2/economy/conquerors-of-wraeclast/lineage-support-gems/tricksters-shard", priceChaos: 6.8, curr: "chaos", chance: 4.3, manualState: null },
-        { id: "r7", group: "extra", rarity: "gem", imgUrl: "https://cdn.poe2db.tw/image/Art/2DItems/Gems/New/NewSupport/Lineage/TangmazusThurible.webp", name: "Tangmazu's Thurible", wikiUrl: getWikiUrl("Tangmazu's Thurible"), ninjaUrl: "https://poe.ninja/poe2/economy/conquerors-of-wraeclast/lineage-support-gems/tangmazus-thurible", priceChaos: 14, curr: "chaos", chance: 3.5, manualState: null }
-      ]
-    };
-
-    const clone = (o) => (o === undefined ? undefined : JSON.parse(JSON.stringify(o)));
-    const normCurr = (c) => (c === "chaos" ? "chaos" : "div");
-    const round1 = (v) => Math.max(0, Math.round((parseFloat(v) || 0) * 10) / 10);
-    const sanitizeDec = (raw) => {
-      let s = String(raw || "").replace(/,/g, ".").replace(/[^0-9.]/g, "");
-      const idx = s.indexOf(".");
-      if (idx !== -1) s = s.slice(0, idx + 1) + s.slice(idx + 1).replace(/\./g, "");
-      return s;
-    };
-    const parseDecVal = (raw) => {
-      const s = sanitizeDec(raw);
-      return (s === "" || s === ".") ? NaN : parseFloat(s);
-    };
-
-    function loadState() {
-      try {
-        const raw = localStorage.getItem(STORAGE_KEY);
-        if (!raw) return clone(DEFAULT_STATE);
-        const p = JSON.parse(raw);
-        const rate = Math.max(1, round1(p.divRate) || 27.6);
-        const m = {
-          ...clone(DEFAULT_STATE),
-          ...p,
-          divRate: rate,
-          dimThresholdChaos: round1(p.dimThresholdChaos ?? DEFAULT_STATE.dimThresholdChaos),
-          entryNinjaUrl: ENTRY_ITEM_DEF.ninjaUrl,
-          entryChaos: Number.isFinite(p.entryChaos) ? p.entryChaos : (Number.isFinite(p.entryCost) ? (p.entryCurr === "chaos" ? round1(p.entryCost) : round1(p.entryCost) * rate) : DEFAULT_STATE.entryChaos),
-          killTimeSec: Math.max(1, parseInt(p.killTimeSec, 10) || DEFAULT_STATE.killTimeSec),
-          simKills: Math.max(1, parseInt(p.simKills, 10) || DEFAULT_STATE.simKills),
-          masters: { doryani: Boolean(p.masters && p.masters.doryani), jado: Boolean(p.masters && p.masters.jado) }
-        };
-        if (m.masters.doryani) m.masters.jado = false;
-        const savedItems = Array.isArray(p.items) ? p.items : [];
-        const byId = Object.fromEntries(savedItems.map(i => [i.id, i]));
-        m.items = DEFAULT_STATE.items.map(def => {
-          const s = byId[def.id];
-          const priceChaos = s && Number.isFinite(s.priceChaos) ? s.priceChaos : (s && Number.isFinite(s.price) ? (s.curr === "chaos" ? round1(s.price) : round1(s.price) * rate) : def.priceChaos);
-          const manualState = s && (s.manualState === "disabled" || s.manualState === "enabled") ? s.manualState : null;
-          return {
-            ...clone(def),
-            priceChaos,
-            curr: s ? normCurr(s.curr) : def.curr,
-            manualState,
-            variantsOpen: s && typeof s.variantsOpen === "boolean" ? s.variantsOpen : true,
-            variants: def.variants ? clone(def.variants) : undefined
-          };
-        });
-        return m;
-      } catch {
-        return clone(DEFAULT_STATE);
-      }
-    }
-
-    let state = loadState();
-    let syncInFlight = false;
-    const saveState = () => { try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch {} };
-    const getRate = () => Math.max(1, round1(state.divRate) || 27.6);
-    const chaosToDiv = (c) => (parseFloat(c) || 0) / getRate();
-    const displayPrice = (chaosVal, curr) => {
-      const c = parseFloat(chaosVal) || 0;
-      return curr === "chaos" ? round1(c) : round1(c / getRate());
-    };
-
-    // Preserve Div-denominated prices (e.g. Split Personality) when Div/Chaos rate changes
-    function applyDivRate(newRate) {
-      const oldRate = getRate();
-      const nextRate = Math.max(1, round1(newRate));
-      if (!Number.isFinite(nextRate) || nextRate === oldRate) return;
-      const ratio = nextRate / oldRate;
-      if (state.entryCurr === "div") {
-        state.entryChaos = (parseFloat(state.entryChaos) || 0) * ratio;
-      }
-      state.items.forEach(it => {
-        if (it.curr === "div") {
-          it.priceChaos = (parseFloat(it.priceChaos) || 0) * ratio;
-        }
-      });
-      state.divRate = nextRate;
-    }
-
-    const isLow = (item) => {
-      if (item.manualState === "disabled") return true;
-      if (item.manualState === "enabled") return false;
-      const t = Math.max(0, parseFloat(state.dimThresholdChaos) || 0);
-      if (t <= 0) return false;
-      const p = parseFloat(item.priceChaos) || 0;
-      return p < t;
-    };
-    const getEff = (item) => {
-      const base = parseFloat(item.chance) || 0;
-      if (item.group !== "extra" && state.masters.doryani) return { base, eff: base * 1.25, boosted: true };
-      if (item.rarity === "gem" && state.masters.jado) return { base, eff: Math.min(100, base * JADO_MULT), boosted: true };
-      return { base, eff: base, boosted: false };
-    };
-    const fmtDiv = (v, s = false) => `${s && v > 0 ? "+" : ""}${(Number.isFinite(v) ? v : 0).toFixed(2)} Div`;
-    const fmtDivS = (v, s = false) => `${s && v > 0 ? "+" : ""}${(Number.isFinite(v) ? v : 0).toFixed(1)} Div`;
-    const fmtPct = (v) => `${parseFloat((Number.isFinite(v) ? v : 0).toFixed(2))}%`;
-    const fmtSec = (s) => s < 60 ? `${Math.round(s)}s` : s < 3600 ? `${Math.round(s / 60)}m` : `${(s / 3600).toFixed(1)}h`;
-    const esc = (s) => String(s || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
-    const imgHtml = (item) => `<img src="${esc(item.imgUrl)}" alt="${esc(item.name)}" referrerpolicy="no-referrer" loading="eager" />`;
-
-    function normalCdf(z) {
-      const t = 1 / (1 + 0.2316419 * Math.abs(z));
-      const d = 0.3989423 * Math.exp(-z * z / 2);
-      const p = d * t * (0.3193815 + t * (-0.3565638 + t * (1.781478 + t * (-1.821256 + t * 1.330274))));
-      return z >= 0 ? 1 - p : p;
-    }
-
-    function computeProfitStats(runs, entryDiv) {
-      const pool = state.items.filter(i => i.group !== "extra");
-      const extras = state.items.filter(i => i.group === "extra");
-      const poolSum = pool.reduce((acc, it) => acc + (parseFloat(it.chance) || 0), 0) || 100;
-      const doryaniMult = state.masters.doryani ? 1.25 : 1.0;
-
-      let pMean = 0, pM2 = 0;
-      const pItems = pool.map(it => ({
-        prob: (parseFloat(it.chance) || 0) / poolSum,
-        val: isLow(it) ? 0 : chaosToDiv(it.priceChaos)
-      }));
-      pItems.forEach(x => { pMean += x.prob * x.val; });
-      pItems.forEach(x => { pM2 += x.prob * Math.pow(x.val - pMean, 2); });
-
-      const eRolls = doryaniMult;
-      const varRolls = state.masters.doryani ? (0.25 * 0.75) : 0;
-      const poolMeanPerKill = eRolls * pMean;
-      const poolVarPerKill = eRolls * pM2 + varRolls * pMean * pMean;
-
-      let extraMeanPerKill = 0, extraVarPerKill = 0;
-      extras.forEach(it => {
-        const p = (it.rarity === "gem" && state.masters.jado)
-          ? Math.min(1, ((parseFloat(it.chance) || 0) * JADO_MULT) / 100)
-          : (parseFloat(it.chance) || 0) / 100;
-        const v = isLow(it) ? 0 : chaosToDiv(it.priceChaos);
-        extraMeanPerKill += p * v;
-        extraVarPerKill += p * (1 - p) * v * v;
-      });
-
-      const evPerKill = poolMeanPerKill + extraMeanPerKill;
-      const varPerKill = poolVarPerKill + extraVarPerKill;
-      const totalMean = runs * evPerKill;
-      const totalCost = runs * entryDiv;
-      const totalNet = totalMean - totalCost;
-      const totalVar = runs * varPerKill;
-      const totalSd = Math.sqrt(Math.max(0, totalVar));
-      const z = totalSd > 1e-12 ? (totalCost - totalMean) / totalSd : 0;
-      const winPct = totalSd <= 1e-12
-        ? (totalMean > totalCost ? 100 : 0)
-        : Math.max(0, Math.min(100, (1 - normalCdf(z)) * 100));
-
+    if (m.masters.doryani) m.masters.jado = false;
+    const savedItems = Array.isArray(p.items) ? p.items : [];
+    const byId = Object.fromEntries(savedItems.map(i => [i.id, i]));
+    m.items = DEFAULT_STATE.items.map(def => {
+      const s = byId[def.id];
+      const priceChaos = s && Number.isFinite(s.priceChaos) ? s.priceChaos : (s && Number.isFinite(s.price) ? (s.curr === "chaos" ? round1(s.price) : round1(s.price) * rate) : def.priceChaos);
+      const manualState = s && (s.manualState === "disabled" || s.manualState === "enabled") ? s.manualState : null;
       return {
-        poolMeanPerKill, poolVarPerKill, extraMeanPerKill, extraVarPerKill,
-        evPerKill, varPerKill, totalMean, totalCost, totalNet, totalSd, z, winPct,
-        doryaniMult, jadoMult: state.masters.jado ? JADO_MULT : 1.0
+        ...clone(def),
+        priceChaos,
+        curr: s ? normCurr(s.curr) : def.curr,
+        manualState,
+        variantsOpen: s && typeof s.variantsOpen === "boolean" ? s.variantsOpen : true,
+        variants: def.variants ? clone(def.variants) : undefined
       };
+    });
+    return m;
+  } catch {
+    return clone(DEFAULT_STATE);
+  }
+}
+
+let state = loadState();
+let syncInFlight = false;
+const saveState = () => { try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch {} };
+const getRate = () => Math.max(1, round1(state.divRate) || 27.6);
+const chaosToDiv = (c) => (parseFloat(c) || 0) / getRate();
+const displayPrice = (chaosVal, curr) => {
+  const c = parseFloat(chaosVal) || 0;
+  return curr === "chaos" ? round1(c) : round1(c / getRate());
+};
+
+// Preserve Div-denominated prices (e.g. Split Personality) when Div/Chaos rate changes
+function applyDivRate(newRate) {
+  const oldRate = getRate();
+  const nextRate = Math.max(1, round1(newRate));
+  if (!Number.isFinite(nextRate) || nextRate === oldRate) return;
+  const ratio = nextRate / oldRate;
+  if (state.entryCurr === "div") {
+    state.entryChaos = (parseFloat(state.entryChaos) || 0) * ratio;
+  }
+  state.items.forEach(it => {
+    if (it.curr === "div") {
+      it.priceChaos = (parseFloat(it.priceChaos) || 0) * ratio;
     }
+  });
+  state.divRate = nextRate;
+}
 
-    const KW_PATTERN = /\b(Evasion Rating|Deflection Rating|Deflect|Runic Ward|Attack Speed|Cast Speed|Dexterity|Strength|Intelligence|Chaos Damage|Chaos Resistance|Physical Damage|Attacks|Spells|Crushing Fear|Cull|Raven-Touched|Movement Penalties|Armour|Life|Mana|Spirit|Presence|Gruelling Madness|Mist Raven|Spiralling Conspiracy|Dark Whisper|Hexproof|Cursed|Minions|Companions|Gigantic|Fragment Self|Fractured Mimics?|Lucky|Pinnacle Bosses|Unique item|Lineage Supports?|Citadel|Revive)\b/g;
-    const formatKw = (line) => esc(line).replace(KW_PATTERN, '<span class="tt-kw">$1</span>');
+const isLow = (item) => {
+  if (item.manualState === "disabled") return true;
+  if (item.manualState === "enabled") return false;
+  const t = Math.max(0, parseFloat(state.dimThresholdChaos) || 0);
+  if (t <= 0) return false;
+  const p = parseFloat(item.priceChaos) || 0;
+  return p < t;
+};
+const getEff = (item) => {
+  const base = parseFloat(item.chance) || 0;
+  if (item.group !== "extra" && state.masters.doryani) return { base, eff: base * 1.25, boosted: true };
+  if (item.rarity === "gem" && state.masters.jado) return { base, eff: Math.min(100, base * JADO_MULT), boosted: true };
+  return { base, eff: base, boosted: false };
+};
+const fmtDiv = (v, s = false) => `${s && v > 0 ? "+" : ""}${(Number.isFinite(v) ? v : 0).toFixed(2)} Div`;
+const fmtDivS = (v, s = false) => `${s && v > 0 ? "+" : ""}${(Number.isFinite(v) ? v : 0).toFixed(1)} Div`;
+const fmtPct = (v) => `${parseFloat((Number.isFinite(v) ? v : 0).toFixed(2))}%`;
+const fmtSec = (s) => s < 60 ? `${Math.round(s)}s` : s < 3600 ? `${Math.round(s / 60)}m` : `${(s / 3600).toFixed(1)}h`;
+const esc = (s) => String(s || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+const imgHtml = (item) => `<img src="${esc(item.imgUrl)}" alt="${esc(item.name)}" referrerpolicy="no-referrer" loading="eager" />`;
 
-    const elLootBody = document.getElementById("lootBody");
-    const elTooltip = document.getElementById("poeTooltip");
+function normalCdf(z) {
+  const t = 1 / (1 + 0.2316419 * Math.abs(z));
+  const d = 0.3989423 * Math.exp(-z * z / 2);
+  const p = d * t * (0.3193815 + t * (-0.3565638 + t * (1.781478 + t * (-1.821256 + t * 1.330274))));
+  return z >= 0 ? 1 - p : p;
+}
 
-    function showToast(msg) {
-      const el = document.getElementById("toast");
-      el.textContent = msg; el.classList.add("show");
-      clearTimeout(el._t); el._t = setTimeout(() => el.classList.remove("show"), 2400);
-    }
+function computeProfitStats(runs, entryDiv) {
+  const pool = state.items.filter(i => i.group !== "extra");
+  const extras = state.items.filter(i => i.group === "extra");
+  const poolSum = pool.reduce((acc, it) => acc + (parseFloat(it.chance) || 0), 0) || 100;
+  const doryaniMult = state.masters.doryani ? 1.25 : 1.0;
 
-    function sortItems() {
-      const sc = (i) => ({ l: isLow(i) ? 1 : 0, p: chaosToDiv(i.priceChaos), e: isLow(i) ? 0 : chaosToDiv(i.priceChaos) * (getEff(i).eff / 100) });
-      const cmp = (a, b) => { const sa = sc(a), sb = sc(b); return sa.l - sb.l || sb.p - sa.p || sb.e - sa.e; };
-      state.items = [...state.items.filter(i => i.group !== "extra").sort(cmp), ...state.items.filter(i => i.group === "extra").sort(cmp)];
-    }
+  let pMean = 0, pM2 = 0;
+  const pItems = pool.map(it => ({
+    prob: (parseFloat(it.chance) || 0) / poolSum,
+    val: isLow(it) ? 0 : chaosToDiv(it.priceChaos)
+  }));
+  pItems.forEach(x => { pMean += x.prob * x.val; });
+  pItems.forEach(x => { pM2 += x.prob * Math.pow(x.val - pMean, 2); });
 
-    function renderStatic() {
-      document.getElementById("entryItemCell").innerHTML = `<div class="item-thumb">${imgHtml(ENTRY_ITEM_DEF)}</div><span class="item-name-text rarity-currency">${esc(ENTRY_ITEM_DEF.name)}</span>`;
-      document.getElementById("avatarDoryani").innerHTML = imgHtml(ATLAS_MASTERS.master_doryani);
-      document.getElementById("avatarJado").innerHTML = imgHtml(ATLAS_MASTERS.master_jado);
-    }
+  const eRolls = doryaniMult;
+  const varRolls = state.masters.doryani ? (0.25 * 0.75) : 0;
+  const poolMeanPerKill = eRolls * pMean;
+  const poolVarPerKill = eRolls * pM2 + varRolls * pMean * pMean;
 
-    function syncIgnorePresets() {
-      const cur = round1(state.dimThresholdChaos);
-      document.querySelectorAll("#ignorePresets .ignore-preset-btn").forEach(btn => {
-        btn.classList.toggle("active", parseFloat(btn.dataset.threshold) === cur);
-      });
-    }
+  let extraMeanPerKill = 0, extraVarPerKill = 0;
+  extras.forEach(it => {
+    const p = (it.rarity === "gem" && state.masters.jado)
+      ? Math.min(1, ((parseFloat(it.chance) || 0) * JADO_MULT) / 100)
+      : (parseFloat(it.chance) || 0) / 100;
+    const v = isLow(it) ? 0 : chaosToDiv(it.priceChaos);
+    extraMeanPerKill += p * v;
+    extraVarPerKill += p * (1 - p) * v * v;
+  });
 
-    function syncTop() {
-      document.getElementById("divRate").value = getRate();
-      document.getElementById("dimThreshold").value = round1(state.dimThresholdChaos);
-      syncIgnorePresets();
-      const enl = document.getElementById("entryNinjaLink");
-      if (enl) enl.href = state.entryNinjaUrl || ENTRY_ITEM_DEF.ninjaUrl;
-      document.getElementById("entryCost").value = displayPrice(state.entryChaos, state.entryCurr);
-      const eb = document.getElementById("entryCurrBtn");
-      eb.textContent = state.entryCurr === "chaos" ? "Chaos" : "Div";
-      eb.classList.toggle("chaos", state.entryCurr === "chaos");
-      document.getElementById("killTime").value = state.killTimeSec;
-      document.getElementById("simKills").value = state.simKills;
-      document.getElementById("simRange").value = Math.min(1000, Math.max(1, state.simKills));
-      document.getElementById("btnMasterDoryani").classList.toggle("active", state.masters.doryani);
-      document.getElementById("statusDoryani").textContent = state.masters.doryani ? "ON" : "OFF";
-      document.getElementById("btnMasterJado").classList.toggle("active", state.masters.jado);
-      document.getElementById("statusJado").textContent = state.masters.jado ? "ON" : "OFF";
-    }
+  const evPerKill = poolMeanPerKill + extraMeanPerKill;
+  const varPerKill = poolVarPerKill + extraVarPerKill;
+  const totalMean = runs * evPerKill;
+  const totalCost = runs * entryDiv;
+  const totalNet = totalMean - totalCost;
+  const totalVar = runs * varPerKill;
+  const totalSd = Math.sqrt(Math.max(0, totalVar));
+  const z = totalSd > 1e-12 ? (totalCost - totalMean) / totalSd : 0;
+  const winPct = totalSd <= 1e-12
+    ? (totalMean > totalCost ? 100 : 0)
+    : Math.max(0, Math.min(100, (1 - normalCdf(z)) * 100));
 
-    function renderTable() {
-      elLootBody.innerHTML = "";
-      const addGroup = (title, items) => {
-        const hdr = document.createElement("tr"); hdr.className = "group-row";
-        hdr.innerHTML = `<td colspan="4">${title}</td>`; elLootBody.appendChild(hdr);
-        items.forEach(item => {
-          const low = isLow(item);
-          const hasVar = Array.isArray(item.variants) && item.variants.length > 0;
-          const openVar = hasVar && item.variantsOpen !== false;
-          const tr = document.createElement("tr");
-          tr.className = "item-row" + (low ? " low-value" : "") + (openVar && !low ? " has-variants" : "");
-          tr.dataset.id = item.id;
-          const curDisp = `${displayPrice(item.priceChaos, item.curr)} ${item.curr === "chaos" ? "Chaos" : "Div"}`;
-          const uiTip = low ? `Включить обратно в расчёт (${curDisp})` : `Исключить из расчёта (цена ${curDisp} сохранится)`;
-          const actionLink = item.ninjaUrl
-            ? `<a class="item-ninja-link" href="${esc(item.ninjaUrl)}" target="_blank" rel="noopener noreferrer" data-ninja-id="${item.id}" data-ui-tip="Открыть на poe.ninja">Ninja &#8599;</a>`
-            : `<a class="item-trade-link" href="${esc(item.tradeUrl)}" target="_blank" rel="noopener noreferrer">Trade &#8599;</a>`;
-          tr.innerHTML = `
-            <td class="td-name"><div class="name-row-flex">
-              <a class="item-cell" href="${esc(item.wikiUrl)}" target="_blank" rel="noopener noreferrer" data-tooltip-id="${item.id}">
-                <div class="item-thumb">${imgHtml(item)}</div>
-                <span class="item-name-text rarity-${item.rarity}">${esc(item.name)}</span>
-                ${item.nameNote ? `<span class="item-note-inline">${esc(item.nameNote)}</span>` : ""}
-              </a>
-              ${actionLink}
-              ${hasVar ? `<button type="button" class="variant-toggle-btn" data-action="toggleVariants">${item.variants.length} variants ${openVar ? "&#9662;" : "&#9656;"}</button>` : ""}
-            </div></td>
-            <td class="td-price"><div class="price-cell-wrap">
-              <div class="input-group">
-                <input type="text" inputmode="decimal" autocomplete="off" value="${displayPrice(item.priceChaos, item.curr)}" data-field="price" />
-                <button type="button" class="curr-toggle ${item.curr === "chaos" ? "chaos" : ""}" data-action="toggleCurr">${item.curr === "chaos" ? "Chaos" : "Div"}</button>
-              </div>
-              <button type="button" class="disable-btn ${low ? "enable-mode" : ""}" data-action="${low ? "enableItem" : "disableItem"}" data-ui-tip="${esc(uiTip)}">${low ? "Enable" : "Disable"}</button>
-            </div></td>
-            <td class="td-chance"><span class="chance-main" data-chance-main data-ui-tip="Estimated drop rate from poe2wiki.net/wiki/The_Raven_Trickster">${fmtPct(item.chance)}</span><span class="chance-base" data-chance-base style="display:none"></span></td>
-            <td class="td-ev"><span class="ev-main" data-ev-val>0.00 Div</span><span class="ev-ignored" data-ev-ignored style="display:none">ignored</span></td>
-          `;
-          elLootBody.appendChild(tr);
-          if (hasVar) {
-            const vr = document.createElement("tr");
-            vr.className = "variants-row" + (low ? " low-value" : "");
-            vr.dataset.parentId = item.id;
-            const collapseCls = openVar ? "" : " is-collapsed";
-            vr.innerHTML = `<td colspan="4"><div class="variants-collapse${collapseCls}"><div class="variants-collapse-inner"><div class="variants-list">${item.variants.map(v => `<a class="variant-link ${v.cls}" href="${esc(v.tradeUrl)}" target="_blank" rel="noopener noreferrer" title="${esc(v.modStat || v.label)}"><span>${esc(v.label)}</span><span style="font-size:10.5px;color:var(--text-muted)">Trade &#8599;</span></a>`).join("")}</div></div></div></td>`;
-            elLootBody.appendChild(vr);
-          }
-        });
-      };
-      addGroup(state.masters.doryani ? `Main Boss Unique Pool (<span class="group-boost-inline">1.25× pool EV</span>)` : `Main Boss Unique Pool (1 unique / kill)`, state.items.filter(i => i.group !== "extra"));
-      addGroup(state.masters.jado ? `Additional Drops (<span class="group-boost-inline">${JADO_MULT}× Lineage Supports</span>)` : `Additional Drops`, state.items.filter(i => i.group === "extra"));
-    }
+  return {
+    poolMeanPerKill, poolVarPerKill, extraMeanPerKill, extraVarPerKill,
+    evPerKill, varPerKill, totalMean, totalCost, totalNet, totalSd, z, winPct,
+    doryaniMult, jadoMult: state.masters.jado ? JADO_MULT : 1.0
+  };
+}
 
-    function computeEvPerKill() {
-      const pool = state.items.filter(i => i.group !== "extra");
-      const extras = state.items.filter(i => i.group === "extra");
-      const poolSum = pool.reduce((acc, it) => acc + (parseFloat(it.chance) || 0), 0);
-      const poolNorm = poolSum > 0 ? poolSum : 100;
+const KW_PATTERN = /\b(Evasion Rating|Deflection Rating|Deflect|Runic Ward|Attack Speed|Cast Speed|Dexterity|Strength|Intelligence|Chaos Damage|Chaos Resistance|Physical Damage|Attacks|Spells|Crushing Fear|Cull|Raven-Touched|Movement Penalties|Armour|Life|Mana|Spirit|Presence|Gruelling Madness|Mist Raven|Spiralling Conspiracy|Dark Whisper|Hexproof|Cursed|Minions|Companions|Gigantic|Fragment Self|Fractured Mimics?|Lucky|Pinnacle Bosses|Unique item|Lineage Supports?|Citadel|Revive)\b/g;
+const formatKw = (line) => esc(line).replace(KW_PATTERN, '<span class="tt-kw">$1</span>');
 
-      let baseUniqueEv = 0;
-      pool.forEach(item => {
-        if (isLow(item)) return;
-        baseUniqueEv += chaosToDiv(item.priceChaos) * ((parseFloat(item.chance) || 0) / poolNorm);
-      });
+const elLootBody = document.getElementById("lootBody");
+const elTooltip = document.getElementById("poeTooltip");
 
-      const doryaniMult = state.masters.doryani ? 1.25 : 1.0;
-      const uniqueEv = baseUniqueEv * doryaniMult;
+function showToast(msg) {
+  const el = document.getElementById("toast");
+  el.textContent = msg; el.classList.add("show");
+  clearTimeout(el._t); el._t = setTimeout(() => el.classList.remove("show"), 2400);
+}
 
-      let extraEv = 0;
-      extras.forEach(item => {
-        if (isLow(item)) return;
-        const p = (item.rarity === "gem" && state.masters.jado)
-          ? Math.min(100, (parseFloat(item.chance) || 0) * JADO_MULT)
-          : (parseFloat(item.chance) || 0);
-        extraEv += chaosToDiv(item.priceChaos) * (p / 100);
-      });
+function sortItems() {
+  const sc = (i) => ({ l: isLow(i) ? 1 : 0, p: chaosToDiv(i.priceChaos), e: isLow(i) ? 0 : chaosToDiv(i.priceChaos) * (getEff(i).eff / 100) });
+  const cmp = (a, b) => { const sa = sc(a), sb = sc(b); return sa.l - sb.l || sb.p - sa.p || sb.e - sa.e; };
+  state.items = [...state.items.filter(i => i.group !== "extra").sort(cmp), ...state.items.filter(i => i.group === "extra").sort(cmp)];
+}
 
-      return { evTotal: uniqueEv + extraEv, uniqueEv, extraEv, poolSum };
-    }
+function renderStatic() {
+  document.getElementById("entryItemCell").innerHTML = `<div class="item-thumb">${imgHtml(ENTRY_ITEM_DEF)}</div><span class="item-name-text rarity-currency">${esc(ENTRY_ITEM_DEF.name)}</span>`;
+  document.getElementById("avatarDoryani").innerHTML = imgHtml(ATLAS_MASTERS.master_doryani);
+  document.getElementById("avatarJado").innerHTML = imgHtml(ATLAS_MASTERS.master_jado);
+}
 
-    function renderFormulaBox(n, entryDiv, st) {
-      const box = document.getElementById("formulaBox");
-      if (!box) return;
-      box.innerHTML = `
-        <div><strong>1. Средний доход за 1 килл:</strong></div>
-        <div><code>EV = EV_pool + EV_extra</code> = <strong>${st.poolMeanPerKill.toFixed(2)} + ${st.extraMeanPerKill.toFixed(2)} = ${st.evPerKill.toFixed(2)} Div</strong></div>
-        <div class="formula-note">EV_pool — осн. пул уников (Doryani: ×${st.doryaniMult.toFixed(2)}); EV_extra — доп. дроп (Jado: ×${st.jadoMult.toFixed(2)} на Lineage, без шарда).</div>
-        <div><code>Net = EV − Entry</code> = ${st.evPerKill.toFixed(2)} − ${entryDiv.toFixed(2)} = <strong>${(st.evPerKill - entryDiv) >= 0 ? "+" : ""}${(st.evPerKill - entryDiv).toFixed(2)} Div</strong></div>
-        <div class="formula-row"><strong>2. Разброс дропа (дисперсия Var):</strong></div>
-        <div><code>Var = Var_pool + Var_extra</code> = ${st.poolVarPerKill.toFixed(2)} + ${st.extraVarPerKill.toFixed(2)} = ${st.varPerKill.toFixed(2)}</div>
-        <div><code>σ₁ = √Var</code> = <strong>${Math.sqrt(st.varPerKill).toFixed(2)} Div</strong></div>
-        <div class="formula-note">σ₁ — на сколько Div обычно «скачет» лут за 1 килл из-за редкого дорогого дропа.</div>
-        <div class="formula-row"><strong>3. Шанс плюса за N = ${n} забегов:</strong></div>
-        <div><code>σ_N = √N × σ₁</code> = √${n} × ${Math.sqrt(st.varPerKill).toFixed(2)} = <strong>${st.totalSd.toFixed(2)} Div</strong></div>
-        <div><code>Z = (Cost − Loot) / σ_N</code> = (${st.totalCost.toFixed(1)} − ${st.totalMean.toFixed(1)}) / ${st.totalSd.toFixed(2)} = <strong>${st.z.toFixed(2)}</strong></div>
-        <div><code>Win % = (1 − Φ(Z)) × 100%</code> = <strong>${st.winPct.toFixed(1)}%</strong></div>
-        <div class="formula-note">Z — на сколько разбросов безубыточность далеко от среднего лута (минус = в плюсе). Φ(Z) — функция норм. распределения. На 1–20 ранах оценка примерная из-за редкого шарда.</div>
+function syncIgnorePresets() {
+  const cur = round1(state.dimThresholdChaos);
+  document.querySelectorAll("#ignorePresets .ignore-preset-btn").forEach(btn => {
+    btn.classList.toggle("active", parseFloat(btn.dataset.threshold) === cur);
+  });
+}
+
+function syncTop() {
+  document.getElementById("divRate").value = getRate();
+  document.getElementById("dimThreshold").value = round1(state.dimThresholdChaos);
+  syncIgnorePresets();
+  const enl = document.getElementById("entryNinjaLink");
+  if (enl) enl.href = state.entryNinjaUrl || ENTRY_ITEM_DEF.ninjaUrl;
+  document.getElementById("entryCost").value = displayPrice(state.entryChaos, state.entryCurr);
+  const eb = document.getElementById("entryCurrBtn");
+  eb.textContent = state.entryCurr === "chaos" ? "Chaos" : "Div";
+  eb.classList.toggle("chaos", state.entryCurr === "chaos");
+  document.getElementById("killTime").value = state.killTimeSec;
+  document.getElementById("simKills").value = state.simKills;
+  document.getElementById("simRange").value = Math.min(1000, Math.max(1, state.simKills));
+  document.getElementById("btnMasterDoryani").classList.toggle("active", state.masters.doryani);
+  document.getElementById("statusDoryani").textContent = state.masters.doryani ? "ON" : "OFF";
+  document.getElementById("btnMasterJado").classList.toggle("active", state.masters.jado);
+  document.getElementById("statusJado").textContent = state.masters.jado ? "ON" : "OFF";
+}
+
+function renderTable() {
+  elLootBody.innerHTML = "";
+  const addGroup = (title, items) => {
+    const hdr = document.createElement("tr"); hdr.className = "group-row";
+    hdr.innerHTML = `<td colspan="4">${title}</td>`; elLootBody.appendChild(hdr);
+    items.forEach(item => {
+      const low = isLow(item);
+      const hasVar = Array.isArray(item.variants) && item.variants.length > 0;
+      const openVar = hasVar && item.variantsOpen !== false;
+      const tr = document.createElement("tr");
+      tr.className = "item-row" + (low ? " low-value" : "") + (openVar && !low ? " has-variants" : "");
+      tr.dataset.id = item.id;
+      const curDisp = `${displayPrice(item.priceChaos, item.curr)} ${item.curr === "chaos" ? "Chaos" : "Div"}`;
+      const uiTip = low ? `Включить обратно в расчёт (${curDisp})` : `Исключить из расчёта (цена ${curDisp} сохранится)`;
+      const actionLink = item.ninjaUrl
+        ? `<a class="item-trade-link" href="${esc(item.ninjaUrl)}" target="_blank" rel="noopener noreferrer" data-ninja-id="${item.id}">Ninja &#8599;</a>`
+        : `<a class="item-trade-link" href="${esc(item.tradeUrl)}" target="_blank" rel="noopener noreferrer">Trade &#8599;</a>`;
+      tr.innerHTML = `
+        <td class="td-name"><div class="name-row-flex">
+          <a class="item-cell" href="${esc(item.wikiUrl)}" target="_blank" rel="noopener noreferrer" data-tooltip-id="${item.id}">
+            <div class="item-thumb">${imgHtml(item)}</div>
+            <span class="item-name-text rarity-${item.rarity}">${esc(item.name)}</span>
+            ${item.nameNote ? `<span class="item-note-inline">${esc(item.nameNote)}</span>` : ""}
+          </a>
+          ${actionLink}
+          ${hasVar ? `<button type="button" class="variant-toggle-btn" data-action="toggleVariants">${item.variants.length} variants ${openVar ? "&#9662;" : "&#9656;"}</button>` : ""}
+        </div></td>
+        <td class="td-price"><div class="price-cell-wrap">
+          <div class="input-group">
+            <input type="text" inputmode="decimal" autocomplete="off" value="${displayPrice(item.priceChaos, item.curr)}" data-field="price" />
+            <button type="button" class="curr-toggle ${item.curr === "chaos" ? "chaos" : ""}" data-action="toggleCurr">${item.curr === "chaos" ? "Chaos" : "Div"}</button>
+          </div>
+          <button type="button" class="disable-btn ${low ? "enable-mode" : ""}" data-action="${low ? "enableItem" : "disableItem"}" data-ui-tip="${esc(uiTip)}">${low ? "Enable" : "Disable"}</button>
+        </div></td>
+        <td class="td-chance"><span class="chance-main" data-chance-main data-ui-tip="Estimated drop rate from poe2wiki.net/wiki/The_Raven_Trickster">${fmtPct(item.chance)}</span><span class="chance-base" data-chance-base style="display:none"></span></td>
+        <td class="td-ev"><span class="ev-main" data-ev-val>0.00 Div</span><span class="ev-ignored" data-ev-ignored style="display:none">ignored</span></td>
       `;
-    }
-
-    function recalc() {
-      const entryDiv = chaosToDiv(state.entryChaos);
-      const sec = Math.max(1, Math.round(parseFloat(state.killTimeSec) || 120));
-      const kph = 3600 / sec;
-      const hint = document.getElementById("entryDivHint");
-      hint.textContent = state.entryCurr === "chaos" ? `≈ ${round1(entryDiv)} Div` : `≈ ${round1(state.entryChaos)} Chaos`;
-      hint.classList.toggle("is-div", state.entryCurr === "chaos");
-
-      const pool = state.items.filter(i => i.group !== "extra");
-      const poolSum = pool.reduce((acc, it) => acc + (parseFloat(it.chance) || 0), 0) || 100;
-      const doryaniMult = state.masters.doryani ? 1.25 : 1.0;
-
-      let ignored = 0;
-      state.items.forEach(item => {
-        const low = isLow(item); if (low) ignored++;
-        const isExtra = item.group === "extra";
-        const hasVar = Array.isArray(item.variants) && item.variants.length > 0;
-        const openVar = hasVar && item.variantsOpen !== false;
-        const baseChance = parseFloat(item.chance) || 0;
-        const effChance = isExtra
-          ? (item.rarity === "gem" && state.masters.jado ? Math.min(100, baseChance * JADO_MULT) : baseChance)
-          : baseChance * doryaniMult;
-        const boosted = isExtra ? (item.rarity === "gem" && state.masters.jado) : state.masters.doryani;
-
-        const ev = low
-          ? 0
-          : (isExtra
-            ? chaosToDiv(item.priceChaos) * (effChance / 100)
-            : chaosToDiv(item.priceChaos) * (baseChance / poolSum) * doryaniMult);
-
-        const tr = elLootBody.querySelector(`tr.item-row[data-id="${item.id}"]`);
-        if (tr) {
-          tr.classList.toggle("low-value", low);
-          tr.classList.toggle("has-variants", openVar && !low);
-          const btn = tr.querySelector(".disable-btn");
-          const curDisp = `${displayPrice(item.priceChaos, item.curr)} ${item.curr === "chaos" ? "Chaos" : "Div"}`;
-          btn.textContent = low ? "Enable" : "Disable";
-          btn.dataset.action = low ? "enableItem" : "disableItem";
-          btn.dataset.uiTip = low ? `Включить обратно в расчёт (${curDisp})` : `Исключить из расчёта (цена ${curDisp} сохранится)`;
-          btn.classList.toggle("enable-mode", low);
-          const cm = tr.querySelector("[data-chance-main]"), cb = tr.querySelector("[data-chance-base]");
-          cm.textContent = fmtPct(effChance); cm.classList.toggle("boosted", boosted);
-          cb.style.display = boosted ? "block" : "none"; cb.textContent = boosted ? `base ${fmtPct(baseChance)}` : "";
-          const evEl = tr.querySelector("[data-ev-val]"), igEl = tr.querySelector("[data-ev-ignored]");
-          if (evEl) { evEl.textContent = fmtDiv(ev); evEl.style.display = low ? "none" : ""; }
-          if (igEl) igEl.style.display = low ? "inline" : "none";
-        }
-        const vr = elLootBody.querySelector(`tr.variants-row[data-parent-id="${item.id}"]`);
-        if (vr) vr.classList.toggle("low-value", low);
-      });
-
-      document.getElementById("ignoredCountHint").textContent = `${ignored} ignored`;
-      syncIgnorePresets();
-      const { evTotal } = computeEvPerKill();
-
-      const netPerKill = evTotal - entryDiv;
-      const n = Math.max(1, parseInt(state.simKills, 10) || 1);
-      const totalSessionCost = entryDiv * n;
-      const totalSessionLoot = evTotal * n;
-      const totalSessionNet = netPerKill * n;
-      const hourlyEntryCost = entryDiv * kph;
-      const dph = netPerKill * kph;
-
-      const banner = document.getElementById("verdictBanner");
-      banner.classList.remove("profit", "loss", "neutral");
-      if (dph > 0.15) { banner.classList.add("profit"); document.getElementById("verdictPill").textContent = "Profitable"; }
-      else if (dph < -0.15) { banner.classList.add("loss"); document.getElementById("verdictPill").textContent = "Loss"; }
-      else { banner.classList.add("neutral"); document.getElementById("verdictPill").textContent = "Break-even"; }
-
-      document.getElementById("divPerHourVal").textContent = `${fmtDivS(dph, true)}/h`;
-      document.getElementById("hourlyTotalCostLine").textContent = `Pace: ${kph.toFixed(1)} kills/h · Entry: ${hourlyEntryCost.toFixed(1)} Div/h`;
-
-      const nk = document.getElementById("netProfitVal");
-      nk.textContent = fmtDiv(netPerKill, true);
-      nk.className = "kpi-val " + (netPerKill > 0.005 ? "pos" : netPerKill < -0.005 ? "neg" : "div-txt");
-      document.getElementById("grossEvSub").textContent = `Gross: ${fmtDiv(evTotal)}`;
-      document.getElementById("entryCostPerKillVal").textContent = fmtDiv(entryDiv);
-
-      document.getElementById("simDurationHint").textContent = `≈ ${fmtSec(n * sec)}`;
-      document.getElementById("simCost").textContent = `${totalSessionCost.toFixed(1)} Div`;
-      document.getElementById("simRev").textContent = `${totalSessionLoot.toFixed(1)} Div`;
-      const sn = document.getElementById("simNet");
-      sn.textContent = `${totalSessionNet >= 0 ? "+" : ""}${totalSessionNet.toFixed(1)} Div`;
-      sn.className = "s-val " + (totalSessionNet > 0 ? "pos" : totalSessionNet < 0 ? "neg" : "div-txt");
-
-      const currentStats = computeProfitStats(n, entryDiv);
-      renderFormulaBox(n, entryDiv, currentStats);
-
-      const milestones = [1, 10, 20, 50, 100, 250];
-      const mGrid = document.getElementById("milestonesGrid");
-      if (mGrid) {
-        mGrid.innerHTML = milestones.map(runs => {
-          const st = computeProfitStats(runs, entryDiv);
-          const cls = st.totalNet > 0.05 ? "pos" : st.totalNet < -0.05 ? "neg" : "div-txt";
-          const pCls = st.winPct > 80 ? "pos" : (st.winPct < 80 ? "neg" : "");
-          const isAct = runs === n ? " active" : "";
-          const tip = [
-            `Cost = ${runs} × ${entryDiv.toFixed(2)} = ${st.totalCost.toFixed(1)} Div`,
-            `Expected Loot = ${runs} × ${st.evPerKill.toFixed(2)} = ${st.totalMean.toFixed(1)} Div`,
-            `Net = ${st.totalNet >= 0 ? "+" : ""}${st.totalNet.toFixed(1)} Div`,
-            `SD (σ) = √(${runs} × ${st.varPerKill.toFixed(2)}) = ${st.totalSd.toFixed(2)} Div`,
-            `Z = (${st.totalCost.toFixed(1)} − ${st.totalMean.toFixed(1)}) / ${st.totalSd.toFixed(2)} = ${st.z.toFixed(2)}`,
-            `Win % = (1 − Φ(${st.z.toFixed(2)})) × 100 = ${st.winPct.toFixed(1)}%`
-          ].join("\n");
-          return `<div class="milestone-card${isAct}" data-runs="${runs}" data-ui-title="${runs} ${runs === 1 ? "run" : "runs"} — расчёт" data-ui-tip="${esc(tip)}">
-            <div class="milestone-top">${runs} · ${fmtSec(runs * sec)}</div>
-            <div class="milestone-net ${cls}">${st.totalNet >= 0 ? "+" : ""}${st.totalNet.toFixed(1)} Div</div>
-            <div class="milestone-prob ${pCls}">Win ${st.winPct.toFixed(0)}%</div>
-          </div>`;
-        }).join("");
+      elLootBody.appendChild(tr);
+      if (hasVar) {
+        const vr = document.createElement("tr");
+        vr.className = "variants-row" + (low ? " low-value" : "");
+        vr.dataset.parentId = item.id;
+        const collapseCls = openVar ? "" : " is-collapsed";
+        vr.innerHTML = `<td colspan="4"><div class="variants-collapse${collapseCls}"><div class="variants-collapse-inner"><div class="variants-list">${item.variants.map(v => `<a class="variant-link ${v.cls}" href="${esc(v.tradeUrl)}" target="_blank" rel="noopener noreferrer" title="${esc(v.modStat || v.label)}"><span>${esc(v.label)}</span><span style="font-size:10.5px;color:var(--text-muted)">Trade &#8599;</span></a>`).join("")}</div></div></div></td>`;
+        elLootBody.appendChild(vr);
       }
-      saveState();
+    });
+  };
+  addGroup(state.masters.doryani ? `Main Boss Unique Pool (<span class="group-boost-inline">1.25× pool EV</span>)` : `Main Boss Unique Pool (1 unique / kill)`, state.items.filter(i => i.group !== "extra"));
+  addGroup(state.masters.jado ? `Additional Drops (<span class="group-boost-inline">${JADO_MULT}× Lineage Supports</span>)` : `Additional Drops`, state.items.filter(i => i.group === "extra"));
+}
+
+function computeEvPerKill() {
+  const pool = state.items.filter(i => i.group !== "extra");
+  const extras = state.items.filter(i => i.group === "extra");
+  const poolSum = pool.reduce((acc, it) => acc + (parseFloat(it.chance) || 0), 0);
+  const poolNorm = poolSum > 0 ? poolSum : 100;
+
+  let baseUniqueEv = 0;
+  pool.forEach(item => {
+    if (isLow(item)) return;
+    baseUniqueEv += chaosToDiv(item.priceChaos) * ((parseFloat(item.chance) || 0) / poolNorm);
+  });
+
+  const doryaniMult = state.masters.doryani ? 1.25 : 1.0;
+  const uniqueEv = baseUniqueEv * doryaniMult;
+
+  let extraEv = 0;
+  extras.forEach(item => {
+    if (isLow(item)) return;
+    const p = (item.rarity === "gem" && state.masters.jado)
+      ? Math.min(100, (parseFloat(item.chance) || 0) * JADO_MULT)
+      : (parseFloat(item.chance) || 0);
+    extraEv += chaosToDiv(item.priceChaos) * (p / 100);
+  });
+
+  return { evTotal: uniqueEv + extraEv, uniqueEv, extraEv, poolSum };
+}
+
+function renderFormulaBox(n, entryDiv, st) {
+  const box = document.getElementById("formulaBox");
+  if (!box) return;
+  box.innerHTML = `
+    <div><strong>1. Средний доход за 1 килл:</strong></div>
+    <div><code>EV = EV_pool + EV_extra</code> = <strong>${st.poolMeanPerKill.toFixed(2)} + ${st.extraMeanPerKill.toFixed(2)} = ${st.evPerKill.toFixed(2)} Div</strong></div>
+    <div class="formula-note">EV_pool — осн. пул уников (Doryani: ×${st.doryaniMult.toFixed(2)}); EV_extra — доп. дроп (Jado: ×${st.jadoMult.toFixed(2)} на Lineage, без шарда).</div>
+    <div><code>Net = EV − Entry</code> = ${st.evPerKill.toFixed(2)} − ${entryDiv.toFixed(2)} = <strong>${(st.evPerKill - entryDiv) >= 0 ? "+" : ""}${(st.evPerKill - entryDiv).toFixed(2)} Div</strong></div>
+    <div class="formula-row"><strong>2. Разброс дропа (дисперсия Var):</strong></div>
+    <div><code>Var = Var_pool + Var_extra</code> = ${st.poolVarPerKill.toFixed(2)} + ${st.extraVarPerKill.toFixed(2)} = ${st.varPerKill.toFixed(2)}</div>
+    <div><code>σ₁ = √Var</code> = <strong>${Math.sqrt(st.varPerKill).toFixed(2)} Div</strong></div>
+    <div class="formula-note">σ₁ — на сколько Div обычно «скачет» лут за 1 килл из-за редкого дорогого дропа.</div>
+    <div class="formula-row"><strong>3. Шанс плюса за N = ${n} забегов:</strong></div>
+    <div><code>σ_N = √N × σ₁</code> = √${n} × ${Math.sqrt(st.varPerKill).toFixed(2)} = <strong>${st.totalSd.toFixed(2)} Div</strong></div>
+    <div><code>Z = (Cost − Loot) / σ_N</code> = (${st.totalCost.toFixed(1)} − ${st.totalMean.toFixed(1)}) / ${st.totalSd.toFixed(2)} = <strong>${st.z.toFixed(2)}</strong></div>
+    <div><code>Win % = (1 − Φ(Z)) × 100%</code> = <strong>${st.winPct.toFixed(1)}%</strong></div>
+    <div class="formula-note">Z — на сколько разбросов безубыточность далеко от среднего лута (минус = в плюсе). Φ(Z) — функция норм. распределения. На 1–20 ранах оценка примерная из-за редкого шарда.</div>
+  `;
+}
+
+function recalc() {
+  const entryDiv = chaosToDiv(state.entryChaos);
+  const sec = Math.max(1, Math.round(parseFloat(state.killTimeSec) || 120));
+  const kph = 3600 / sec;
+  const hint = document.getElementById("entryDivHint");
+  hint.textContent = state.entryCurr === "chaos" ? `≈ ${round1(entryDiv)} Div` : `≈ ${round1(state.entryChaos)} Chaos`;
+  hint.classList.toggle("is-div", state.entryCurr === "chaos");
+
+  const pool = state.items.filter(i => i.group !== "extra");
+  const poolSum = pool.reduce((acc, it) => acc + (parseFloat(it.chance) || 0), 0) || 100;
+  const doryaniMult = state.masters.doryani ? 1.25 : 1.0;
+
+  let ignored = 0;
+  state.items.forEach(item => {
+    const low = isLow(item); if (low) ignored++;
+    const isExtra = item.group === "extra";
+    const hasVar = Array.isArray(item.variants) && item.variants.length > 0;
+    const openVar = hasVar && item.variantsOpen !== false;
+    const baseChance = parseFloat(item.chance) || 0;
+    const effChance = isExtra
+      ? (item.rarity === "gem" && state.masters.jado ? Math.min(100, baseChance * JADO_MULT) : baseChance)
+      : baseChance * doryaniMult;
+    const boosted = isExtra ? (item.rarity === "gem" && state.masters.jado) : state.masters.doryani;
+
+    const ev = low
+      ? 0
+      : (isExtra
+        ? chaosToDiv(item.priceChaos) * (effChance / 100)
+        : chaosToDiv(item.priceChaos) * (baseChance / poolSum) * doryaniMult);
+
+    const tr = elLootBody.querySelector(`tr.item-row[data-id="${item.id}"]`);
+    if (tr) {
+      tr.classList.toggle("low-value", low);
+      tr.classList.toggle("has-variants", openVar && !low);
+      const btn = tr.querySelector(".disable-btn");
+      const curDisp = `${displayPrice(item.priceChaos, item.curr)} ${item.curr === "chaos" ? "Chaos" : "Div"}`;
+      btn.textContent = low ? "Enable" : "Disable";
+      btn.dataset.action = low ? "enableItem" : "disableItem";
+      btn.dataset.uiTip = low ? `Включить обратно в расчёт (${curDisp})` : `Исключить из расчёта (цена ${curDisp} сохранится)`;
+      btn.classList.toggle("enable-mode", low);
+      const cm = tr.querySelector("[data-chance-main]"), cb = tr.querySelector("[data-chance-base]");
+      cm.textContent = fmtPct(effChance); cm.classList.toggle("boosted", boosted);
+      cb.style.display = boosted ? "block" : "none"; cb.textContent = boosted ? `base ${fmtPct(baseChance)}` : "";
+      const evEl = tr.querySelector("[data-ev-val]"), igEl = tr.querySelector("[data-ev-ignored]");
+      if (evEl) { evEl.textContent = fmtDiv(ev); evEl.style.display = low ? "none" : ""; }
+      if (igEl) igEl.style.display = low ? "inline" : "none";
     }
+    const vr = elLootBody.querySelector(`tr.variants-row[data-parent-id="${item.id}"]`);
+    if (vr) vr.classList.toggle("low-value", low);
+  });
 
-    function positionTooltip(clientX, clientY) {
-      const pad = 12;
-      const offset = 18;
-      elTooltip.style.left = `${pad}px`;
-      elTooltip.style.top = `${pad}px`;
-      const rect = elTooltip.getBoundingClientRect();
-      const w = rect.width || 396;
-      const h = rect.height || 320;
-      let left = clientX + offset;
-      if (left + w + pad > window.innerWidth) left = clientX - w - offset;
-      left = Math.max(pad, Math.min(window.innerWidth - w - pad, left));
+  document.getElementById("ignoredCountHint").textContent = `${ignored} ignored`;
+  syncIgnorePresets();
+  const { evTotal } = computeEvPerKill();
 
-      let top = clientY - 24;
-      if (top + h + pad > window.innerHeight) top = window.innerHeight - h - pad;
-      if (top < pad) top = pad;
-      elTooltip.style.left = `${Math.round(left)}px`;
-      elTooltip.style.top = `${Math.round(top)}px`;
-    }
+  const netPerKill = evTotal - entryDiv;
+  const n = Math.max(1, parseInt(state.simKills, 10) || 1);
+  const totalSessionCost = entryDiv * n;
+  const totalSessionLoot = evTotal * n;
+  const totalSessionNet = netPerKill * n;
+  const hourlyEntryCost = entryDiv * kph;
+  const dph = netPerKill * kph;
 
-    function hideTooltip() { elTooltip.classList.remove("visible"); }
-    document.addEventListener("mouseleave", hideTooltip);
-    document.addEventListener("scroll", hideTooltip, true);
+  const banner = document.getElementById("verdictBanner");
+  banner.classList.remove("profit", "loss", "neutral");
+  if (dph > 0.15) { banner.classList.add("profit"); document.getElementById("verdictPill").textContent = "Profitable"; }
+  else if (dph < -0.15) { banner.classList.add("loss"); document.getElementById("verdictPill").textContent = "Loss"; }
+  else { banner.classList.add("neutral"); document.getElementById("verdictPill").textContent = "Break-even"; }
 
-    document.addEventListener("mousemove", (e) => {
-      const uiTipEl = e.target.closest("[data-ui-tip]");
-      const t = e.target.closest("[data-tooltip-id]");
-      if (uiTipEl && !t) {
-        const title = uiTipEl.dataset.uiTitle || "Info";
-        const lines = esc(uiTipEl.dataset.uiTip).split("\n");
-        const isMulti = lines.length > 1;
-        elTooltip.className = "poe-tooltip visible rarity-ui";
-        elTooltip.innerHTML = `<div class="tt-header"><div class="tt-name">${esc(title)}</div></div><div class="tt-content" style="${isMulti ? "text-align:left;font-size:12px;line-height:1.45" : ""}">${lines.map(l => `<div>${l}</div>`).join("")}</div>`;
-        positionTooltip(e.clientX, e.clientY);
+  document.getElementById("divPerHourVal").textContent = `${fmtDivS(dph, true)}/h`;
+  document.getElementById("hourlyTotalCostLine").textContent = `Pace: ${kph.toFixed(1)} kills/h · Entry: ${hourlyEntryCost.toFixed(1)} Div/h`;
+
+  const nk = document.getElementById("netProfitVal");
+  nk.textContent = fmtDiv(netPerKill, true);
+  nk.className = "kpi-val " + (netPerKill > 0.005 ? "pos" : netPerKill < -0.005 ? "neg" : "div-txt");
+  document.getElementById("grossEvSub").textContent = `Gross: ${fmtDiv(evTotal)}`;
+  document.getElementById("entryCostPerKillVal").textContent = fmtDiv(entryDiv);
+
+  document.getElementById("simDurationHint").textContent = `≈ ${fmtSec(n * sec)}`;
+  document.getElementById("simCost").textContent = `${totalSessionCost.toFixed(1)} Div`;
+  document.getElementById("simRev").textContent = `${totalSessionLoot.toFixed(1)} Div`;
+  const sn = document.getElementById("simNet");
+  sn.textContent = `${totalSessionNet >= 0 ? "+" : ""}${totalSessionNet.toFixed(1)} Div`;
+  sn.className = "s-val " + (totalSessionNet > 0 ? "pos" : totalSessionNet < 0 ? "neg" : "div-txt");
+
+  const currentStats = computeProfitStats(n, entryDiv);
+  renderFormulaBox(n, entryDiv, currentStats);
+
+  const milestones = [1, 10, 20, 50, 100, 250];
+  const mGrid = document.getElementById("milestonesGrid");
+  if (mGrid) {
+    mGrid.innerHTML = milestones.map(runs => {
+      const st = computeProfitStats(runs, entryDiv);
+      const cls = st.totalNet > 0.05 ? "pos" : st.totalNet < -0.05 ? "neg" : "div-txt";
+      const pCls = st.winPct > 80 ? "pos" : (st.winPct < 80 ? "neg" : "");
+      const isAct = runs === n ? " active" : "";
+      const tip = [
+        `Cost = ${runs} × ${entryDiv.toFixed(2)} = ${st.totalCost.toFixed(1)} Div`,
+        `Expected Loot = ${runs} × ${st.evPerKill.toFixed(2)} = ${st.totalMean.toFixed(1)} Div`,
+        `Net = ${st.totalNet >= 0 ? "+" : ""}${st.totalNet.toFixed(1)} Div`,
+        `SD (σ) = √(${runs} × ${st.varPerKill.toFixed(2)}) = ${st.totalSd.toFixed(2)} Div`,
+        `Z = (${st.totalCost.toFixed(1)} − ${st.totalMean.toFixed(1)}) / ${st.totalSd.toFixed(2)} = ${st.z.toFixed(2)}`,
+        `Win % = (1 − Φ(${st.z.toFixed(2)})) × 100 = ${st.winPct.toFixed(1)}%`
+      ].join("\n");
+      return `<div class="milestone-card${isAct}" data-runs="${runs}" data-ui-title="${runs} ${runs === 1 ? "run" : "runs"} — расчёт" data-ui-tip="${esc(tip)}">
+        <div class="milestone-top">${runs} · ${fmtSec(runs * sec)}</div>
+        <div class="milestone-net ${cls}">${st.totalNet >= 0 ? "+" : ""}${st.totalNet.toFixed(1)} Div</div>
+        <div class="milestone-prob ${pCls}">Win ${st.winPct.toFixed(0)}%</div>
+      </div>`;
+    }).join("");
+  }
+  saveState();
+}
+
+function positionTooltip(clientX, clientY) {
+  const pad = 12;
+  const offset = 18;
+  elTooltip.style.left = `${pad}px`;
+  elTooltip.style.top = `${pad}px`;
+  const rect = elTooltip.getBoundingClientRect();
+  const w = rect.width || 396;
+  const h = rect.height || 320;
+  let left = clientX + offset;
+  if (left + w + pad > window.innerWidth) left = clientX - w - offset;
+  left = Math.max(pad, Math.min(window.innerWidth - w - pad, left));
+
+  let top = clientY - 24;
+  if (top + h + pad > window.innerHeight) top = window.innerHeight - h - pad;
+  if (top < pad) top = pad;
+  elTooltip.style.left = `${Math.round(left)}px`;
+  elTooltip.style.top = `${Math.round(top)}px`;
+}
+
+function hideTooltip() { elTooltip.classList.remove("visible"); }
+document.addEventListener("mouseleave", hideTooltip);
+document.addEventListener("scroll", hideTooltip, true);
+
+document.addEventListener("mousemove", (e) => {
+  const uiTipEl = e.target.closest("[data-ui-tip]");
+  const t = e.target.closest("[data-tooltip-id]");
+  if (uiTipEl && !t) {
+    const title = uiTipEl.dataset.uiTitle || "Info";
+    const lines = esc(uiTipEl.dataset.uiTip).split("\n");
+    const isMulti = lines.length > 1;
+    elTooltip.className = "poe-tooltip visible rarity-ui";
+    elTooltip.innerHTML = `<div class="tt-header"><div class="tt-name">${esc(title)}</div></div><div class="tt-content" style="${isMulti ? "text-align:left;font-size:12px;line-height:1.45" : ""}">${lines.map(l => `<div>${l}</div>`).join("")}</div>`;
+    positionTooltip(e.clientX, e.clientY);
+    return;
+  }
+  if (!t) { hideTooltip(); return; }
+  const id = t.dataset.tooltipId;
+  const obj = ATLAS_MASTERS[id] || (id === "entry_item" ? ENTRY_ITEM_DEF : state.items.find(x => x.id === id));
+  if (!obj) return;
+  const meta = RICH_ITEMS[id] || {};
+  const allStats = (obj.stats && obj.stats.length ? obj.stats : (meta.stats || []));
+  const baseTitle = obj.base || meta.base || "";
+  const itemClass = obj.itemClass || meta.itemClass || "";
+  const sourceText = obj.source || meta.source || "";
+  elTooltip.className = `poe-tooltip visible rarity-${obj.rarity || "unique"}`;
+  elTooltip.innerHTML = `
+    <div class="tt-header">
+      <div class="tt-name">${esc(obj.name)}</div>
+      ${baseTitle ? `<div style="font-size:14.5px;font-weight:600;color:inherit;opacity:.92">${esc(baseTitle)}</div>` : ""}
+    </div>
+    <div class="tt-content">
+      ${itemClass ? `<div style="color:#a69d95;font-size:12.5px;margin-bottom:4px">${esc(itemClass)}</div>` : ""}
+      ${(meta.props && meta.props.length) ? `<div class="tt-props">${meta.props.map(p => `<div>${formatKw(p)}</div>`).join("")}</div>` : ""}
+      ${meta.req ? `<div class="tt-req">Requires: <strong>${esc(meta.req)}</strong></div>` : ""}
+      ${meta.implicit ? `<div class="tt-implicit">${formatKw(meta.implicit)}</div>` : ""}
+      ${allStats.length ? `<div class="tt-mods">${allStats.map(s => s.toLowerCase() === "corrupted" ? `<div class="mod-corrupted">Corrupted</div>` : `<div>${formatKw(s)}</div>`).join("")}</div>` : ""}
+      ${meta.flavour ? `<div style="margin-top:10px;color:var(--poe-flavour);font-style:italic;font-size:12.5px">${esc(meta.flavour)}</div>` : ""}
+      ${sourceText ? `<div class="tt-source">Source: <span>${esc(sourceText)}</span></div>` : ""}
+      ${obj.imgUrl ? `<div class="tt-art-bottom">${imgHtml(obj)}</div>` : ""}
+    </div>
+  `;
+  positionTooltip(e.clientX, e.clientY);
+});
+
+document.getElementById("btnToggleFormula").addEventListener("click", (e) => {
+  const box = document.getElementById("formulaBox");
+  const open = box.classList.toggle("open");
+  e.currentTarget.classList.toggle("active", open);
+});
+
+document.getElementById("btnMasterDoryani").addEventListener("click", () => {
+  state.masters.doryani = !state.masters.doryani;
+  if (state.masters.doryani) state.masters.jado = false;
+  syncTop(); renderTable(); recalc();
+});
+document.getElementById("btnMasterJado").addEventListener("click", () => {
+  state.masters.jado = !state.masters.jado;
+  if (state.masters.jado) state.masters.doryani = false;
+  syncTop(); renderTable(); recalc();
+});
+
+const divRateEl = document.getElementById("divRate");
+divRateEl.addEventListener("input", e => {
+  const v = parseFloat(e.target.value);
+  if (Number.isFinite(v) && v >= 1) {
+    applyDivRate(v);
+    renderTable(); recalc();
+  }
+});
+divRateEl.addEventListener("blur", () => {
+  state.divRate = getRate();
+  syncTop(); renderTable(); recalc();
+});
+
+const dimThresholdEl = document.getElementById("dimThreshold");
+dimThresholdEl.addEventListener("input", e => {
+  const raw = e.target.value.trim();
+  if (raw === "") {
+    state.dimThresholdChaos = 0;
+    recalc();
+    return;
+  }
+  state.dimThresholdChaos = round1(raw);
+  if (state.dimThresholdChaos === 0) {
+    state.items.forEach(it => { it.manualState = null; });
+  }
+  sortItems(); renderTable(); recalc();
+});
+dimThresholdEl.addEventListener("blur", e => {
+  e.target.value = String(round1(state.dimThresholdChaos));
+  syncIgnorePresets();
+});
+
+document.getElementById("ignorePresets").addEventListener("click", e => {
+  const btn = e.target.closest(".ignore-preset-btn");
+  if (!btn) return;
+  state.dimThresholdChaos = round1(btn.dataset.threshold);
+  dimThresholdEl.value = state.dimThresholdChaos;
+  if (state.dimThresholdChaos === 0) {
+    state.items.forEach(it => { it.manualState = null; });
+  }
+  sortItems(); renderTable(); recalc();
+});
+
+const entryCostEl = document.getElementById("entryCost");
+entryCostEl.addEventListener("input", e => {
+  const clean = sanitizeDec(e.target.value);
+  if (e.target.value !== clean) e.target.value = clean;
+  if (clean === "" || clean === ".") return;
+  const v = parseDecVal(clean);
+  const num = Number.isFinite(v) ? Math.max(0, v) : 0;
+  state.entryChaos = state.entryCurr === "chaos" ? num : num * getRate();
+  recalc();
+});
+entryCostEl.addEventListener("blur", e => {
+  const v = parseDecVal(e.target.value);
+  const num = Number.isFinite(v) ? round1(v) : 0;
+  state.entryChaos = state.entryCurr === "chaos" ? num : num * getRate();
+  e.target.value = String(displayPrice(state.entryChaos, state.entryCurr));
+  recalc();
+});
+document.getElementById("entryCurrBtn").addEventListener("click", () => {
+  state.entryCurr = state.entryCurr === "div" ? "chaos" : "div";
+  syncTop(); recalc();
+});
+
+const killTimeEl = document.getElementById("killTime");
+killTimeEl.addEventListener("input", e => {
+  const d = e.target.value.replace(/[^\d]/g, "");
+  if (e.target.value !== d) e.target.value = d;
+  const v = parseInt(d, 10);
+  if (v >= 1) { state.killTimeSec = v; recalc(); }
+});
+killTimeEl.addEventListener("blur", e => {
+  state.killTimeSec = Math.max(1, parseInt(state.killTimeSec, 10) || 120);
+  e.target.value = String(state.killTimeSec);
+  recalc();
+});
+
+const simRangeEl = document.getElementById("simRange");
+const simKillsEl = document.getElementById("simKills");
+simRangeEl.addEventListener("input", e => {
+  state.simKills = Math.max(1, parseInt(e.target.value, 10) || 100);
+  simKillsEl.value = state.simKills;
+  recalc();
+});
+simKillsEl.addEventListener("input", e => {
+  const raw = e.target.value.trim();
+  if (raw === "") return;
+  const v = parseInt(raw, 10);
+  if (Number.isFinite(v) && v >= 1) {
+    state.simKills = v;
+    simRangeEl.value = Math.min(1000, v);
+    recalc();
+  }
+});
+simKillsEl.addEventListener("blur", e => {
+  state.simKills = Math.max(1, parseInt(e.target.value, 10) || state.simKills || 1);
+  e.target.value = String(state.simKills);
+  simRangeEl.value = Math.min(1000, state.simKills);
+  recalc();
+});
+
+elLootBody.addEventListener("input", e => {
+  const tr = e.target.closest("tr.item-row"); if (!tr) return;
+  const item = state.items.find(x => x.id === tr.dataset.id); if (!item) return;
+  if (e.target.dataset.field === "price") {
+    const clean = sanitizeDec(e.target.value);
+    if (e.target.value !== clean) e.target.value = clean;
+    if (clean === "" || clean === ".") return;
+    const v = parseDecVal(clean);
+    const num = Number.isFinite(v) ? Math.max(0, v) : 0;
+    item.priceChaos = item.curr === "chaos" ? num : num * getRate();
+    recalc();
+  }
+});
+elLootBody.addEventListener("focusout", e => {
+  if (!e.target.matches('input[data-field="price"]')) return;
+  const tr = e.target.closest("tr.item-row"); if (!tr) return;
+  const item = state.items.find(x => x.id === tr.dataset.id); if (!item) return;
+  const v = parseDecVal(e.target.value);
+  const num = Number.isFinite(v) ? round1(v) : 0;
+  item.priceChaos = item.curr === "chaos" ? num : num * getRate();
+  e.target.value = String(displayPrice(item.priceChaos, item.curr));
+  recalc();
+});
+elLootBody.addEventListener("keydown", e => {
+  if (e.key === "Enter" && e.target.matches('input[data-field="price"]')) { sortItems(); renderTable(); recalc(); }
+});
+elLootBody.addEventListener("click", e => {
+  const btn = e.target.closest("button[data-action]"); if (!btn) return;
+  const tr = btn.closest("tr.item-row"); if (!tr) return;
+  const item = state.items.find(x => x.id === tr.dataset.id); if (!item) return;
+  const a = btn.dataset.action;
+  if (a === "toggleCurr") {
+    item.curr = item.curr === "div" ? "chaos" : "div";
+    renderTable(); recalc();
+  } else if (a === "disableItem") {
+    item.manualState = "disabled";
+    renderTable(); recalc();
+    showToast(`${item.name} disabled`);
+  } else if (a === "enableItem") {
+    const p = parseFloat(item.priceChaos) || 0;
+    const t = Math.max(0, parseFloat(state.dimThresholdChaos) || 0);
+    item.manualState = (t > 0 && p < t) ? "enabled" : null;
+    renderTable(); recalc();
+    showToast(`${item.name} enabled (${displayPrice(item.priceChaos, item.curr)} ${item.curr === "chaos" ? "Chaos" : "Div"})`);
+  } else if (a === "toggleVariants") {
+    item.variantsOpen = item.variantsOpen === false;
+    const openVar = item.variantsOpen !== false;
+    btn.innerHTML = `${item.variants.length} variants ${openVar ? "&#9662;" : "&#9656;"}`;
+    tr.classList.toggle("has-variants", openVar && !isLow(item));
+    const vr = elLootBody.querySelector(`tr.variants-row[data-parent-id="${item.id}"]`);
+    const box = vr && vr.querySelector(".variants-collapse");
+    if (box) box.classList.toggle("is-collapsed", !openVar);
+    else renderTable();
+    saveState();
+  }
+});
+
+async function syncLivePrices(silent = false) {
+  if (syncInFlight) return;
+  syncInFlight = true;
+  const btn = document.getElementById("btnSyncPrices");
+  btn.classList.add("spinning");
+  setTimeout(() => btn.classList.remove("spinning"), 400);
+  try {
+    if (PRICE_API_URL) {
+      const res = await fetch(PRICE_API_URL + "?t=" + Date.now(), { cache: "no-store" });
+      if (res.ok) {
+        const data = await res.json();
+        const rawRate = parseFloat(data && data.divRate);
+        if (Number.isFinite(rawRate) && rawRate >= 1) {
+          applyDivRate(rawRate);
+        }
+        if (data && typeof data.entryNinjaUrl === "string" && data.entryNinjaUrl) {
+          state.entryNinjaUrl = data.entryNinjaUrl;
+        }
+        const rawEntry = data && data.entryCost != null ? parseFloat(data.entryCost) : NaN;
+        if (Number.isFinite(rawEntry) && rawEntry >= 0) {
+          const c = normCurr(data.entryCurr || "div");
+          const rounded = round1(rawEntry);
+          state.entryChaos = c === "chaos" ? rounded : rounded * getRate();
+          if (!silent) state.entryCurr = c;
+        }
+        if (data && data.prices && typeof data.prices === "object") {
+          state.items.forEach(it => {
+            const entry = data.prices[it.id];
+            if (!entry || typeof entry !== "object") return;
+            if (typeof entry.ninjaUrl === "string" && entry.ninjaUrl && it.ninjaUrl) {
+              it.ninjaUrl = entry.ninjaUrl;
+            }
+            const rawP = parseFloat(entry.price);
+            if (Number.isFinite(rawP) && rawP >= 0) {
+              const c = normCurr(entry.curr);
+              const rounded = round1(rawP);
+              it.priceChaos = c === "chaos" ? rounded : rounded * getRate();
+              if (!silent) it.curr = c;
+            }
+          });
+        }
+        syncTop(); sortItems(); renderTable(); recalc(); saveState();
+        if (!silent) showToast("Prices synced from live API");
         return;
       }
-      if (!t) { hideTooltip(); return; }
-      const id = t.dataset.tooltipId;
-      const obj = ATLAS_MASTERS[id] || (id === "entry_item" ? ENTRY_ITEM_DEF : state.items.find(x => x.id === id));
-      if (!obj) return;
-      const meta = RICH_ITEMS[id] || {};
-      const allStats = (obj.stats && obj.stats.length ? obj.stats : (meta.stats || []));
-      const baseTitle = obj.base || meta.base || "";
-      const itemClass = obj.itemClass || meta.itemClass || "";
-      const sourceText = obj.source || meta.source || "";
-      elTooltip.className = `poe-tooltip visible rarity-${obj.rarity || "unique"}`;
-      elTooltip.innerHTML = `
-        <div class="tt-header">
-          <div class="tt-name">${esc(obj.name)}</div>
-          ${baseTitle ? `<div style="font-size:14.5px;font-weight:600;color:inherit;opacity:.92">${esc(baseTitle)}</div>` : ""}
-        </div>
-        <div class="tt-content">
-          ${itemClass ? `<div style="color:#a69d95;font-size:12.5px;margin-bottom:4px">${esc(itemClass)}</div>` : ""}
-          ${(meta.props && meta.props.length) ? `<div class="tt-props">${meta.props.map(p => `<div>${formatKw(p)}</div>`).join("")}</div>` : ""}
-          ${meta.req ? `<div class="tt-req">Requires: <strong>${esc(meta.req)}</strong></div>` : ""}
-          ${meta.implicit ? `<div class="tt-implicit">${formatKw(meta.implicit)}</div>` : ""}
-          ${allStats.length ? `<div class="tt-mods">${allStats.map(s => s.toLowerCase() === "corrupted" ? `<div class="mod-corrupted">Corrupted</div>` : `<div>${formatKw(s)}</div>`).join("")}</div>` : ""}
-          ${meta.flavour ? `<div style="margin-top:10px;color:var(--poe-flavour);font-style:italic;font-size:12.5px">${esc(meta.flavour)}</div>` : ""}
-          ${sourceText ? `<div class="tt-source">Source: <span>${esc(sourceText)}</span></div>` : ""}
-          ${obj.imgUrl ? `<div class="tt-art-bottom">${imgHtml(obj)}</div>` : ""}
-        </div>
-      `;
-      positionTooltip(e.clientX, e.clientY);
-    });
-
-    document.getElementById("btnToggleFormula").addEventListener("click", (e) => {
-      const box = document.getElementById("formulaBox");
-      const open = box.classList.toggle("open");
-      e.currentTarget.classList.toggle("active", open);
-    });
-
-    document.getElementById("btnMasterDoryani").addEventListener("click", () => {
-      state.masters.doryani = !state.masters.doryani;
-      if (state.masters.doryani) state.masters.jado = false;
-      syncTop(); renderTable(); recalc();
-    });
-    document.getElementById("btnMasterJado").addEventListener("click", () => {
-      state.masters.jado = !state.masters.jado;
-      if (state.masters.jado) state.masters.doryani = false;
-      syncTop(); renderTable(); recalc();
-    });
-
-    const divRateEl = document.getElementById("divRate");
-    divRateEl.addEventListener("input", e => {
-      const v = parseFloat(e.target.value);
-      if (Number.isFinite(v) && v >= 1) {
-        applyDivRate(v);
-        renderTable(); recalc();
-      }
-    });
-    divRateEl.addEventListener("blur", () => {
-      state.divRate = getRate();
-      syncTop(); renderTable(); recalc();
-    });
-
-    const dimThresholdEl = document.getElementById("dimThreshold");
-    dimThresholdEl.addEventListener("input", e => {
-      const raw = e.target.value.trim();
-      if (raw === "") {
-        state.dimThresholdChaos = 0;
-        recalc();
-        return;
-      }
-      state.dimThresholdChaos = round1(raw);
-      if (state.dimThresholdChaos === 0) {
-        state.items.forEach(it => { it.manualState = null; });
-      }
-      sortItems(); renderTable(); recalc();
-    });
-    dimThresholdEl.addEventListener("blur", e => {
-      e.target.value = String(round1(state.dimThresholdChaos));
-      syncIgnorePresets();
-    });
-
-    document.getElementById("ignorePresets").addEventListener("click", e => {
-      const btn = e.target.closest(".ignore-preset-btn");
-      if (!btn) return;
-      state.dimThresholdChaos = round1(btn.dataset.threshold);
-      dimThresholdEl.value = state.dimThresholdChaos;
-      if (state.dimThresholdChaos === 0) {
-        state.items.forEach(it => { it.manualState = null; });
-      }
-      sortItems(); renderTable(); recalc();
-    });
-
-    const entryCostEl = document.getElementById("entryCost");
-    entryCostEl.addEventListener("input", e => {
-      const clean = sanitizeDec(e.target.value);
-      if (e.target.value !== clean) e.target.value = clean;
-      if (clean === "" || clean === ".") return;
-      const v = parseDecVal(clean);
-      const num = Number.isFinite(v) ? Math.max(0, v) : 0;
-      state.entryChaos = state.entryCurr === "chaos" ? num : num * getRate();
-      recalc();
-    });
-    entryCostEl.addEventListener("blur", e => {
-      const v = parseDecVal(e.target.value);
-      const num = Number.isFinite(v) ? round1(v) : 0;
-      state.entryChaos = state.entryCurr === "chaos" ? num : num * getRate();
-      e.target.value = String(displayPrice(state.entryChaos, state.entryCurr));
-      recalc();
-    });
-    document.getElementById("entryCurrBtn").addEventListener("click", () => {
-      state.entryCurr = state.entryCurr === "div" ? "chaos" : "div";
-      syncTop(); recalc();
-    });
-
-    const killTimeEl = document.getElementById("killTime");
-    killTimeEl.addEventListener("input", e => {
-      const d = e.target.value.replace(/[^\d]/g, "");
-      if (e.target.value !== d) e.target.value = d;
-      const v = parseInt(d, 10);
-      if (v >= 1) { state.killTimeSec = v; recalc(); }
-    });
-    killTimeEl.addEventListener("blur", e => {
-      state.killTimeSec = Math.max(1, parseInt(state.killTimeSec, 10) || 120);
-      e.target.value = String(state.killTimeSec);
-      recalc();
-    });
-
-    const simRangeEl = document.getElementById("simRange");
-    const simKillsEl = document.getElementById("simKills");
-    simRangeEl.addEventListener("input", e => {
-      state.simKills = Math.max(1, parseInt(e.target.value, 10) || 100);
-      simKillsEl.value = state.simKills;
-      recalc();
-    });
-    simKillsEl.addEventListener("input", e => {
-      const raw = e.target.value.trim();
-      if (raw === "") return;
-      const v = parseInt(raw, 10);
-      if (Number.isFinite(v) && v >= 1) {
-        state.simKills = v;
-        simRangeEl.value = Math.min(1000, v);
-        recalc();
-      }
-    });
-    simKillsEl.addEventListener("blur", e => {
-      state.simKills = Math.max(1, parseInt(e.target.value, 10) || state.simKills || 1);
-      e.target.value = String(state.simKills);
-      simRangeEl.value = Math.min(1000, state.simKills);
-      recalc();
-    });
-
-    elLootBody.addEventListener("input", e => {
-      const tr = e.target.closest("tr.item-row"); if (!tr) return;
-      const item = state.items.find(x => x.id === tr.dataset.id); if (!item) return;
-      if (e.target.dataset.field === "price") {
-        const clean = sanitizeDec(e.target.value);
-        if (e.target.value !== clean) e.target.value = clean;
-        if (clean === "" || clean === ".") return;
-        const v = parseDecVal(clean);
-        const num = Number.isFinite(v) ? Math.max(0, v) : 0;
-        item.priceChaos = item.curr === "chaos" ? num : num * getRate();
-        recalc();
-      }
-    });
-    elLootBody.addEventListener("focusout", e => {
-      if (!e.target.matches('input[data-field="price"]')) return;
-      const tr = e.target.closest("tr.item-row"); if (!tr) return;
-      const item = state.items.find(x => x.id === tr.dataset.id); if (!item) return;
-      const v = parseDecVal(e.target.value);
-      const num = Number.isFinite(v) ? round1(v) : 0;
-      item.priceChaos = item.curr === "chaos" ? num : num * getRate();
-      e.target.value = String(displayPrice(item.priceChaos, item.curr));
-      recalc();
-    });
-    elLootBody.addEventListener("keydown", e => {
-      if (e.key === "Enter" && e.target.matches('input[data-field="price"]')) { sortItems(); renderTable(); recalc(); }
-    });
-    elLootBody.addEventListener("click", e => {
-      const btn = e.target.closest("button[data-action]"); if (!btn) return;
-      const tr = btn.closest("tr.item-row"); if (!tr) return;
-      const item = state.items.find(x => x.id === tr.dataset.id); if (!item) return;
-      const a = btn.dataset.action;
-      if (a === "toggleCurr") {
-        item.curr = item.curr === "div" ? "chaos" : "div";
-        renderTable(); recalc();
-      } else if (a === "disableItem") {
-        item.manualState = "disabled";
-        renderTable(); recalc();
-        showToast(`${item.name} disabled`);
-      } else if (a === "enableItem") {
-        const p = parseFloat(item.priceChaos) || 0;
-        const t = Math.max(0, parseFloat(state.dimThresholdChaos) || 0);
-        item.manualState = (t > 0 && p < t) ? "enabled" : null;
-        renderTable(); recalc();
-        showToast(`${item.name} enabled (${displayPrice(item.priceChaos, item.curr)} ${item.curr === "chaos" ? "Chaos" : "Div"})`);
-      } else if (a === "toggleVariants") {
-        item.variantsOpen = item.variantsOpen === false;
-        const openVar = item.variantsOpen !== false;
-        btn.innerHTML = `${item.variants.length} variants ${openVar ? "&#9662;" : "&#9656;"}`;
-        tr.classList.toggle("has-variants", openVar && !isLow(item));
-        const vr = elLootBody.querySelector(`tr.variants-row[data-parent-id="${item.id}"]`);
-        const box = vr && vr.querySelector(".variants-collapse");
-        if (box) box.classList.toggle("is-collapsed", !openVar);
-        else renderTable();
-        saveState();
-      }
-    });
-
-    async function syncLivePrices(silent = false) {
-      if (syncInFlight) return;
-      syncInFlight = true;
-      const btn = document.getElementById("btnSyncPrices");
-      btn.classList.add("spinning");
-      setTimeout(() => btn.classList.remove("spinning"), 400);
-      try {
-        if (PRICE_API_URL) {
-          const res = await fetch(PRICE_API_URL + "?t=" + Date.now(), { cache: "no-store" });
-          if (res.ok) {
-            const data = await res.json();
-            const rawRate = parseFloat(data && data.divRate);
-            if (Number.isFinite(rawRate) && rawRate >= 1) {
-              applyDivRate(rawRate);
-            }
-            if (data && typeof data.entryNinjaUrl === "string" && data.entryNinjaUrl) {
-              state.entryNinjaUrl = data.entryNinjaUrl;
-            }
-            const rawEntry = data && data.entryCost != null ? parseFloat(data.entryCost) : NaN;
-            if (Number.isFinite(rawEntry) && rawEntry >= 0) {
-              const c = normCurr(data.entryCurr || "div");
-              const rounded = round1(rawEntry);
-              state.entryChaos = c === "chaos" ? rounded : rounded * getRate();
-              if (!silent) state.entryCurr = c;
-            }
-            if (data && data.prices && typeof data.prices === "object") {
-              state.items.forEach(it => {
-                const entry = data.prices[it.id];
-                if (!entry || typeof entry !== "object") return;
-                if (typeof entry.ninjaUrl === "string" && entry.ninjaUrl && it.ninjaUrl) {
-                  it.ninjaUrl = entry.ninjaUrl;
-                }
-                const rawP = parseFloat(entry.price);
-                if (Number.isFinite(rawP) && rawP >= 0) {
-                  const c = normCurr(entry.curr);
-                  const rounded = round1(rawP);
-                  it.priceChaos = c === "chaos" ? rounded : rounded * getRate();
-                  if (!silent) it.curr = c;
-                }
-              });
-            }
-            syncTop(); sortItems(); renderTable(); recalc(); saveState();
-            if (!silent) showToast("Prices synced from live API");
-            return;
-          }
-        }
-      } catch {
-        // fallback below
-      } finally {
-        syncInFlight = false;
-      }
-      sortItems(); renderTable(); recalc();
-      if (!silent) showToast("Sorted by value (live API unavailable)");
     }
+  } catch {
+    // fallback below
+  } finally {
+    syncInFlight = false;
+  }
+  sortItems(); renderTable(); recalc();
+  if (!silent) showToast("Sorted by value (live API unavailable)");
+}
 
-    document.getElementById("btnSyncPrices").addEventListener("click", () => syncLivePrices(false));
+document.getElementById("btnSyncPrices").addEventListener("click", () => syncLivePrices(false));
 
-    document.getElementById("btnReset").addEventListener("click", () => {
-      state = clone(DEFAULT_STATE);
-      sortItems(); syncTop(); renderTable(); recalc();
-      showToast("Reset to defaults");
-    });
+document.getElementById("btnReset").addEventListener("click", () => {
+  state = clone(DEFAULT_STATE);
+  sortItems(); syncTop(); renderTable(); recalc();
+  showToast("Reset to defaults");
+});
 
-    document.getElementById("milestonesGrid").addEventListener("click", e => {
-      const card = e.target.closest(".milestone-card");
-      if (!card) return;
-      const runs = parseInt(card.dataset.runs, 10);
-      if (runs >= 1) { state.simKills = runs; syncTop(); recalc(); }
-    });
+document.getElementById("milestonesGrid").addEventListener("click", e => {
+  const card = e.target.closest(".milestone-card");
+  if (!card) return;
+  const runs = parseInt(card.dataset.runs, 10);
+  if (runs >= 1) { state.simKills = runs; syncTop(); recalc(); }
+});
 
-    sortItems(); renderStatic(); syncTop(); renderTable(); recalc();
+sortItems(); renderStatic(); syncTop(); renderTable(); recalc();
+
     syncLivePrices(true);
   </script>
+
 </body>
 </html>
