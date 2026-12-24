@@ -12,6 +12,7 @@ import sys
 import time
 import urllib.error
 import urllib.parse
+import unicodedata
 import urllib.request
 from datetime import datetime, timezone
 from html.parser import HTMLParser
@@ -21,7 +22,7 @@ if hasattr(sys.stdout, "reconfigure"):
     sys.stdout.reconfigure(line_buffering=True)
 
 OUT_PATH = Path("data/prices.json")
-SCHEMA_VERSION = 5
+SCHEMA_VERSION = 6
 
 LEAGUE_CANDIDATES = [
     x.strip()
@@ -289,7 +290,7 @@ ITEM_TARGETS: dict[str, list[str]] = {
     "b8": ["carved cunning", "carved-cunning"],
     "b9": ["carved tenacity", "carved-tenacity"],
     "b10": ["mórrigan's insight", "morrigan's insight", "morrigans-insight"],
-    "b11": ["catha's brilliance", "cathas-brilliance"],
+    "b11": ["catha's brilliance", "cathas-brilliance", "cátha's brilliance", "catha brilliance"],
     # 6. The Aberration (Uber)
     "ab1": ["twisted empyrean", "twisted-empyrean"],
     "ab4": ["warding starlit ore", "warding-starlit-ore", "starlit ore warding", "starlit-ore-warding"],
@@ -345,7 +346,7 @@ NINJA_STRICT_IDS: set[str] = {
     "b6", "b7", "b8", "b9",
 }
 
-# Verified canonical poe.ninja URL paths (prevents SPA false-200 / wrong-category 404s)
+# Verified canonical poe.ninja URL paths (NEVER overwritten with Trade links, prevents 404s)
 NINJA_URL_OVERRIDES: dict[str, str] = {
     "s8": "forgemarks-and-bloodmarks/bloodvial-of-sevira",
     "ab4": "verisium?name=Warding+Starlit+Ore",
@@ -359,6 +360,27 @@ NINJA_URL_OVERRIDES: dict[str, str] = {
     "b7": "idols/carved-mischief",
     "b8": "idols/carved-cunning",
     "b9": "idols/carved-tenacity",
+    # All Lineage Support Gems always keep canonical poe.ninja links
+    "r7": "lineage-support-gems/tangmazus-thurible",
+    "r8": "lineage-support-gems/tricksters-shard",
+    "a7": "lineage-support-gems/arbiters-ignition",
+    "d7": "lineage-support-gems/arbiters-reach",
+    "d8": "lineage-support-gems/prototype-seventeen",
+    "d9": "lineage-support-gems/her-declaration",
+    "d10": "lineage-support-gems/seraphs-heart",
+    "x8": "lineage-support-gems/uul-netols-embrace",
+    "x10": "lineage-support-gems/xophs-pyre",
+    "x11": "lineage-support-gems/tuls-stillness",
+    "x12": "lineage-support-gems/eshs-radiance",
+    "b10": "lineage-support-gems/morrigans-insight",
+    "b11": "lineage-support-gems/cathas-brilliance",
+    "ab7": "lineage-support-gems/olroths-conviction",
+    "ab8": "lineage-support-gems/olroths-hubris",
+    "k9": "lineage-support-gems/tecrods-revenge",
+    "s9": "lineage-support-gems/greatwolfs-bane",
+    "s10": "lineage-support-gems/seviras-devotion",
+    "s11": "lineage-support-gems/seviras-malice",
+    "s12": "lineage-support-gems/silas-hunger",
 }
 
 UNIQUE_ITEMS: dict[str, dict] = {
@@ -778,9 +800,7 @@ TRADE2_VARIANT_TARGETS: dict[str, dict] = {
 SHARD_NAMES = ("tangmazu", "arbiters", "xesht", "pinnacles", "darkness_1", "darkness_2", "darkness_3")
 DARKNESS_MIN_EFFECT_ROLL = 80
 DARKNESS_EFFECT_STAT_ID = "explicit.stat_2081918629"  # #% increased effect of Socketed Augment Items
-DARKNESS_KNOWN_SLOT_STATS: list[tuple[str, str, str]] = [
-    ("explicit.stat_1087787187", "Body Armours", "Socketed Augment Items grant bonuses as though Socketed into Body Armours"),
-]
+DARKNESS_ANCHOR_SLOT_STAT_ID = "explicit.stat_1087787187"  # Verified Body Armours slot stat on Darkness Enthroned
 
 TRADE_CURRENCY_ALIASES: dict[str, list[str]] = {
     "divine": ["divine", "divine-orb"],
@@ -810,9 +830,10 @@ SLOT_WORDS_RE = (
 
 
 def norm(text: str) -> str:
-    s = str(text or "").lower().strip()
+    s = unicodedata.normalize("NFKD", str(text or ""))
+    s = "".join(ch for ch in s if not unicodedata.combining(ch))
+    s = s.lower().strip()
     s = s.replace("'", "").replace("’", "")
-    s = s.replace("ó", "o")
     s = re.sub(r"[^a-z0-9]+", "-", s)
     return s.strip("-")
 
@@ -1960,20 +1981,55 @@ def _extract_slot_label(text: str) -> str | None:
     return None
 
 
+def _split_anchor_template(text: str) -> tuple[str, str] | None:
+    """Split a verified Darkness Enthroned slot mod around its equipment slot phrase."""
+    tl = str(text or "").strip().lower()
+    if not tl:
+        return None
+    m = re.search(r"\b(?:an?\s+)?body\s+armours?\b", tl) or re.search(
+        rf"\b(?:an?\s+)?({SLOT_WORDS_RE})\b", tl, flags=re.IGNORECASE
+    )
+    if not m:
+        return None
+    prefix = re.sub(r"(?:^|\s)an?\s+$", " ", tl[:m.start()])
+    suffix = tl[m.end():]
+    if len(prefix.strip()) < 8 and len(suffix.strip()) < 8:
+        return None
+    return prefix, suffix
+
+
+def _match_template_slot(text: str, prefix: str, suffix: str) -> str | None:
+    t = str(text or "").strip()
+    tl = t.lower()
+    if not tl.startswith(prefix):
+        return None
+    if suffix and not tl.endswith(suffix):
+        return None
+    end_idx = len(t) - len(suffix) if suffix else len(t)
+    if end_idx <= len(prefix):
+        return None
+    raw_slot = t[len(prefix):end_idx].strip()
+    raw_slot = re.sub(r"^(?:an?)\s+", "", raw_slot, flags=re.IGNORECASE).strip(" .,:;")
+    if not raw_slot or len(raw_slot) > 36 or "#" in raw_slot or "\n" in raw_slot:
+        return None
+    return raw_slot
+
+
 def resolve_darkness_enthroned_stats(
     stats_payload: dict | list | None,
     sample_explicit_mods: list[str] | None = None,
 ) -> tuple[str | None, list[dict]]:
     """
-    Dynamically discover Darkness Enthroned's exact official GGG Trade2 stat IDs:
-      1) effect_stat_id (e.g. '#% increased Effect of Socketed Items') for min: 80 filter
-      2) slot_variants: ALL possible equipment slot mods (Gloves, Body Armour, Boots, Helmet, Weapons, etc.)
-    Works across BOTH option-dropdown stats AND separate per-slot explicit stats.
+    Discover Darkness Enthroned's exact official GGG Trade2 stat IDs with ZERO garbage:
+      1) effect_stat_id: explicit.stat_2081918629 (#% increased effect of Socketed Augment Items)
+      2) slot_variants: matched by exact prefix/suffix template extracted from the verified
+         anchor stat explicit.stat_1087787187 (Body Armours) in GGG's live /api/trade2/data/stats,
+         with live Trade2 explicitMods sampling as secondary fallback.
     """
     effect_stat_id: str | None = None
     slot_map: dict[str, dict] = {}
     if not isinstance(stats_payload, dict) or not isinstance(stats_payload.get("result"), list):
-        return None, []
+        return DARKNESS_EFFECT_STAT_ID, []
 
     all_explicit: list[dict] = []
     all_other: list[dict] = []
@@ -1990,21 +2046,7 @@ def resolve_darkness_enthroned_stats(
             elif gid in ("implicit", "enchant", "desecrated", "fractured") or eid.startswith(("implicit.", "enchant.", "desecrated.")):
                 all_other.append(entry)
 
-    # Build optional sample regexes from live Darkness Enthroned explicitMods
-    sample_effect_norm: str | None = None
-    sample_slot_templates: list[str] = []
-    if sample_explicit_mods:
-        for mod in sample_explicit_mods:
-            ml = mod.lower()
-            if "socketed" in ml and "effect" in ml and ("%" in ml or re.search(r"\d+", ml)):
-                sample_effect_norm = re.sub(r"\d+(?:\.\d+)?", "#", ml).strip()
-            elif any(kw in ml for kw in ("as though", "as if", "count as", "grant bonuses", "grant stats", "bonuses as", "stats as", "apply their", "apply its")):
-                if re.search(SLOT_WORDS_RE, ml, flags=re.IGNORECASE):
-                    tmpl = re.sub(SLOT_WORDS_RE, "<SLOT>", ml, flags=re.IGNORECASE)
-                    if tmpl not in sample_slot_templates:
-                        sample_slot_templates.append(tmpl)
-
-    # 1. Match effect_stat_id (exact official stat explicit.stat_2081918629 first, then wording matcher)
+    # 1. Resolve effect_stat_id (canonical explicit.stat_2081918629 first)
     for entry in all_explicit + all_other:
         if str(entry.get("id") or "") == DARKNESS_EFFECT_STAT_ID:
             effect_stat_id = DARKNESS_EFFECT_STAT_ID
@@ -2012,49 +2054,38 @@ def resolve_darkness_enthroned_stats(
             break
 
     if not effect_stat_id:
-        def score_effect_entries(entries: list[dict]) -> list[tuple[int, str, str]]:
-            cands: list[tuple[int, str, str]] = []
-            for entry in entries:
-                eid = str(entry.get("id") or "")
-                text = str(entry.get("text") or "").strip()
-                tl = text.lower()
-                if "|" in eid:
-                    continue
-                if "socketed" in tl and "effect" in tl and ("item" in tl or "augment" in tl or "rune" in tl):
-                    score = 0
-                    if sample_effect_norm and tl == sample_effect_norm:
-                        score += 100
-                    if "effect of socketed augment items" in tl:
-                        score += 90
-                    elif "effect of socketed augment" in tl:
-                        score += 75
-                    elif "effect of socketed items" in tl:
-                        score += 55
-                    elif "increased effect" in tl and "socketed" in tl and ("augment" in tl or "item" in tl):
-                        score += 45
-                    if "belt" in tl or "this item" in tl:
-                        score += 15
-                    if "socketed gems" in tl or "abyss" in tl or "jewel" in tl or "skill" in tl:
-                        score -= 40
-                    if "#" in tl:
-                        score += 10
-                    if score >= 30:
-                        cands.append((score, eid, text))
-            return cands
-
-        effect_candidates = score_effect_entries(all_explicit) or score_effect_entries(all_other)
-        if effect_candidates:
-            effect_candidates.sort(key=lambda x: (-x[0], len(x[2])))
-            effect_stat_id = effect_candidates[0][1]
-            print(f"[darkness:effect] matched {effect_stat_id}: {effect_candidates[0][2]!r}")
+        cands: list[tuple[int, str, str]] = []
+        for entry in all_explicit + all_other:
+            eid = str(entry.get("id") or "")
+            text = str(entry.get("text") or "").strip()
+            tl = text.lower()
+            if "|" in eid:
+                continue
+            if "socketed" in tl and "effect" in tl and ("augment" in tl or "item" in tl):
+                score = 0
+                if "effect of socketed augment items" in tl:
+                    score += 100
+                elif "effect of socketed augment" in tl:
+                    score += 80
+                elif "effect of socketed items" in tl:
+                    score += 55
+                if any(bad in tl for bad in ("gem", "abyss", "jewel", "skill")):
+                    score -= 60
+                if "#" in tl:
+                    score += 10
+                if score >= 50:
+                    cands.append((score, eid, text))
+        if cands:
+            cands.sort(key=lambda x: (-x[0], len(x[2])))
+            effect_stat_id = cands[0][1]
+            print(f"[darkness:effect] matched {effect_stat_id}: {cands[0][2]!r}")
         else:
             effect_stat_id = DARKNESS_EFFECT_STAT_ID
             print(f"[darkness:effect] fallback canonical {effect_stat_id}")
 
-    # 2. Match ALL slot-variant stats
     def register_variant(stat_id: str, label_raw: str, mod_text: str) -> None:
         clean_lbl = str(label_raw or "").strip().rstrip(".")
-        if not clean_lbl or len(clean_lbl) > 40:
+        if not clean_lbl or len(clean_lbl) > 36:
             return
         nk = norm(clean_lbl)
         if not nk or nk in ("item", "items", "augment", "augments", "rune", "runes"):
@@ -2069,86 +2100,70 @@ def resolve_darkness_enthroned_stats(
                 "stat_id": stat_id,
             }
 
-    search_pool = all_explicit + all_other
-    for entry in all_explicit:
-        eid = str(entry.get("id") or "")
-        text = str(entry.get("text") or "").strip()
-        tl = text.lower()
-        opt_box = entry.get("option")
+    # 2A. Anchor-based exact template matching using verified explicit.stat_1087787187!
+    templates: list[tuple[str, str]] = []
+    anchor_entry = None
+    for entry in all_explicit + all_other:
+        if str(entry.get("id") or "") == DARKNESS_ANCHOR_SLOT_STAT_ID:
+            anchor_entry = entry
+            break
+
+    if anchor_entry is not None:
+        anchor_text = str(anchor_entry.get("text") or "").strip()
+        print(f"[darkness:anchor] {DARKNESS_ANCHOR_SLOT_STAT_ID} = {anchor_text!r}")
+        opt_box = anchor_entry.get("option")
         opts = opt_box.get("options") if isinstance(opt_box, dict) else None
+        if isinstance(opts, list) and opts:
+            for opt in opts:
+                if not isinstance(opt, dict) or opt.get("id") is None:
+                    continue
+                olbl = str(opt.get("text") or "").strip()
+                if olbl:
+                    register_variant(f"{DARKNESS_ANCHOR_SLOT_STAT_ID}|{opt['id']}", olbl, anchor_text.replace("#", olbl))
+        else:
+            tpl = _split_anchor_template(anchor_text)
+            if tpl:
+                templates.append(tpl)
+                print(f"[darkness:anchor_tpl] prefix={tpl[0]!r} suffix={tpl[1]!r}")
 
-        # Strategy A: matches live Darkness Enthroned explicitMods template directly
-        if sample_slot_templates:
-            t_tmpl = re.sub(SLOT_WORDS_RE, "<SLOT>", tl, flags=re.IGNORECASE)
-            if t_tmpl in sample_slot_templates:
-                if isinstance(opts, list) and opts:
-                    for opt in opts:
-                        if not isinstance(opt, dict) or opt.get("id") is None:
-                            continue
-                        olbl = str(opt.get("text") or "").strip()
-                        register_variant(f"{eid}|{opt['id']}", olbl, text.replace("#", olbl))
-                else:
-                    lbl = _extract_slot_label(text)
-                    if lbl:
-                        register_variant(eid, lbl, text)
+    # 2B. Live Trade2 explicitMods sample templates (if passed)
+    if sample_explicit_mods:
+        for mod in sample_explicit_mods:
+            ml = mod.lower()
+            if any(kw in ml for kw in ("as though", "as if", "count as", "grant bonuses", "gain bonuses", "bonuses as", "apply their", "apply its")):
+                tpl = _split_anchor_template(mod)
+                if tpl and tpl not in templates:
+                    templates.append(tpl)
+
+    # Apply exact prefix/suffix templates strictly to explicit stats
+    if templates and not slot_map:
+        for entry in all_explicit:
+            eid = str(entry.get("id") or "")
+            text = str(entry.get("text") or "").strip()
+            if not text or "#" in text:
                 continue
+            for pref, suff in templates:
+                slot_lbl = _match_template_slot(text, pref, suff)
+                if slot_lbl:
+                    register_variant(eid, slot_lbl, text)
+                    break
 
-        # Strategy B: regex against GGG explicit stats
-        is_as_though = bool(
-            re.search(
-                r"(?:socketed|augment|rune|this item|in this).*?(?:as though|as if|count as).*?socketed",
-                tl,
-            )
-            or re.search(
-                r"(?:as though|as if|count as).*?socketed.*?(?:into|in)\b",
-                tl,
-            )
-            or re.search(
-                r"(?:socketed|augment|rune).*?apply\s+(?:their|its)\s+" + SLOT_WORDS_RE + r"\s+effects?",
-                tl,
-            )
+    # 2C. Strict regex fallback ONLY if neither anchor nor sample matched anything
+    if not slot_map:
+        strict_re = re.compile(
+            r"(?:socketed|augment|rune|this item|in this).*?(?:as though|as if|count as).*?"
+            r"(?:socketed\s+)?(?:into|in)\s+(?:an?\s+)?" + SLOT_WORDS_RE + r"\b",
+            flags=re.IGNORECASE,
         )
-        if is_as_though:
-            if isinstance(opts, list) and opts:
-                for opt in opts:
-                    if not isinstance(opt, dict) or opt.get("id") is None:
-                        continue
-                    olbl = str(opt.get("text") or "").strip()
-                    register_variant(f"{eid}|{opt['id']}", olbl, text.replace("#", olbl))
-            else:
+        for entry in all_explicit:
+            eid = str(entry.get("id") or "")
+            text = str(entry.get("text") or "").strip()
+            if "#" in text:
+                continue
+            if strict_re.search(text):
                 lbl = _extract_slot_label(text)
                 if lbl:
                     register_variant(eid, lbl, text)
-
-    # Strategy C: slightly broader fallback across explicit + other ONLY if Strategy A+B returned 0 matches
-    if not slot_map:
-        for entry in search_pool:
-            eid = str(entry.get("id") or "")
-            text = str(entry.get("text") or "").strip()
-            tl = text.lower()
-            opt_box = entry.get("option")
-            opts = opt_box.get("options") if isinstance(opt_box, dict) else None
-            if (
-                ("socketed" in tl or "augment" in tl)
-                and any(k in tl for k in ("grant", "bonus", "treat", "count", "consider", "apply"))
-                and not any(bad in tl for bad in ("gem", "spirit", "attribute", "resistance", "life", "mana"))
-            ):
-                if isinstance(opts, list) and opts:
-                    for opt in opts:
-                        if not isinstance(opt, dict) or opt.get("id") is None:
-                            continue
-                        olbl = str(opt.get("text") or "").strip()
-                        if re.search(SLOT_WORDS_RE, olbl, flags=re.IGNORECASE):
-                            register_variant(f"{eid}|{opt['id']}", olbl, text.replace("#", olbl))
-                elif re.search(SLOT_WORDS_RE, tl, flags=re.IGNORECASE):
-                    lbl = _extract_slot_label(text)
-                    if lbl:
-                        register_variant(eid, lbl, text)
-
-    existing_stat_ids = {v["stat_id"] for v in slot_map.values()}
-    for known_sid, known_lbl, known_mod in DARKNESS_KNOWN_SLOT_STATS:
-        if known_sid not in existing_stat_ids:
-            register_variant(known_sid, known_lbl, known_mod)
 
     variants = sorted(slot_map.values(), key=lambda x: x["id"])
     return effect_stat_id, variants
@@ -2760,7 +2775,7 @@ def run_darkness_shard(
         }
 
     effect_stat_id, slot_variants = resolve_darkness_enthroned_stats(stats_res)
-    if not effect_stat_id or len(slot_variants) < 3:
+    if len(slot_variants) < 3:
         sample_mods = sample_darkness_explicit_mods(active_league, base_spec)
         if sample_mods:
             eff2, slots2 = resolve_darkness_enthroned_stats(stats_res, sample_explicit_mods=sample_mods)
@@ -3026,9 +3041,9 @@ def merge_and_write(partials: list[dict], snap: dict, prev: dict, t0: float) -> 
     prev_entries = prev.get("entries") if (same_schema and isinstance(prev.get("entries"), dict)) else {}
     prev_prices = prev.get("prices") if (same_schema and isinstance(prev.get("prices"), dict)) else {}
     prev_sources = prev.get("priceSources") if (same_schema and isinstance(prev.get("priceSources"), dict)) else {}
-    prev_variant_prices = prev.get("variantPrices") if isinstance(prev.get("variantPrices"), dict) else {}
-    prev_variant_sources = prev.get("variantPriceSources") if isinstance(prev.get("variantPriceSources"), dict) else {}
-    prev_variant_links = prev.get("variantLinks") if isinstance(prev.get("variantLinks"), dict) else {}
+    prev_variant_prices = prev.get("variantPrices") if (same_schema and isinstance(prev.get("variantPrices"), dict)) else {}
+    prev_variant_sources = prev.get("variantPriceSources") if (same_schema and isinstance(prev.get("variantPriceSources"), dict)) else {}
+    prev_variant_links = prev.get("variantLinks") if (same_schema and isinstance(prev.get("variantLinks"), dict)) else {}
     prev_item_variants = prev.get("itemVariants") if (same_schema and isinstance(prev.get("itemVariants"), dict)) else {}
     prev_item_links = prev.get("itemLinks") if (same_schema and isinstance(prev.get("itemLinks"), dict)) else {}
     prev_icons = prev.get("icons") if (same_schema and isinstance(prev.get("icons"), dict)) else {}
@@ -3200,12 +3215,29 @@ def merge_and_write(partials: list[dict], snap: dict, prev: dict, t0: float) -> 
         trade2_unid_matched += int(part.get("trade2_unid_matched") or 0)
         variant_matched += int(part.get("variant_matched") or 0)
 
-    # Preserve cached variant prices for active/dynamic keys missed in this run
+    active_de_ids = {
+        v["id"] for v in item_variants.get("k4", [])
+        if isinstance(v, dict) and isinstance(v.get("id"), str)
+    }
+
+    def is_active_variant_key(vk: str) -> bool:
+        if vk in TRADE2_VARIANT_TARGETS:
+            return True
+        if str(vk).startswith("de_"):
+            return vk in active_de_ids
+        return False
+
+    # Preserve cached variant prices only for active keys missed in this run
     for vk, vv in prev_variant_prices.items():
-        if is_valid_variant_key(vk) and vk not in variant_prices and isinstance(vv, dict) and "price" in vv and "curr" in vv:
+        if is_active_variant_key(vk) and vk not in variant_prices and isinstance(vv, dict) and "price" in vv and "curr" in vv:
             variant_prices[vk] = vv
             if vk in prev_variant_sources:
                 variant_sources[vk] = f"cached:{prev_variant_sources[vk]}"
+
+    # Drop any orphaned de_* keys that are not in the current k4 variant list
+    variant_prices = {k: v for k, v in variant_prices.items() if is_active_variant_key(k)}
+    variant_sources = {k: v for k, v in variant_sources.items() if is_active_variant_key(k)}
+    variant_links = {k: v for k, v in variant_links.items() if is_active_variant_key(k)}
 
     # Generate GGG-verified Unid Trade2 links for ALL canonical unique items across all 8 bosses
     for uid, uspec in UNIQUE_ITEMS.items():
@@ -3281,7 +3313,7 @@ def merge_and_write(partials: list[dict], snap: dict, prev: dict, t0: float) -> 
                 continue
 
             fb_fmt, fb_tag, fb_link = try_trade2_fallback(item_key, disp_name, is_unique=False)
-            if fb_link:
+            if fb_link and item_key not in NINJA_URL_OVERRIDES:
                 item_links[item_key] = fb_link
             if fb_fmt:
                 prices[item_key] = fb_fmt
