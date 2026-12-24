@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-24T02:41:30.871360+00:00",
+  "updatedAt": "2026-12-24T02:42:13.625444+00:00",
   "league": "Conquerors of Wraeclast",
   "divRate": 25.54,
   "entryCost": 3.35,
@@ -99,7 +99,7 @@
   "priceSources": {
     "r6": "trade2:unid:securable:n=10",
     "r4": "trade2:unid:securable:n=9",
-    "a1": "trade2:unid:securable:n=6",
+    "a1": "trade2:unid:securable:n=8",
     "a2": "trade2:unid:securable:n=8",
     "r1": "stash:veilpiercer-amethyst-ring",
     "r2": "stash:sadists-mercy-flanged-mace",
