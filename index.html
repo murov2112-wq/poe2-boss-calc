@@ -117,83 +117,6 @@
       background: var(--bg-card); border: 1px solid var(--border);
     }
 
-    /* Per-boss themed Loot Table window */
-    .loot-panel {
-      --boss-rgb: 162, 120, 224;
-      --boss-accent: #c39bff;
-      position: relative;
-      border: 1px solid rgba(var(--boss-rgb), 0.34);
-      border-top: 2px solid rgba(var(--boss-rgb), 0.9);
-      background:
-        radial-gradient(ellipse at 12% 0%, rgba(var(--boss-rgb), 0.16), transparent 54%),
-        radial-gradient(ellipse at 92% 6%, rgba(var(--boss-rgb), 0.1), transparent 46%),
-        linear-gradient(180deg, rgba(var(--boss-rgb), 0.05) 0%, #141219 38%, #121017 100%);
-      box-shadow:
-        0 12px 30px rgba(0, 0, 0, 0.5),
-        0 0 26px rgba(var(--boss-rgb), 0.1),
-        inset 0 1px 0 rgba(var(--boss-rgb), 0.22);
-      transition: border-color 0.22s ease, box-shadow 0.22s ease, background 0.22s ease;
-    }
-    .loot-panel[data-boss="tangmazu"]   { --boss-rgb: 162, 120, 224; --boss-accent: #c7a2ff; }
-    .loot-panel[data-boss="arbiter"]    { --boss-rgb: 235, 128, 52;  --boss-accent: #ffad6b; }
-    .loot-panel[data-boss="divinity"]   { --boss-rgb: 242, 209, 124; --boss-accent: #f7df96; }
-    .loot-panel[data-boss="xesht"]      { --boss-rgb: 204, 102, 232; --boss-accent: #e499f9; }
-    .loot-panel[data-boss="bodach"]     { --boss-rgb: 214, 78, 96;   --boss-accent: #f48f9e; }
-    .loot-panel[data-boss="aberration"] { --boss-rgb: 76, 186, 224;  --boss-accent: #82daf7; }
-    .loot-panel[data-boss="kulemak"]    { --boss-rgb: 86, 214, 124;  --boss-accent: #82eda2; }
-    .loot-panel[data-boss="sevira"]     { --boss-rgb: 232, 68, 86;   --boss-accent: #ff8794; }
-
-    .loot-panel .panel-header {
-      border-bottom: 1px solid rgba(var(--boss-rgb), 0.28);
-    }
-    .loot-panel .boss-hero-title {
-      color: var(--boss-accent);
-      text-shadow: 0 0 18px rgba(var(--boss-rgb), 0.35);
-    }
-    .loot-panel .loot-panel-tag {
-      color: var(--boss-accent);
-      background: rgba(var(--boss-rgb), 0.14);
-      border-color: rgba(var(--boss-rgb), 0.42);
-    }
-    .loot-panel thead th {
-      border-bottom: 1px solid rgba(var(--boss-rgb), 0.25);
-      color: rgba(230, 223, 213, 0.72);
-    }
-    .loot-panel tbody tr {
-      border-bottom: 1px solid rgba(var(--boss-rgb), 0.14);
-    }
-    .loot-panel tbody tr.group-row {
-      background: linear-gradient(90deg, rgba(var(--boss-rgb), 0.14), rgba(var(--boss-rgb), 0.05) 70%, transparent);
-      border-bottom: 1px solid rgba(var(--boss-rgb), 0.28);
-      border-top: 1px solid rgba(var(--boss-rgb), 0.16);
-    }
-    .loot-panel tbody tr.group-row td {
-      color: var(--boss-accent);
-    }
-    .loot-panel tbody tr.item-row:not(.low-value):hover {
-      background: rgba(var(--boss-rgb), 0.07);
-    }
-    .loot-panel .ignore-compact {
-      border-top: 1px solid rgba(var(--boss-rgb), 0.24);
-    }
-    .loot-panel .ignore-preset-btn.active {
-      background: rgba(var(--boss-rgb), 0.2);
-      border-color: rgba(var(--boss-rgb), 0.72);
-      color: var(--boss-accent);
-    }
-    .loot-panel .ignore-preset-btn:hover {
-      border-color: rgba(var(--boss-rgb), 0.55);
-      color: var(--boss-accent);
-    }
-    .loot-panel .ignore-count {
-      color: var(--boss-accent);
-    }
-    .loot-panel .variant-toggle-btn {
-      background: rgba(var(--boss-rgb), 0.1);
-      border-color: rgba(var(--boss-rgb), 0.34);
-      color: var(--boss-accent);
-    }
-
     aside > .panel { padding: 12px; }
     aside > .panel .panel-header { margin-bottom: 9px; padding-bottom: 7px; }
     aside > .panel .panel-title { font-size: 14.5px; }
@@ -328,45 +251,29 @@
     .masters-stack { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; }
     .master-btn {
       position: relative; display: flex; flex-direction: row; align-items: center; justify-content: flex-start;
-      width: 100%; text-align: left; gap: 8px; padding: 8px 9px; min-height: 66px;
+      width: 100%; text-align: left; gap: 8px; padding: 8px 9px; min-height: 60px;
       background: var(--bg-card); border: 1px solid var(--border); border-radius: 9px;
       cursor: pointer; color: var(--text); transition: all 0.16s ease;
     }
     .master-btn:hover { border-color: var(--gold-dim); background: #221e2a; }
     .master-btn.doryani.active { background: linear-gradient(135deg, rgba(163, 92, 42, 0.24), rgba(32, 20, 18, 0.92)); border-color: var(--poe-unique); }
     .master-btn.jado.active { background: linear-gradient(135deg, rgba(44, 143, 136, 0.25), rgba(16, 28, 32, 0.92)); border-color: var(--poe-gem); }
-    .master-btn.is-best:not(.active) { border-style: dashed; border-color: rgba(61, 220, 132, 0.52); }
     .master-avatar {
-      width: 42px; height: 42px; border-radius: 8px; flex-shrink: 0; border: 1px solid rgba(255, 255, 255, 0.09);
+      width: 44px; height: 44px; border-radius: 8px; flex-shrink: 0; border: 1px solid rgba(255, 255, 255, 0.09);
       background: radial-gradient(circle at 50% 45%, #262030, #0e0c12); overflow: hidden;
       display: flex; align-items: center; justify-content: center; padding: 2px;
     }
     .master-avatar img { width: 100%; height: 100%; object-fit: contain; }
-    .master-info { flex: 1 1 auto; min-width: 0; padding-right: 4px; }
-    .master-top-line { display: flex; align-items: baseline; justify-content: flex-start; gap: 4px; margin-top: 4px; }
+    .master-info { flex: 1 1 auto; min-width: 0; padding-right: 14px; }
+    .master-top-line { display: flex; align-items: baseline; justify-content: flex-start; gap: 4px; }
     .master-name { font-family: Georgia, "Times New Roman", serif; font-size: 12.5px; font-weight: 700; color: var(--gold-bright); line-height: 1.15; }
     .master-effect { font-size: 10px; color: var(--text-muted); margin-top: 2px; line-height: 1.2; }
     .master-boost { display: block; font-size: 11px; font-weight: 800; color: var(--text); }
     .master-btn.doryani.active .master-boost { color: #f4b668; }
     .master-btn.jado.active .master-boost { color: #6ef0e5; }
-    .master-sub { display: block; font-size: 9.2px; color: var(--text-muted); white-space: nowrap; }
-    .master-ev-delta {
-      display: block; font-size: 9.2px; font-weight: 700; margin-top: 2px;
-      font-variant-numeric: tabular-nums; color: var(--text-muted); white-space: nowrap;
-    }
-    .master-btn.is-best .master-ev-delta { color: var(--profit); }
-    .master-badges {
-      position: absolute; top: 4px; right: 5px;
-      display: inline-flex; align-items: center; gap: 3px;
-    }
-    .master-best-badge {
-      display: none;
-      font-size: 7.5px; font-weight: 800; letter-spacing: 0.35px; text-transform: uppercase;
-      padding: 1px 4px; border-radius: 999px;
-      background: rgba(61, 220, 132, 0.16); border: 1px solid rgba(61, 220, 132, 0.55); color: var(--profit);
-    }
-    .master-btn.is-best .master-best-badge { display: inline-block; }
+    .master-sub { display: block; font-size: 9.5px; color: var(--text-muted); white-space: nowrap; }
     .master-status {
+      position: absolute; top: 5px; right: 5px;
       font-size: 8px; font-weight: 800; letter-spacing: 0.45px; text-transform: uppercase;
       padding: 1px 5px; border-radius: 999px; background: rgba(255, 255, 255, 0.05); border: 1px solid var(--border); color: var(--text-muted);
     }
@@ -780,27 +687,19 @@
           </div>
           <div class="masters-stack">
             <button type="button" class="master-btn doryani" id="btnMasterDoryani" data-tooltip-id="master_doryani">
-              <span class="master-badges"><span class="master-best-badge">BEST</span><span class="master-status" id="statusDoryani">OFF</span></span>
+              <span class="master-status" id="statusDoryani">OFF</span>
               <div class="master-avatar" id="avatarDoryani"></div>
               <div class="master-info">
                 <div class="master-top-line"><span class="master-name">Doryani</span></div>
-                <div class="master-effect">
-                  <span class="master-boost">+25%</span>
-                  <span class="master-sub">Extra Unique</span>
-                  <span class="master-ev-delta" id="deltaDoryani">+0.00 Div/k</span>
-                </div>
+                <div class="master-effect"><span class="master-boost">+25%</span><span class="master-sub">Extra Unique</span></div>
               </div>
             </button>
             <button type="button" class="master-btn jado" id="btnMasterJado" data-tooltip-id="master_jado">
-              <span class="master-badges"><span class="master-best-badge">BEST</span><span class="master-status" id="statusJado">OFF</span></span>
+              <span class="master-status" id="statusJado">OFF</span>
               <div class="master-avatar" id="avatarJado"></div>
               <div class="master-info">
                 <div class="master-top-line"><span class="master-name">Jado</span></div>
-                <div class="master-effect">
-                  <span class="master-boost">+85%</span>
-                  <span class="master-sub">Lineage Supp.</span>
-                  <span class="master-ev-delta" id="deltaJado">+0.00 Div/k</span>
-                </div>
+                <div class="master-effect"><span class="master-boost">+85%</span><span class="master-sub">Lineage Supp.</span></div>
               </div>
             </button>
           </div>
@@ -835,8 +734,9 @@
   <div class="toast" id="toast"></div>
 
   <script>
-    const STORAGE_KEY = "poe2_boss_calc_v53_themed_k4_auto";
+    const STORAGE_KEY = "poe2_boss_calc_v54_ninja_k4_clean";
     const PREV_STORAGE_KEYS = [
+      "poe2_boss_calc_v53_themed_k4_auto",
       "poe2_boss_calc_v52_perboss_links",
       "poe2_boss_calc_v51_8bosses_uber",
       "poe2_boss_calc_v50_8bosses",
@@ -1174,10 +1074,10 @@
         ],
         items: [
           { id: "ab1", group: "unique", rarity: "unique", imgUrl: "", name: "Twisted Empyrean", nameNote: "(Unid)", wikiUrl: getWikiUrl("Twisted Empyrean"), tradeUrl: "https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAAClXOMQrDMAwF0KuUP_sE2XuDbiUUNZZBYDvGUijB5O61O7l_0udp-A1qZIdiadiLyZ6xQHk7Kr0j43I_7_xssLNwV8oeDkGicR2wXqtDpjTs8RE19rd7KmdlyvNjQxLdXlOfTvGcTYKw_1sSKGpfMfIFe0R7ZaoAAAA", priceChaos: 1 * 27.6, curr: "div", chance: 3.0, manualState: null },
-          { id: "ab5", group: "unique", rarity: "currency", imgUrl: "", name: "Venerable Starlit Ore", nameNote: "(Eyes of the Runefather)", wikiUrl: getWikiUrl("Venerable Starlit Ore"), ninjaUrl: "https://poe.ninja/poe2/economy/conquerorsofwraeclast/expedition/venerable-starlit-ore", priceChaos: 10, curr: "chaos", chance: 37.0, manualState: null },
-          { id: "ab4", group: "unique", rarity: "currency", imgUrl: "", name: "Warding Starlit Ore", nameNote: "(Duality)", wikiUrl: getWikiUrl("Warding Starlit Ore"), ninjaUrl: "https://poe.ninja/poe2/economy/conquerorsofwraeclast/expedition/warding-starlit-ore", priceChaos: 10, curr: "chaos", chance: 37.0, manualState: null },
-          { id: "ab13", group: "unique", rarity: "currency", imgUrl: "", name: "Veridical Starlit Ore", nameNote: "(Eventide Petals)", wikiUrl: getWikiUrl("Veridical Starlit Ore"), ninjaUrl: "https://poe.ninja/poe2/economy/conquerorsofwraeclast/expedition/veridical-starlit-ore", priceChaos: 10, curr: "chaos", chance: 15.0, manualState: null },
-          { id: "ab6", group: "unique", rarity: "currency", imgUrl: "", name: "Revered Starlit Ore", nameNote: "(The Unleashed)", wikiUrl: getWikiUrl("Revered Starlit Ore"), ninjaUrl: "https://poe.ninja/poe2/economy/conquerorsofwraeclast/expedition/revered-starlit-ore", priceChaos: 10, curr: "chaos", chance: 8.0, manualState: null },
+          { id: "ab5", group: "unique", rarity: "currency", imgUrl: "", name: "Venerable Starlit Ore", nameNote: "(Eyes of the Runefather)", wikiUrl: getWikiUrl("Venerable Starlit Ore"), ninjaUrl: "https://poe.ninja/poe2/economy/conquerorsofwraeclast/verisium?name=Venerable+Starlit+Ore", priceChaos: 10, curr: "chaos", chance: 37.0, manualState: null },
+          { id: "ab4", group: "unique", rarity: "currency", imgUrl: "", name: "Warding Starlit Ore", nameNote: "(Duality)", wikiUrl: getWikiUrl("Warding Starlit Ore"), ninjaUrl: "https://poe.ninja/poe2/economy/conquerorsofwraeclast/verisium?name=Warding+Starlit+Ore", priceChaos: 10, curr: "chaos", chance: 37.0, manualState: null },
+          { id: "ab13", group: "unique", rarity: "currency", imgUrl: "", name: "Veridical Starlit Ore", nameNote: "(Eventide Petals)", wikiUrl: getWikiUrl("Veridical Starlit Ore"), ninjaUrl: "https://poe.ninja/poe2/economy/conquerorsofwraeclast/verisium?name=Veridical+Starlit+Ore", priceChaos: 10, curr: "chaos", chance: 15.0, manualState: null },
+          { id: "ab6", group: "unique", rarity: "currency", imgUrl: "", name: "Revered Starlit Ore", nameNote: "(The Unleashed)", wikiUrl: getWikiUrl("Revered Starlit Ore"), ninjaUrl: "https://poe.ninja/poe2/economy/conquerorsofwraeclast/verisium?name=Revered+Starlit+Ore", priceChaos: 10, curr: "chaos", chance: 8.0, manualState: null },
           { id: "ab7", group: "extra", rarity: "gem", imgUrl: "", name: "Olroth's Conviction", wikiUrl: getWikiUrl("Olroth's Conviction"), ninjaUrl: "https://poe.ninja/poe2/economy/conquerorsofwraeclast/lineage-support-gems/olroths-conviction", priceChaos: 15, curr: "chaos", chance: 5.0, manualState: null },
           { id: "ab8", group: "extra", rarity: "gem", imgUrl: "", name: "Olroth's Hubris", wikiUrl: getWikiUrl("Olroth's Hubris"), ninjaUrl: "https://poe.ninja/poe2/economy/conquerorsofwraeclast/lineage-support-gems/olroths-hubris", priceChaos: 15, curr: "chaos", chance: 5.0, manualState: null },
           { id: "ab9", group: "extra", rarity: "currency", imgUrl: "", name: "Emergent Protection", wikiUrl: getWikiUrl("Emergent Protection"), ninjaUrl: "https://poe.ninja/poe2/economy/conquerorsofwraeclast/runes/emergent-protection", priceChaos: 20, curr: "chaos", chance: 3.5, manualState: null },
@@ -1231,7 +1131,7 @@
           { id: "s7", group: "unique", rarity: "unique", imgUrl: "", name: "Sable Edge", nameNote: "(Unid)", wikiUrl: getWikiUrl("Sable Edge"), tradeUrl: "https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAAClXOQQqEMAwF0KsMf90TuPcEsxxEok0lUKuYuJDi3ad1VbNKeAn5GWpkp6LL2HaTLaGD8nweNEXG7R4v_Muwa-eilDwcgkTjo8JwDw6J1mrfevXp_cLtSsYqOo_N3LTiOZkEYf_KEChq-V_rD0q_f6KkAAAA", priceChaos: 3, curr: "chaos", chance: 14.0, manualState: null },
           { id: "s6", group: "unique", rarity: "unique", imgUrl: "", name: "Penance", nameNote: "(Unid)", wikiUrl: getWikiUrl("Penance"), tradeUrl: "https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAAClXOMQ6EMAwEwL9snRfwiutPCJnEkSwFg7ApThF_v4QquNrVFOsKc_LLMFXsh8uumGAcr5PWwrjD442_Ff47uClpQkCW4nx2mO85QGnr9mEljTx6xSYWl6EPURKrSxZOrwcyFWvj_f4bnCb9oQAAAA", priceChaos: 3, curr: "chaos", chance: 4.0, manualState: null },
           { id: "s3", group: "unique", rarity: "unique", imgUrl: "", name: "Belmund's Bane", nameNote: "(Unid)", wikiUrl: getWikiUrl("Belmund's Bane"), tradeUrl: "https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAAClXOMQrDMAwF0KuUv3TxCTLmGiUUNVZAYCshkodicvfamdw_6fM0_Apz8mKYKvbDZVdMMF7LSZ_EuMLtjV8V_j24KWlEwCbJ-eywXEuAUu42c8pF49MeMymPbxVZbH0PfTglsrpswvFvx0bJ2oaeH-CrldKoAAAA", priceChaos: 5, curr: "chaos", chance: 4.0, manualState: null },
-          { id: "s8", group: "guaranteed", guaranteedPool: false, rarity: "currency", imgUrl: "", name: "Bloodvial of Sevira", wikiUrl: getWikiUrl("Bloodvial of Sevira"), ninjaUrl: "https://poe.ninja/poe2/economy/conquerorsofwraeclast/currency/bloodvial-of-sevira", priceChaos: 1.5 * 27.6, curr: "div", chance: 100.0, manualState: null },
+          { id: "s8", group: "guaranteed", guaranteedPool: false, rarity: "currency", imgUrl: "", name: "Bloodvial of Sevira", wikiUrl: getWikiUrl("Bloodvial of Sevira"), ninjaUrl: "https://poe.ninja/poe2/economy/conquerorsofwraeclast/forgemarks-and-bloodmarks/bloodvial-of-sevira", priceChaos: 1.5 * 27.6, curr: "div", chance: 100.0, manualState: null },
           { id: "s9", group: "extra", rarity: "gem", imgUrl: "", name: "Greatwolf's Bane", wikiUrl: getWikiUrl("Greatwolf's Bane"), ninjaUrl: "https://poe.ninja/poe2/economy/conquerorsofwraeclast/lineage-support-gems/greatwolfs-bane", priceChaos: 15, curr: "chaos", chance: 8.0, manualState: null },
           { id: "s10", group: "extra", rarity: "gem", imgUrl: "", name: "Sevira's Devotion", wikiUrl: getWikiUrl("Sevira's Devotion"), ninjaUrl: "https://poe.ninja/poe2/economy/conquerorsofwraeclast/lineage-support-gems/seviras-devotion", priceChaos: 15, curr: "chaos", chance: 8.0, manualState: null },
           { id: "s11", group: "extra", rarity: "gem", imgUrl: "", name: "Sevira's Malice", wikiUrl: getWikiUrl("Sevira's Malice"), ninjaUrl: "https://poe.ninja/poe2/economy/conquerorsofwraeclast/lineage-support-gems/seviras-malice", priceChaos: 15, curr: "chaos", chance: 6.0, manualState: null },
@@ -1351,7 +1251,7 @@
           const dimThresholdChaos = round1(p.dimThresholdChaos ?? 5);
           const variantPrices = (p.variantPrices && typeof p.variantPrices === "object") ? { ...p.variantPrices } : {};
           delete variantPrices.rf_raven;
-          const variantLinks = (p.variantLinks && typeof p.variantLinks === "object") ? { ...p.variantLinks } : {};
+          const variantLinks = (!isMigration && p.variantLinks && typeof p.variantLinks === "object") ? { ...p.variantLinks } : {};
           const itemVariants = (!isMigration && p.itemVariants && typeof p.itemVariants === "object") ? { ...p.itemVariants } : {};
           // Clear stale v52 itemLinks on migration so old Trade links on Starlit Ores & 404 /abyss/ links vanish
           const itemLinks = (!isMigration && p.itemLinks && typeof p.itemLinks === "object") ? { ...p.itemLinks } : {};
@@ -1785,7 +1685,6 @@
     function syncMasterCards() {
       const bs = getBossState();
       const m = getBossMasters(bs);
-      const best = computeBestMaster(bs);
       const btnD = document.getElementById("btnMasterDoryani");
       const btnJ = document.getElementById("btnMasterJado");
       const btnAuto = document.getElementById("btnAutoMaster");
@@ -1794,14 +1693,9 @@
         btnAuto.textContent = bs.autoMaster ? "Auto: Best EV · ON" : "Auto: Best EV · OFF";
       }
       btnD.classList.toggle("active", m.doryani);
-      btnD.classList.toggle("is-best", best.winner === "doryani");
       document.getElementById("statusDoryani").textContent = m.doryani ? "ON" : "OFF";
-      document.getElementById("deltaDoryani").textContent = `+${best.gainDor.toFixed(2)} Div/k`;
-
       btnJ.classList.toggle("active", m.jado);
-      btnJ.classList.toggle("is-best", best.winner === "jado");
       document.getElementById("statusJado").textContent = m.jado ? "ON" : "OFF";
-      document.getElementById("deltaJado").textContent = `+${best.gainJad.toFixed(2)} Div/k`;
     }
 
     function syncTop() {
@@ -1834,10 +1728,10 @@
           const uiTip = low ? `Включить обратно в расчёт (${curDisp})` : `Исключить из расчёта (цена ${curDisp} сохранится)`;
           const actionLink = getItemActionLink(item);
           const varLabel = hasVar
-  ? ((item.variants.length === 1 && item.variants[0].id === "de_pending")
-    ? "80%+ slots"
-    : `${item.variants.length} variants`)
-  : "";
+            ? ((item.variants.length === 1 && item.variants[0].id === "de_pending")
+              ? "80%+ slots"
+              : `${item.variants.length} variants`)
+            : "";
           tr.innerHTML = `
             <td class="td-name"><div class="name-row-flex">
               <a class="item-cell" href="${esc(item.wikiUrl)}" target="_blank" rel="noopener noreferrer" data-tooltip-id="${item.id}">
@@ -2407,9 +2301,12 @@
           item.variantsOpen = item.variantsOpen === false;
         }
         const openVar = isVariantsOpen(item, low);
-        const vLbl = (item.variants.length === 1 && item.variants[0].id === "de_pending")
-          ? "80%+ slots"
-          : `${item.variants.length} variants`;
+        const hasVar = Array.isArray(item.variants) && item.variants.length > 0;
+        const vLbl = hasVar
+          ? ((item.variants.length === 1 && item.variants[0].id === "de_pending")
+            ? "80%+ slots"
+            : `${item.variants.length} variants`)
+          : "";
         btn.innerHTML = `${vLbl} ${openVar ? "&#9662;" : "&#9656;"}`;
         tr.classList.toggle("has-variants", openVar);
         const vr = elLootBody.querySelector(`tr.variants-row[data-parent-id="${item.id}"]`);
