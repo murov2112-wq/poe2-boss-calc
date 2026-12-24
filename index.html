@@ -320,6 +320,7 @@
     .td-ev { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; min-width: 76px; }
     .ev-main { font-weight: 500; font-size: 11.5px; color: var(--div-color); opacity: 0.88; }
     .ev-ignored { font-size: 10px; color: #6b645e; font-weight: 500; letter-spacing: 0.2px; }
+    .ev-ignored.is-manual { color: #b56c67; }
 
     tbody tr.item-row.low-value { background: rgba(7, 6, 10, 0.62); opacity: 0.56; }
     tbody tr.item-row.low-value td { padding: 3px 5px; }
@@ -632,7 +633,8 @@
   <div class="toast" id="toast"></div>
 
   <script>
-    const STORAGE_KEY = "poe2_boss_calc_v46_multiboss";
+    const STORAGE_KEY = "poe2_boss_calc_v47_multiboss";
+    const PREV_STORAGE_KEY = "poe2_boss_calc_v46_multiboss";
     const LEGACY_STORAGE_KEY = "poe2_boss_calc_v45_fixed";
     const TRADE_BASE_URL = "https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast";
     const PRICE_API_URL = "https://murov2112-wq.github.io/poe2-boss-calc/data/prices.json";
@@ -856,17 +858,25 @@
     function loadState() {
       try {
         const raw = localStorage.getItem(STORAGE_KEY);
-        if (raw) {
-          const p = JSON.parse(raw);
+        const prevRaw = !raw ? localStorage.getItem(PREV_STORAGE_KEY) : null;
+        if (raw || prevRaw) {
+          const p = JSON.parse(raw || prevRaw);
           const rate = Math.max(1, round1(p.divRate) || 27.6);
+          const dimThresholdChaos = round1(p.dimThresholdChaos ?? 5);
           const masters = { doryani: Boolean(p.masters && p.masters.doryani), jado: Boolean(p.masters && p.masters.jado) };
           if (masters.doryani) masters.jado = false;
           const bosses = {};
-          BOSS_ORDER.forEach(id => { bosses[id] = mergeBossState(id, p.bosses && p.bosses[id], rate); });
+          BOSS_ORDER.forEach(id => {
+            const bs = mergeBossState(id, p.bosses && p.bosses[id], rate);
+            if (prevRaw) {
+              bs.items.forEach(it => { it.manualState = null; });
+            }
+            bosses[id] = bs;
+          });
           return {
             activeBoss: BOSS_DEFS[p.activeBoss] ? p.activeBoss : "tangmazu",
             divRate: rate,
-            dimThresholdChaos: round1(p.dimThresholdChaos ?? 5),
+            dimThresholdChaos,
             masters,
             bosses
           };
@@ -922,9 +932,9 @@
     const isLow = (item) => {
       if (item.manualState === "disabled") return true;
       if (item.manualState === "enabled") return false;
-      const t = Math.max(0, parseFloat(state.dimThresholdChaos) || 0);
+      const t = round1(state.dimThresholdChaos);
       if (t <= 0) return false;
-      const p = parseFloat(item.priceChaos) || 0;
+      const p = round1(item.priceChaos);
       return p < t;
     };
     const getEff = (item) => {
@@ -1256,8 +1266,8 @@
         const baseChance = parseFloat(item.chance) || 0;
         const effChance = isExtra
           ? (item.rarity === "gem" && state.masters.jado ? Math.min(100, baseChance * JADO_MULT) : baseChance)
-          : baseChance;
-        const boosted = isExtra && item.rarity === "gem" && state.masters.jado;
+          : baseChance * doryaniMult;
+        const boosted = isExtra ? (item.rarity === "gem" && state.masters.jado) : state.masters.doryani;
 
         const ev = low
           ? 0
@@ -1280,7 +1290,12 @@
           cb.style.display = boosted ? "block" : "none"; cb.textContent = boosted ? `base ${fmtPct(baseChance)}` : "";
           const evEl = tr.querySelector("[data-ev-val]"), igEl = tr.querySelector("[data-ev-ignored]");
           if (evEl) { evEl.textContent = fmtDiv(ev); evEl.style.display = low ? "none" : ""; }
-          if (igEl) igEl.style.display = low ? "inline" : "none";
+          if (igEl) {
+            const isManualDis = item.manualState === "disabled";
+            igEl.textContent = isManualDis ? "disabled" : "ignored";
+            igEl.classList.toggle("is-manual", isManualDis);
+            igEl.style.display = low ? "inline" : "none";
+          }
         }
         const vr = elLootBody.querySelector(`tr.variants-row[data-parent-id="${item.id}"]`);
         if (vr) vr.classList.toggle("low-value", low);
@@ -1513,13 +1528,12 @@
       const raw = e.target.value.trim();
       if (raw === "") {
         state.dimThresholdChaos = 0;
-        recalc();
+        getBossState().items.forEach(it => { it.manualState = null; });
+        sortBossItems(getBossState()); renderTable(); recalc();
         return;
       }
       state.dimThresholdChaos = round1(raw);
-      if (state.dimThresholdChaos === 0) {
-        getBossState().items.forEach(it => { it.manualState = null; });
-      }
+      getBossState().items.forEach(it => { it.manualState = null; });
       sortBossItems(getBossState()); renderTable(); recalc();
     });
     dimThresholdEl.addEventListener("blur", e => {
@@ -1532,9 +1546,7 @@
       if (!btn) return;
       state.dimThresholdChaos = round1(btn.dataset.threshold);
       dimThresholdEl.value = state.dimThresholdChaos;
-      if (state.dimThresholdChaos === 0) {
-        getBossState().items.forEach(it => { it.manualState = null; });
-      }
+      getBossState().items.forEach(it => { it.manualState = null; });
       sortBossItems(getBossState()); renderTable(); recalc();
     });
 
@@ -1588,6 +1600,9 @@
         const v = parseDecVal(clean);
         const num = Number.isFinite(v) ? Math.max(0, v) : 0;
         item.priceChaos = item.curr === "chaos" ? num : num * getRate();
+        if (item.manualState === "disabled" && round1(item.priceChaos) >= round1(state.dimThresholdChaos)) {
+          item.manualState = null;
+        }
         recalc();
       }
     });
@@ -1598,6 +1613,9 @@
       const v = parseDecVal(e.target.value);
       const num = Number.isFinite(v) ? round1(v) : 0;
       item.priceChaos = item.curr === "chaos" ? num : num * getRate();
+      if (item.manualState === "disabled" && round1(item.priceChaos) >= round1(state.dimThresholdChaos)) {
+        item.manualState = null;
+      }
       e.target.value = String(displayPrice(item.priceChaos, item.curr));
       recalc();
     });
@@ -1618,8 +1636,8 @@
         renderTable(); recalc();
         showToast(`${item.name} disabled`);
       } else if (a === "enableItem") {
-        const p = parseFloat(item.priceChaos) || 0;
-        const t = Math.max(0, parseFloat(state.dimThresholdChaos) || 0);
+        const p = round1(item.priceChaos);
+        const t = round1(state.dimThresholdChaos);
         item.manualState = (t > 0 && p < t) ? "enabled" : null;
         renderTable(); recalc();
         showToast(`${item.name} enabled (${displayPrice(item.priceChaos, item.curr)} ${item.curr === "chaos" ? "Chaos" : "Div"})`);
@@ -1664,7 +1682,7 @@
                     const c = normCurr(row.curr || "div");
                     const rounded = round1(rawP);
                     entry.priceChaos = c === "chaos" ? rounded : rounded * getRate();
-                    if (!silent) entry.curr = c;
+                    entry.curr = c;
                   }
                 });
               });
@@ -1689,7 +1707,10 @@
                     const c = normCurr(row.curr);
                     const rounded = round1(rawP);
                     it.priceChaos = c === "chaos" ? rounded : rounded * getRate();
-                    if (!silent) it.curr = c;
+                    it.curr = c;
+                    if (!silent && it.manualState === "disabled" && round1(it.priceChaos) >= round1(state.dimThresholdChaos)) {
+                      it.manualState = null;
+                    }
                   }
                 });
               });
