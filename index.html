@@ -1833,9 +1833,11 @@
           const curDisp = `${displayPrice(item.priceChaos, item.curr)} ${item.curr === "chaos" ? "Chaos" : "Div"}`;
           const uiTip = low ? `Включить обратно в расчёт (${curDisp})` : `Исключить из расчёта (цена ${curDisp} сохранится)`;
           const actionLink = getItemActionLink(item);
-          const varLabel = (item.variants.length === 1 && item.variants[0].id === "de_pending")
-            ? "80%+ slots"
-            : `${item.variants.length} variants`;
+          const varLabel = hasVar
+  ? ((item.variants.length === 1 && item.variants[0].id === "de_pending")
+    ? "80%+ slots"
+    : `${item.variants.length} variants`)
+  : "";
           tr.innerHTML = `
             <td class="td-name"><div class="name-row-flex">
               <a class="item-cell" href="${esc(item.wikiUrl)}" target="_blank" rel="noopener noreferrer" data-tooltip-id="${item.id}">
