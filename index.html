@@ -109,22 +109,90 @@
       margin-bottom: 12px; padding-bottom: 9px; border-bottom: 1px solid var(--border);
     }
     .panel-title { font-family: Georgia, "Times New Roman", serif; font-size: 16px; color: var(--gold); letter-spacing: 0.3px; }
-    .loot-panel-boss-meta { display: flex; align-items: baseline; flex-wrap: wrap; gap: 8px; }
-    .panel-title.boss-hero-title { font-size: 17px; color: var(--gold-bright); letter-spacing: 0.3px; line-height: 1.2; }
-    .boss-subtitle { font-size: 11px; color: var(--text-muted); }
+    .loot-panel-boss-meta { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
+    .panel-title.boss-hero-title { font-size: 18.5px; color: var(--gold-bright); letter-spacing: 0.35px; line-height: 1.2; }
     .loot-panel-tag {
       font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.65px;
-      color: var(--text-muted); padding: 2px 7px; border-radius: 5px;
+      color: var(--text-muted); padding: 2px 8px; border-radius: 5px;
       background: var(--bg-card); border: 1px solid var(--border);
     }
-    .loot-panel[data-boss="tangmazu"] { border-top: 2px solid rgba(162, 120, 224, 0.65); }
-    .loot-panel[data-boss="arbiter"] { border-top: 2px solid rgba(235, 128, 52, 0.65); }
-    .loot-panel[data-boss="divinity"] { border-top: 2px solid rgba(242, 209, 124, 0.7); }
-    .loot-panel[data-boss="xesht"] { border-top: 2px solid rgba(204, 102, 232, 0.65); }
-    .loot-panel[data-boss="bodach"] { border-top: 2px solid rgba(214, 78, 96, 0.65); }
-    .loot-panel[data-boss="aberration"] { border-top: 2px solid rgba(76, 186, 224, 0.65); }
-    .loot-panel[data-boss="kulemak"] { border-top: 2px solid rgba(86, 214, 124, 0.65); }
-    .loot-panel[data-boss="sevira"] { border-top: 2px solid rgba(232, 68, 86, 0.7); }
+
+    /* Per-boss themed Loot Table window */
+    .loot-panel {
+      --boss-rgb: 162, 120, 224;
+      --boss-accent: #c39bff;
+      position: relative;
+      border: 1px solid rgba(var(--boss-rgb), 0.34);
+      border-top: 2px solid rgba(var(--boss-rgb), 0.9);
+      background:
+        radial-gradient(ellipse at 12% 0%, rgba(var(--boss-rgb), 0.16), transparent 54%),
+        radial-gradient(ellipse at 92% 6%, rgba(var(--boss-rgb), 0.1), transparent 46%),
+        linear-gradient(180deg, rgba(var(--boss-rgb), 0.05) 0%, #141219 38%, #121017 100%);
+      box-shadow:
+        0 12px 30px rgba(0, 0, 0, 0.5),
+        0 0 26px rgba(var(--boss-rgb), 0.1),
+        inset 0 1px 0 rgba(var(--boss-rgb), 0.22);
+      transition: border-color 0.22s ease, box-shadow 0.22s ease, background 0.22s ease;
+    }
+    .loot-panel[data-boss="tangmazu"]   { --boss-rgb: 162, 120, 224; --boss-accent: #c7a2ff; }
+    .loot-panel[data-boss="arbiter"]    { --boss-rgb: 235, 128, 52;  --boss-accent: #ffad6b; }
+    .loot-panel[data-boss="divinity"]   { --boss-rgb: 242, 209, 124; --boss-accent: #f7df96; }
+    .loot-panel[data-boss="xesht"]      { --boss-rgb: 204, 102, 232; --boss-accent: #e499f9; }
+    .loot-panel[data-boss="bodach"]     { --boss-rgb: 214, 78, 96;   --boss-accent: #f48f9e; }
+    .loot-panel[data-boss="aberration"] { --boss-rgb: 76, 186, 224;  --boss-accent: #82daf7; }
+    .loot-panel[data-boss="kulemak"]    { --boss-rgb: 86, 214, 124;  --boss-accent: #82eda2; }
+    .loot-panel[data-boss="sevira"]     { --boss-rgb: 232, 68, 86;   --boss-accent: #ff8794; }
+
+    .loot-panel .panel-header {
+      border-bottom: 1px solid rgba(var(--boss-rgb), 0.28);
+    }
+    .loot-panel .boss-hero-title {
+      color: var(--boss-accent);
+      text-shadow: 0 0 18px rgba(var(--boss-rgb), 0.35);
+    }
+    .loot-panel .loot-panel-tag {
+      color: var(--boss-accent);
+      background: rgba(var(--boss-rgb), 0.14);
+      border-color: rgba(var(--boss-rgb), 0.42);
+    }
+    .loot-panel thead th {
+      border-bottom: 1px solid rgba(var(--boss-rgb), 0.25);
+      color: rgba(230, 223, 213, 0.72);
+    }
+    .loot-panel tbody tr {
+      border-bottom: 1px solid rgba(var(--boss-rgb), 0.14);
+    }
+    .loot-panel tbody tr.group-row {
+      background: linear-gradient(90deg, rgba(var(--boss-rgb), 0.14), rgba(var(--boss-rgb), 0.05) 70%, transparent);
+      border-bottom: 1px solid rgba(var(--boss-rgb), 0.28);
+      border-top: 1px solid rgba(var(--boss-rgb), 0.16);
+    }
+    .loot-panel tbody tr.group-row td {
+      color: var(--boss-accent);
+    }
+    .loot-panel tbody tr.item-row:not(.low-value):hover {
+      background: rgba(var(--boss-rgb), 0.07);
+    }
+    .loot-panel .ignore-compact {
+      border-top: 1px solid rgba(var(--boss-rgb), 0.24);
+    }
+    .loot-panel .ignore-preset-btn.active {
+      background: rgba(var(--boss-rgb), 0.2);
+      border-color: rgba(var(--boss-rgb), 0.72);
+      color: var(--boss-accent);
+    }
+    .loot-panel .ignore-preset-btn:hover {
+      border-color: rgba(var(--boss-rgb), 0.55);
+      color: var(--boss-accent);
+    }
+    .loot-panel .ignore-count {
+      color: var(--boss-accent);
+    }
+    .loot-panel .variant-toggle-btn {
+      background: rgba(var(--boss-rgb), 0.1);
+      border-color: rgba(var(--boss-rgb), 0.34);
+      color: var(--boss-accent);
+    }
 
     aside > .panel { padding: 12px; }
     aside > .panel .panel-header { margin-bottom: 9px; padding-bottom: 7px; }
@@ -234,33 +302,71 @@
     .entry-sub-hint { font-size: 9.5px; color: var(--chaos-color); line-height: 1.1; white-space: nowrap; }
     .entry-sub-hint.is-div { color: var(--div-color); }
 
-    /* Compact horizontal Atlas Master cards */
-    .masters-stack { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; margin: 8px 0; }
+    /* Compact Atlas Master header + Auto toggle + cards */
+    .masters-wrap { margin: 8px 0; }
+    .masters-head {
+      display: flex; align-items: center; justify-content: space-between; gap: 6px;
+      margin-bottom: 5px;
+    }
+    .masters-head-title {
+      font-size: 9.5px; text-transform: uppercase; letter-spacing: 0.55px;
+      color: var(--text-muted); font-weight: 700;
+    }
+    .auto-master-btn {
+      background: var(--bg-card); border: 1px solid var(--border); color: var(--text-muted);
+      font-size: 9.5px; font-weight: 700; letter-spacing: 0.25px;
+      padding: 2px 7px; border-radius: 999px; cursor: pointer;
+      transition: all 0.14s ease; white-space: nowrap;
+    }
+    .auto-master-btn:hover { border-color: var(--gold); color: var(--gold-bright); }
+    .auto-master-btn.active {
+      background: rgba(61, 220, 132, 0.14);
+      border-color: rgba(61, 220, 132, 0.65);
+      color: var(--profit);
+    }
+
+    .masters-stack { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; }
     .master-btn {
       position: relative; display: flex; flex-direction: row; align-items: center; justify-content: flex-start;
-      width: 100%; text-align: left; gap: 8px; padding: 8px 9px; min-height: 60px;
+      width: 100%; text-align: left; gap: 8px; padding: 8px 9px; min-height: 66px;
       background: var(--bg-card); border: 1px solid var(--border); border-radius: 9px;
       cursor: pointer; color: var(--text); transition: all 0.16s ease;
     }
     .master-btn:hover { border-color: var(--gold-dim); background: #221e2a; }
     .master-btn.doryani.active { background: linear-gradient(135deg, rgba(163, 92, 42, 0.24), rgba(32, 20, 18, 0.92)); border-color: var(--poe-unique); }
     .master-btn.jado.active { background: linear-gradient(135deg, rgba(44, 143, 136, 0.25), rgba(16, 28, 32, 0.92)); border-color: var(--poe-gem); }
+    .master-btn.is-best:not(.active) { border-style: dashed; border-color: rgba(61, 220, 132, 0.52); }
     .master-avatar {
-      width: 44px; height: 44px; border-radius: 8px; flex-shrink: 0; border: 1px solid rgba(255, 255, 255, 0.09);
+      width: 42px; height: 42px; border-radius: 8px; flex-shrink: 0; border: 1px solid rgba(255, 255, 255, 0.09);
       background: radial-gradient(circle at 50% 45%, #262030, #0e0c12); overflow: hidden;
       display: flex; align-items: center; justify-content: center; padding: 2px;
     }
     .master-avatar img { width: 100%; height: 100%; object-fit: contain; }
-    .master-info { flex: 1 1 auto; min-width: 0; padding-right: 14px; }
-    .master-top-line { display: flex; align-items: baseline; justify-content: flex-start; gap: 4px; }
+    .master-info { flex: 1 1 auto; min-width: 0; padding-right: 4px; }
+    .master-top-line { display: flex; align-items: baseline; justify-content: flex-start; gap: 4px; margin-top: 4px; }
     .master-name { font-family: Georgia, "Times New Roman", serif; font-size: 12.5px; font-weight: 700; color: var(--gold-bright); line-height: 1.15; }
     .master-effect { font-size: 10px; color: var(--text-muted); margin-top: 2px; line-height: 1.2; }
     .master-boost { display: block; font-size: 11px; font-weight: 800; color: var(--text); }
     .master-btn.doryani.active .master-boost { color: #f4b668; }
     .master-btn.jado.active .master-boost { color: #6ef0e5; }
-    .master-sub { display: block; font-size: 9.5px; color: var(--text-muted); white-space: nowrap; }
+    .master-sub { display: block; font-size: 9.2px; color: var(--text-muted); white-space: nowrap; }
+    .master-ev-delta {
+      display: block; font-size: 9.2px; font-weight: 700; margin-top: 2px;
+      font-variant-numeric: tabular-nums; color: var(--text-muted); white-space: nowrap;
+    }
+    .master-btn.is-best .master-ev-delta { color: var(--profit); }
+    .master-badges {
+      position: absolute; top: 4px; right: 5px;
+      display: inline-flex; align-items: center; gap: 3px;
+    }
+    .master-best-badge {
+      display: none;
+      font-size: 7.5px; font-weight: 800; letter-spacing: 0.35px; text-transform: uppercase;
+      padding: 1px 4px; border-radius: 999px;
+      background: rgba(61, 220, 132, 0.16); border: 1px solid rgba(61, 220, 132, 0.55); color: var(--profit);
+    }
+    .master-btn.is-best .master-best-badge { display: inline-block; }
     .master-status {
-      position: absolute; top: 5px; right: 5px;
       font-size: 8px; font-weight: 800; letter-spacing: 0.45px; text-transform: uppercase;
       padding: 1px 5px; border-radius: 999px; background: rgba(255, 255, 255, 0.05); border: 1px solid var(--border); color: var(--text-muted);
     }
@@ -373,7 +479,7 @@
     tbody tr.variants-row { background: rgba(16, 14, 21, 0.62); }
     tbody tr.variants-row.low-value { background: rgba(9, 8, 12, 0.58); }
     tbody tr.variants-row.low-value .variants-list { border-left-color: rgba(130, 123, 116, 0.22); }
-    tbody tr.variants-row.low-value .variant-link { opacity: 0.68; }
+    tbody tr.variants-row.low-value .variant-link { opacity: 0.78; }
     tbody tr.variants-row.low-value .variant-link:hover { opacity: 1; }
     tbody tr.variants-row td { padding: 0 10px 0 34px; }
     .variant-right { display: inline-flex; align-items: center; gap: 8px; flex-shrink: 0; }
@@ -429,6 +535,26 @@
     .variant-link.cls-cm-medium:hover { background: rgba(224, 145, 69, 0.16); border-color: rgba(224, 145, 69, 0.65); color: #ffdfb8; }
     .variant-link.cls-cm-small { border-left-color: #8c8496; color: #bfb8c7; background: rgba(140, 132, 150, 0.04); }
     .variant-link.cls-cm-small:hover { background: rgba(140, 132, 150, 0.15); border-color: rgba(140, 132, 150, 0.55); color: #e6e0ed; }
+
+    /* Darkness Enthroned slot variants */
+    .variant-link.cls-de-body { border-left-color: #f0c259; color: #f8d98b; background: rgba(240, 194, 89, 0.065); }
+    .variant-link.cls-de-body:hover { background: rgba(240, 194, 89, 0.2); border-color: rgba(240, 194, 89, 0.72); color: #fff2c4; }
+    .variant-link.cls-de-gloves { border-left-color: #46c478; color: #82e3a8; background: rgba(70, 196, 120, 0.055); }
+    .variant-link.cls-de-gloves:hover { background: rgba(70, 196, 120, 0.18); border-color: rgba(70, 196, 120, 0.68); color: #b8f5d0; }
+    .variant-link.cls-de-boots { border-left-color: #4ad8cc; color: #8af0e6; background: rgba(74, 216, 204, 0.055); }
+    .variant-link.cls-de-boots:hover { background: rgba(74, 216, 204, 0.18); border-color: rgba(74, 216, 204, 0.68); color: #c7fff9; }
+    .variant-link.cls-de-helmet { border-left-color: #5b93f0; color: #9ec2ff; background: rgba(91, 147, 240, 0.055); }
+    .variant-link.cls-de-helmet:hover { background: rgba(91, 147, 240, 0.18); border-color: rgba(91, 147, 240, 0.68); color: #d1e3ff; }
+    .variant-link.cls-de-shield { border-left-color: #7ea6c4; color: #b4d4ec; background: rgba(126, 166, 196, 0.055); }
+    .variant-link.cls-de-shield:hover { background: rgba(126, 166, 196, 0.18); border-color: rgba(126, 166, 196, 0.68); color: #d9ecfa; }
+    .variant-link.cls-de-caster { border-left-color: #a870e0; color: #d2adf7; background: rgba(168, 112, 224, 0.055); }
+    .variant-link.cls-de-caster:hover { background: rgba(168, 112, 224, 0.18); border-color: rgba(168, 112, 224, 0.68); color: #ecd9ff; }
+    .variant-link.cls-de-bow { border-left-color: #e09145; color: #f2be83; background: rgba(224, 145, 69, 0.055); }
+    .variant-link.cls-de-bow:hover { background: rgba(224, 145, 69, 0.18); border-color: rgba(224, 145, 69, 0.68); color: #ffdfb8; }
+    .variant-link.cls-de-weapon { border-left-color: #d95d57; color: #f0958f; background: rgba(217, 93, 87, 0.055); }
+    .variant-link.cls-de-weapon:hover { background: rgba(217, 93, 87, 0.18); border-color: rgba(217, 93, 87, 0.68); color: #ffc2bd; }
+    .variant-link.cls-de-misc { border-left-color: #8c8496; color: #bfb8c7; background: rgba(140, 132, 150, 0.05); }
+    .variant-link.cls-de-misc:hover { background: rgba(140, 132, 150, 0.16); border-color: rgba(140, 132, 150, 0.58); color: #e6e0ed; }
 
     .variant-toggle-btn { background: rgba(212, 175, 106, 0.07); border: 1px solid rgba(212, 175, 106, 0.22); color: var(--gold); font-size: 10px; padding: 1px 5px; border-radius: 4px; cursor: pointer; }
 
@@ -537,6 +663,7 @@
     .toast {
       position: fixed; bottom: 20px; right: 20px; background: #231f2b; border: 1px solid var(--gold);
       color: var(--gold-bright); padding: 10px 14px; border-radius: 8px; font-size: 13px; opacity: 0; pointer-events: none;
+      transition: opacity 0.2s ease;
     }
     .toast.show { opacity: 1; }
   </style>
@@ -571,7 +698,6 @@
         <div class="panel-header">
           <div class="loot-panel-boss-meta">
             <div class="panel-title boss-hero-title" id="bossTitleHeader">The Raven Trickster</div>
-            <div class="boss-subtitle" id="bossSubtitle"></div>
           </div>
           <span class="loot-panel-tag">Loot Table</span>
         </div>
@@ -647,23 +773,37 @@
           </div>
         </div>
 
-        <div class="masters-stack">
-          <button type="button" class="master-btn doryani" id="btnMasterDoryani" data-tooltip-id="master_doryani">
-            <span class="master-status" id="statusDoryani">OFF</span>
-            <div class="master-avatar" id="avatarDoryani"></div>
-            <div class="master-info">
-              <div class="master-top-line"><span class="master-name">Doryani</span></div>
-              <div class="master-effect"><span class="master-boost">+25%</span><span class="master-sub">Extra Unique</span></div>
-            </div>
-          </button>
-          <button type="button" class="master-btn jado" id="btnMasterJado" data-tooltip-id="master_jado">
-            <span class="master-status" id="statusJado">OFF</span>
-            <div class="master-avatar" id="avatarJado"></div>
-            <div class="master-info">
-              <div class="master-top-line"><span class="master-name">Jado</span></div>
-              <div class="master-effect"><span class="master-boost">+85%</span><span class="master-sub">Lineage Supp.</span></div>
-            </div>
-          </button>
+        <div class="masters-wrap">
+          <div class="masters-head">
+            <span class="masters-head-title">Atlas Master</span>
+            <button type="button" class="auto-master-btn" id="btnAutoMaster" data-ui-title="Auto: Best EV" data-ui-tip="Когда включено — автоматически выбирает Doryani или Jado для этого босса по максимальному EV/kill с учётом текущих цен и фильтра.">Auto: Best EV · OFF</button>
+          </div>
+          <div class="masters-stack">
+            <button type="button" class="master-btn doryani" id="btnMasterDoryani" data-tooltip-id="master_doryani">
+              <span class="master-badges"><span class="master-best-badge">BEST</span><span class="master-status" id="statusDoryani">OFF</span></span>
+              <div class="master-avatar" id="avatarDoryani"></div>
+              <div class="master-info">
+                <div class="master-top-line"><span class="master-name">Doryani</span></div>
+                <div class="master-effect">
+                  <span class="master-boost">+25%</span>
+                  <span class="master-sub">Extra Unique</span>
+                  <span class="master-ev-delta" id="deltaDoryani">+0.00 Div/k</span>
+                </div>
+              </div>
+            </button>
+            <button type="button" class="master-btn jado" id="btnMasterJado" data-tooltip-id="master_jado">
+              <span class="master-badges"><span class="master-best-badge">BEST</span><span class="master-status" id="statusJado">OFF</span></span>
+              <div class="master-avatar" id="avatarJado"></div>
+              <div class="master-info">
+                <div class="master-top-line"><span class="master-name">Jado</span></div>
+                <div class="master-effect">
+                  <span class="master-boost">+85%</span>
+                  <span class="master-sub">Lineage Supp.</span>
+                  <span class="master-ev-delta" id="deltaJado">+0.00 Div/k</span>
+                </div>
+              </div>
+            </button>
+          </div>
         </div>
 
         <div class="sim-divider"></div>
@@ -695,8 +835,9 @@
   <div class="toast" id="toast"></div>
 
   <script>
-    const STORAGE_KEY = "poe2_boss_calc_v52_perboss_links";
+    const STORAGE_KEY = "poe2_boss_calc_v53_themed_k4_auto";
     const PREV_STORAGE_KEYS = [
+      "poe2_boss_calc_v52_perboss_links",
       "poe2_boss_calc_v51_8bosses_uber",
       "poe2_boss_calc_v50_8bosses",
       "poe2_boss_calc_v49_multiboss",
@@ -708,6 +849,20 @@
     const TRADE_BASE_URL = "https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast";
     const PRICE_API_URL = "https://murov2112-wq.github.io/poe2-boss-calc/data/prices.json";
     const JADO_MULT = 1.85;
+
+    // Default Atlas Masters on initial load / Reset:
+    // Jado ON: Sevira, Xesht, Arbiter of Divinity, The Bodach
+    // Doryani ON: Raven (Tangmazu), Arbiter of Ash, The Aberration, Kulemak
+    const DEFAULT_BOSS_MASTERS = {
+      tangmazu:   { doryani: true,  jado: false },
+      arbiter:    { doryani: true,  jado: false },
+      divinity:   { doryani: false, jado: true  },
+      xesht:      { doryani: false, jado: true  },
+      bodach:     { doryani: false, jado: true  },
+      aberration: { doryani: true,  jado: false },
+      kulemak:    { doryani: true,  jado: false },
+      sevira:     { doryani: false, jado: true  }
+    };
 
     function getWikiUrl(name) {
       return `https://www.poe2wiki.net/wiki/${encodeURIComponent(String(name || "").trim().replace(/\s+/g, "_")).replace(/'/g, "%27")}`;
@@ -731,12 +886,18 @@
     ];
 
     const DEFAULT_CM_VARIANTS = [
-      { id: "cm_massive", cls: "cls-cm-massive", label: "Massive Ring", modStat: "Only affects Passives in Massive Ring", tradeUrl: "https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAACjXMzwrCMAwG8FeRnIeH-Yexq159AhGpa8RA15QmA0e3dzdVJJDD70u-AqJOJ4G-ACcljtCD4DBl9wgIawPRjWh24qiZQ0C_uaC6kXN6sZBAAzqnenEm0-gNaqU1Xss_cl9-UlDMv4C8Mb5ToIF0Wx_uu-O-PbSd7aWD9WbzAfztLaKdAAAA" },
-      { id: "cm_verylarge", cls: "cls-cm-verylarge", label: "Very Large Ring", modStat: "Only affects Passives in Very Large Ring", tradeUrl: "https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAACjXMzwrCMAwG8FeRnIeH-Zdd9eoTiIy4Rgx0TWkzcNS9u6kigRx-X_IVyIo6ZegKSFSWAB1kGqaEd0-wNBBwJLOTBE3iPbnVhRRHSfEpmTM0oHOsF2c2Dc6gVlrjtfwj_PKDvVL6BeyM6RU9D6zr-tBv9tt21x5tvw-w3Gw-FZ1lVJ0AAAA" },
+      { id: "cm_massive", cls: "cls-cm-massive", label: "Massive Ring", modStat: "Only affects Passives in Massive Ring", tradeUrl: "https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAACi2NzQrCMBCEX0X2HDzUH0qvevUJpEhsVlxIsyHZQkuad3erXuYwH99MgSxWpgxdAY5CHKCDjMOU7NMjVPPliu8FZImo1AYHBl7kBdMPkNMa5-hpINlvwuNwPjanptVcW6h97Q0EO276hYMk9h7d7oZiR07xzZmybv4PrqStntQPqeZpUp0AAAA" },
+      { id: "cm_verylarge", cls: "cls-cm-verylarge", label: "Very Large Ring", modStat: "Only affects Passives in Very Large Ring", tradeUrl: "https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAACi2NzQrCMBCEX0X2HDzUX3rVq09QSonNigtpNiRbsMS8u1v1Mof5-GYKZLEyZ2gLcBTiAC1kHOdk7x6hmi9X3BWQJaJSGxwYeJAXTD9ATmt8RU8jyXYVht1x3xyas-b7BLWvvYFgp1W_cJDE3qPb3FDsxCk-OVPWzf_BlbTVk_oBSrjmRp0AAAA" },
       { id: "cm_large", cls: "cls-cm-large", label: "Large Ring", modStat: "Only affects Passives in Large Ring", tradeUrl: "https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAACjWMQQrCMBBFryJ_XVzEWiRb3XoCKRKbEQfSTEimUKm5u7Ti9r33_4KiTqcCu0CSskRYFBqm7B6BUBtENxIszhI1Swjkd1dSN0pOLylc0EDfaS0u7EaJHs12WWBvy1-5DT85KOWfYA8LmlPggXW_Du6HrjVHc-pa8-lQ-9rXL6GWEvKdAAAA" },
-      { id: "cm_medlarge", cls: "cls-cm-medlarge", label: "Medium-Large Ring", modStat: "Only affects Passives in Medium-Large Ring", tradeUrl: "https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAACjXMwQrCMAwG4FeRnIeH6UR21atPICLdGjHQNaXJQOn27qaKBHL4_uQvIOp0FugLcFLiCD0IjnN2Q0BYG4huQrMTR80cAvrNBdVNnNOThQQa0HeqF2cyjd6gVlrjtfwj9-UHBcX8C8gb4ysFGkm39eG-O-zbrj3aXjpYbzYfPIz6w50AAAA" },
-      { id: "cm_medium", cls: "cls-cm-medium", label: "Medium Ring", modStat: "Only affects Passives in Medium Ring", tradeUrl: "https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAACjXMwQrCMAwG4FeRnIeHOUV21atPICJ1jRjomtJk4Oj27qaKBHL4_uQvIOp0EugLcFLiCD0IDlN2j4CwNhDdiGYnjpo5BPSbC6obOacXCwk0oHOqF2cyjd6gVlrjtfwj9-UnBcX8C8gb4zsFGki39eG-O3Ttvj3aXjpYbzYfiIeNZZ0AAAA" },
-      { id: "cm_small", cls: "cls-cm-small", label: "Small Ring", modStat: "Only affects Passives in Small Ring", tradeUrl: "https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAACjXMTQoCMQwF4KtI1oOL-oPMVreeQAaJ04iBTlPaDCh17m6qSCCL7yWvQlHUuUBfQZKyROih0DhnvAWCpYOIE5kdJWqWEMivzqQ4SU4PKVygA32ldnFi0-gNWqU1Xuo_wi_fOSjlX8DemJ4p8Mi6bg_XzX7rdu5g--1gGWw-srJdBp0AAAA" }
+      { id: "cm_medlarge", cls: "cls-cm-medlarge", label: "Medium-Large Ring", modStat: "Only affects Passives in Medium-Large Ring", tradeUrl: "https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAACi2NwQrCMBBEf0X2HDxUK9KrXv0CKZI2Ky6k2ZBsoZLm392qlznM480UyGJlztAV4CjEATrIOM7JDh6hmi9XfC8g74hKbXBg4EleMP0AOa1xiZ5Gkv0mPA6nY9M2Z821hdrX3kCw06ZfOEhi79Htbih24hRfnCnr5v_gStrqSf0AbKdo050AAAA" },
+      { id: "cm_medium", cls: "cls-cm-medium", label: "Medium Ring", modStat: "Only affects Passives in Medium Ring", tradeUrl: "https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAACi2NwQrCMBBEf0X2HDzUKtKrXv0CKRKbFRfSbEi20JLm392qlznM480UyGJlytAV4CjEATrIOEzJPj1CNV-u-F5AlohKbXBg4EVeMP0AOa1xjp4Gkv0mPA6ntjk2Z821hdrX3kCw46ZfOEhi79Htbih25BTfnCnr5v_gStrqSf0A_6ivmZ0AAAA" },
+      { id: "cm_small", cls: "cls-cm-small", label: "Small Ring", modStat: "Only affects Passives in Small Ring", tradeUrl: "https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAACi2NwQrCMBBEf0X2HDxEK9KrXv0CKRKbFRfSbEi2YIn5d7fqZQ7zeDMVijiZC_QVOAlxhB4KjnN294DQzJcrvlaQJaFSFz0YeFAQzD9AXmt8pUAjyXYVbrvD3nb2qPm20IY2GIhuWvUTR8kcAvrNBcVNnNOTCxXd_B-cSVs9aR_Uj0z8nQAAAA" }
+    ];
+
+    // Darkness Enthroned slot mods are discovered live from official GGG /api/trade2/data/stats (roll >= 80%)
+    // and delivered via data/prices.json -> itemVariants.k4 (sorted from most expensive to cheapest).
+    const DEFAULT_DARKNESS_VARIANTS = [
+      { id: "de_pending", cls: "cls-de-misc", label: "Run Sync workflow to load all 80%+ Darkness Enthroned slot mods", modStat: "Auto-discovered from GGG Trade2 API (min roll 80%)", tradeUrl: "https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAACh3JMQ6AIAwF0KuYP3MCZz2FYahaIxGLoXUwhLuLvvUVqJHdir4gXRaSoIfycmeaI6O6_1tPBfZc3JZkhcMWonH-wlfvIHR-N1A-hFW7UWzPSXhFfQGEd7YkYwAAAA" }
     ];
 
     const ATLAS_MASTERS = {
@@ -875,7 +1036,6 @@
         id: "tangmazu",
         shortName: "Raven",
         title: "The Raven Trickster",
-        subtitle: "Delirium Pinnacle · Withered Willow",
         iconId: "ef_tang_1",
         iconUrl: "https://cdn.poe2db.tw/image/Art/2DItems/Maps/TangamazuKey.webp",
         killTimeSec: 120,
@@ -893,10 +1053,10 @@
         items: [
           { id: "r6", group: "unique", rarity: "unique", imgUrl: "https://cdn.poe2db.tw/image/Art/2DItems/Jewels/Uniques/SplitPersonality.webp", name: "Split Personality", nameNote: "(Unid)", wikiUrl: getWikiUrl("Split Personality"), tradeUrl: "https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAAClWOQQoDIRRDr1Ky9gSeorTLMhRn_MIHR8X_XQzi3YuLAZtVXgIhHaJOm8B25KKcEyyEjlbdHgnDILmTYPEukfXxpCo5uch6wUCvMqtX2yfNIYH99Dt3ycMgcFSqs9jGtmDHyXJ8F14se0rKgcn_HQsuCmFM_QDCSGwHuQAAAA", priceChaos: 11 * 27.6, curr: "div", chance: 3.0, manualState: null, variantsOpen: true, variants: DEFAULT_SPLIT_VARIANTS },
           { id: "r4", group: "unique", rarity: "unique", imgUrl: "https://cdn.poe2db.tw/image/Art/2DItems/Armours/Gloves/Uniques/ChokingMists.webp", name: "Horror's Flight", nameNote: "(Unid)", wikiUrl: getWikiUrl("Horror's Flight"), tradeUrl: "https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAAClWOwQrCMBBEf6XMxUu-IEdB8R9Kkdhs60KalN2tIKH_LhGEOqcZ5jFMhVqwTeErympcMjyUxk3CIxF2hxwWgsetiBQ5aXdNPD8NDvZeW3HJs4QXxe4sYSRRuO-kwvf1x4Qc4TBxsgb4ftiHQ6xYWMf7IR8sR8rGE1P8uziFpIS96QPr3isFwwAAAA", priceChaos: 17, curr: "chaos", chance: 10.0, manualState: null, variantsOpen: true, variants: DEFAULT_GLOVES_VARIANTS },
-          { id: "r3", group: "unique", rarity: "unique", imgUrl: "https://cdn.poe2db.tw/image/Art/2DItems/Armours/BodyArmours/Uniques/The%20Auspex.webp", name: "The Auspex", nameNote: "(Unid)", wikiUrl: getWikiUrl("The Auspex"), tradeUrl: "https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAAClVOSwrCMBS8Spl1TtCdC28gbqRIbF7wQZrGvheohNzdVBDirObDMFMgajULxoI1Ka8RI4TmvNlHIFSDaBdq3uVJwylLoh3m22mVW4G-05Ha6JrtOShtRzDVqZMFC8t873RH2VFU9kzu74O3Qdp-g_mNnPdXZmGl4UqiqB_pc5FfvAAAAA", priceChaos: 0.2, curr: "chaos", chance: 17.0, manualState: null, variantsOpen: true, variants: DEFAULT_AUSPEX_VARIANTS },
-          { id: "r5", group: "unique", rarity: "unique", imgUrl: "https://cdn.poe2db.tw/image/Art/2DItems/Weapons/TwoHandWeapons/Staves/Uniques/RoostOfTheRavenKing.webp", name: "The Raven's Flock", nameNote: "(Unid)", wikiUrl: getWikiUrl("The Raven's Flock"), tradeUrl: "https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAAClVOSwrCMBC9SpiNm5ygB3At6k6KjMnEDqZJSaYFCbm7qSDEWb3PPN4rkAVlzTAUiItwDDBAJrMmfHiCqiHgTE27TqTOuFE4ZHX00bxAf6MteSsg72V_wmCb7NgLpd0Y69jRAjNnc-94B9lSEHZM9m-KQ5_bjHb6V3KiZCYOT3URdA7qB_CAQBjDAAAA", priceChaos: 2, curr: "chaos", chance: 5.0, manualState: null },
-          { id: "r1", group: "unique", rarity: "unique", imgUrl: "https://cdn.poe2db.tw/image/Art/2DItems/Rings/Uniques/Veilpiercer.webp", name: "Veilpiercer", nameNote: "(Unid)", wikiUrl: getWikiUrl("Veilpiercer"), tradeUrl: "https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAAClVOSwrDIBS8Spm1J8iuV-iimxKKNc_2gRrxvSyCePeYQsHOaj4MMxWiVjfBVLFm5TVhgpDbin0FQjNINlL37sQhMxVHBeZb6p1Hhe75jG1auu05KJUzmNs8yIrI4p6DHigvlJQ90_J3wtsg_UCH-Y1cI-lnF73cOL3RDq1gGLO8AAAA", priceChaos: 0.2, curr: "chaos", chance: 35.0, manualState: null },
-          { id: "r2", group: "unique", rarity: "unique", imgUrl: "https://cdn.poe2db.tw/image/Art/2DItems/Weapons/OneHandWeapons/OneHandMaces/Uniques/Murkmaw.webp", name: "Sadist's Mercy", nameNote: "(Unid)", wikiUrl: getWikiUrl("Sadist's Mercy"), tradeUrl: "https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAAClVOOwrDMAy9StDSxSfIAbpl6lhCUW05CBwnWMoQTO4epRBw36T3Q6-CKOom0FdYVuUlQw9Cfiv4TQSHg4wzmfbCwKIP6QYqfgf361ntXUH39UpgDiZHTkrlMsZjbGiFmcV_Gt6cHCgrR6bwtyNiEttgcPeTZ8I8UegG9OacS5xMz74AAAA", priceChaos: 0.3, curr: "chaos", chance: 30.0, manualState: null },
+          { id: "r3", group: "unique", rarity: "unique", imgUrl: "https://cdn.poe2db.tw/image/Art/2DItems/Armours/BodyArmours/Uniques/The%20Auspex.webp", name: "The Auspex", nameNote: "(Unid)", wikiUrl: getWikiUrl("The Auspex"), tradeUrl: "https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAAClXOMQrDMAwF0KuEP_sE2Tr0BqVLCcWNZSpwHDeSIcXk7rVLB1eTxPuCXyBqNQvGgjUprxEjhOa82UcgHObrlW8F-k5U1UYHA89BaWswHZNBtEuzy5OGU5ZEe4388uf9lVlYabiSaP9asLDM9-7uVnYUlT2T--vmbZDaq80HD4WcLLwAAAA", priceChaos: 0.2, curr: "chaos", chance: 17.0, manualState: null, variantsOpen: true, variants: DEFAULT_AUSPEX_VARIANTS },
+          { id: "r5", group: "unique", rarity: "unique", imgUrl: "https://cdn.poe2db.tw/image/Art/2DItems/Weapons/TwoHandWeapons/Staves/Uniques/RoostOfTheRavenKing.webp", name: "The Raven's Flock", nameNote: "(Unid)", wikiUrl: getWikiUrl("The Raven's Flock"), tradeUrl: "https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAAClXOwQrCMAwG4FcpuXjpE-wBPIt6kyGxTV2wa0ebDaTs3W3FQ80p4UvCXyALypphKBAX4RhggExmTfjwBLv-euVbAXkvVBWDBQ2OvVBqMO6jhoBzs-tE6owbhUNWRx_Nq27-zk6UzMThqS6CzvUfCsyczb2bu5YtBWHHZP8iOvS5xmv1AVK0eqjDAAAA", priceChaos: 2, curr: "chaos", chance: 5.0, manualState: null },
+          { id: "r1", group: "unique", rarity: "unique", imgUrl: "https://cdn.poe2db.tw/image/Art/2DItems/Rings/Uniques/Veilpiercer.webp", name: "Veilpiercer", nameNote: "(Unid)", wikiUrl: getWikiUrl("Veilpiercer"), tradeUrl: "https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAAClXOMQrDMAwF0KuUP_sE2XqFDl1KKK4jtwLbMZYyBJO7xy4dXE0STx9-hajVTTBVrFl5TZgg5LZiX4FwmK83flTonqmpTQsMPAel0mE-ZoNkY7c7cchMxVFpP7_ANZJ-dtHLjdN7jFZEFvcc7mHlhZKyZ1r-unkbpPXqcwIJ9-tcvAAAAA", priceChaos: 0.2, curr: "chaos", chance: 35.0, manualState: null },
+          { id: "r2", group: "unique", rarity: "unique", imgUrl: "https://cdn.poe2db.tw/image/Art/2DItems/Weapons/OneHandWeapons/OneHandMaces/Uniques/Murkmaw.webp", name: "Sadist's Mercy", nameNote: "(Unid)", wikiUrl: getWikiUrl("Sadist's Mercy"), tradeUrl: "https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAAClXOMQrDMAwF0KsELV18ghygW6aOJRTVkovAcYKlDMHk7rFLB1eTxNOHX0ANbVcYC6ybyZpgBGW_Z3xHhtN9vfKzgB0bV8VE4CBINM4N5nN2kHBp9kAStZsOE2d_1Ldf5h4xfZiGCT334QKLqH91d7cKcTIJwvTXLmDU2qzNBVGzG1u-AAAA", priceChaos: 0.3, curr: "chaos", chance: 30.0, manualState: null },
           { id: "r9", group: "extra", rarity: "currency", imgUrl: "https://cdn.poe2db.tw/image/Art/2DItems/Currency/Delirium/DeliriumEndgameSocketable.webp", name: "Raven-Touched Shard", wikiUrl: getWikiUrl("Raven-Touched Shard"), ninjaUrl: "https://poe.ninja/poe2/economy/conquerorsofwraeclast/soul-cores/raven-touched-shard", priceChaos: 155 * 27.6, curr: "div", chance: 2.5, manualState: null },
           { id: "r8", group: "extra", rarity: "gem", imgUrl: "https://cdn.poe2db.tw/image/Art/2DItems/Gems/New/NewSupport/Lineage/TrickstersShard.webp", name: "Trickster's Shard", wikiUrl: getWikiUrl("Trickster's Shard"), ninjaUrl: "https://poe.ninja/poe2/economy/conquerorsofwraeclast/lineage-support-gems/tricksters-shard", priceChaos: 5.5, curr: "chaos", chance: 4.3, manualState: null },
           { id: "r7", group: "extra", rarity: "gem", imgUrl: "https://cdn.poe2db.tw/image/Art/2DItems/Gems/New/NewSupport/Lineage/TangmazusThurible.webp", name: "Tangmazu's Thurible", wikiUrl: getWikiUrl("Tangmazu's Thurible"), ninjaUrl: "https://poe.ninja/poe2/economy/conquerorsofwraeclast/lineage-support-gems/tangmazus-thurible", priceChaos: 3, curr: "chaos", chance: 3.5, manualState: null }
@@ -906,7 +1066,6 @@
         id: "arbiter",
         shortName: "Arbiter of Ash",
         title: "The Arbiter of Ash",
-        subtitle: "Burning Monolith · Uber (3 Crisis Fragments)",
         iconId: "ef_arb_1",
         iconUrl: "https://cdn.poe2db.tw/image/Art/2DItems/QuestItems/PinnacleKey1.webp",
         killTimeSec: 150,
@@ -919,10 +1078,10 @@
         items: [
           { id: "a1", group: "unique", rarity: "unique", imgUrl: "https://cdn.poe2db.tw/image/Art/2DItems/Jewels/Uniques/PrismOfBelief.webp", name: "Prism of Belief", nameNote: "(Unid)", wikiUrl: getWikiUrl("Prism of Belief"), tradeUrl: "https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAACnWPvQrDMAyEXyXc7LFD8Vj6AN1LKG4sg8A_wXIKxfjdg1MK7lAtp9N3HKhCiimbQFektXCK0BBatmyentAUogkEjVtmCVNy04U8k4NCea8dXNmEFC3U0STQ9_pF5jg79oVyB3ObB_uJPQY_rOxfvmvgCH0-tdYUAsvyL24pFnZM9ucRZ7wQWp8dcmJqzOkAAAA", priceChaos: 15.6 * 27.6, curr: "div", chance: 15.0, manualState: null },
           { id: "a2", group: "unique", rarity: "unique", imgUrl: "https://cdn.poe2db.tw/image/Art/2DItems/Armours/BodyArmours/Uniques/MoriorInvictus_M.webp", name: "Morior Invictus", nameNote: "(Unid)", wikiUrl: getWikiUrl("Morior Invictus"), tradeUrl: "https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAACnWPwQrCMBBEf6XMOUcPkh8QD168SpG12cpCuilJWigh_y5RhHpwLjvDPBamIGXKS4ItCHOWoLBIPCyRHp5RDZQmhsUlRAmxO-sqQ-MN8ja34hRJXXflJ3khmPe_BHsrX4DUwWAUnzm2oq_9Ln6w-y7vrPjVtzuJwh4PtVaDSdLwD3esWUZh9zNnJJ8YtekFFS7JSu8AAAA", priceChaos: 10.2 * 27.6, curr: "div", chance: 41.0, manualState: null },
-          { id: "a3", group: "unique", rarity: "unique", imgUrl: "https://cdn.poe2db.tw/image/Art/2DItems/Weapons/OneHandWeapons/Scepters/Uniques/SacredFlame.webp", name: "Sacred Flame", nameNote: "(Unid)", wikiUrl: getWikiUrl("Sacred Flame"), tradeUrl: "https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAAClWOQQrDMAwEvxJ09gvygH7AxxKKastU4CjGVg7F5O-VCwVXp90dFm2Hpqhng7XDUZQPgRUahbPiMxNcDgR3ssxjqBSXWx7WfVtWunfQdxkcJVqcOCvVAbZrm2yHnVt4TH6SHEmUE1P8W5EwN1tg535P_Kuy0OIDFa3GPihd1eq-AAAA", priceChaos: 5, curr: "chaos", chance: 7.0, manualState: null },
-          { id: "a4", group: "unique", rarity: "unique", imgUrl: "https://cdn.poe2db.tw/image/Art/2DItems/Armours/Helmets/Uniques/SolusIpse.webp", name: "Solus Ipse", nameNote: "(Unid)", wikiUrl: getWikiUrl("Solus Ipse"), tradeUrl: "https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAAClWOQQrDMAwEvxJ0zgvygdJzoZcSihrLReDYxpIPxfjvUQoFVyftDstuA1HUKrA0SFk5RVhAaKsFX4GgzxBxJ_NuKVSZrlkI5m_GIo8G-sknxejM9hyUygnWvg6ywc6yPQc9vOwoKnsm97fBY7Cqbjf_Si7FaqY7C76NHJRFWqa6AAAA", priceChaos: 0.4, curr: "chaos", chance: 23.0, manualState: null },
-          { id: "a5", group: "unique", rarity: "unique", imgUrl: "https://cdn.poe2db.tw/image/Art/2DItems/Armours/Boots/Uniques/AbAeterno.webp", name: "Ab Aeterno", nameNote: "(Unid)", wikiUrl: getWikiUrl("Ab Aeterno"), tradeUrl: "https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAAClWOQQrDMAwEvxJ09gtyCz30ESUUJ5ZB4MjBkg_F-O9VAgVXJ-2ullEDUa9VYG6QT6XMMIPgXovfEkJ3wP5A85ZtWlCxcAZ3d6zyaqCf80o9B7MjJbu4grWvg2xwkOzvQQ8rBWSlSBj-fog-ifFt3A_yLIaZHpVEUKB_ATT9KMa7AAAA", priceChaos: 1, curr: "chaos", chance: 8.0, manualState: null },
-          { id: "a6", group: "unique", rarity: "unique", imgUrl: "https://cdn.poe2db.tw/image/Art/2DItems/Armours/Gloves/Uniques/SineAequo.webp", name: "Sine Aequo", nameNote: "(Unid)", wikiUrl: getWikiUrl("Sine Aequo"), tradeUrl: "https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAAClWOsQrDMAxEfyVo9hdk69SpU8cSimvLVODIqSUPxeTfqxQKribdHce7DqJem8DcoWxKhWEGwdCqf2SE3QH7Fc27EuN0wlcr4L4dq9w66Hs7Us_R7ERZsR7Bsi-D7LCShPugh5cislIijH8bks9ifDv3g5yrYaaL5_BEVRTYP9Ccauy-AAAA", priceChaos: 2 * 27.6, curr: "div", chance: 6.0, manualState: null },
+          { id: "a3", group: "unique", rarity: "unique", imgUrl: "https://cdn.poe2db.tw/image/Art/2DItems/Weapons/OneHandWeapons/Scepters/Uniques/SacredFlame.webp", name: "Sacred Flame", nameNote: "(Unid)", wikiUrl: getWikiUrl("Sacred Flame"), tradeUrl: "https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAAClXOQQrDIBAF0KuEv_YEOUAv4LKEMtWRDhgjOlkUyd2rhYKd1XweH35DVdKzYm04ssqRsKKyOws9I-MyX-98b9B35q6UPAyCROUyYLs2g0T7MEuusF9ucUTza9hXkcSLdZy18Fxu2KW6x5SnVzwnlSDs_9YFirUvG_cBK3woD74AAAA", priceChaos: 5, curr: "chaos", chance: 7.0, manualState: null },
+          { id: "a4", group: "unique", rarity: "unique", imgUrl: "https://cdn.poe2db.tw/image/Art/2DItems/Armours/Helmets/Uniques/SolusIpse.webp", name: "Solus Ipse", nameNote: "(Unid)", wikiUrl: getWikiUrl("Solus Ipse"), tradeUrl: "https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAAClWOwQoDIQxEf2XJ2S_YHyg9F3opS0nXWAKuiomHIv77aunB5jThzQxTQRS1CKwVYlKOAVYQ2kvGlydo5ss7flTQT6JOMVgw4Ngr5QG2thkIeAx2i77Ick1C3fLzX3JPLHcWfNMcrHCw7M_pnyRbCsqOyf4tc-h7dRt3AoWEhp66AAAA", priceChaos: 0.4, curr: "chaos", chance: 23.0, manualState: null },
+          { id: "a5", group: "unique", rarity: "unique", imgUrl: "https://cdn.poe2db.tw/image/Art/2DItems/Armours/Boots/Uniques/AbAeterno.webp", name: "Ab Aeterno", nameNote: "(Unid)", wikiUrl: getWikiUrl("Ab Aeterno"), tradeUrl: "https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAAClWOsQrDMAxEfyVo9hdkCx36ESUUJ5ZB4MjBkodi8u-VQwf3Jp3eHVwDUa9VYG6QT6XMMIPgXovfEsLlbm741UA_Jxr1HMBBpKRYOliv1QH7o7Nlmxa0P2eL_PLPYo3pUUkEZWw2OEj29-CHkwKyUiQMf9OiT2Kzur6x5nf3uwAAAA", priceChaos: 1, curr: "chaos", chance: 8.0, manualState: null },
+          { id: "a6", group: "unique", rarity: "unique", imgUrl: "https://cdn.poe2db.tw/image/Art/2DItems/Armours/Gloves/Uniques/SineAequo.webp", name: "Sine Aequo", nameNote: "(Unid)", wikiUrl: getWikiUrl("Sine Aequo"), tradeUrl: "https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAAClWOsQ7CMAxEf6Xy3C_oxsTExIgqZBJHWEqdEjsDivrvJIgh3HSndyddBTW0orBUSLtxElhAyZWMj0hwzF_e8K2CvXdqFMXDDIGjUe5gPdYZBLfOriw0nehVUqv8-ufcFtMFxT3JjHQcV9hY3X3Ig2VPYhyY_N-7gFHbs64Pgq5Zkb4AAAA", priceChaos: 2 * 27.6, curr: "div", chance: 6.0, manualState: null },
           { id: "a8", group: "extra", rarity: "currency", imgUrl: "https://cdn.poe2db.tw/image/Art/2DItems/Maps/TwilightOrderReliquaryKeyPinnacle.webp", name: "The Arbiter's Reliquary Key", wikiUrl: getWikiUrl("The Arbiter's Reliquary Key"), ninjaUrl: "https://poe.ninja/poe2/economy/conquerorsofwraeclast/fragments/the-arbiters-reliquary-key", priceChaos: 11.4 * 27.6, curr: "div", chance: 0.5, manualState: null },
           { id: "a7", group: "extra", rarity: "gem", imgUrl: "https://cdn.poe2db.tw/image/Art/2DItems/Gems/New/NewSupport/Lineage/LineageArbiter.webp", name: "Arbiter's Ignition", wikiUrl: getWikiUrl("Arbiter's Ignition"), ninjaUrl: "https://poe.ninja/poe2/economy/conquerorsofwraeclast/lineage-support-gems/arbiters-ignition", priceChaos: 8.2, curr: "chaos", chance: 6.0, manualState: null }
         ]
@@ -931,7 +1090,6 @@
         id: "divinity",
         shortName: "Arbiter of Divinity",
         title: "The Arbiter of Divinity",
-        subtitle: "The Origin Tower · Uber",
         iconId: "ef_div_1",
         iconUrl: "",
         killTimeSec: 150,
@@ -940,12 +1098,12 @@
           { id: "ef_div_1", qty: 1, rarity: "currency", imgUrl: "", name: "Origin Core", wikiUrl: getWikiUrl("Origin Core"), ninjaUrl: "https://poe.ninja/poe2/economy/conquerorsofwraeclast/fragments/origin-core", priceChaos: 2.0 * 27.6, curr: "div" }
         ],
         items: [
-          { id: "d6", group: "unique", rarity: "unique", imgUrl: "", name: "Immaculate Adherence", nameNote: "(Unid)", wikiUrl: getWikiUrl("Immaculate Adherence"), tradeUrl: "https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAAClVOSwrDIBC9SnnrnCC7LnuGEspURzKgk6DjokjuXu3KvtX7wmsoRlYL1objNDkUKwq7mukdGdcCpcTde6RErkYyvt39zpnVMZbfuo-fDfY5R4_UdztINM4j2K5tkg1JintNeqLiWU2CsP97EyiW_mTgCwz5u_-uAAAA", priceChaos: 15 * 27.6, curr: "div", chance: 3.0, manualState: null },
-          { id: "d5", group: "unique", rarity: "unique", imgUrl: "", name: "The Ordained", nameNote: "(Unid)", wikiUrl: getWikiUrl("The Ordained"), tradeUrl: "https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAACk1Ouw6DMBD7FeSZL-AnurAhVF3JRT0pHCh3DFXEv5N0iic_ZMsF5uSXYSo4TpdDMcF4uzJ9EuMeobRz9eYvD68cSJQDxn-rlpYC_50tJ212lOScW7DeaycLdrHt3emOSmB1iVKH-xeRktUHDQ8IHZy8pgAAAA", priceChaos: 3 * 27.6, curr: "div", chance: 6.0, manualState: null },
-          { id: "d1", group: "unique", rarity: "unique", imgUrl: "", name: "Decree of Loyalty", nameNote: "(Unid)", wikiUrl: getWikiUrl("Decree of Loyalty"), tradeUrl: "https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAAClVOSwrDIBC9SnjrnCDrLnuDEspURxgwGpzJQiR3r3Zl3-p94TWokV2KrSGfJjlhg7K7Cn0i416R6ODuPdgV5iWH5ZkrRatYf9O-fDVYPUeJku92kGhcRrDf-yQbDlH3nvRExXMyCcL-70qgqP3GwBfn21dDqwAAAA", priceChaos: 1 * 27.6, curr: "div", chance: 30.0, manualState: null },
-          { id: "d2", group: "unique", rarity: "unique", imgUrl: "", name: "Decree of Acuity", nameNote: "(Unid)", wikiUrl: getWikiUrl("Decree of Acuity"), tradeUrl: "https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAAClVOSwrDIBC9SnjrnCC7Qm9RQpnqCANGgzMuguTu1a7sW70vvAY1sqrYGvJpkhM2KLta6BMZ94pEB3fvya4wLzksD1fFLqy_ZR--Guw6R4eS73aQaFxGsN_7JBsOUfee9ETFczIJwv7vSaCo_cXAFwrmdKCqAAAA", priceChaos: 3, curr: "chaos", chance: 26.4, manualState: null },
-          { id: "d3", group: "unique", rarity: "unique", imgUrl: "", name: "Decree of Flight", nameNote: "(Unid)", wikiUrl: getWikiUrl("Decree of Flight"), tradeUrl: "https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAAClVOSwrDIBC9SnjrnCDr0kuUUKY6pgNGgzNZFMndq13Zt3pfeBVqZKdiqciHSU5YoOzOQq_IuGYk2rl5N3aFecphukfZ3ob5t2zDR4V9jt6h5JsdJBqXHqzXOsiKXdQ9Bz1Q8ZxMgrD_exIoanvR8QXmVNeuqgAAAA", priceChaos: 3, curr: "chaos", chance: 17.3, manualState: null },
-          { id: "d4", group: "unique", rarity: "unique", imgUrl: "", name: "Opportunity", nameNote: "(Unid)", wikiUrl: getWikiUrl("Opportunity"), tradeUrl: "https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAAClWOQQrFIBBD75J1T9BL_AOU8vHXEQbsKM64KNK7V__KZpW8EEiDmrOqWBtSNk6CFUpHLe4XCfcCcSd19sk5FavCdmH5j_pma7Arj9qJ7zhwNCqj2O99ig0n6_Gd8mTZkxgHJv86EVzUfmDoAdbA5NWlAAAA", priceChaos: 5, curr: "chaos", chance: 17.3, manualState: null },
+          { id: "d6", group: "unique", rarity: "unique", imgUrl: "", name: "Immaculate Adherence", nameNote: "(Unid)", wikiUrl: getWikiUrl("Immaculate Adherence"), tradeUrl: "https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAAClXOMQ7DIAwF0KtUf-YE2TL2DFVUOWAUS0AiMEOFcvdCJ_onfz0Pv6EoaS1YGs5L5UxYUNjWTHtg3ObnnV8N-rm4KyUHAy9BOQ_Y7s0gURz2jJFsDaT8WN3BmZPl-bkhSrHvqU-nOE4qXtj9rfEUSl8y8gXEgStdrgAAAA", priceChaos: 15 * 27.6, curr: "div", chance: 3.0, manualState: null },
+          { id: "d5", group: "unique", rarity: "unique", imgUrl: "", name: "The Ordained", nameNote: "(Unid)", wikiUrl: getWikiUrl("The Ordained"), tradeUrl: "https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAAClXOMQrDMAwF0KuUP_sEuUSXbiUUNZaJwFGCpQzF5O61O7maJN4X_Apz8tMwVeyHy66YYLychd6ZcYWfN35W-OfgpqQRAUmyc-kwX3OA0tbtsfLtXiKJ8l-oYhNbXsM9rBJZXZK0l7FFomytQZ8vSt0xqqYAAAA", priceChaos: 3 * 27.6, curr: "div", chance: 6.0, manualState: null },
+          { id: "d1", group: "unique", rarity: "unique", imgUrl: "", name: "Decree of Loyalty", nameNote: "(Unid)", wikiUrl: getWikiUrl("Decree of Loyalty"), tradeUrl: "https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAAClXOMQ7DIAwF0KtEf-YEmTPmBlVUuWAkSwQicAaEcvdCJ_onfz0Pv6Eo6V2wNqRLJUWsKGzvTJ_AeMzPO78atF7claKDgZegnAccz2EQ6Ry2sc3MS_LLnioFrfNnwynFvqc-neI4qnhh9zfFUyh9xsgXEvVLqasAAAA", priceChaos: 1 * 27.6, curr: "div", chance: 30.0, manualState: null },
+          { id: "d2", group: "unique", rarity: "unique", imgUrl: "", name: "Decree of Acuity", nameNote: "(Unid)", wikiUrl: getWikiUrl("Decree of Acuity"), tradeUrl: "https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAAClXOQQrEIAwF0KuUv_YE3RV6i6EMGY0QsFo0Lor07qOzcv4qn5fFbyhKWgvWhnSppIgVhW3N9AmMx_y886tB74u7UnQw8BKU84DjOQwincN2tpl5SX7ZbBW958eGU4p9T306xXFU8cLub4mnUPqKkS-EHaShqgAAAA", priceChaos: 3, curr: "chaos", chance: 26.4, manualState: null },
+          { id: "d3", group: "unique", rarity: "unique", imgUrl: "", name: "Decree of Flight", nameNote: "(Unid)", wikiUrl: getWikiUrl("Decree of Flight"), tradeUrl: "https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAAClXOMQ7DIAwF0KtEf-YEmaNeoooqB0xqiUAEzlCh3L3Qif7JX8_DryhKehXMFelUSREzCtsr0xYYt_l542eFfk5uStHBwEtQzh3WezWIdHRb2GbmKfnpEWR_6_hYcUixr6EPpziOKl7Y_S3xFEpb0fMF0Ts0X6oAAAA", priceChaos: 3, curr: "chaos", chance: 17.3, manualState: null },
+          { id: "d4", group: "unique", rarity: "unique", imgUrl: "", name: "Opportunity", nameNote: "(Unid)", wikiUrl: getWikiUrl("Opportunity"), tradeUrl: "https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAAClXOQQ7DIAwEwL_smRfkE31AFVU0GMkSMQibQ4Ty90JPZE9ejQ_boeatKbaOXIyzYIPS0ar_JsLt_j743WFXoaFeAhwiJ6M6Yb93B_HntFcpuVoTtmv96ThZj8_Sl5MDiXFkCo8R0ScdA2Z-lmoSDKUAAAA", priceChaos: 5, curr: "chaos", chance: 17.3, manualState: null },
           { id: "d7", group: "extra", rarity: "gem", imgUrl: "", name: "Arbiter's Reach", wikiUrl: getWikiUrl("Arbiter's Reach"), ninjaUrl: "https://poe.ninja/poe2/economy/conquerorsofwraeclast/lineage-support-gems/arbiters-reach", priceChaos: 15, curr: "chaos", chance: 3.0, manualState: null },
           { id: "d8", group: "extra", rarity: "gem", imgUrl: "", name: "Prototype Seventeen", wikiUrl: getWikiUrl("Prototype Seventeen"), ninjaUrl: "https://poe.ninja/poe2/economy/conquerorsofwraeclast/lineage-support-gems/prototype-seventeen", priceChaos: 15, curr: "chaos", chance: 3.0, manualState: null },
           { id: "d9", group: "extra", rarity: "gem", imgUrl: "", name: "Her Declaration", wikiUrl: getWikiUrl("Her Declaration"), ninjaUrl: "https://poe.ninja/poe2/economy/conquerorsofwraeclast/lineage-support-gems/her-declaration", priceChaos: 1 * 27.6, curr: "div", chance: 1.2, manualState: null },
@@ -956,7 +1114,6 @@
         id: "xesht",
         shortName: "Xesht",
         title: "Xesht, We That Are One",
-        subtitle: "Breach Pinnacle · Uber (Monastery of the Keepers)",
         iconId: "ef_xes_1",
         iconUrl: "",
         killTimeSec: 120,
@@ -965,13 +1122,13 @@
           { id: "ef_xes_1", qty: 1, rarity: "currency", imgUrl: "", name: "Breachlord Sac", wikiUrl: getWikiUrl("Breachlord Sac"), ninjaUrl: "https://poe.ninja/poe2/economy/conquerorsofwraeclast/fragments/breachlord-sac", priceChaos: 1.0 * 27.6, curr: "div" }
         ],
         items: [
-          { id: "x1", group: "unique", rarity: "unique", imgUrl: "", name: "Controlled Metamorphosis", nameNote: "(Unid)", wikiUrl: getWikiUrl("Controlled Metamorphosis"), tradeUrl: "https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAAClWOSwrDMAxEr1K09gmybbc9QQlFjWUi8A9LWRTju1cpFFytNCMx8zqIoh4CS4dSlUuGBYS2o-ErEgwHGROZdy1ZW4mR_OVOiqm0uhdhAfdNsIBHB33X8xezNztwVGrnYR3rJDsklu056WllT1k5MPk_ooBRjMbG_UpubBBWND4PbYTYwwAAAA", priceChaos: 8 * 27.6, curr: "div", chance: 12.0, manualState: null, variantsOpen: true, variants: DEFAULT_CM_VARIANTS },
-          { id: "x2", group: "unique", rarity: "unique", imgUrl: "", name: "Hand of Wisdom and Action", nameNote: "(Unid)", wikiUrl: getWikiUrl("Hand of Wisdom and Action"), tradeUrl: "https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAAClWOOwrEMAxEr2JU5wTp0u0NtljCotgyCPwJkVIsJndfOZWjSm9mGKaBKOopMDeou3ItMIOQPw_cEsE1QcFMpr2wBFeje7OEml2nxd_56a6whk8D_e09bK7JkZPS0Y31WgdskFn8d-Dh5UBFOTKFx6SISWxOvz-enBNVswAAAA", priceChaos: 1.5 * 27.6, curr: "div", chance: 11.0, manualState: null },
-          { id: "x3", group: "unique", rarity: "unique", imgUrl: "", name: "The Pandemonius", nameNote: "(Unid)", wikiUrl: getWikiUrl("The Pandemonius"), tradeUrl: "https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAAClVOOw6DMAy9CvLMCThFh24IIZc4wlLiIGyGKuLudTqFN72v9CqooV0KU4VyGBeBCZS268RPIrhHEMzk3nun4YUSKBdh74__oe_mCvY9WsVTtyMno7MFy710skJm3dZOd5QDiXFkCo8jEZP6iYYfcXYeN6kAAAA", priceChaos: 10, curr: "chaos", chance: 16.4, manualState: null },
-          { id: "x4", group: "unique", rarity: "unique", imgUrl: "", name: "Xoph's Blood", nameNote: "(Unid)", wikiUrl: getWikiUrl("Xoph's Blood"), tradeUrl: "https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAAClWOsQrDMBBDf6Vo6ZIvyNivKJRQrvGZHjg-k7sMxeTfa3dyNUlPCFRhTn4Y5gotLpoxw3g9dnolxjkh08aN3bW8r3a5JdWA6bdqo0eFf0rvKXccJTnvvVjOZYgVm9j6HPJgJXB2icLh70WkZO1B1xes65O3pgAAAA", priceChaos: 3, curr: "chaos", chance: 17.6, manualState: null },
-          { id: "x5", group: "unique", rarity: "unique", imgUrl: "", name: "Choir of the Storm", nameNote: "(Unid)", wikiUrl: getWikiUrl("Choir of the Storm"), tradeUrl: "https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAAClVOOwrDMAy9itGcE2TNETqWUJRYJgLbCpYyFJO7187kvul94VVQQ7sU5gpyGkuGGZT2q-AWCe4JMiZq3nIIFyfB2UHuZVISTM-2Td8V7Hv2Fmbf7MDRqPRgvddBVkis-2fQA2VP2Tgw-b8vAaO2Hx0_HWQ73awAAAA", priceChaos: 2, curr: "chaos", chance: 15.2, manualState: null },
-          { id: "x6", group: "unique", rarity: "unique", imgUrl: "", name: "Skin of the Loyal", nameNote: "(Unid)", wikiUrl: getWikiUrl("Skin of the Loyal"), tradeUrl: "https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAAClVOOQ6DMBD8ijU1L-AN6VJGCC14raxibMQuBbL4e-xUzlRzSlOgRnYqxoK8m-SEEcrredASGfeARBtX7_mR5HJw9mb3yBdFDL9pXb4K7NpbiZKvdpBofLRguqdOFmyi69zpjornZBKE_d-VQFHrjYYvr8MGa6sAAAA", priceChaos: 2, curr: "chaos", chance: 6.0, manualState: null },
-          { id: "x7", group: "unique", rarity: "unique", imgUrl: "", name: "Beyond Reach", nameNote: "(Unid)", wikiUrl: getWikiUrl("Beyond Reach"), tradeUrl: "https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAAClWOsQrDMBBDf6Vozhdk7Cd0LaFc7TM9cM4hdxmCyb_X7uRqkp4QqMKc_DDMFWVzKYoZxuHY6Z0Z1wSllRu781k03h5M4YPpt2qjZ4WfW-9JY8NJsvPei-VahlixioXXkAcrkdUlCce_F4mytQddX4k4AKOmAAAA", priceChaos: 1, curr: "chaos", chance: 20.8, manualState: null },
+          { id: "x1", group: "unique", rarity: "unique", imgUrl: "", name: "Controlled Metamorphosis", nameNote: "(Unid)", wikiUrl: getWikiUrl("Controlled Metamorphosis"), tradeUrl: "https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAAClWOsQrDMAxEf6Vo9hdkTdd-QQlFjWUqsC1jKUMx-ffaoUNyk-4eJ66BGtqmMDWQYiwZJlBat4rvSLC7g3f8bGDfQp1i9uAgcDSqAyz74iBjGmyWbFViJH97kGGSWj6irL3wb9-5p9cPDRLr-jr508mesnFg8peJAaP2eUM_teM-ysMAAAA", priceChaos: 8 * 27.6, curr: "div", chance: 12.0, manualState: null, variantsOpen: true, variants: DEFAULT_CM_VARIANTS },
+          { id: "x2", group: "unique", rarity: "unique", imgUrl: "", name: "Hand of Wisdom and Action", nameNote: "(Unid)", wikiUrl: getWikiUrl("Hand of Wisdom and Action"), tradeUrl: "https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAAClXOPQrDMAwF4KuYN_sE2br1Bh1KKK4tg8A_IVKGYnL32pkcTXp8SLwGUaeHYGmom3ItWCDkj919E-G0l3d-N-hvo66uBFhETkr7gPVcLYrLw54dTY3mxRJqNiM9_PV1umjILP4z5WnlQEU5MoVbpeiS9Dpj_qlEjk6zAAAA", priceChaos: 1.5 * 27.6, curr: "div", chance: 11.0, manualState: null },
+          { id: "x3", group: "unique", rarity: "unique", imgUrl: "", name: "The Pandemonius", nameNote: "(Unid)", wikiUrl: getWikiUrl("The Pandemonius"), tradeUrl: "https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAAClXOPQrDMAwF4KuUN_sEOUWGbiUUJ5aJwD8hUoZicvfKnVxNEt9DvAZRr5dgaqiHci2YILRdp18T4XY_N3416OcgU18CHCInpbPDci8Oxeduz50eswUo18L2dcg1ZJbtPdzDyoGKcmQKf0WiT2Il-nwBeEnrwakAAAA", priceChaos: 10, curr: "chaos", chance: 16.4, manualState: null },
+          { id: "x4", group: "unique", rarity: "unique", imgUrl: "", name: "Xoph's Blood", nameNote: "(Unid)", wikiUrl: getWikiUrl("Xoph's Blood"), tradeUrl: "https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAAClXOMQrDMAwF0KuUv3TxCTL2FIUSghLLVODYJlKGYnL32pmSP-nzNPwKNbJdMVTkYpITBigv-0ZzZBzu9MafCvsVbkrJwyFINN46jMfokGjt9s7l-9THK-Z8e6pYRZfp0i-neE4mQdjfVgSK2hb0_AG7VqF5pgAAAA", priceChaos: 3, curr: "chaos", chance: 17.6, manualState: null },
+          { id: "x5", group: "unique", rarity: "unique", imgUrl: "", name: "Choir of the Storm", nameNote: "(Unid)", wikiUrl: getWikiUrl("Choir of the Storm"), tradeUrl: "https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAAClXOOwrDMBAE0KuIqXUCtzlCymDCxlrhBX2MtC6C8N0juVKm2uFtMQ1VSc-KpSEfKjlhQeXtLPQJjMve3vnVoN-Du1JysPASlMuA9VotEsVhjz1LMdkb3dk8NZc4vzZEqdt76tMpjpOKF3Z_WzyF2neM_ABLRvPbrAAAAA", priceChaos: 2, curr: "chaos", chance: 15.2, manualState: null },
+          { id: "x6", group: "unique", rarity: "unique", imgUrl: "", name: "Skin of the Loyal", nameNote: "(Unid)", wikiUrl: getWikiUrl("Skin of the Loyal"), tradeUrl: "https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAAClXOMQ7DIAwF0KugP3OCnKFbxyqq3GBUqwSi2BkilLsXOtE_-et5-BVqZIdiqiibScmYoLwcO70S4_I_b_yosHPjppQDPKIk473DfM0emdZu949kV6KzN7tbOSmNnxWr6PIc-nBK4GwShcPflEhJ24yeL8Dxsu2rAAAA", priceChaos: 2, curr: "chaos", chance: 6.0, manualState: null },
+          { id: "x7", group: "unique", rarity: "unique", imgUrl: "", name: "Beyond Reach", nameNote: "(Unid)", wikiUrl: getWikiUrl("Beyond Reach"), tradeUrl: "https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAAClXOMQrDMAwF0KuUP_sEGXOEriUU1ZapwJFDrAzB5O61M7l_0udp-BXFyI6CqSJvJlkxobA_dvokxuVub_yqsHPjpqQBDlGS8d5huRYHpbXbzGfW8Hgy-e_4VLFK8e-hD6cEVpMoHP5WREqlLej5ARkZI5SmAAAA", priceChaos: 1, curr: "chaos", chance: 20.8, manualState: null },
           { id: "x9", group: "extra", rarity: "currency", imgUrl: "", name: "Xesht's Reliquary Key", wikiUrl: getWikiUrl("Xesht's Reliquary Key"), ninjaUrl: "https://poe.ninja/poe2/economy/conquerorsofwraeclast/fragments/xeshts-reliquary-key", priceChaos: 5 * 27.6, curr: "div", chance: 1.1, manualState: null },
           { id: "x8", group: "extra", rarity: "gem", imgUrl: "", name: "Uul-Netol's Embrace", wikiUrl: getWikiUrl("Uul-Netol's Embrace"), ninjaUrl: "https://poe.ninja/poe2/economy/conquerorsofwraeclast/lineage-support-gems/uul-netols-embrace", priceChaos: 15, curr: "chaos", chance: 3.0, manualState: null },
           { id: "x11", group: "extra", rarity: "gem", imgUrl: "", name: "Tul's Stillness", wikiUrl: getWikiUrl("Tul's Stillness"), ninjaUrl: "https://poe.ninja/poe2/economy/conquerorsofwraeclast/lineage-support-gems/tuls-stillness", priceChaos: 15, curr: "chaos", chance: 3.0, manualState: null },
@@ -983,7 +1140,6 @@
         id: "bodach",
         shortName: "The Bodach",
         title: "The Bodach",
-        subtitle: "Ritual Pinnacle · Uber · Caer Tarth (5× Call of the Shadows)",
         iconId: "ef_bod_1",
         iconUrl: "",
         killTimeSec: 120,
@@ -992,11 +1148,11 @@
           { id: "ef_bod_1", qty: 5, rarity: "currency", imgUrl: "", name: "Call of the Shadows", wikiUrl: getWikiUrl("Call of the Shadows"), ninjaUrl: "https://poe.ninja/poe2/economy/conquerorsofwraeclast/fragments/call-of-the-shadows", priceChaos: 10, curr: "chaos" }
         ],
         items: [
-          { id: "b1", group: "unique", rarity: "unique", imgUrl: "", name: "Sylvan's Effigy", nameNote: "(Unid)", wikiUrl: getWikiUrl("Sylvan's Effigy"), tradeUrl: "https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAAClVOOwrDMAy9SnlLl5wge0_QsYSixnIROEqIlIIxuXvtTu6b3hdegTn5YRgL1s1lVYwwno-dXolxDlBauHr3nD6kV7vcYpR3xvAb1t2jwPPWKqSh2lGS896C6Zw6WbCIzc9Od1QCq0sUDn9HIiWrJxq-0GN2-6kAAAA", priceChaos: 2 * 27.6, curr: "div", chance: 10.0, manualState: null },
-          { id: "b2", group: "unique", rarity: "unique", imgUrl: "", name: "Periphery", nameNote: "(Unid)", wikiUrl: getWikiUrl("Periphery"), tradeUrl: "https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAAClVOSwqFMBC7S9aewFO4F3mMdooDtZbOuJDi3W3fqmaVDyEpUCO7FGPBmUzOiBHK25VpDYxnQKSDqzdxlrRzvjH8K7UxF9idWkjRVdtLMM4tWJ6lkwWH6PbrdEfFcTTxwu5zwVPQOt_wAptYjO-jAAAA", priceChaos: 1 * 27.6, curr: "div", chance: 5.0, manualState: null },
-          { id: "b3", group: "unique", rarity: "unique", imgUrl: "", name: "Forgotten Warden", nameNote: "(Unid)", wikiUrl: getWikiUrl("Forgotten Warden"), tradeUrl: "https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAAClVOSQrDMAz8SplzXpAH9As9lFDUWA4CRw6Wcigmf6_dk6vTLJphKszJT8NckQ-XrJhhvJ6F3olxTVDauWn3XLbsznp7UAmsmH7JFnxW-OfoP6ShyVGSc-nGci0DrdjF1tfAByit0iUKh78lkZK1Ff2-jYtVYqoAAAA", priceChaos: 3, curr: "chaos", chance: 26.0, manualState: null },
-          { id: "b4", group: "unique", rarity: "unique", imgUrl: "", name: "Liminal Coil", nameNote: "(Unid)", wikiUrl: getWikiUrl("Liminal Coil"), tradeUrl: "https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAAClWOsQrDMBBDf6Vozhdkzdo_KKFc4zMc2OeQuwzB5N9rd3I1SU8IVGFOfhrmirK7FMUM4-086JMY9wSlzI09JYtSeixFEqbfqo1eFX7tvScNDUdJzkcv1nsdYkUW295DHqwEVpcoHP5eRErWHnR9AUIs4vymAAAA", priceChaos: 2, curr: "chaos", chance: 5.0, manualState: null },
-          { id: "b5", group: "unique", rarity: "unique", imgUrl: "", name: "Vestige of Darkness", nameNote: "(Unid)", wikiUrl: getWikiUrl("Vestige of Darkness"), tradeUrl: "https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAAClVOOQ6DMBD8CpqaF1DnDWkihDZ4jVYYG3mXIrL4e-xUzlRzSlOgRnYppoJ0mqSICcrrlekdGPeISAdX78lqsvGQ_PCgvEdWxfgb1-2rwD5nq1F01fYSjHML5nvuZMEhui6d7qg4jiZe2P2d8RS0Hmn4AjDpK-utAAAA", priceChaos: 1, curr: "chaos", chance: 56.0, manualState: null },
+          { id: "b1", group: "unique", rarity: "unique", imgUrl: "", name: "Sylvan's Effigy", nameNote: "(Unid)", wikiUrl: getWikiUrl("Sylvan's Effigy"), tradeUrl: "https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAAClXOMQrDMAwF0KuUv3TxCbL3BB1LCEosF4HjhEgpGJO71-7k_kmfp-EXqJGdiqFg2022hAHKy3nQHBmX-3nlV4HlnatS8nAIEo2PBuM1OiRamz1z_FC66-0Rgrxz_1ewii5T17tTPCeTIOz_hgSKWke0fAHbFbd0qQAAAA", priceChaos: 2 * 27.6, curr: "div", chance: 10.0, manualState: null },
+          { id: "b2", group: "unique", rarity: "unique", imgUrl: "", name: "Periphery", nameNote: "(Unid)", wikiUrl: getWikiUrl("Periphery"), tradeUrl: "https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAAClXOQQqEMAwF0Lv8dU_gKWY_iESbMoFaSxMXUrz7tK5qVvm8wE-FGtmpmCqObHIkTFDezkJrZNzu8cbfCrsyN6Xk4RAkGpcO8z07JNq7fbhI_nG5xouKXXRbhjys4jmZBGH_eiFQ1Fbf5w-r0QxrowAAAA", priceChaos: 1 * 27.6, curr: "div", chance: 5.0, manualState: null },
+          { id: "b3", group: "unique", rarity: "unique", imgUrl: "", name: "Forgotten Warden", nameNote: "(Unid)", wikiUrl: getWikiUrl("Forgotten Warden"), tradeUrl: "https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAAClXOMQrDMAwF0KuUP_sEOUCu0KGEosRyEDhysJWhmNy9didX0xfvD7-iGNlVMFWk0yQpJhTerkxrZNzu541fFfY5uSmph0OQaJw7LPfioHR0m1Pekxnr40nZs47FikPK9h7-IUormwRh_7ckUCxtRb8v5xWq6KoAAAA", priceChaos: 3, curr: "chaos", chance: 26.0, manualState: null },
+          { id: "b4", group: "unique", rarity: "unique", imgUrl: "", name: "Liminal Coil", nameNote: "(Unid)", wikiUrl: getWikiUrl("Liminal Coil"), tradeUrl: "https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAAClXOMQrDMAwF0KuUP_sEWbv2BiUUNZZBINshUoZicvfandw_6fM0_AZz8tOwNNTdpRYsMN7Og97KuMLPOz8b_LNzVyoRAUnU-RiwXmtAoTzsIVkK6e1eReenhiy2vaY-nRK5uCTh-LcikVpfMPIFY5KQLqYAAAA", priceChaos: 2, curr: "chaos", chance: 5.0, manualState: null },
+          { id: "b5", group: "unique", rarity: "unique", imgUrl: "", name: "Vestige of Darkness", nameNote: "(Unid)", wikiUrl: getWikiUrl("Vestige of Darkness"), tradeUrl: "https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAAClXOMQ7DIAwF0KtEf-YEmXuGLlVUucFEVglE2BkqlLsXOtE_-et5-BVqZKdirsiHSU6YobyehV6RcbmfN35U2OfgppQ8HIJE49JhuRaHRHu3O6vJxlMO043KO7Hq-Fuxi67PoQ-neE4mQdj_jQkUtQ3p-QLEsA7vrQAAAA", priceChaos: 1, curr: "chaos", chance: 56.0, manualState: null },
           { id: "b6", group: "extra", rarity: "currency", imgUrl: "", name: "Carved Majesty", wikiUrl: getWikiUrl("Carved Majesty"), ninjaUrl: "https://poe.ninja/poe2/economy/conquerorsofwraeclast/idols/carved-majesty", priceChaos: 2 * 27.6, curr: "div", chance: 2.0, manualState: null },
           { id: "b7", group: "extra", rarity: "currency", imgUrl: "", name: "Carved Mischief", wikiUrl: getWikiUrl("Carved Mischief"), ninjaUrl: "https://poe.ninja/poe2/economy/conquerorsofwraeclast/idols/carved-mischief", priceChaos: 15, curr: "chaos", chance: 6.0, manualState: null },
           { id: "b9", group: "extra", rarity: "currency", imgUrl: "", name: "Carved Tenacity", wikiUrl: getWikiUrl("Carved Tenacity"), ninjaUrl: "https://poe.ninja/poe2/economy/conquerorsofwraeclast/idols/carved-tenacity", priceChaos: 15, curr: "chaos", chance: 1.0, manualState: null },
@@ -1009,7 +1165,6 @@
         id: "aberration",
         shortName: "The Aberration",
         title: "The Aberration",
-        subtitle: "Expedition Pinnacle · Uber · Verisium Crater",
         iconId: "ef_abe_1",
         iconUrl: "",
         killTimeSec: 120,
@@ -1018,11 +1173,11 @@
           { id: "ef_abe_1", qty: 1, rarity: "currency", imgUrl: "", name: "The Triskelion Reforged", wikiUrl: getWikiUrl("The Triskelion Reforged"), ninjaUrl: "https://poe.ninja/poe2/economy/conquerorsofwraeclast/fragments/the-triskelion-reforged", priceChaos: 1.0 * 27.6, curr: "div" }
         ],
         items: [
-          { id: "ab1", group: "unique", rarity: "unique", imgUrl: "", name: "Twisted Empyrean", nameNote: "(Unid)", wikiUrl: getWikiUrl("Twisted Empyrean"), tradeUrl: "https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAAClVOSwrDIBC9SnnrnCD73KC7Eso0jjCgRpwJIUjuXu3KvtX7wqtQIzsUc8WeTfaEGcrbUegTGPeERJGb9zxFjd1jifkqTAnTb9mGrwq7cu9Qcs32EoxLD9Z7HWRFFN3egx6oOE4mXtj9PfEUtL3o-AKuPaOYqgAAAA", priceChaos: 1 * 27.6, curr: "div", chance: 3.0, manualState: null },
-          { id: "ab5", group: "unique", rarity: "currency", imgUrl: "", name: "Venerable Starlit Ore", nameNote: "(Eyes of the Runefather)", wikiUrl: getWikiUrl("Venerable Starlit Ore"), tradeUrl: "https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAAClVOOwrDMAy9itGcE2TPBbKWUNRYpgLHDpY8BJO7V87kvul94TUQRa0Cc4N8KucEMwjtteAnEtwTJDzIvOUicTk4_ZJba6KAxgpMz97mrwZ6nb2JyZsdOCqVHmz3NsgGB8v-HvRA2VNSDkz-70_AKPal4wdr67EGsAAAAA", priceChaos: 10, curr: "chaos", chance: 37.0, manualState: null },
-          { id: "ab4", group: "unique", rarity: "currency", imgUrl: "", name: "Warding Starlit Ore", nameNote: "(Duality)", wikiUrl: getWikiUrl("Warding Starlit Ore"), tradeUrl: "https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAAClWOQQqAMAwE_7JnX-DZX4hItCkE2iomPUjx77aeak67OwnZAjWyrBgLjtPkSBihvOeLtsB4BiSKXLMpUxC7MXwHdX8usPtsiJKrsZdgfDWwPEtnC6Lovna-k-I4mXhh9yvgKWh93uYFTSywKaEAAAA", priceChaos: 10, curr: "chaos", chance: 37.0, manualState: null },
-          { id: "ab13", group: "unique", rarity: "currency", imgUrl: "", name: "Veridical Starlit Ore", nameNote: "(Eventide Petals)", wikiUrl: getWikiUrl("Veridical Starlit Ore"), tradeUrl: "https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAAClVOywqEMAz8lWXOfoH3vXtfZMnaFAK1iomCFP_d1FM3p8wk8yhQI9sVfcGymiwZPZSnfaNfYlwdMs3s3PvgbBL4NbBRUnSP0HWfAjvX-kI5OB0lGW_1MF5jAwtm0enb4GZ1Y3ePwuGvSPQkL1HnBg4Uh1mpAAAA", priceChaos: 10, curr: "chaos", chance: 15.0, manualState: null },
-          { id: "ab6", group: "unique", rarity: "currency", imgUrl: "", name: "Revered Starlit Ore", nameNote: "(The Unleashed)", wikiUrl: getWikiUrl("Revered Starlit Ore"), tradeUrl: "https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAACk1OSwqFMAy8iszaE3gO30pEoqYYqFFMXEjx7q911azmkxkmwZz8NnQJx-lyKDoYL_dFc2S8LZR2zlq_cfPTyGQbr2i_WE4NCf6c5YG0yEGi81WM8R0rmrCLLVPFKygrq0uQXFzPCBQtTyj3B1Go1fmnAAAA", priceChaos: 10, curr: "chaos", chance: 8.0, manualState: null },
+          { id: "ab1", group: "unique", rarity: "unique", imgUrl: "", name: "Twisted Empyrean", nameNote: "(Unid)", wikiUrl: getWikiUrl("Twisted Empyrean"), tradeUrl: "https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAAClXOMQrDMAwF0KuUP_sE2XuDbiUUNZZBYDvGUijB5O61O7l_0udp-A1qZIdiadiLyZ6xQHk7Kr0j43I_7_xssLNwV8oeDkGicR2wXqtDpjTs8RE19rd7KmdlyvNjQxLdXlOfTvGcTYKw_1sSKGpfMfIFe0R7ZaoAAAA", priceChaos: 1 * 27.6, curr: "div", chance: 3.0, manualState: null },
+          { id: "ab5", group: "unique", rarity: "currency", imgUrl: "", name: "Venerable Starlit Ore", nameNote: "(Eyes of the Runefather)", wikiUrl: getWikiUrl("Venerable Starlit Ore"), ninjaUrl: "https://poe.ninja/poe2/economy/conquerorsofwraeclast/expedition/venerable-starlit-ore", priceChaos: 10, curr: "chaos", chance: 37.0, manualState: null },
+          { id: "ab4", group: "unique", rarity: "currency", imgUrl: "", name: "Warding Starlit Ore", nameNote: "(Duality)", wikiUrl: getWikiUrl("Warding Starlit Ore"), ninjaUrl: "https://poe.ninja/poe2/economy/conquerorsofwraeclast/expedition/warding-starlit-ore", priceChaos: 10, curr: "chaos", chance: 37.0, manualState: null },
+          { id: "ab13", group: "unique", rarity: "currency", imgUrl: "", name: "Veridical Starlit Ore", nameNote: "(Eventide Petals)", wikiUrl: getWikiUrl("Veridical Starlit Ore"), ninjaUrl: "https://poe.ninja/poe2/economy/conquerorsofwraeclast/expedition/veridical-starlit-ore", priceChaos: 10, curr: "chaos", chance: 15.0, manualState: null },
+          { id: "ab6", group: "unique", rarity: "currency", imgUrl: "", name: "Revered Starlit Ore", nameNote: "(The Unleashed)", wikiUrl: getWikiUrl("Revered Starlit Ore"), ninjaUrl: "https://poe.ninja/poe2/economy/conquerorsofwraeclast/expedition/revered-starlit-ore", priceChaos: 10, curr: "chaos", chance: 8.0, manualState: null },
           { id: "ab7", group: "extra", rarity: "gem", imgUrl: "", name: "Olroth's Conviction", wikiUrl: getWikiUrl("Olroth's Conviction"), ninjaUrl: "https://poe.ninja/poe2/economy/conquerorsofwraeclast/lineage-support-gems/olroths-conviction", priceChaos: 15, curr: "chaos", chance: 5.0, manualState: null },
           { id: "ab8", group: "extra", rarity: "gem", imgUrl: "", name: "Olroth's Hubris", wikiUrl: getWikiUrl("Olroth's Hubris"), ninjaUrl: "https://poe.ninja/poe2/economy/conquerorsofwraeclast/lineage-support-gems/olroths-hubris", priceChaos: 15, curr: "chaos", chance: 5.0, manualState: null },
           { id: "ab9", group: "extra", rarity: "currency", imgUrl: "", name: "Emergent Protection", wikiUrl: getWikiUrl("Emergent Protection"), ninjaUrl: "https://poe.ninja/poe2/economy/conquerorsofwraeclast/runes/emergent-protection", priceChaos: 20, curr: "chaos", chance: 3.5, manualState: null },
@@ -1035,7 +1190,6 @@
         id: "kulemak",
         shortName: "Kulemak",
         title: "Vessel of Kulemak",
-        subtitle: "Abyss Pinnacle · Fully Empowered (ilvl 86) · The Black Cathedral",
         iconId: "ef_kul_1",
         iconUrl: "",
         killTimeSec: 120,
@@ -1044,15 +1198,15 @@
           { id: "ef_kul_1", qty: 1, rarity: "currency", imgUrl: "", name: "Kulemak's Invitation", wikiUrl: getWikiUrl("Kulemak's Invitation"), ninjaUrl: "https://poe.ninja/poe2/economy/conquerorsofwraeclast/fragments/kulemaks-invitation", priceChaos: 1.5 * 27.6, curr: "div" }
         ],
         items: [
-          { id: "k1", group: "unique", rarity: "unique", imgUrl: "", name: "Undying Hate", nameNote: "(Unid)", wikiUrl: getWikiUrl("Undying Hate"), tradeUrl: "https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAAClWOwQqEMBBDf0Vy9gv8gv0BTyLLrJ0uA3UUZzxI8d9t99TNKXkhkAxz8tMwZGy7y6YYYLycB30S4-6htHJho4ZL9Nu9yBn9b1VGU4Zfe-1JQ8FRkvNRi_mem5ixii3vJjdWAqtLFA5_LyIlKw-qHrtILXGmAAAA", priceChaos: 5 * 27.6, curr: "div", chance: 4.0, manualState: null },
-          { id: "k2", group: "unique", rarity: "unique", imgUrl: "", name: "The Master's Reach", nameNote: "(Unid)", wikiUrl: getWikiUrl("The Master's Reach"), tradeUrl: "https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAAClVOSwqDMBC9irxNN57AO3RTuisiYzLBgRjFGRcleHeTrtK3el94GWpkp2LI2HaTLWGAsjsPmiPj6pFo5eK9F-6epMbHQ7sXk1vQ_7Zl-smw715blHyxg8TSq8F4jY3MWEXd1OiGiudkEoT935dAUcuPihs5Sd8ZrAAAAA", priceChaos: 2 * 27.6, curr: "div", chance: 2.0, manualState: null },
-          { id: "k10", group: "unique", rarity: "unique", imgUrl: "", name: "The Watcher in the Dark", nameNote: "(Unid · ?%)", wikiUrl: getWikiUrl("The Watcher in the Dark"), tradeUrl: "https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAAClWOMQrDMAxFr2I05wSZc4RChxKCastE1HGCpQzF5O6RO7ma_vv6Er-CKOopMFbYD-U9wwhC_iz4TgTXABk3Mu-xknui-pWK4-zUcMLygeH3wO5fFfR7tCjmYHbkpFTaYr7mDitsLH7puJMcKCtHpvBXKGISK9PmBv1Nl6axAAAA", priceChaos: 5 * 27.6, curr: "div", chance: 0.5, manualState: null },
-          { id: "k3", group: "unique", rarity: "unique", imgUrl: "", name: "The Unborn Lich", nameNote: "(Unid)", wikiUrl: getWikiUrl("The Unborn Lich"), tradeUrl: "https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAAClVOOw6DMAy9CvLMCTgDYztVCJnEEZaCg2IzVBF3b8KUvul9pVdADe1SmAqk0zgJTKDkroxbJLhHEDyoeq-dhrdsKcsws9thfIZ19ylg37NVUHy1A0ej3ILlXjpZ4GB1a6c7yp7EODD5vyMBo9YTDT9gQg0_qQAAAA", priceChaos: 3, curr: "chaos", chance: 38.0, manualState: null },
-          { id: "k4", group: "unique", rarity: "unique", imgUrl: "", name: "Darkness Enthroned", nameNote: "(Unid)", wikiUrl: getWikiUrl("Darkness Enthroned"), tradeUrl: "https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAACk1OSQ6DMAz8SjVnXsC5fUWFkAFHWA0Ois2hivh7k57i0yye0RSYk1-GsSCdLkkxwni9Mi2RcQ9QOrhqT8ofZbPHS33PSXnD8M_W6LvAv2f7Im1ykOicmzHdU0cLDrF17ngHZWN1CVKL-y2BotUd7X428qz-rAAAAA", priceChaos: 2, curr: "chaos", chance: 56.0, manualState: null },
-          { id: "k5", group: "guaranteed", guaranteedPool: true, rarity: "currency", imgUrl: "", name: "Ancient Jawbone", wikiUrl: getWikiUrl("Ancient Jawbone"), ninjaUrl: "https://poe.ninja/poe2/economy/conquerorsofwraeclast/abyss/ancient-jawbone", priceChaos: 1.5 * 27.6, curr: "div", chance: 33.3, manualState: null },
-          { id: "k6", group: "guaranteed", guaranteedPool: true, rarity: "currency", imgUrl: "", name: "Ancient Rib", wikiUrl: getWikiUrl("Ancient Rib"), ninjaUrl: "https://poe.ninja/poe2/economy/conquerorsofwraeclast/abyss/ancient-rib", priceChaos: 1.5 * 27.6, curr: "div", chance: 33.3, manualState: null },
-          { id: "k7", group: "guaranteed", guaranteedPool: true, rarity: "currency", imgUrl: "", name: "Ancient Collarbone", wikiUrl: getWikiUrl("Ancient Collarbone"), ninjaUrl: "https://poe.ninja/poe2/economy/conquerorsofwraeclast/abyss/ancient-collarbone", priceChaos: 1.5 * 27.6, curr: "div", chance: 33.4, manualState: null },
-          { id: "k8", group: "guaranteed", guaranteedPool: false, rarity: "unique", imgUrl: "", name: "Grip of Kulemak", nameNote: "(Unid)", wikiUrl: getWikiUrl("Grip of Kulemak"), tradeUrl: "https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAAClVOOQrDMBD8ipnaL_AHXOQJwYS1tYIlupBWRRD-e6RUylRzwjQUJa0FW0NMKjFgQ-GrZjod414RyHP39ixpiXZ5VMee3lh_w757NugnjQoF020rTjmP4LiPSTZ4Kddr0hMVw0HFCpu_I5Zc6ScGvpnZY7ipAAAA", priceChaos: 3, curr: "chaos", chance: 100.0, manualState: null },
+          { id: "k1", group: "unique", rarity: "unique", imgUrl: "", name: "Undying Hate", nameNote: "(Unid)", wikiUrl: getWikiUrl("Undying Hate"), tradeUrl: "https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAAClXOMQ6DMAwF0KtUf84JOAEX6FShyiVOZSkYhM2AIu7ehCn9k7-eh19gTn4YhoJ1c1kVA4znY6dPZlzh9sqvAj83rkoaEZAkO-8NpmsKUFqaPTWeot_HSM79U8EiNr-73p0SWV2ScPxbkShbXdDyA1scSWymAAAA", priceChaos: 5 * 27.6, curr: "div", chance: 4.0, manualState: null },
+          { id: "k2", group: "unique", rarity: "unique", imgUrl: "", name: "The Master's Reach", nameNote: "(Unid)", wikiUrl: getWikiUrl("The Master's Reach"), tradeUrl: "https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAAClXOMQrDMAwF0KuEv3TxCXKHLqVbCUW1ZSJwnBApQzG5e-xO7p_0eRp-gRrZoRgL1s1kzRih7I-dPolxup9XfhXYd-OqlAMcoiTjvcF0Tg6ZlmbPmYc7aZWbDg8mP_evBYuof3e9OyVwNonC4W9LpKR1R8sF3iLDyawAAAA", priceChaos: 2 * 27.6, curr: "div", chance: 2.0, manualState: null },
+          { id: "k10", group: "unique", rarity: "unique", imgUrl: "", name: "The Watcher in the Dark", nameNote: "(Unid · ?%)", wikiUrl: getWikiUrl("The Watcher in the Dark"), tradeUrl: "https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAAClXOMQ7DIAwF0KugP3OCzD1CpQ5VVLlgFKuEROAMFcrdA52oJ3-9P_yKoqRHwVSx7SpbwoTC7sj0jozT_rzxs0K_Ozel5GERJCrnDvM5WyRau90XNg9St3A2koy2eKP8GfsVqxT3GvLwiuekEoT936BAsbQx_S73bNmbsQAAAA", priceChaos: 5 * 27.6, curr: "div", chance: 0.5, manualState: null },
+          { id: "k3", group: "unique", rarity: "unique", imgUrl: "", name: "The Unborn Lich", nameNote: "(Unid)", wikiUrl: getWikiUrl("The Unborn Lich"), tradeUrl: "https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAAClXOMQ7DIAwF0KtEf-YEOUPHdqqiioBRLBETgTNUKHcvZKJ_8tfz8CuKWj0L5op0KCfBjELuzHaNhMvc3vhdod-DmlrxMAgclXKH5VoMxO7dnhtNL1lTlunBbhv_KnYu7jP04WRPohyY_N-QYGNpI3p-8ZAcJ6kAAAA", priceChaos: 3, curr: "chaos", chance: 38.0, manualState: null },
+          { id: "k4", group: "unique", rarity: "unique", imgUrl: "", name: "Darkness Enthroned", nameNote: "(Unid)", wikiUrl: getWikiUrl("Darkness Enthroned"), tradeUrl: "https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAAClXOMQrDMAwF0KuUP_sEmdtTlFDURKaijhwsZSgmd6_dydUk8b7gV5iTH4apIu8uWTHBeDkKPRPjDD9vfK_wz85NSVcEREnOpcN8zgFKW7crlbey2eWm_ipZ-S9asYktj-EeVllZXaK0l7FLpGStR58vhcRuuawAAAA", priceChaos: 2, curr: "chaos", chance: 56.0, manualState: null, variantsOpen: true, keepVariantsOpen: true, variants: DEFAULT_DARKNESS_VARIANTS },
+          { id: "k5", group: "guaranteed", guaranteedPool: true, rarity: "currency", imgUrl: "", name: "Ancient Jawbone", wikiUrl: getWikiUrl("Ancient Jawbone"), ninjaUrl: "https://poe.ninja/poe2/economy/conquerorsofwraeclast/abyssal-bones/ancient-jawbone", priceChaos: 1.5 * 27.6, curr: "div", chance: 33.3, manualState: null },
+          { id: "k6", group: "guaranteed", guaranteedPool: true, rarity: "currency", imgUrl: "", name: "Ancient Rib", wikiUrl: getWikiUrl("Ancient Rib"), ninjaUrl: "https://poe.ninja/poe2/economy/conquerorsofwraeclast/abyssal-bones/ancient-rib", priceChaos: 1.5 * 27.6, curr: "div", chance: 33.3, manualState: null },
+          { id: "k7", group: "guaranteed", guaranteedPool: true, rarity: "currency", imgUrl: "", name: "Ancient Collarbone", wikiUrl: getWikiUrl("Ancient Collarbone"), ninjaUrl: "https://poe.ninja/poe2/economy/conquerorsofwraeclast/abyssal-bones/ancient-collarbone", priceChaos: 1.5 * 27.6, curr: "div", chance: 33.4, manualState: null },
+          { id: "k8", group: "guaranteed", guaranteedPool: false, rarity: "unique", imgUrl: "", name: "Grip of Kulemak", nameNote: "(Unid)", wikiUrl: getWikiUrl("Grip of Kulemak"), tradeUrl: "https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAAClXOOw4DIQwE0KuspuYEe4EUOUK0ipzFSFb4CUwRob17IBWZyqPnYjqqkraKvSNllRSxo_LZCr084zI_H_zo0E_moRQtDJx45TLhuA6DSGHarUjektvuzXOg9_rXEaSez6Uvp1iOKk7Y_g1x5OsYMfMFZ7XmjakAAAA", priceChaos: 3, curr: "chaos", chance: 100.0, manualState: null },
           { id: "k9", group: "extra", rarity: "gem", imgUrl: "", name: "Tecrod's Revenge", wikiUrl: getWikiUrl("Tecrod's Revenge"), ninjaUrl: "https://poe.ninja/poe2/economy/conquerorsofwraeclast/lineage-support-gems/tecrods-revenge", priceChaos: 15, curr: "chaos", chance: 7.0, manualState: null }
         ]
       },
@@ -1060,7 +1214,6 @@
         id: "sevira",
         shortName: "Sevira",
         title: "Sevira, Sovereign of Silas",
-        subtitle: "Conquerors Pinnacle · Uber · The Sanguar Sanctuary (3 Signets)",
         iconId: "ef_sev_1",
         iconUrl: "",
         killTimeSec: 150,
@@ -1071,13 +1224,13 @@
           { id: "ef_sev_3", qty: 1, rarity: "currency", imgUrl: "", name: "Sevira's Third Signet", wikiUrl: getWikiUrl("Sevira's Third Signet"), ninjaUrl: "https://poe.ninja/poe2/economy/conquerorsofwraeclast/fragments/seviras-third-signet", priceChaos: 1.5 * 27.6, curr: "div" }
         ],
         items: [
-          { id: "s1", group: "unique", rarity: "unique", imgUrl: "", name: "Pale Sovereign's Demand", nameNote: "(Unid)", wikiUrl: getWikiUrl("Pale Sovereign's Demand"), tradeUrl: "https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAAClWOMQrDMAxFrxK0dMkJMvcAhY4hBDWWi8CWg6UUisnda7eLq0n_fenzC6ihHQpTgbQbJ4EJlLYj4yMQnCMIRqrshoGGe3pRJn7KRYcrRRQH4zeg_s8F7L230x_2HIxyM5Zz6WSByLqtne5WdiTGnsn9FfIYtJZp8wEa5DoRsQAAAA", priceChaos: 15 * 27.6, curr: "div", chance: 14.0, manualState: null },
-          { id: "s2", group: "unique", rarity: "unique", imgUrl: "", name: "Reins of the Lord", nameNote: "(Unid)", wikiUrl: getWikiUrl("Reins of the Lord"), tradeUrl: "https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAAClVOOQrDMBD8ipjaL_AbXKUNJijWiizIK6NdF0H475FcKVPNCVOh5u1UzBX5MM6CGUrbWfw7Ea4J4ndq3oNY1OXo7ENuySVguqdt-ayw79FLXrodORmVHqzXOsiKnXV7DXqgHEiMI1P4uxJ90naj4wfIYY99qwAAAA", priceChaos: 3 * 27.6, curr: "div", chance: 25.0, manualState: null },
-          { id: "s4", group: "unique", rarity: "unique", imgUrl: "", name: "Belmund's Bandolier", nameNote: "(Unid)", wikiUrl: getWikiUrl("Belmund's Bandolier"), tradeUrl: "https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAAClVOOwrDMAy9StHSJSfImGuUUNRYBoEtB0seisndK2dy3_S-8DqooTWFtUM5jYvACkpHq_hJBNcCgpnc2yjlJuGpjw0llMRUYbnHvn11sO85ap65HTkZ1RHs1z7JDpn1eE96ohxIjCNT-DsTMakfGfgBVpDUXK0AAAA", priceChaos: 5, curr: "chaos", chance: 25.0, manualState: null },
-          { id: "s5", group: "unique", rarity: "unique", imgUrl: "", name: "Cradle of Blood", nameNote: "(Unid)", wikiUrl: getWikiUrl("Cradle of Blood"), tradeUrl: "https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAAClVOSQrDMAz8SphzXpBj-4wSihrLIFCsYCuHYvL32jm5c5oVpqI4-VmwVNjhYgkLCm9npo8yrhmJdm7eM1NQnixODzULmO9h270q_Hv0CqVuR1Hn3IP1WgdZsUvZ3oMeqAROLlE4_B2JpKWd6PgBeZlKcKkAAAA", priceChaos: 5, curr: "chaos", chance: 14.0, manualState: null },
-          { id: "s7", group: "unique", rarity: "unique", imgUrl: "", name: "Sable Edge", nameNote: "(Unid)", wikiUrl: getWikiUrl("Sable Edge"), tradeUrl: "https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAAClWOsQrDMAxEf6XcnC_I3i_IWExRYzkIHNtEylBM_j12J_cmvTuOU4Ua2amYK3IxyQkzlNfzoE9kXBMS7dy8pfPj6TfG9Ou0yqvCvqWnlHyzg0TjowfucgNW7KLre-DhFM_JJAj7vx8CRW37XTccwK91pAAAAA", priceChaos: 3, curr: "chaos", chance: 14.0, manualState: null },
-          { id: "s6", group: "unique", rarity: "unique", imgUrl: "", name: "Penance", nameNote: "(Unid)", wikiUrl: getWikiUrl("Penance"), tradeUrl: "https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAAClWOQQqFMAxE7zJrT-Ap3ItIfptCoEYxcSHFu9u66s9qZl5CpsCc_DKMBfvhsitGGIfrpF9mPAOUNq7ZxEoaGMN3UPfnAr-PhkhjjZNk57OB5Vk6W7CJhbXznZTI6pKE41-BRNnq8zYvWl74daEAAAA", priceChaos: 3, curr: "chaos", chance: 4.0, manualState: null },
-          { id: "s3", group: "unique", rarity: "unique", imgUrl: "", name: "Belmund's Bane", nameNote: "(Unid)", wikiUrl: getWikiUrl("Belmund's Bane"), tradeUrl: "https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAAClVOOwrDMAy9SnlLl5wgY65RQlFjGQS2EiJ5KCZ3r53JfdP7wqswJy-GuWI_XHbFDOOtnPRJjGuCUubmLZxy0fC0x0LKmO5dm70q_Hv0BmlodpTkfPZgvdZBVmSx7T3ogUpgdYnC4e9HpGTtQ8cP2qPWhqgAAAA", priceChaos: 5, curr: "chaos", chance: 4.0, manualState: null },
+          { id: "s1", group: "unique", rarity: "unique", imgUrl: "", name: "Pale Sovereign's Demand", nameNote: "(Unid)", wikiUrl: getWikiUrl("Pale Sovereign's Demand"), tradeUrl: "https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAACl3OPQrDMAwF4KuEt3TxCTL3AIWOJRQ1kYvAP8FSCsXk7rU7pX2THp-GV6FGtinGirya5IQRyvNW6BEYu_t641uFvVduSmmBg5dgXDpM--SQKHa7UODhml9cWJ7ppMOZ499_RRSd74d-OGXhZOKFl59BnoK2MT0f9hL42rEAAAA", priceChaos: 15 * 27.6, curr: "div", chance: 14.0, manualState: null },
+          { id: "s2", group: "unique", rarity: "unique", imgUrl: "", name: "Reins of the Lord", nameNote: "(Unid)", wikiUrl: getWikiUrl("Reins of the Lord"), tradeUrl: "https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAAClXOMQrDMAwF0KuYP_sEOUOnriUUN5apwJGDpQzF5O61MyV_0udp-A1qwXbF1FA24yKYoLTsNXwy4fCnd3412G-jrkEiPBJnozpgPmYPCeuwJ7GoK8nZl9yj1Ntnw8q6vC_9cnIkMU5M8TYlhax9xsgf60Ep7KsAAAA", priceChaos: 3 * 27.6, curr: "div", chance: 25.0, manualState: null },
+          { id: "s4", group: "unique", rarity: "unique", imgUrl: "", name: "Belmund's Bandolier", nameNote: "(Unid)", wikiUrl: getWikiUrl("Belmund's Bandolier"), tradeUrl: "https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAAClXOOwrEMAwE0Kss02zjE6TMNZawOLEMAn-CJRfB5O5rp_KqGvGmmAZRq1WwNORTOScsEDpqsXsg3Obxzp8GvU7qapODgeegVAZs92aQbBy2Uog1ube81l7LganM3YbIcnynf4rsKCl7Jvc3xtsgfci4H1SZciOtAAAA", priceChaos: 5, curr: "chaos", chance: 25.0, manualState: null },
+          { id: "s5", group: "unique", rarity: "unique", imgUrl: "", name: "Cradle of Blood", nameNote: "(Unid)", wikiUrl: getWikiUrl("Cradle of Blood"), tradeUrl: "https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAAClXOMQrDMAwF0KuEP_sEGdtjlFDUWAaBYgVbGYrJ3Wt3Sv6kz9PwG6qTHxVzg-0uljGj8noU-ijjDH_v_Grw785dKUcEJFHnMmA5l4BM27Bnoag8WZoeanb7a9ikru9Lv5wSObsk4XgbkkhrHzHyA8ihIgOpAAAA", priceChaos: 5, curr: "chaos", chance: 14.0, manualState: null },
+          { id: "s7", group: "unique", rarity: "unique", imgUrl: "", name: "Sable Edge", nameNote: "(Unid)", wikiUrl: getWikiUrl("Sable Edge"), tradeUrl: "https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAAClXOQQqEMAwF0KsMf90TuPcEsxxEok0lUKuYuJDi3ad1VbNKeAn5GWpkp6LL2HaTLaGD8nweNEXG7R4v_Muwa-eilDwcgkTjo8JwDw6J1mrfevXp_cLtSsYqOo_N3LTiOZkEYf_KEChq-V_rD0q_f6KkAAAA", priceChaos: 3, curr: "chaos", chance: 14.0, manualState: null },
+          { id: "s6", group: "unique", rarity: "unique", imgUrl: "", name: "Penance", nameNote: "(Unid)", wikiUrl: getWikiUrl("Penance"), tradeUrl: "https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAAClXOMQ6EMAwEwL9snRfwiutPCJnEkSwFg7ApThF_v4QquNrVFOsKc_LLMFXsh8uumGAcr5PWwrjD442_Ff47uClpQkCW4nx2mO85QGnr9mEljTx6xSYWl6EPURKrSxZOrwcyFWvj_f4bnCb9oQAAAA", priceChaos: 3, curr: "chaos", chance: 4.0, manualState: null },
+          { id: "s3", group: "unique", rarity: "unique", imgUrl: "", name: "Belmund's Bane", nameNote: "(Unid)", wikiUrl: getWikiUrl("Belmund's Bane"), tradeUrl: "https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAAClXOMQrDMAwF0KuUv3TxCTLmGiUUNVZAYCshkodicvfamdw_6fM0_Apz8mKYKvbDZVdMMF7LSZ_EuMLtjV8V_j24KWlEwCbJ-eywXEuAUu42c8pF49MeMymPbxVZbH0PfTglsrpswvFvx0bJ2oaeH-CrldKoAAAA", priceChaos: 5, curr: "chaos", chance: 4.0, manualState: null },
           { id: "s8", group: "guaranteed", guaranteedPool: false, rarity: "currency", imgUrl: "", name: "Bloodvial of Sevira", wikiUrl: getWikiUrl("Bloodvial of Sevira"), ninjaUrl: "https://poe.ninja/poe2/economy/conquerorsofwraeclast/currency/bloodvial-of-sevira", priceChaos: 1.5 * 27.6, curr: "div", chance: 100.0, manualState: null },
           { id: "s9", group: "extra", rarity: "gem", imgUrl: "", name: "Greatwolf's Bane", wikiUrl: getWikiUrl("Greatwolf's Bane"), ninjaUrl: "https://poe.ninja/poe2/economy/conquerorsofwraeclast/lineage-support-gems/greatwolfs-bane", priceChaos: 15, curr: "chaos", chance: 8.0, manualState: null },
           { id: "s10", group: "extra", rarity: "gem", imgUrl: "", name: "Sevira's Devotion", wikiUrl: getWikiUrl("Sevira's Devotion"), ninjaUrl: "https://poe.ninja/poe2/economy/conquerorsofwraeclast/lineage-support-gems/seviras-devotion", priceChaos: 15, curr: "chaos", chance: 8.0, manualState: null },
@@ -1106,13 +1259,15 @@
       const j = d ? false : Boolean(m && m.jado);
       return { doryani: d, jado: j };
     };
+    const getDefaultMasters = (bossId) => normMasters(DEFAULT_BOSS_MASTERS[bossId] || { doryani: true, jado: false });
 
     function buildDefaultBossState(bossId) {
       const def = BOSS_DEFS[bossId];
       return {
         killTimeSec: def.killTimeSec,
         simKills: def.simKills,
-        masters: { doryani: false, jado: false },
+        masters: getDefaultMasters(bossId),
+        autoMaster: false,
         entries: clone(def.entries),
         items: clone(def.items)
       };
@@ -1127,6 +1282,7 @@
         dimThresholdChaos: 5,
         variantPrices: {},
         variantLinks: {},
+        itemVariants: {},
         itemLinks: {},
         icons: {},
         tooltips: {},
@@ -1134,7 +1290,7 @@
       };
     }
 
-    function mergeBossState(bossId, savedBoss, rate, fallbackMasters = null) {
+    function mergeBossState(bossId, savedBoss, rate, itemVariantsMap = {}, isMigration = false) {
       const def = BOSS_DEFS[bossId];
       const sb = savedBoss && typeof savedBoss === "object" ? savedBoss : {};
       const savedEntries = Array.isArray(sb.entries) ? sb.entries : [];
@@ -1149,7 +1305,10 @@
       const items = def.items.map(idDef => {
         const si = itemById[idDef.id];
         const priceChaos = si && Number.isFinite(si.priceChaos) ? si.priceChaos : (si && Number.isFinite(si.price) ? (si.curr === "chaos" ? round1(si.price) : round1(si.price) * rate) : idDef.priceChaos);
-        const manualState = si && (si.manualState === "disabled" || si.manualState === "enabled") ? si.manualState : null;
+        const manualState = isMigration ? null : (si && (si.manualState === "disabled" || si.manualState === "enabled") ? si.manualState : null);
+        const dynVars = itemVariantsMap && Array.isArray(itemVariantsMap[idDef.id]) && itemVariantsMap[idDef.id].length > 0
+          ? clone(itemVariantsMap[idDef.id])
+          : (idDef.variants ? clone(idDef.variants) : undefined);
         return {
           ...clone(idDef),
           priceChaos,
@@ -1157,13 +1316,19 @@
           manualState,
           variantsOpen: si && typeof si.variantsOpen === "boolean" ? si.variantsOpen : true,
           variantsOpenWhenLow: false,
-          variants: idDef.variants ? clone(idDef.variants) : undefined
+          variantsOpenManual: si && typeof si.variantsOpenManual === "boolean" ? si.variantsOpenManual : true,
+          variants: dynVars
         };
       });
+      // On migration from v52 or older, apply the new per-boss Jado/Doryani defaults!
+      const masters = isMigration
+        ? getDefaultMasters(bossId)
+        : (sb.masters ? normMasters(sb.masters) : getDefaultMasters(bossId));
       return {
         killTimeSec: Math.max(1, parseInt(sb.killTimeSec, 10) || def.killTimeSec),
         simKills: Math.max(1, parseInt(sb.simKills, 10) || def.simKills),
-        masters: sb.masters ? normMasters(sb.masters) : normMasters(fallbackMasters),
+        masters,
+        autoMaster: isMigration ? false : Boolean(sb.autoMaster),
         entries,
         items
       };
@@ -1180,23 +1345,21 @@
           }
         }
         if (raw || prevRaw) {
+          const isMigration = Boolean(prevRaw);
           const p = JSON.parse(raw || prevRaw);
           const rate = Math.max(1, round1(p.divRate) || 27.6);
           const dimThresholdChaos = round1(p.dimThresholdChaos ?? 5);
-          const legacyMasters = p.masters ? normMasters(p.masters) : null;
           const variantPrices = (p.variantPrices && typeof p.variantPrices === "object") ? { ...p.variantPrices } : {};
           delete variantPrices.rf_raven;
           const variantLinks = (p.variantLinks && typeof p.variantLinks === "object") ? { ...p.variantLinks } : {};
-          const itemLinks = (p.itemLinks && typeof p.itemLinks === "object") ? { ...p.itemLinks } : {};
+          const itemVariants = (!isMigration && p.itemVariants && typeof p.itemVariants === "object") ? { ...p.itemVariants } : {};
+          // Clear stale v52 itemLinks on migration so old Trade links on Starlit Ores & 404 /abyss/ links vanish
+          const itemLinks = (!isMigration && p.itemLinks && typeof p.itemLinks === "object") ? { ...p.itemLinks } : {};
           const icons = (p.icons && typeof p.icons === "object") ? { ...p.icons } : {};
           const tooltips = (p.tooltips && typeof p.tooltips === "object") ? { ...p.tooltips } : {};
           const bosses = {};
           BOSS_ORDER.forEach(id => {
-            const bs = mergeBossState(id, p.bosses && p.bosses[id], rate, legacyMasters);
-            if (prevRaw) {
-              bs.items.forEach(it => { it.manualState = null; });
-            }
-            bosses[id] = bs;
+            bosses[id] = mergeBossState(id, p.bosses && p.bosses[id], rate, itemVariants, isMigration);
           });
           return {
             activeBoss: BOSS_DEFS[p.activeBoss] ? p.activeBoss : "tangmazu",
@@ -1204,6 +1367,7 @@
             dimThresholdChaos,
             variantPrices,
             variantLinks,
+            itemVariants,
             itemLinks,
             icons,
             tooltips,
@@ -1220,10 +1384,9 @@
           base.bosses.tangmazu = mergeBossState("tangmazu", {
             killTimeSec: lp.killTimeSec,
             simKills: lp.simKills,
-            masters: lp.masters,
             entries: Number.isFinite(lp.entryChaos) ? [{ id: "ef_tang_1", priceChaos: lp.entryChaos, curr: normCurr(lp.entryCurr) }] : [],
             items: lp.items
-          }, rate);
+          }, rate, {}, true);
           return base;
         }
       } catch {}
@@ -1294,6 +1457,7 @@
     };
     const isVariantsOpen = (item, low = isLow(item)) => {
       if (!Array.isArray(item.variants) || item.variants.length === 0) return false;
+      if (item.keepVariantsOpen) return item.variantsOpenManual !== false;
       return low ? item.variantsOpenWhenLow === true : item.variantsOpen !== false;
     };
     const getVariantTradeUrl = (v) => (state.variantLinks && state.variantLinks[v.id]) || v.tradeUrl;
@@ -1347,8 +1511,8 @@
       return z >= 0 ? 1 - p : p;
     }
 
-    function computeEvForBoss(bossState) {
-      const m = getBossMasters(bossState);
+    function computeEvWithMasters(bossState, mastersObj) {
+      const m = normMasters(mastersObj);
       const pool = bossState.items.filter(i => i.group === "unique");
       const guarPool = bossState.items.filter(i => i.group === "guaranteed" && i.guaranteedPool);
       const guarFixed = bossState.items.filter(i => i.group === "guaranteed" && !i.guaranteedPool);
@@ -1387,6 +1551,47 @@
       });
 
       return { evTotal: uniqueEv + guaranteedEv + extraEv, uniqueEv, guaranteedEv, extraEv, poolSum };
+    }
+
+    function computeEvForBoss(bossState) {
+      return computeEvWithMasters(bossState, getBossMasters(bossState));
+    }
+
+    function computeBestMaster(bossState) {
+      const evOff = computeEvWithMasters(bossState, { doryani: false, jado: false }).evTotal;
+      const evDor = computeEvWithMasters(bossState, { doryani: true,  jado: false }).evTotal;
+      const evJad = computeEvWithMasters(bossState, { doryani: false, jado: true  }).evTotal;
+      const gainDor = Math.max(0, evDor - evOff);
+      const gainJad = Math.max(0, evJad - evOff);
+      const winner = gainJad > gainDor + 1e-6 ? "jado" : (gainDor > gainJad + 1e-6 ? "doryani" : null);
+      return { evOff, evDor, evJad, gainDor, gainJad, winner };
+    }
+
+    function applyAutoMasterIfEnabled(bossState) {
+      if (!bossState || !bossState.autoMaster) return false;
+      const best = computeBestMaster(bossState);
+      if (!best.winner) return false;
+      const cur = getBossMasters(bossState);
+      const next = best.winner === "jado" ? { doryani: false, jado: true } : { doryani: true, jado: false };
+      if (cur.doryani !== next.doryani || cur.jado !== next.jado) {
+        bossState.masters = next;
+        return true;
+      }
+      return false;
+    }
+
+    function applyDynamicVariants() {
+      if (!state.itemVariants || typeof state.itemVariants !== "object") return;
+      BOSS_ORDER.forEach(bid => {
+        const bs = state.bosses[bid];
+        if (!bs) return;
+        bs.items.forEach(it => {
+          const dyn = state.itemVariants[it.id];
+          if (Array.isArray(dyn) && dyn.length > 0) {
+            it.variants = clone(dyn);
+          }
+        });
+      });
     }
 
     function computeProfitStats(bossState, runs, entryDiv) {
@@ -1490,7 +1695,10 @@
     }
 
     function sortAllBosses() {
-      BOSS_ORDER.forEach(bid => sortBossItems(state.bosses[bid]));
+      BOSS_ORDER.forEach(bid => {
+        applyAutoMasterIfEnabled(state.bosses[bid]);
+        sortBossItems(state.bosses[bid]);
+      });
     }
 
     function renderStatic() {
@@ -1541,7 +1749,6 @@
       const bs = getBossState();
       if (elLootPanel) elLootPanel.dataset.boss = def.id;
       document.getElementById("bossTitleHeader").textContent = def.title;
-      document.getElementById("bossSubtitle").textContent = def.subtitle;
 
       const rowsHtml = bs.entries.map(entry => {
         const qty = entry.qty || 1;
@@ -1575,19 +1782,37 @@
       });
     }
 
-    function syncTop() {
+    function syncMasterCards() {
       const bs = getBossState();
       const m = getBossMasters(bs);
+      const best = computeBestMaster(bs);
+      const btnD = document.getElementById("btnMasterDoryani");
+      const btnJ = document.getElementById("btnMasterJado");
+      const btnAuto = document.getElementById("btnAutoMaster");
+      if (btnAuto) {
+        btnAuto.classList.toggle("active", Boolean(bs.autoMaster));
+        btnAuto.textContent = bs.autoMaster ? "Auto: Best EV · ON" : "Auto: Best EV · OFF";
+      }
+      btnD.classList.toggle("active", m.doryani);
+      btnD.classList.toggle("is-best", best.winner === "doryani");
+      document.getElementById("statusDoryani").textContent = m.doryani ? "ON" : "OFF";
+      document.getElementById("deltaDoryani").textContent = `+${best.gainDor.toFixed(2)} Div/k`;
+
+      btnJ.classList.toggle("active", m.jado);
+      btnJ.classList.toggle("is-best", best.winner === "jado");
+      document.getElementById("statusJado").textContent = m.jado ? "ON" : "OFF";
+      document.getElementById("deltaJado").textContent = `+${best.gainJad.toFixed(2)} Div/k`;
+    }
+
+    function syncTop() {
+      const bs = getBossState();
       document.getElementById("divRate").value = getRate();
       document.getElementById("dimThreshold").value = round1(state.dimThresholdChaos);
       syncIgnorePresets();
       document.getElementById("killTime").value = bs.killTimeSec;
       document.getElementById("simKills").value = bs.simKills;
       document.getElementById("simRange").value = Math.min(1000, Math.max(1, bs.simKills));
-      document.getElementById("btnMasterDoryani").classList.toggle("active", m.doryani);
-      document.getElementById("statusDoryani").textContent = m.doryani ? "ON" : "OFF";
-      document.getElementById("btnMasterJado").classList.toggle("active", m.jado);
-      document.getElementById("statusJado").textContent = m.jado ? "ON" : "OFF";
+      syncMasterCards();
     }
 
     function renderTable() {
@@ -1608,6 +1833,9 @@
           const curDisp = `${displayPrice(item.priceChaos, item.curr)} ${item.curr === "chaos" ? "Chaos" : "Div"}`;
           const uiTip = low ? `Включить обратно в расчёт (${curDisp})` : `Исключить из расчёта (цена ${curDisp} сохранится)`;
           const actionLink = getItemActionLink(item);
+          const varLabel = (item.variants.length === 1 && item.variants[0].id === "de_pending")
+            ? "80%+ slots"
+            : `${item.variants.length} variants`;
           tr.innerHTML = `
             <td class="td-name"><div class="name-row-flex">
               <a class="item-cell" href="${esc(item.wikiUrl)}" target="_blank" rel="noopener noreferrer" data-tooltip-id="${item.id}">
@@ -1616,7 +1844,7 @@
                 ${item.nameNote ? `<span class="item-note-inline">${esc(item.nameNote)}</span>` : ""}
               </a>
               ${actionLink}
-              ${hasVar ? `<button type="button" class="variant-toggle-btn" data-action="toggleVariants">${item.variants.length} variants ${openVar ? "&#9662;" : "&#9656;"}</button>` : ""}
+              ${hasVar ? `<button type="button" class="variant-toggle-btn" data-action="toggleVariants">${varLabel} ${openVar ? "&#9662;" : "&#9656;"}</button>` : ""}
             </div></td>
             <td class="td-price"><div class="price-cell-wrap">
               <div class="input-group">
@@ -1697,11 +1925,15 @@
     function recalc() {
       const def = getBossDef();
       const bs = getBossState();
+      const changedAuto = applyAutoMasterIfEnabled(bs);
+      if (changedAuto) renderTable();
       const m = getBossMasters(bs);
       const entryChaos = getEntryChaos(bs);
       const entryDiv = chaosToDiv(entryChaos);
       const sec = Math.max(1, Math.round(parseFloat(bs.killTimeSec) || def.killTimeSec));
       const kph = 3600 / sec;
+
+      syncMasterCards();
 
       bs.entries.forEach(entry => {
         const hint = elEntryList.querySelector(`[data-entry-hint="${entry.id}"]`);
@@ -1775,7 +2007,10 @@
           }
           if (hasVar) {
             const vBtn = tr.querySelector(".variant-toggle-btn");
-            if (vBtn) vBtn.innerHTML = `${item.variants.length} variants ${openVar ? "&#9662;" : "&#9656;"}`;
+            const vLbl = (item.variants.length === 1 && item.variants[0].id === "de_pending")
+              ? "80%+ slots"
+              : `${item.variants.length} variants`;
+            if (vBtn) vBtn.innerHTML = `${vLbl} ${openVar ? "&#9662;" : "&#9656;"}`;
           }
         }
         const vr = elLootBody.querySelector(`tr.variants-row[data-parent-id="${item.id}"]`);
@@ -1941,6 +2176,7 @@
     function switchBoss(bossId) {
       if (!BOSS_DEFS[bossId] || bossId === state.activeBoss) return;
       state.activeBoss = bossId;
+      applyAutoMasterIfEnabled(getBossState());
       sortBossItems(getBossState());
       renderBossTabs();
       renderBossHeader();
@@ -1995,15 +2231,31 @@
       e.currentTarget.classList.toggle("active", open);
     });
 
+    document.getElementById("btnAutoMaster").addEventListener("click", () => {
+      const bs = getBossState();
+      bs.autoMaster = !bs.autoMaster;
+      if (bs.autoMaster) {
+        applyAutoMasterIfEnabled(bs);
+        const m = getBossMasters(bs);
+        const who = m.jado ? "Jado" : (m.doryani ? "Doryani" : "—");
+        showToast(`Auto EV: ON (${who})`);
+      } else {
+        showToast("Auto EV: OFF");
+      }
+      syncTop(); renderTable(); recalc();
+    });
+
     document.getElementById("btnMasterDoryani").addEventListener("click", () => {
       const bs = getBossState();
       const cur = getBossMasters(bs);
+      bs.autoMaster = false;
       bs.masters = { doryani: !cur.doryani, jado: false };
       syncTop(); renderTable(); recalc();
     });
     document.getElementById("btnMasterJado").addEventListener("click", () => {
       const bs = getBossState();
       const cur = getBossMasters(bs);
+      bs.autoMaster = false;
       bs.masters = { doryani: false, jado: !cur.jado };
       syncTop(); renderTable(); recalc();
     });
@@ -2027,11 +2279,13 @@
       if (raw === "") {
         state.dimThresholdChaos = 0;
         getBossState().items.forEach(it => { it.manualState = null; it.variantsOpenWhenLow = false; });
+        applyAutoMasterIfEnabled(getBossState());
         sortBossItems(getBossState()); renderTable(); recalc();
         return;
       }
       state.dimThresholdChaos = round1(raw);
       getBossState().items.forEach(it => { it.manualState = null; it.variantsOpenWhenLow = false; });
+      applyAutoMasterIfEnabled(getBossState());
       sortBossItems(getBossState()); renderTable(); recalc();
     });
     dimThresholdEl.addEventListener("blur", e => {
@@ -2045,6 +2299,7 @@
       state.dimThresholdChaos = round1(btn.dataset.threshold);
       dimThresholdEl.value = state.dimThresholdChaos;
       getBossState().items.forEach(it => { it.manualState = null; it.variantsOpenWhenLow = false; });
+      applyAutoMasterIfEnabled(getBossState());
       sortBossItems(getBossState()); renderTable(); recalc();
     });
 
@@ -2142,13 +2397,18 @@
         showToast(`${item.name} enabled (${displayPrice(item.priceChaos, item.curr)} ${item.curr === "chaos" ? "Chaos" : "Div"})`);
       } else if (a === "toggleVariants") {
         const low = isLow(item);
-        if (low) {
+        if (item.keepVariantsOpen) {
+          item.variantsOpenManual = item.variantsOpenManual === false;
+        } else if (low) {
           item.variantsOpenWhenLow = !(item.variantsOpenWhenLow === true);
         } else {
           item.variantsOpen = item.variantsOpen === false;
         }
         const openVar = isVariantsOpen(item, low);
-        btn.innerHTML = `${item.variants.length} variants ${openVar ? "&#9662;" : "&#9656;"}`;
+        const vLbl = (item.variants.length === 1 && item.variants[0].id === "de_pending")
+          ? "80%+ slots"
+          : `${item.variants.length} variants`;
+        btn.innerHTML = `${vLbl} ${openVar ? "&#9662;" : "&#9656;"}`;
         tr.classList.toggle("has-variants", openVar);
         const vr = elLootBody.querySelector(`tr.variants-row[data-parent-id="${item.id}"]`);
         const box = vr && vr.querySelector(".variants-collapse");
@@ -2240,6 +2500,15 @@
               state.variantLinks = nextVl;
             }
 
+            if (data && data.itemVariants && typeof data.itemVariants === "object") {
+              const nextIv = { ...(state.itemVariants || {}) };
+              Object.entries(data.itemVariants).forEach(([iid, arr]) => {
+                if (Array.isArray(arr) && arr.length > 0) nextIv[iid] = arr;
+              });
+              state.itemVariants = nextIv;
+              applyDynamicVariants();
+            }
+
             if (data && data.itemLinks && typeof data.itemLinks === "object") {
               const nextIl = {};
               Object.entries(data.itemLinks).forEach(([id, row]) => {
@@ -2285,6 +2554,7 @@
     document.getElementById("btnReset").addEventListener("click", () => {
       const bid = state.activeBoss;
       state.bosses[bid] = buildDefaultBossState(bid);
+      applyDynamicVariants();
       sortBossItems(getBossState()); renderBossTabs(); renderBossHeader(); syncTop(); renderTable(); recalc();
       showToast(`Reset ${getBossDef().shortName} to defaults`);
     });
@@ -2296,6 +2566,7 @@
       if (runs >= 1) { getBossState().simKills = runs; syncTop(); recalc(); }
     });
 
+    applyDynamicVariants();
     sortAllBosses(); renderStatic(); renderBossTabs(); renderBossHeader(); syncTop(); renderTable(); recalc();
     syncLivePrices(true);
   </script>
