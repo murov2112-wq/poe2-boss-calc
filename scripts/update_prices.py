@@ -25,7 +25,7 @@ LEAGUE_CANDIDATES = [
 
 USER_AGENT = os.environ.get(
     "POE2_USER_AGENT",
-    "OAuth poe2-boss-calc/1.4 (contact: murov2112-wq@github)",
+    "OAuth poe2-boss-calc/1.5 (contact: murov2112-wq@github)",
 )
 POESESSID = os.environ.get("POESESSID", "").strip()
 ENABLE_TRADE2 = os.environ.get("POE2_DISABLE_TRADE", "").strip() not in ("1", "true", "yes")
@@ -187,6 +187,64 @@ TRADE2_ITEM_TARGETS: dict[str, dict] = {
     },
 }
 
+# Informational variant price-checks (displayed next to variants in UI, NOT counted toward EV/profit).
+TRADE2_VARIANT_TARGETS: dict[str, dict] = {
+    # Split Personality starting point variants
+    "sp_shadow": {
+        "stats_filters": [{"id": "explicit.stat_2218479786"}],
+        "identified": None,
+        "corrupted": None,
+        "ilvl_min": None,
+    },
+    "sp_ranger": {
+        "stats_filters": [{"id": "explicit.stat_3116298775"}],
+        "identified": None,
+        "corrupted": None,
+        "ilvl_min": None,
+    },
+    "sp_warrior": {
+        "stats_filters": [{"id": "explicit.stat_1359862146"}],
+        "identified": None,
+        "corrupted": None,
+        "ilvl_min": None,
+    },
+    "sp_sorceress": {
+        "stats_filters": [{"id": "explicit.stat_3359496001"}],
+        "identified": None,
+        "corrupted": None,
+        "ilvl_min": None,
+    },
+    "sp_mercenary": {
+        "stats_filters": [{"id": "explicit.stat_738592688"}],
+        "identified": None,
+        "corrupted": None,
+        "ilvl_min": None,
+    },
+    "sp_templar": {
+        "stats_filters": [{"id": "explicit.stat_1688294122"}],
+        "identified": None,
+        "corrupted": None,
+        "ilvl_min": None,
+    },
+    # Raven-Touched variants (uncorrupted)
+    "hf_raven": {
+        "name": "Horror's Flight",
+        "type": "Engraved Bracers",
+        "stats_filters": [{"id": "explicit.stat_3198163869"}],
+        "identified": None,
+        "corrupted": False,
+        "ilvl_min": None,
+    },
+    "rf_raven": {
+        "name": "The Raven's Flock",
+        "type": "Perching Staff",
+        "stats_filters": [{"id": "explicit.stat_3198163869"}],
+        "identified": None,
+        "corrupted": False,
+        "ilvl_min": None,
+    },
+}
+
 TRADE_CURRENCY_ALIASES: dict[str, list[str]] = {
     "divine": ["divine", "divine-orb"],
     "div": ["divine", "divine-orb"],
@@ -306,7 +364,14 @@ def load_existing() -> dict:
                 return data
         except Exception:
             pass
-    return {"divRate": None, "entryCost": 3.3, "entryCurr": "div", "entries": {}, "prices": {}}
+    return {
+        "divRate": None,
+        "entryCost": 3.3,
+        "entryCurr": "div",
+        "entries": {},
+        "prices": {},
+        "variantPrices": {},
+    }
 
 
 def pick_number(row: dict, keys: tuple[str, ...]) -> float | None:
@@ -434,14 +499,19 @@ def build_trade2_query(spec: dict, status_option: str = "securable") -> dict:
             }
         }
 
+    stats_filters = list(spec.get("stats_filters") or [])
+    query_body: dict = {
+        "status": {"option": status_option},
+        "stats": [{"type": "and", "filters": stats_filters}],
+        "filters": filters,
+    }
+    if spec.get("name"):
+        query_body["name"] = spec["name"]
+    if spec.get("type"):
+        query_body["type"] = spec["type"]
+
     return {
-        "query": {
-            "status": {"option": status_option},
-            "name": spec["name"],
-            "type": spec["type"],
-            "stats": [{"type": "and", "filters": []}],
-            "filters": filters,
-        },
+        "query": query_body,
         "sort": {"price": "asc"},
     }
 
@@ -550,13 +620,13 @@ def fetch_trade2_item_price(
     spec: dict,
     div_rate: float,
     div_per_currency: dict[str, float],
+    default_mode: str = "clean",
 ) -> tuple[dict | None, str, bool]:
     """
-    Fetch unique item price via official PoE 2 Trade API.
-    First queries with the configured spec (Unidentified for all boss uniques).
+    Fetch unique item or variant price via official PoE 2 Trade API.
     If 0 Unid listings exist and fallback_clean=True, retries with clean uncorrupted listings.
     """
-    mode = "unid" if spec.get("identified") is False else "clean"
+    mode = "unid" if spec.get("identified") is False else default_mode
     fmt, tag, blocked = query_trade2_once(league, spec, div_rate, div_per_currency, mode=mode)
     if blocked or fmt:
         return fmt, tag, blocked
@@ -741,9 +811,13 @@ def main() -> None:
 
     prev_prices = prev.get("prices") if isinstance(prev.get("prices"), dict) else {}
     prev_sources = prev.get("priceSources") if isinstance(prev.get("priceSources"), dict) else {}
+    prev_variant_prices = prev.get("variantPrices") if isinstance(prev.get("variantPrices"), dict) else {}
+    prev_variant_sources = prev.get("variantPriceSources") if isinstance(prev.get("variantPriceSources"), dict) else {}
 
     prices: dict[str, dict] = {}
     price_sources: dict[str, str] = {}
+    variant_prices: dict[str, dict] = {}
+    variant_sources: dict[str, str] = {}
 
     # 1) Fetch all 12 boss uniques directly via official PoE 2 Trade API (Unidentified)
     trade2_blocked = False
@@ -770,7 +844,35 @@ def main() -> None:
             else:
                 print(f"[{item_key}] Trade2 lookup returned no price; falling back")
 
-    # 2) Fetch Exchange items + fallback for any unique that Trade2 didn't return
+    # 2) Fetch informational variant prices (Split Personality classes + Raven-Touched gloves/staff)
+    variant_matched = 0
+    if ENABLE_TRADE2 and not trade2_blocked:
+        for var_key, spec in TRADE2_VARIANT_TARGETS.items():
+            if trade2_blocked:
+                break
+            fmt, tag, blocked = fetch_trade2_item_price(
+                active_league, spec, div_rate, div_per_currency, default_mode="variant"
+            )
+            if blocked:
+                trade2_blocked = True
+                print("WARNING: Trade2 API returned 403 during variant lookups; skipping remaining variants")
+                break
+            if fmt:
+                variant_prices[var_key] = fmt
+                variant_sources[var_key] = tag
+                variant_matched += 1
+                print(f"[var:{var_key}] {fmt['price']} {fmt['curr']} ({tag})")
+            else:
+                print(f"[var:{var_key}] Trade2 lookup returned no price")
+
+    # Preserve cached variant prices for any variant missed in this run
+    for vk, vv in prev_variant_prices.items():
+        if vk not in variant_prices and isinstance(vv, dict) and "price" in vv and "curr" in vv:
+            variant_prices[vk] = vv
+            if vk in prev_variant_sources:
+                variant_sources[vk] = f"cached:{prev_variant_sources[vk]}"
+
+    # 3) Fetch Exchange items + fallback for any unique that Trade2 didn't return
     for item_key, aliases in ITEM_TARGETS.items():
         if item_key in prices:
             continue
@@ -813,6 +915,8 @@ def main() -> None:
         "entries": entries,
         "prices": prices,
         "priceSources": price_sources,
+        "variantPrices": variant_prices,
+        "variantPriceSources": variant_sources,
     }
 
     OUT_PATH.parent.mkdir(parents=True, exist_ok=True)
@@ -826,6 +930,7 @@ def main() -> None:
         f"entries={matched_entries}/{total_entries} "
         f"trade2={trade2_matched}/{len(TRADE2_ITEM_TARGETS)} "
         f"(unid={trade2_unid_matched}/{len(TRADE2_ITEM_TARGETS)}) "
+        f"variants={variant_matched}/{len(TRADE2_VARIANT_TARGETS)} "
         f"matched_items={len(prices)}/{len(ITEM_TARGETS)}"
     )
 
