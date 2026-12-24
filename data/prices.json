@@ -1,6 +1,6 @@
 {
-  "schemaVersion": 5,
-  "updatedAt": "2026-12-24T07:38:24.114448+00:00",
+  "schemaVersion": 6,
+  "updatedAt": "2026-12-24T07:52:26.374002+00:00",
   "league": "Conquerors of Wraeclast",
   "divRate": 24.39,
   "entryCost": 3.84,
@@ -73,19 +73,19 @@
   },
   "prices": {
     "a1": {
-      "price": 14.15,
+      "price": 13.94,
       "curr": "div"
     },
     "a2": {
-      "price": 10.74,
+      "price": 10.58,
       "curr": "div"
     },
     "a3": {
-      "price": 5.5,
+      "price": 6.0,
       "curr": "chaos"
     },
     "a6": {
-      "price": 1.56,
+      "price": 1.52,
       "curr": "div"
     },
     "d1": {
@@ -113,7 +113,7 @@
       "curr": "chaos"
     },
     "k1": {
-      "price": 1.93,
+      "price": 1.85,
       "curr": "div"
     },
     "k2": {
@@ -133,7 +133,7 @@
       "curr": "chaos"
     },
     "r6": {
-      "price": 12.0,
+      "price": 19.0,
       "curr": "div"
     },
     "r4": {
@@ -141,7 +141,7 @@
       "curr": "div"
     },
     "x1": {
-      "price": 2.09,
+      "price": 1.97,
       "curr": "div"
     },
     "x2": {
@@ -402,23 +402,23 @@
     }
   },
   "priceSources": {
-    "a1": "trade2:unid:securable:n=7",
-    "a2": "trade2:unid:securable:n=7",
-    "a3": "trade2:unid:securable:n=6",
-    "a6": "trade2:unid:securable:n=7",
+    "a1": "trade2:unid:securable:n=8",
+    "a2": "trade2:unid:securable:n=4",
+    "a3": "trade2:unid:securable:n=8",
+    "a6": "trade2:unid:securable:n=8",
     "d1": "trade2:unid:securable:n=9",
     "d5": "trade2:unid:securable:n=9",
     "d6": "trade2:unid:securable:n=10",
-    "b1": "trade2:unid:securable:n=10",
-    "b2": "trade2:unid:securable:n=9",
-    "ab1": "trade2:unid:securable:n=6",
+    "b1": "trade2:unid:securable:n=9",
+    "b2": "trade2:unid:securable:n=10",
+    "ab1": "trade2:unid:securable:n=8",
     "k1": "trade2:unid:securable:n=10",
     "k2": "trade2:unid:securable:n=1",
     "k10": "trade2:unid:securable:n=10",
     "s1": "trade2:unid:securable:n=10",
     "s2": "trade2:unid:securable:n=8",
-    "r6": "trade2:unid:securable:n=10",
-    "r4": "trade2:unid:securable:n=8",
+    "r6": "trade2:unid:securable:n=7",
+    "r4": "trade2:unid:securable:n=9",
     "x1": "trade2:unid:securable:n=8",
     "x2": "trade2:unid:securable:n=10",
     "r1": "stash:UniqueAccessories:veilpiercer-amethyst-ring",
@@ -487,7 +487,7 @@
   },
   "variantPrices": {
     "sp_shadow": {
-      "price": 167.5,
+      "price": 160.0,
       "curr": "div"
     },
     "sp_ranger": {
@@ -495,7 +495,7 @@
       "curr": "div"
     },
     "sp_warrior": {
-      "price": 8.0,
+      "price": 6.0,
       "curr": "div"
     },
     "sp_sorceress": {
@@ -511,7 +511,7 @@
       "curr": "div"
     },
     "hf_raven": {
-      "price": 23.0,
+      "price": 22.0,
       "curr": "div"
     },
     "au_raven": {
@@ -527,11 +527,11 @@
       "curr": "div"
     },
     "cm_large": {
-      "price": 6.5,
+      "price": 7.0,
       "curr": "div"
     },
     "cm_medlarge": {
-      "price": 5.0,
+      "price": 6.0,
       "curr": "div"
     },
     "cm_medium": {
@@ -541,63 +541,33 @@
     "cm_small": {
       "price": 1.0,
       "curr": "div"
-    },
-    "de_body_armour": {
-      "price": 1.0,
-      "curr": "chaos"
-    },
-    "de_helmet": {
-      "price": 0.2,
-      "curr": "chaos"
-    },
-    "de_boots": {
-      "price": 0.2,
-      "curr": "chaos"
-    },
-    "de_shield": {
-      "price": 0.1,
-      "curr": "chaos"
-    },
-    "de_gloves": {
-      "price": 0.2,
-      "curr": "chaos"
     }
   },
   "variantPriceSources": {
-    "sp_shadow": "trade2:variant:securable:n=5",
-    "sp_ranger": "trade2:variant:securable:n=8",
-    "sp_warrior": "trade2:variant:securable:n=10",
-    "sp_sorceress": "trade2:variant:securable:n=9",
+    "sp_shadow": "trade2:variant:securable:n=10",
+    "sp_ranger": "trade2:variant:securable:n=9",
+    "sp_warrior": "trade2:variant:securable:n=9",
+    "sp_sorceress": "trade2:variant:securable:n=8",
     "sp_mercenary": "trade2:variant:securable:n=10",
     "sp_templar": "trade2:variant:securable:n=8",
     "hf_raven": "trade2:variant:securable:n=9",
-    "au_raven": "trade2:variant:securable:n=8",
+    "au_raven": "trade2:variant:securable:n=9",
     "cm_massive": "trade2:variant:securable:n=10",
     "cm_verylarge": "trade2:variant:securable:n=10",
     "cm_large": "trade2:variant:securable:n=5",
-    "cm_medlarge": "trade2:variant:securable:n=4",
+    "cm_medlarge": "trade2:variant:securable:n=7",
     "cm_medium": "trade2:variant:securable:n=10",
-    "cm_small": "trade2:variant:securable:n=10",
-    "de_body_armour": "cached:trade2:darkness80:securable:n=10",
-    "de_helmet": "cached:trade2:darkness80:securable:n=10",
-    "de_boots": "cached:trade2:darkness80:securable:n=9",
-    "de_shield": "cached:trade2:darkness80:securable:n=10",
-    "de_gloves": "cached:trade2:darkness80:securable:n=10"
+    "cm_small": "trade2:variant:securable:n=10"
   },
   "variantLinks": {
+    "hf_raven": "https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAAClWPwQrCMAxAf2Xk4mUIYzC2HQXFf5AxYhtnoWtLm4lS9u-26mHmlOSRlyRCYOQlQB_BOlbWQA-BxOLxqgnW8sMTvkTgl6NE0Ugo4aY0k_8CJVObnk4roXifB8a66tqqqdumg3VYhxIMznn4bL23fheKk1bTnZPoZz2ayeODZHHwKLJ4syLCrIIYN_UmFcm4OCb598INdUjn53gDIse-4eMAAAA",
+    "au_raven": "https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAAClWOwQqDMAyGX0VyloEIot522BuMXYZIVyMLVO2aFCrFd1_ddnA5Jfn4P_4ILEo8QxthsULLDC0wau_UwyBs-YcnfI8gq8VE1TxADiMZQfcFNKQ3BmtIk5z2QF8WTV1UZV01sHVbl8Ospj18fWJ29mwxJMdPeAkvT0yC2Q1Zju4IE7HuD_dh1Ytz3goOf91HZTj13ucNQAQeDdwAAAA",
     "cm_massive": "https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAACi2NzQrCMBCEX0X2HDzUH0qvevUJpEhsVlxIsyHZQkuad3erXuYwH99MgSxWpgxdAY5CHKCDjMOU7NMjVPPliu8FZImo1AYHBl7kBdMPkNMa5-hpINlvwuNwPjanptVcW6h97Q0EO276hYMk9h7d7oZiR07xzZmybv4PrqStntQPqeZpUp0AAAA",
     "cm_verylarge": "https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAACi2NzQrCMBCEX0X2HDzUX3rVq09QSonNigtpNiRbsMS8u1v1Mof5-GYKZLEyZ2gLcBTiAC1kHOdk7x6hmi9X3BWQJaJSGxwYeJAXTD9ATmt8RU8jyXYVht1x3xyas-b7BLWvvYFgp1W_cJDE3qPb3FDsxCk-OVPWzf_BlbTVk_oBSrjmRp0AAAA",
     "cm_large": "https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAACi2NwQrCMBBEf0X2HDxULdKrXv0CKRKbFRfSbEi20JLm392qlznM480UyGJlytAV4CjEATrIOEzJPj1CNV-u-F5AlohKbXBg4EVeMP0AOa1xjp4Gkv0mPA7tsTk1Z821hdrX3kCw46ZfOEhi79Htbih25BTfnCnr5v_gStrqSf0A2bchDJ0AAAA",
     "cm_medlarge": "https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAACi2NwQrCMBBEf0X2HDxUK9KrXv0CKZI2Ky6k2ZBsoZLm392qlznM480UyGJlztAV4CjEATrIOM7JDh6hmi9XfC8g74hKbXBg4EleMP0AOa1xiZ5Gkv0mPA6nY9M2Z821hdrX3kCw06ZfOEhi79Htbih24hRfnCnr5v_gStrqSf0AbKdo050AAAA",
     "cm_medium": "https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAACi2NwQrCMBBEf0X2HDzUKtKrXv0CKRKbFRfSbEi20JLm392qlznM480UyGJlytAV4CjEATrIOEzJPj1CNV-u-F5AlohKbXBg4EVeMP0AOa1xjp4Gkv0mPA6ntjk2Z821hdrX3kCw46ZfOEhi79Htbih25BTfnCnr5v_gStrqSf0A_6ivmZ0AAAA",
-    "cm_small": "https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAACi2NwQrCMBBEf0X2HDxEK9KrXv0CKRKbFRfSbEi2YIn5d7fqZQ7zeDMVijiZC_QVOAlxhB4KjnN294DQzJcrvlaQJaFSFz0YeFAQzD9AXmt8pUAjyXYVbrvD3nb2qPm20IY2GIhuWvUTR8kcAvrNBcVNnNOTCxXd_B-cSVs9aR_Uj0z8nQAAAA",
-    "hf_raven": "https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAAClWPwQrCMAxAf2Xk4mUIYzC2HQXFf5AxYhtnoWtLm4lS9u-26mHmlOSRlyRCYOQlQB_BOlbWQA-BxOLxqgnW8sMTvkTgl6NE0Ugo4aY0k_8CJVObnk4roXifB8a66tqqqdumg3VYhxIMznn4bL23fheKk1bTnZPoZz2ayeODZHHwKLJ4syLCrIIYN_UmFcm4OCb598INdUjn53gDIse-4eMAAAA",
-    "au_raven": "https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAAClWOwQqDMAyGX0VyloEIot522BuMXYZIVyMLVO2aFCrFd1_ddnA5Jfn4P_4ILEo8QxthsULLDC0wau_UwyBs-YcnfI8gq8VE1TxADiMZQfcFNKQ3BmtIk5z2QF8WTV1UZV01sHVbl8Ospj18fWJ29mwxJMdPeAkvT0yC2Q1Zju4IE7HuD_dh1Ytz3goOf91HZTj13ucNQAQeDdwAAAA",
-    "de_body_armour": "https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAACi3MwQrCMBCE4Vcpcw5iTyk9ivoSUkpsVwzGTUi2oIS8u4l6nY_5M5IY2RLGDB_EesaIRMsWzdURivp65UuGvANVNbxC4WadUPyBXetMr-DsYmXXDnO_H7QedD9olKlMCmye7Xw08cGUUndiuUfP1Fr_8NkydQdygvIBkSfO-JcAAAA",
-    "de_boots": "https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAACi3MUQrCMBCE4auUeQ5SLFTto6iXkCKxXTEYNyHZghJydxP1dT7mT4iiZYkYEpwX4xgDIk1L0FdLyOrrhc8J8vZUVPMMhZuxQuEHZi4zvbw1k5FVPVzWm67b9e227ZHHPCqwftbzQYcHU4zNkeUeHFNt_cMnw9TsyQryB5tceoCXAAAA",
-    "de_gloves": "https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAACi3MUQrCMBCE4auUeQ6iSLX2UdRLSJHYrhiMm5BsQQm5u4n6Oh_zJ0TRMkf0Cc6LcYwekcY56KslZPX1wucEeXsqqnmCws1YofADM5WZXt6a0ciiHi6rrt20u-V23SEPeVBg_azngw4PphibI8s9OKba-odPhqnZkxXkD12q3LGXAAAA",
-    "de_helmet": "https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAACi3MUQrCMBCE4auUeQ5CaQPSR1EvIaXEdsVg3JRkC0rI3U3U1_mYPyGKkS1iSPCrWM8YEGnegrk6QlZfL3xJkPdKRQ0vULhZJxR-YJcy02t1drayq4ep7fW-6zvdauQxjwpsnvV8NOHBFGNzYrkHz1Rb__DZMjUHcoL8AZtZ7_aXAAAA",
-    "de_shield": "https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAACi3MUQrCMBCE4auUeS5SJWDpo6iXKEViu2IwbkKyBSXk7ibq63zMnxBFyxoxJDgvxjEGRJrXoK-WkNuvFx4T5O2pqOYFLW7GCoUfmKXM9PLWzEY29XDZdUr1267fK-QpTy1YP-v5qMODKcbmxHIPjqm2_uGzYWoOZAX5A47QSCyXAAAA"
+    "cm_small": "https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAACi2NwQrCMBBEf0X2HDxEK9KrXv0CKRKbFRfSbEi2YIn5d7fqZQ7zeDMVijiZC_QVOAlxhB4KjnN294DQzJcrvlaQJaFSFz0YeFAQzD9AXmt8pUAjyXYVbrvD3nb2qPm20IY2GIhuWvUTR8kcAvrNBcVNnNOTCxXd_B-cSVs9aR_Uj0z8nQAAAA"
   },
   "itemVariants": {},
   "itemLinks": {
@@ -902,8 +872,8 @@
       "label": "Ninja"
     },
     "b11": {
-      "url": "https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAACjXMQQqAIBAF0KvE37TxBC7rGOFiMqMBUdFxEeLds6D1g9dQhKQW6IaYhGOARnG2Ztq9Q1efD94a5E5uKIUDCid7cfkF0436bSW5aC7Tktl7pmBH8QCHVrCbYwAAAA",
-      "label": "Trade"
+      "url": "https://poe.ninja/poe2/economy/conquerorsofwraeclast/lineage-support-gems/cathas-brilliance",
+      "label": "Ninja"
     },
     "ab4": {
       "url": "https://poe.ninja/poe2/economy/conquerorsofwraeclast/verisium?name=Warding+Starlit+Ore",
