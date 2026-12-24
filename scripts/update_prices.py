@@ -25,7 +25,7 @@ LEAGUE_CANDIDATES = [
 
 USER_AGENT = os.environ.get(
     "POE2_USER_AGENT",
-    "OAuth poe2-boss-calc/1.3 (contact: murov2112-wq@github)",
+    "OAuth poe2-boss-calc/1.4 (contact: murov2112-wq@github)",
 )
 POESESSID = os.environ.get("POESESSID", "").strip()
 ENABLE_TRADE2 = os.environ.get("POE2_DISABLE_TRADE", "").strip() not in ("1", "true", "yes")
@@ -81,17 +81,19 @@ ITEM_TARGETS: dict[str, list[str]] = {
     "a8": ["the arbiter's reliquary key", "the-arbiters-reliquary-key"],
 }
 
-# All 12 boss uniques fetched directly from official PoE 2 Trade API.
-# Priority order: 4 Unidentified high-value drops first, then Arbiter uniques, then Raven uniques.
+# All 12 boss uniques fetched directly from official PoE 2 Trade API as Unidentified (identified: false).
+# Priority order: 4 high-value gamble drops first, then remaining Arbiter & Raven uniques.
+# If a low-tier unique has 0 Unidentified listings on trade, fallback_clean=True falls back to clean uncorrupted listings.
 # Currency Exchange items (fragments, shards, lineage gems, reliquary key) remain on poe.ninja Exchange.
 TRADE2_ITEM_TARGETS: dict[str, dict] = {
-    # --- Unidentified gamble drops ---
+    # --- High-value Unidentified gamble drops (strictly Unid, never overwrite cached Unid with identified) ---
     "r6": {
         "name": "Split Personality",
         "type": "Ruby",
         "identified": False,
         "corrupted": None,
         "ilvl_min": None,
+        "fallback_clean": False,
     },
     "r4": {
         "name": "Horror's Flight",
@@ -99,6 +101,7 @@ TRADE2_ITEM_TARGETS: dict[str, dict] = {
         "identified": False,
         "corrupted": None,
         "ilvl_min": None,
+        "fallback_clean": False,
     },
     "a1": {
         "name": "Prism of Belief",
@@ -106,6 +109,7 @@ TRADE2_ITEM_TARGETS: dict[str, dict] = {
         "identified": False,
         "corrupted": None,
         "ilvl_min": 84,
+        "fallback_clean": False,
     },
     "a2": {
         "name": "Morior Invictus",
@@ -113,64 +117,73 @@ TRADE2_ITEM_TARGETS: dict[str, dict] = {
         "identified": False,
         "corrupted": None,
         "ilvl_min": 84,
+        "fallback_clean": False,
     },
-    # --- Arbiter of Ash regular uniques (clean uncorrupted floor) ---
+    # --- Arbiter of Ash remaining uniques (Unidentified first, clean fallback if 0 unid listings) ---
     "a3": {
         "name": "Sacred Flame",
         "type": "Shrine Sceptre",
-        "identified": None,
-        "corrupted": False,
+        "identified": False,
+        "corrupted": None,
         "ilvl_min": None,
+        "fallback_clean": True,
     },
     "a6": {
         "name": "Sine Aequo",
         "type": "Grand Manchettes",
-        "identified": None,
-        "corrupted": False,
+        "identified": False,
+        "corrupted": None,
         "ilvl_min": None,
+        "fallback_clean": True,
     },
     "a4": {
         "name": "Solus Ipse",
         "type": "Grand Visage",
-        "identified": None,
-        "corrupted": False,
+        "identified": False,
+        "corrupted": None,
         "ilvl_min": None,
+        "fallback_clean": True,
     },
     "a5": {
         "name": "Ab Aeterno",
         "type": "Grand Cuisses",
-        "identified": None,
-        "corrupted": False,
+        "identified": False,
+        "corrupted": None,
         "ilvl_min": None,
+        "fallback_clean": True,
     },
-    # --- The Raven Trickster regular uniques (clean uncorrupted floor) ---
+    # --- The Raven Trickster remaining uniques (Unidentified first, clean fallback if 0 unid listings) ---
     "r3": {
         "name": "The Auspex",
         "type": "Exquisite Vest",
-        "identified": None,
-        "corrupted": False,
+        "identified": False,
+        "corrupted": None,
         "ilvl_min": None,
+        "fallback_clean": True,
     },
     "r5": {
         "name": "The Raven's Flock",
         "type": "Perching Staff",
-        "identified": None,
-        "corrupted": False,
+        "identified": False,
+        "corrupted": None,
         "ilvl_min": None,
+        "fallback_clean": True,
     },
     "r1": {
         "name": "Veilpiercer",
         "type": "Amethyst Ring",
-        "identified": None,
-        "corrupted": False,
+        "identified": False,
+        "corrupted": None,
         "ilvl_min": None,
+        "fallback_clean": True,
     },
     "r2": {
         "name": "Sadist's Mercy",
         "type": "Flanged Mace",
-        "identified": None,
-        "corrupted": False,
+        "identified": False,
+        "corrupted": None,
         "ilvl_min": None,
+        "fallback_clean": True,
     },
 }
 
@@ -482,20 +495,15 @@ def compute_robust_div_price(listings: list[dict], div_per_currency: dict[str, f
     return float(statistics.median(sample)), n
 
 
-def fetch_trade2_item_price(
+def query_trade2_once(
     league: str,
     spec: dict,
     div_rate: float,
     div_per_currency: dict[str, float],
+    mode: str,
 ) -> tuple[dict | None, str, bool]:
-    """
-    Fetch unique item price via official PoE 2 Trade API.
-    Returns (formatted_price, source_tag, hard_blocked).
-    hard_blocked=True means 403 Cloudflare/WAF block -> stop querying Trade2 for remaining items.
-    """
     q_league = urllib.parse.quote(league, safe="")
     search_url = f"{TRADE2_BASE_URL}/api/trade2/search/poe2/{q_league}"
-    mode = "unid" if spec.get("identified") is False else "clean"
 
     for status_opt in ("securable", "online"):
         payload = build_trade2_query(spec, status_option=status_opt)
@@ -533,6 +541,33 @@ def fetch_trade2_item_price(
             chaos_val = div_val * div_rate
             tag = f"trade2:{mode}:{status_opt}:n={used_n}"
             return format_price(div_val, chaos_val), tag, False
+
+    return None, "", False
+
+
+def fetch_trade2_item_price(
+    league: str,
+    spec: dict,
+    div_rate: float,
+    div_per_currency: dict[str, float],
+) -> tuple[dict | None, str, bool]:
+    """
+    Fetch unique item price via official PoE 2 Trade API.
+    First queries with the configured spec (Unidentified for all boss uniques).
+    If 0 Unid listings exist and fallback_clean=True, retries with clean uncorrupted listings.
+    """
+    mode = "unid" if spec.get("identified") is False else "clean"
+    fmt, tag, blocked = query_trade2_once(league, spec, div_rate, div_per_currency, mode=mode)
+    if blocked or fmt:
+        return fmt, tag, blocked
+
+    if spec.get("identified") is False and spec.get("fallback_clean"):
+        clean_spec = {
+            **spec,
+            "identified": None,
+            "corrupted": False,
+        }
+        return query_trade2_once(league, clean_spec, div_rate, div_per_currency, mode="clean_fallback")
 
     return None, "", False
 
@@ -710,9 +745,10 @@ def main() -> None:
     prices: dict[str, dict] = {}
     price_sources: dict[str, str] = {}
 
-    # 1) Fetch all 12 boss uniques directly via official PoE 2 Trade API
+    # 1) Fetch all 12 boss uniques directly via official PoE 2 Trade API (Unidentified)
     trade2_blocked = False
     trade2_matched = 0
+    trade2_unid_matched = 0
     if ENABLE_TRADE2:
         for item_key, spec in TRADE2_ITEM_TARGETS.items():
             if trade2_blocked:
@@ -728,6 +764,8 @@ def main() -> None:
                 prices[item_key] = fmt
                 price_sources[item_key] = tag
                 trade2_matched += 1
+                if tag.startswith("trade2:unid:"):
+                    trade2_unid_matched += 1
                 print(f"[{item_key}] {fmt['price']} {fmt['curr']} ({tag})")
             else:
                 print(f"[{item_key}] Trade2 lookup returned no price; falling back")
@@ -737,9 +775,9 @@ def main() -> None:
         if item_key in prices:
             continue
 
-        # Never overwrite previously cached Unid prices with identified poe.ninja stash prices
+        # Never overwrite previously cached strict-Unid prices with identified poe.ninja stash prices
         spec = TRADE2_ITEM_TARGETS.get(item_key)
-        if spec and spec.get("identified") is False:
+        if spec and spec.get("identified") is False and not spec.get("fallback_clean"):
             prev_row = prev_prices.get(item_key)
             prev_src = str(prev_sources.get(item_key) or "")
             if (
@@ -787,6 +825,7 @@ def main() -> None:
         f"DONE league={payload['league']} divRate={div_rate} "
         f"entries={matched_entries}/{total_entries} "
         f"trade2={trade2_matched}/{len(TRADE2_ITEM_TARGETS)} "
+        f"(unid={trade2_unid_matched}/{len(TRADE2_ITEM_TARGETS)}) "
         f"matched_items={len(prices)}/{len(ITEM_TARGETS)}"
     )
 
