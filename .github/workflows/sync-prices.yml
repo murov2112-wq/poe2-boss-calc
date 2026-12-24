@@ -56,6 +56,8 @@ jobs:
           merge-multiple: true
 
       - name: Merge shards & sync poe.ninja
+        env:
+          POESESSID: ${{ secrets.POESESSID }}
         run: python scripts/update_prices.py --merge partials
 
       - name: Commit changes
