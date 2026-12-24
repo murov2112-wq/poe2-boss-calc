@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-24T02:51:44.885559+00:00",
+  "updatedAt": "2026-12-24T03:00:42.516782+00:00",
   "league": "Conquerors of Wraeclast",
   "divRate": 25.54,
   "entryCost": 3.35,
@@ -28,7 +28,7 @@
   },
   "prices": {
     "r6": {
-      "price": 11.0,
+      "price": 10.0,
       "curr": "div"
     },
     "r4": {
@@ -52,7 +52,7 @@
       "curr": "div"
     },
     "a4": {
-      "price": 0.4,
+      "price": 1.0,
       "curr": "chaos"
     },
     "a5": {
@@ -60,11 +60,11 @@
       "curr": "chaos"
     },
     "r3": {
-      "price": 0.2,
+      "price": 0.6,
       "curr": "chaos"
     },
     "r5": {
-      "price": 1.7,
+      "price": 2.0,
       "curr": "chaos"
     },
     "r1": {
@@ -72,7 +72,7 @@
       "curr": "chaos"
     },
     "r2": {
-      "price": 0.4,
+      "price": 1.0,
       "curr": "chaos"
     },
     "r7": {
@@ -98,17 +98,17 @@
   },
   "priceSources": {
     "r6": "trade2:unid:securable:n=10",
-    "r4": "trade2:unid:securable:n=9",
-    "a1": "trade2:unid:securable:n=7",
-    "a2": "trade2:unid:securable:n=7",
-    "a3": "trade2:clean:securable:n=10",
-    "a6": "trade2:clean:securable:n=10",
-    "a4": "trade2:clean:securable:n=10",
-    "a5": "trade2:clean:securable:n=10",
-    "r3": "trade2:clean:securable:n=10",
-    "r5": "trade2:clean:securable:n=9",
-    "r1": "trade2:clean:securable:n=9",
-    "r2": "trade2:clean:securable:n=10",
+    "r4": "trade2:unid:securable:n=10",
+    "a1": "trade2:unid:securable:n=6",
+    "a2": "trade2:unid:securable:n=9",
+    "a3": "trade2:unid:securable:n=9",
+    "a6": "trade2:unid:securable:n=3",
+    "a4": "trade2:unid:securable:n=9",
+    "a5": "trade2:unid:securable:n=10",
+    "r3": "trade2:unid:securable:n=10",
+    "r5": "trade2:unid:securable:n=9",
+    "r1": "trade2:unid:securable:n=9",
+    "r2": "trade2:unid:securable:n=9",
     "r7": "exchange:tangmazus-thurible",
     "r8": "exchange:tricksters-shard",
     "r9": "exchange:raven-touched-shard",
