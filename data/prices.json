@@ -1,27 +1,27 @@
 {
-  "updatedAt": "2026-12-24T03:00:42.516782+00:00",
+  "updatedAt": "2026-12-24T03:35:01.163392+00:00",
   "league": "Conquerors of Wraeclast",
-  "divRate": 25.54,
-  "entryCost": 3.35,
+  "divRate": 25.23,
+  "entryCost": 3.41,
   "entryCurr": "div",
   "entries": {
     "tangmazu": {
       "ef_tang_1": {
-        "price": 3.35,
+        "price": 3.41,
         "curr": "div"
       }
     },
     "arbiter": {
       "ef_arb_1": {
-        "price": 2.26,
+        "price": 2.29,
         "curr": "div"
       },
       "ef_arb_2": {
-        "price": 2.24,
+        "price": 2.3,
         "curr": "div"
       },
       "ef_arb_3": {
-        "price": 2.18,
+        "price": 2.25,
         "curr": "div"
       }
     }
@@ -36,47 +36,39 @@
       "curr": "chaos"
     },
     "a1": {
-      "price": 15.47,
+      "price": 14.86,
       "curr": "div"
     },
     "a2": {
-      "price": 10.18,
+      "price": 10.23,
       "curr": "div"
     },
     "a3": {
-      "price": 5.0,
+      "price": 9.0,
       "curr": "chaos"
     },
     "a6": {
       "price": 2.0,
       "curr": "div"
     },
-    "a4": {
-      "price": 1.0,
+    "r1": {
+      "price": 0.2,
       "curr": "chaos"
     },
-    "a5": {
-      "price": 1.0,
+    "r2": {
+      "price": 0.3,
       "curr": "chaos"
     },
     "r3": {
-      "price": 0.6,
+      "price": 0.2,
       "curr": "chaos"
     },
     "r5": {
       "price": 2.0,
       "curr": "chaos"
     },
-    "r1": {
-      "price": 0.2,
-      "curr": "chaos"
-    },
-    "r2": {
-      "price": 1.0,
-      "curr": "chaos"
-    },
     "r7": {
-      "price": 3.1,
+      "price": 3.0,
       "curr": "chaos"
     },
     "r8": {
@@ -84,15 +76,23 @@
       "curr": "chaos"
     },
     "r9": {
-      "price": 155.2,
+      "price": 162.8,
       "curr": "div"
     },
+    "a4": {
+      "price": 0.3,
+      "curr": "chaos"
+    },
+    "a5": {
+      "price": 0.9,
+      "curr": "chaos"
+    },
     "a7": {
-      "price": 8.2,
+      "price": 8.1,
       "curr": "chaos"
     },
     "a8": {
-      "price": 11.39,
+      "price": 10.45,
       "curr": "div"
     }
   },
@@ -101,18 +101,57 @@
     "r4": "trade2:unid:securable:n=10",
     "a1": "trade2:unid:securable:n=6",
     "a2": "trade2:unid:securable:n=9",
-    "a3": "trade2:unid:securable:n=9",
-    "a6": "trade2:unid:securable:n=3",
-    "a4": "trade2:unid:securable:n=9",
-    "a5": "trade2:unid:securable:n=10",
-    "r3": "trade2:unid:securable:n=10",
-    "r5": "trade2:unid:securable:n=9",
-    "r1": "trade2:unid:securable:n=9",
-    "r2": "trade2:unid:securable:n=9",
+    "a3": "trade2:unid:securable:n=7",
+    "a6": "trade2:unid:securable:n=9",
+    "r1": "stash:veilpiercer-amethyst-ring",
+    "r2": "stash:sadists-mercy-flanged-mace",
+    "r3": "stash:the-auspex-exquisite-vest",
+    "r5": "stash:the-ravens-flock-perching-staff",
     "r7": "exchange:tangmazus-thurible",
     "r8": "exchange:tricksters-shard",
     "r9": "exchange:raven-touched-shard",
+    "a4": "stash:solus-ipse-grand-visage",
+    "a5": "stash:ab-aeterno-grand-cuisses",
     "a7": "exchange:arbiters-ignition",
     "a8": "exchange:the-arbiters-reliquary-key"
+  },
+  "variantPrices": {
+    "sp_shadow": {
+      "price": 23.0,
+      "curr": "div"
+    },
+    "sp_ranger": {
+      "price": 10.0,
+      "curr": "div"
+    },
+    "sp_warrior": {
+      "price": 8.0,
+      "curr": "div"
+    },
+    "sp_sorceress": {
+      "price": 23.0,
+      "curr": "div"
+    },
+    "sp_mercenary": {
+      "price": 8.0,
+      "curr": "div"
+    },
+    "sp_templar": {
+      "price": 7.0,
+      "curr": "div"
+    },
+    "hf_raven": {
+      "price": 21.0,
+      "curr": "div"
+    }
+  },
+  "variantPriceSources": {
+    "sp_shadow": "trade2:variant:securable:n=10",
+    "sp_ranger": "trade2:variant:securable:n=10",
+    "sp_warrior": "trade2:variant:securable:n=10",
+    "sp_sorceress": "trade2:variant:securable:n=10",
+    "sp_mercenary": "trade2:variant:securable:n=10",
+    "sp_templar": "trade2:variant:securable:n=10",
+    "hf_raven": "trade2:variant:securable:n=9"
   }
 }
