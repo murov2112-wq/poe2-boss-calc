@@ -3,6 +3,7 @@ from __future__ import annotations
 import argparse
 import base64
 import gzip
+import html as html_lib
 import json
 import os
 import re
@@ -13,6 +14,7 @@ import urllib.error
 import urllib.parse
 import urllib.request
 from datetime import datetime, timezone
+from html.parser import HTMLParser
 from pathlib import Path
 
 if hasattr(sys.stdout, "reconfigure"):
@@ -31,8 +33,15 @@ LEAGUE_CANDIDATES = [
 
 USER_AGENT = os.environ.get(
     "POE2_USER_AGENT",
-    "OAuth poe2-boss-calc/2.0 (contact: murov2112-wq@github)",
+    "OAuth poe2-boss-calc/2.1 (contact: murov2112-wq@github)",
 )
+WIKI_USER_AGENT = "poe2-boss-calc/2.1 (https://github.com/murov2112-wq/poe2-boss-calc)"
+ENABLE_WIKI_TOOLTIPS = os.environ.get("POE2_DISABLE_WIKI", "").strip() not in ("1", "true", "yes")
+REFRESH_TOOLTIPS = os.environ.get("POE2_REFRESH_TOOLTIPS", "").strip() in ("1", "true", "yes")
+WIKI_API_URLS = [
+    "https://www.poe2wiki.net/w/api.php",
+    "https://www.poe2wiki.net/api.php",
+]
 POESESSID = os.environ.get("POESESSID", "").strip()
 ENABLE_TRADE2 = os.environ.get("POE2_DISABLE_TRADE", "").strip() not in ("1", "true", "yes")
 TRADE2_DELAY_SEC = float(os.environ.get("POE2_TRADE_DELAY", "2.2"))
@@ -124,7 +133,7 @@ ITEM_TARGETS: dict[str, list[str]] = {
     "d8": ["prototype seventeen", "prototype-seventeen"],
     "d9": ["her declaration", "her-declaration"],
     "d10": ["seraph's heart", "seraphs-heart"],
-    # 4. Xesht, We That Are One
+    # 4. Xesht, We That Are One (Uber)
     "x1": ["controlled metamorphosis", "controlled-metamorphosis"],
     "x2": ["hand of wisdom and action", "hand-of-wisdom-and-action"],
     "x3": ["the pandemonius", "the-pandemonius"],
@@ -134,7 +143,10 @@ ITEM_TARGETS: dict[str, list[str]] = {
     "x7": ["beyond reach", "beyond-reach"],
     "x8": ["uul-netol's embrace", "uul-netols-embrace"],
     "x9": ["xesht's reliquary key", "xeshts-reliquary-key"],
-    # 5. The Bodach
+    "x10": ["xoph's pyre", "xophs-pyre"],
+    "x11": ["tul's stillness", "tuls-stillness"],
+    "x12": ["esh's radiance", "eshs-radiance"],
+    # 5. The Bodach (Uber)
     "b1": ["sylvan's effigy", "sylvans-effigy"],
     "b2": ["periphery"],
     "b3": ["forgotten warden", "forgotten-warden"],
@@ -146,31 +158,30 @@ ITEM_TARGETS: dict[str, list[str]] = {
     "b9": ["carved tenacity", "carved-tenacity"],
     "b10": ["mórrigan's insight", "morrigan's insight", "morrigans-insight"],
     "b11": ["catha's brilliance", "cathas-brilliance"],
-    "b12": ["ritualistic reliquary key", "ritualistic-reliquary-key"],
-    # 6. The Aberration
+    # 6. The Aberration (Uber)
     "ab1": ["twisted empyrean", "twisted-empyrean"],
-    "ab2": ["eyes of the runefather", "eyes-of-the-runefather"],
-    "ab3": ["the unleashed", "the-unleashed"],
     "ab4": ["warding starlit ore", "warding-starlit-ore"],
     "ab5": ["venerable starlit ore", "venerable-starlit-ore"],
     "ab6": ["revered starlit ore", "revered-starlit-ore"],
+    "ab13": ["veridical starlit ore", "veridical-starlit-ore"],
     "ab7": ["olroth's conviction", "olroths-conviction"],
     "ab8": ["olroth's hubris", "olroths-hubris"],
     "ab9": ["emergent protection", "emergent-protection"],
     "ab10": ["emergent possibility", "emergent-possibility"],
     "ab11": ["emergent vigour", "emergent-vigour"],
     "ab12": ["emergent instinct", "emergent-instinct"],
-    # 7. Vessel of Kulemak (Empowered)
+    # 7. Vessel of Kulemak (Fully Empowered / Uber)
     "k1": ["undying hate", "undying-hate"],
     "k2": ["the master's reach", "the-masters-reach"],
     "k3": ["the unborn lich", "the-unborn-lich"],
     "k4": ["darkness enthroned", "darkness-enthroned"],
+    "k10": ["the watcher in the dark", "the-watcher-in-the-dark"],
     "k5": ["ancient jawbone", "ancient-jawbone"],
     "k6": ["ancient rib", "ancient-rib"],
     "k7": ["ancient collarbone", "ancient-collarbone"],
     "k8": ["grip of kulemak", "grip-of-kulemak"],
     "k9": ["tecrod's revenge", "tecrods-revenge"],
-    # 8. Sevira, Sovereign of Silas
+    # 8. Sevira, Sovereign of Silas (Uber)
     "s1": ["pale sovereign's demand", "pale-sovereigns-demand"],
     "s2": ["reins of the lord", "reins-of-the-lord"],
     "s3": ["belmund's bane", "belmunds-bane"],
@@ -179,6 +190,87 @@ ITEM_TARGETS: dict[str, list[str]] = {
     "s6": ["penance"],
     "s7": ["sable edge", "sable-edge"],
     "s8": ["bloodvial of sevira", "bloodvial-of-sevira"],
+    "s9": ["greatwolf's bane", "greatwolfs-bane"],
+    "s10": ["sevira's devotion", "seviras-devotion"],
+    "s11": ["sevira's malice", "seviras-malice"],
+    "s12": ["silas' hunger", "silas's hunger", "silas-hunger"],
+}
+
+WIKI_TOOLTIP_TITLES: dict[str, str] = {
+    "ef_div_1": "Origin Core",
+    "ef_xes_1": "Breachlord Sac",
+    "ef_bod_1": "Call of the Shadows",
+    "ef_abe_1": "The Triskelion Reforged",
+    "ef_kul_1": "Kulemak's Invitation",
+    "ef_sev_1": "Sevira's First Signet",
+    "ef_sev_2": "Sevira's Second Signet",
+    "ef_sev_3": "Sevira's Third Signet",
+    "d1": "Decree of Loyalty",
+    "d2": "Decree of Acuity",
+    "d3": "Decree of Flight",
+    "d4": "Opportunity",
+    "d5": "The Ordained",
+    "d6": "Immaculate Adherence",
+    "d7": "Arbiter's Reach",
+    "d8": "Prototype Seventeen",
+    "d9": "Her Declaration",
+    "d10": "Seraph's Heart",
+    "x1": "Controlled Metamorphosis",
+    "x2": "Hand of Wisdom and Action",
+    "x3": "The Pandemonius",
+    "x4": "Xoph's Blood",
+    "x5": "Choir of the Storm",
+    "x6": "Skin of the Loyal",
+    "x7": "Beyond Reach",
+    "x8": "Uul-Netol's Embrace",
+    "x9": "Xesht's Reliquary Key",
+    "x10": "Xoph's Pyre",
+    "x11": "Tul's Stillness",
+    "x12": "Esh's Radiance",
+    "b1": "Sylvan's Effigy",
+    "b2": "Periphery",
+    "b3": "Forgotten Warden",
+    "b4": "Liminal Coil",
+    "b5": "Vestige of Darkness",
+    "b6": "Carved Majesty",
+    "b7": "Carved Mischief",
+    "b8": "Carved Cunning",
+    "b9": "Carved Tenacity",
+    "b10": "Mórrigan's Insight",
+    "b11": "Catha's Brilliance",
+    "ab1": "Twisted Empyrean",
+    "ab4": "Warding Starlit Ore",
+    "ab5": "Venerable Starlit Ore",
+    "ab6": "Revered Starlit Ore",
+    "ab13": "Veridical Starlit Ore",
+    "ab7": "Olroth's Conviction",
+    "ab8": "Olroth's Hubris",
+    "ab9": "Emergent Protection",
+    "ab10": "Emergent Possibility",
+    "ab11": "Emergent Vigour",
+    "ab12": "Emergent Instinct",
+    "k1": "Undying Hate",
+    "k2": "The Master's Reach",
+    "k3": "The Unborn Lich",
+    "k4": "Darkness Enthroned",
+    "k10": "The Watcher in the Dark",
+    "k5": "Ancient Jawbone",
+    "k6": "Ancient Rib",
+    "k7": "Ancient Collarbone",
+    "k8": "Grip of Kulemak",
+    "k9": "Tecrod's Revenge",
+    "s1": "Pale Sovereign's Demand",
+    "s2": "Reins of the Lord",
+    "s3": "Belmund's Bane",
+    "s4": "Belmund's Bandolier",
+    "s5": "Cradle of Blood",
+    "s6": "Penance",
+    "s7": "Sable Edge",
+    "s8": "Bloodvial of Sevira",
+    "s9": "Greatwolf's Bane",
+    "s10": "Sevira's Devotion",
+    "s11": "Sevira's Malice",
+    "s12": "Silas' Hunger",
 }
 
 # High-value / Unidentified gamble uniques fetched directly from official PoE 2 Trade API.
@@ -327,6 +419,15 @@ TRADE2_ITEM_TARGETS: dict[str, dict] = {
         "shard": "pinnacles",
         "name": "The Master's Reach",
         "type": "Tethering Bands",
+        "identified": False,
+        "corrupted": None,
+        "ilvl_min": None,
+        "fallback_clean": True,
+    },
+    "k10": {
+        "shard": "pinnacles",
+        "name": "The Watcher in the Dark",
+        "type": None,
         "identified": False,
         "corrupted": None,
         "ilvl_min": None,
@@ -534,9 +635,9 @@ def encode_trade2_search_url(league: str, query_body: dict) -> str:
     return f"{TRADE2_BASE_URL}/trade2/search/poe2/{q_league}/{token}"
 
 
-def build_headers(is_trade2: bool = False, is_post: bool = False) -> dict[str, str]:
+def build_headers(is_trade2: bool = False, is_post: bool = False, is_wiki: bool = False) -> dict[str, str]:
     headers = {
-        "User-Agent": USER_AGENT,
+        "User-Agent": WIKI_USER_AGENT if is_wiki else USER_AGENT,
         "Accept": "application/json, text/plain, */*",
     }
     if is_post:
@@ -581,12 +682,13 @@ def fetch_json(
     url: str,
     data: dict | None = None,
     is_trade2: bool = False,
+    is_wiki: bool = False,
 ) -> tuple[dict | list | None, int | None, float]:
     body = json.dumps(data).encode("utf-8") if data is not None else None
     req = urllib.request.Request(
         url,
         data=body,
-        headers=build_headers(is_trade2=is_trade2, is_post=(data is not None)),
+        headers=build_headers(is_trade2=is_trade2, is_post=(data is not None), is_wiki=is_wiki),
         method="POST" if data is not None else "GET",
     )
     max_attempts = 3 if is_trade2 else 1
@@ -629,6 +731,7 @@ def load_existing() -> dict:
         "variantPrices": {},
         "variantLinks": {},
         "icons": {},
+        "tooltips": {},
     }
 
 
@@ -726,6 +829,533 @@ def build_div_per_currency(
                 break
 
     return resolved
+
+
+
+def clean_wiki_markup(text: str | None) -> list[str]:
+    if not text or not isinstance(text, str):
+        return []
+    s = html_lib.unescape(text)
+    s = re.sub(r"<\s*br\s*/?\s*>", "\n", s, flags=re.IGNORECASE)
+    s = re.sub(r"<\s*/\s*(?:div|p|li|tr)\s*>", "\n", s, flags=re.IGNORECASE)
+    for _ in range(4):
+        prev = s
+        s = re.sub(r"\{\{(?:c|color)\|[^|{}]+\|([^{}]+)\}\}", r"\1", s, flags=re.IGNORECASE)
+        s = re.sub(r"\{\{il\|([^|{}]+)(?:\|([^{}]+))?\}\}", lambda m: m.group(2) or m.group(1), s, flags=re.IGNORECASE)
+        s = re.sub(r"\[\[[^|\[\]]+\|([^\[\]]+)\]\]", r"\1", s)
+        s = re.sub(r"\[\[([^\[\]]+)\]\]", r"\1", s)
+        if s == prev:
+            break
+    s = re.sub(r"<[^>]+>", "", s)
+    s = s.replace("\x27\x27\x27", "").replace("\x27\x27", "")
+    lines = []
+    for raw_line in s.splitlines():
+        ln = re.sub(r"\s+", " ", raw_line).strip()
+        if ln:
+            lines.append(ln)
+    return lines
+
+
+class ItemBoxHTMLParser(HTMLParser):
+    def __init__(self) -> None:
+        super().__init__()
+        self.in_box = False
+        self.box_depth = 0
+        self.done = False
+        self.stack: list[tuple[str, set[str]]] = []
+        self.header_lines: list[str] = []
+        self.groups: list[tuple[set[str], list[str]]] = []
+        self._cur_group_idx: int | None = None
+        self._cur_buf: list[str] = []
+        self._in_header = False
+        self.icon_url: str | None = None
+
+    def _flush_buf(self) -> None:
+        if not self._cur_buf:
+            return
+        txt = "".join(self._cur_buf)
+        self._cur_buf.clear()
+        lines = [re.sub(r"\s+", " ", x).strip() for x in txt.splitlines()]
+        lines = [x for x in lines if x]
+        if not lines:
+            return
+        if self._in_header:
+            self.header_lines.extend(lines)
+        elif self._cur_group_idx is not None:
+            self.groups[self._cur_group_idx][1].extend(lines)
+
+    def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
+        if self.done:
+            return
+        attr_map = dict(attrs)
+        cls_set = set((attr_map.get("class") or "").split())
+
+        if not self.in_box:
+            if "item-box" in cls_set:
+                self.in_box = True
+                self.box_depth = 1
+                self.stack.append((tag, cls_set))
+            return
+
+        if tag == "img":
+            if not self.icon_url:
+                src = attr_map.get("src") or ""
+                if src:
+                    if src.startswith("//"):
+                        self.icon_url = "https:" + src
+                    elif src.startswith("/"):
+                        self.icon_url = "https://www.poe2wiki.net" + src
+                    elif src.startswith("http"):
+                        self.icon_url = src
+            return
+
+        if tag == "br":
+            self._cur_buf.append("\n")
+            return
+
+        if tag in ("hr", "meta", "link", "input", "col", "source"):
+            return
+
+        self.box_depth += 1
+        self.stack.append((tag, cls_set))
+
+        if "header" in cls_set:
+            self._flush_buf()
+            self._in_header = True
+        elif "group" in cls_set:
+            self._flush_buf()
+            self._in_header = False
+            self.groups.append((set(cls_set), []))
+            self._cur_group_idx = len(self.groups) - 1
+        elif self._cur_group_idx is not None:
+            for c in cls_set:
+                if c.startswith("-") or c in ("tc", "mod", "flavour", "corrupted", "help"):
+                    self.groups[self._cur_group_idx][0].add(c)
+
+    def handle_endtag(self, tag: str) -> None:
+        if not self.in_box or self.done:
+            return
+        if tag in ("br", "img", "hr", "meta", "link", "input", "col", "source"):
+            return
+        if tag in ("div", "p", "li"):
+            self._cur_buf.append("\n")
+
+        self.box_depth -= 1
+        popped_cls = self.stack.pop()[1] if self.stack else set()
+        if "header" in popped_cls:
+            self._flush_buf()
+            self._in_header = False
+        elif "group" in popped_cls:
+            self._flush_buf()
+            self._cur_group_idx = None
+
+        if self.box_depth <= 0:
+            self._flush_buf()
+            self.in_box = False
+            self.done = True
+
+    def handle_data(self, data: str) -> None:
+        if not self.in_box or self.done:
+            return
+        if self._in_header or self._cur_group_idx is not None:
+            self._cur_buf.append(data)
+
+
+def parse_item_box_html(page_html: str, expected_name: str = "") -> tuple[dict | None, str | None]:
+    parser = ItemBoxHTMLParser()
+    parser.feed(page_html or "")
+    if not parser.groups and not parser.header_lines:
+        return None, parser.icon_url
+
+    base = parser.header_lines[1] if len(parser.header_lines) >= 2 else ""
+    item_class = ""
+    props: list[str] = []
+    req = ""
+    implicits: list[str] = []
+    stats: list[str] = []
+    flavour_lines: list[str] = []
+    help_lines: list[str] = []
+    has_corrupted = False
+    mod_groups: list[list[str]] = []
+
+    prop_prefixes = (
+        "armour:", "evasion rating:", "energy shield:", "physical damage:",
+        "elemental damage:", "chaos damage:", "critical hit chance:",
+        "attacks per second:", "weapon range:", "stack size:", "limited to:",
+        "cost multiplier:", "spirit:", "category:", "block chance:",
+        "recovers ", "consumes ", "currently has ", "lasts ",
+    )
+
+    for g_cls, raw_lines in parser.groups:
+        lines = [ln for ln in raw_lines if ln and ln.lower() != "show/hide"]
+        if not lines:
+            continue
+
+        joined_low = " ".join(lines).lower()
+        if "-flavour" in g_cls:
+            flavour_lines.extend(lines)
+            continue
+        if "-help" in g_cls:
+            help_lines.extend(lines)
+            continue
+        if len(lines) == 1 and lines[0].lower() == "corrupted":
+            has_corrupted = True
+            continue
+        if lines[0].lower().startswith("requires"):
+            req = re.sub(r"^Requires\s*:?\s*", "", " ".join(lines), flags=re.IGNORECASE).strip()
+            continue
+
+        is_mod_group = ("-mod" in g_cls or "-enchant" in g_cls or "-crafted" in g_cls) and not any(
+            lines[0].lower().startswith(p) for p in prop_prefixes
+        )
+        if is_mod_group:
+            cleaned_mg = []
+            for ln in lines:
+                if ln.lower() == "corrupted":
+                    has_corrupted = True
+                else:
+                    cleaned_mg.append(ln)
+            if cleaned_mg:
+                mod_groups.append(cleaned_mg)
+            continue
+
+        if not item_class and not props:
+            first = lines[0]
+            if ":" not in first and not first.lower().startswith("requires"):
+                item_class = first
+                props.extend(lines[1:])
+            else:
+                props.extend(lines)
+        elif "corrupted" in joined_low and len(lines) <= 2:
+            for ln in lines:
+                if ln.lower() == "corrupted":
+                    has_corrupted = True
+                else:
+                    props.append(ln)
+        else:
+            if len(lines) == 1 and len(lines[0]) > 45 and ":" not in lines[0]:
+                implicits.extend(lines)
+            else:
+                props.extend(lines)
+
+    if len(mod_groups) >= 2:
+        implicits.extend(mod_groups[0])
+        for mg in mod_groups[1:]:
+            stats.extend(mg)
+    elif len(mod_groups) == 1:
+        stats.extend(mod_groups[0])
+
+    if not stats and help_lines:
+        stats.extend(help_lines)
+    elif help_lines and not implicits:
+        implicits.extend(help_lines)
+
+    if has_corrupted and not any(s.lower() == "corrupted" for s in stats):
+        stats.append("Corrupted")
+
+    meta: dict = {}
+    if base and norm(base) != norm(expected_name):
+        meta["base"] = base
+    if item_class:
+        meta["itemClass"] = item_class
+    if props:
+        meta["props"] = props
+    if req:
+        meta["req"] = req
+    if implicits:
+        meta["implicit"] = "\n".join(implicits)
+    if stats:
+        meta["stats"] = stats
+    if flavour_lines:
+        meta["flavour"] = " ".join(flavour_lines)
+
+    if not any(meta.get(k) for k in ("stats", "implicit", "props")):
+        return None, parser.icon_url
+    return meta, parser.icon_url
+
+
+def parse_cargo_item_row(row: dict, expected_name: str = "") -> dict | None:
+    if not isinstance(row, dict):
+        return None
+    base = str(row.get("base item") or row.get("base_item") or "").strip()
+    item_class = str(row.get("class") or "").strip()
+    props: list[str] = []
+    stack_size = str(row.get("stack size") or row.get("stack_size") or "").strip()
+    if stack_size and stack_size.isdigit() and int(stack_size) > 1:
+        props.append(f"Stack Size: 1 / {stack_size}")
+
+    req_parts: list[str] = []
+    rlvl = str(row.get("required level") or row.get("required_level") or "").strip()
+    rstr = str(row.get("required strength") or row.get("required_strength") or "").strip()
+    rdex = str(row.get("required dexterity") or row.get("required_dexterity") or "").strip()
+    rint = str(row.get("required intelligence") or row.get("required_intelligence") or "").strip()
+    if rlvl and rlvl.isdigit() and int(rlvl) > 0:
+        req_parts.append(f"Level {rlvl}")
+    if rstr and rstr.isdigit() and int(rstr) > 0:
+        req_parts.append(f"{rstr} Str")
+    if rdex and rdex.isdigit() and int(rdex) > 0:
+        req_parts.append(f"{rdex} Dex")
+    if rint and rint.isdigit() and int(rint) > 0:
+        req_parts.append(f"{rint} Int")
+
+    implicits = clean_wiki_markup(row.get("implicit stat text") or row.get("implicit_stat_text"))
+    explicits = clean_wiki_markup(row.get("explicit stat text") or row.get("explicit_stat_text"))
+    all_stat_lines = clean_wiki_markup(row.get("stat text") or row.get("stat_text"))
+    help_lines = clean_wiki_markup(row.get("help text") or row.get("help_text"))
+    flavour_lines = clean_wiki_markup(row.get("flavour text") or row.get("flavour_text"))
+
+    stats = explicits if explicits else all_stat_lines
+    if implicits and stats:
+        imp_set = {x.lower() for x in implicits}
+        stats = [x for x in stats if x.lower() not in imp_set]
+
+    is_corrupted = str(row.get("is corrupted") or row.get("is_corrupted") or "").strip().lower() in ("1", "true", "yes")
+    if is_corrupted and not any(s.lower() == "corrupted" for s in stats):
+        stats.append("Corrupted")
+
+    if not stats and help_lines:
+        stats = help_lines
+    elif not implicits and help_lines:
+        implicits = help_lines
+
+    meta: dict = {}
+    if base and norm(base) != norm(expected_name):
+        meta["base"] = base
+    if item_class:
+        meta["itemClass"] = item_class
+    if props:
+        meta["props"] = props
+    if req_parts:
+        meta["req"] = ", ".join(req_parts)
+    if implicits:
+        meta["implicit"] = "\n".join(implicits)
+    if stats:
+        meta["stats"] = stats
+    if flavour_lines:
+        meta["flavour"] = " ".join(flavour_lines)
+
+    if not any(meta.get(k) for k in ("stats", "implicit", "props")):
+        return None
+    return meta
+
+
+def parse_item_wikitext(wikitext: str, expected_name: str = "") -> dict | None:
+    if not wikitext:
+        return None
+    m = re.search(r"\{\{\s*Item\b([\s\S]*?)\n\}\}", wikitext)
+    if not m:
+        return None
+    body = m.group(1)
+    fields: dict[str, str] = {}
+    for line in body.splitlines():
+        fm = re.match(r"^\s*\|\s*([a-zA-Z0-9_]+)\s*=\s*(.*)$", line)
+        if fm:
+            fields[fm.group(1).strip().lower()] = fm.group(2).strip()
+
+    base = fields.get("base_item", "")
+    item_class = fields.get("class_id", "") or fields.get("class", "")
+    props: list[str] = []
+    if fields.get("gem_tags"):
+        props.append(fields["gem_tags"])
+    if fields.get("stack_size") and fields["stack_size"].isdigit() and int(fields["stack_size"]) > 1:
+        props.append(f"Stack Size: 1 / {fields['stack_size']}")
+
+    req_parts: list[str] = []
+    for k, lbl in (
+        ("required_level", "Level"),
+        ("required_strength", "Str"),
+        ("required_dexterity", "Dex"),
+        ("required_intelligence", "Int"),
+    ):
+        v = fields.get(k, "")
+        if v.isdigit() and int(v) > 0:
+            req_parts.append(f"Level {v}" if lbl == "Level" else f"{v} {lbl}")
+
+    implicits: list[str] = []
+    for i in range(1, 8):
+        if fields.get(f"implicit{i}_text"):
+            implicits.extend(clean_wiki_markup(fields[f"implicit{i}_text"]))
+    if fields.get("gem_description"):
+        implicits.extend(clean_wiki_markup(fields["gem_description"]))
+
+    stats: list[str] = []
+    for i in range(1, 15):
+        if fields.get(f"explicit{i}_text"):
+            stats.extend(clean_wiki_markup(fields[f"explicit{i}_text"]))
+    if not stats and fields.get("stat_text"):
+        stats.extend(clean_wiki_markup(fields["stat_text"]))
+    if not stats and fields.get("help_text"):
+        stats.extend(clean_wiki_markup(fields["help_text"]))
+    if fields.get("is_corrupted", "").lower() in ("1", "true", "yes"):
+        if not any(s.lower() == "corrupted" for s in stats):
+            stats.append("Corrupted")
+
+    flavour = " ".join(clean_wiki_markup(fields.get("flavour_text")))
+
+    meta: dict = {}
+    if base and norm(base) != norm(expected_name):
+        meta["base"] = base
+    if item_class:
+        meta["itemClass"] = item_class
+    if props:
+        meta["props"] = props
+    if req_parts:
+        meta["req"] = ", ".join(req_parts)
+    if implicits:
+        meta["implicit"] = "\n".join(implicits)
+    if stats:
+        meta["stats"] = stats
+    if flavour:
+        meta["flavour"] = flavour
+
+    if not any(meta.get(k) for k in ("stats", "implicit", "props")):
+        return None
+    return meta
+
+
+def is_valid_tooltip(meta: dict | None) -> bool:
+    if not isinstance(meta, dict):
+        return False
+    return bool(meta.get("stats") or meta.get("implicit") or meta.get("props"))
+
+
+def fetch_wiki_tooltips(prev_tooltips: dict, icons: dict[str, str]) -> dict[str, dict]:
+    tooltips: dict[str, dict] = {
+        k: v for k, v in (prev_tooltips or {}).items()
+        if k in WIKI_TOOLTIP_TITLES and is_valid_tooltip(v)
+    }
+    if not ENABLE_WIKI_TOOLTIPS:
+        return tooltips
+
+    missing = {
+        k: title for k, title in WIKI_TOOLTIP_TITLES.items()
+        if REFRESH_TOOLTIPS or k not in tooltips
+    }
+    if not missing:
+        return tooltips
+
+    api_base = None
+    for cand in WIKI_API_URLS:
+        probe_url = f"{cand}?action=query&meta=siteinfo&format=json"
+        res, code, _ = fetch_json(probe_url, is_wiki=True)
+        if code == 200 and isinstance(res, dict) and "query" in res:
+            api_base = cand
+            break
+    if not api_base:
+        print("WARNING: poe2wiki.net MediaWiki API unreachable; keeping cached tooltips")
+        return tooltips
+
+    print(f"[wiki] syncing tooltips for {len(missing)} items via {api_base}")
+
+    missing_items = list(missing.items())
+    cargo_field_sets = [
+        "name,base_item,class,required_level,required_strength,required_dexterity,required_intelligence,implicit_stat_text,explicit_stat_text,stat_text,flavour_text,help_text,stack_size,is_corrupted",
+        "name,base_item,class,required_level,required_strength,required_dexterity,required_intelligence,stat_text,flavour_text,help_text,stack_size,is_corrupted",
+    ]
+    working_fields = cargo_field_sets[0]
+    for i in range(0, len(missing_items), 20):
+        batch = missing_items[i:i + 20]
+        where_sql = " OR ".join(f'name="{title.replace(chr(34), "")}"' for _, title in batch)
+        data = None
+        for fset in (working_fields, cargo_field_sets[1]):
+            params = urllib.parse.urlencode({
+                "action": "cargoquery",
+                "tables": "items",
+                "fields": fset,
+                "where": where_sql,
+                "limit": "50",
+                "format": "json",
+            })
+            res, code, _ = fetch_json(f"{api_base}?{params}", is_wiki=True)
+            if code == 200 and isinstance(res, dict) and isinstance(res.get("cargoquery"), list):
+                data = res["cargoquery"]
+                working_fields = fset
+                break
+        if not data:
+            continue
+
+        by_norm_name: dict[str, dict] = {}
+        for entry in data:
+            row = entry.get("title") if isinstance(entry, dict) else None
+            if isinstance(row, dict) and row.get("name"):
+                by_norm_name[norm(row["name"])] = row
+
+        for item_id, title in batch:
+            row = by_norm_name.get(norm(title))
+            if not row:
+                continue
+            parsed = parse_cargo_item_row(row, expected_name=title)
+            if parsed:
+                tooltips[item_id] = parsed
+                print(f"[wiki:cargo:{item_id}] {title} ({len(parsed.get('stats', []))} mods)")
+        time.sleep(0.2)
+
+    for item_id, title in missing_items:
+        cur = tooltips.get(item_id)
+        if cur and cur.get("props") and cur.get("stats") and item_id in icons:
+            continue
+        params = urllib.parse.urlencode({
+            "action": "parse",
+            "page": title,
+            "prop": "text",
+            "section": "0",
+            "redirects": "1",
+            "format": "json",
+            "formatversion": "2",
+        })
+        res, code, _ = fetch_json(f"{api_base}?{params}", is_wiki=True)
+        page_html = ""
+        if code == 200 and isinstance(res, dict) and isinstance(res.get("parse"), dict):
+            page_html = str(res["parse"].get("text") or "")
+
+        if page_html:
+            parsed, wiki_icon = parse_item_box_html(page_html, expected_name=title)
+            if wiki_icon and item_id not in icons:
+                icons[item_id] = wiki_icon
+            if parsed:
+                if not cur or len(parsed.get("stats", [])) >= len(cur.get("stats", [])):
+                    tooltips[item_id] = parsed
+                elif parsed.get("props") and not cur.get("props"):
+                    cur["props"] = parsed["props"]
+                print(f"[wiki:html:{item_id}] {title} ({len(tooltips[item_id].get('stats', []))} mods)")
+        time.sleep(0.15)
+
+    still_missing = [(k, title) for k, title in missing_items if k not in tooltips]
+    for i in range(0, len(still_missing), 40):
+        batch = still_missing[i:i + 40]
+        params = urllib.parse.urlencode({
+            "action": "query",
+            "prop": "revisions",
+            "rvprop": "content",
+            "rvslots": "main",
+            "redirects": "1",
+            "format": "json",
+            "formatversion": "2",
+            "titles": "|".join(title for _, title in batch),
+        })
+        res, code, _ = fetch_json(f"{api_base}?{params}", is_wiki=True)
+        pages = res.get("query", {}).get("pages", []) if isinstance(res, dict) else []
+        by_title: dict[str, str] = {}
+        for pg in pages:
+            if not isinstance(pg, dict) or pg.get("missing"):
+                continue
+            revs = pg.get("revisions") or []
+            if revs and isinstance(revs[0], dict):
+                slots = revs[0].get("slots", {})
+                content = slots.get("main", {}).get("content", "") if isinstance(slots, dict) else ""
+                if content:
+                    by_title[norm(pg.get("title") or "")] = content
+
+        for item_id, title in batch:
+            wt = by_title.get(norm(title))
+            if not wt:
+                continue
+            parsed = parse_item_wikitext(wt, expected_name=title)
+            if parsed:
+                tooltips[item_id] = parsed
+                print(f"[wiki:wt:{item_id}] {title} ({len(parsed.get('stats', []))} mods)")
+
+    return tooltips
 
 
 def resolve_cm_ring_stats(stats_payload: dict | list | None) -> dict[str, str]:
@@ -1260,6 +1890,7 @@ def merge_and_write(partials: list[dict], snap: dict, prev: dict, t0: float) -> 
     prev_variant_sources = prev.get("variantPriceSources") if isinstance(prev.get("variantPriceSources"), dict) else {}
     prev_variant_links = prev.get("variantLinks") if isinstance(prev.get("variantLinks"), dict) else {}
     prev_icons = prev.get("icons") if isinstance(prev.get("icons"), dict) else {}
+    prev_tooltips = prev.get("tooltips") if isinstance(prev.get("tooltips"), dict) else {}
 
     icons: dict[str, str] = dict(prev_icons)
     entries: dict[str, dict[str, dict]] = {}
@@ -1301,10 +1932,10 @@ def merge_and_write(partials: list[dict], snap: dict, prev: dict, t0: float) -> 
         if not isinstance(part, dict):
             continue
         for k, v in (part.get("prices") or {}).items():
-            if isinstance(v, dict) and "price" in v and "curr" in v:
+            if k in ITEM_TARGETS and isinstance(v, dict) and "price" in v and "curr" in v:
                 prices[k] = v
         for k, v in (part.get("priceSources") or {}).items():
-            if isinstance(v, str):
+            if k in ITEM_TARGETS and isinstance(v, str):
                 price_sources[k] = v
         for k, v in (part.get("variantPrices") or {}).items():
             if k in TRADE2_VARIANT_TARGETS and isinstance(v, dict) and "price" in v and "curr" in v:
@@ -1366,6 +1997,8 @@ def merge_and_write(partials: list[dict], snap: dict, prev: dict, t0: float) -> 
             if k in prev_sources:
                 price_sources[k] = f"cached:{prev_sources[k]}"
 
+    tooltips = fetch_wiki_tooltips(prev_tooltips, icons)
+
     payload = {
         "updatedAt": datetime.now(timezone.utc).isoformat(),
         "league": active_league,
@@ -1379,6 +2012,7 @@ def merge_and_write(partials: list[dict], snap: dict, prev: dict, t0: float) -> 
         "variantPriceSources": variant_sources,
         "variantLinks": variant_links,
         "icons": icons,
+        "tooltips": tooltips,
     }
 
     OUT_PATH.parent.mkdir(parents=True, exist_ok=True)
@@ -1394,7 +2028,7 @@ def merge_and_write(partials: list[dict], snap: dict, prev: dict, t0: float) -> 
         f"trade2={trade2_matched}/{len(TRADE2_ITEM_TARGETS)} "
         f"(unid={trade2_unid_matched}/{len(TRADE2_ITEM_TARGETS)}) "
         f"variants={variant_matched}/{len(TRADE2_VARIANT_TARGETS)} "
-        f"icons={len(icons)} "
+        f"icons={len(icons)} tooltips={len(tooltips)}/{len(WIKI_TOOLTIP_TITLES)} "
         f"matched_items={len(prices)}/{len(ITEM_TARGETS)}"
     )
 
