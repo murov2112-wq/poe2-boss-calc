@@ -204,33 +204,34 @@
     .entry-sub-hint { font-size: 9.5px; color: var(--chaos-color); line-height: 1.1; white-space: nowrap; }
     .entry-sub-hint.is-div { color: var(--div-color); }
 
-    /* Compact square Atlas Master buttons */
-    .masters-stack { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 8px 0; }
+    /* Compact horizontal Atlas Master cards */
+    .masters-stack { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; margin: 8px 0; }
     .master-btn {
-      position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center;
-      width: 100%; text-align: center; gap: 4px; padding: 10px 6px 8px; aspect-ratio: 1 / 1; min-height: 0;
+      position: relative; display: flex; flex-direction: row; align-items: center; justify-content: flex-start;
+      width: 100%; text-align: left; gap: 8px; padding: 8px 9px; min-height: 60px;
       background: var(--bg-card); border: 1px solid var(--border); border-radius: 9px;
       cursor: pointer; color: var(--text); transition: all 0.16s ease;
     }
+    .master-btn:hover { border-color: var(--gold-dim); background: #221e2a; }
     .master-btn.doryani.active { background: linear-gradient(135deg, rgba(163, 92, 42, 0.24), rgba(32, 20, 18, 0.92)); border-color: var(--poe-unique); }
     .master-btn.jado.active { background: linear-gradient(135deg, rgba(44, 143, 136, 0.25), rgba(16, 28, 32, 0.92)); border-color: var(--poe-gem); }
     .master-avatar {
-      width: 34px; height: 34px; border-radius: 8px; flex-shrink: 0; border: 1px solid var(--border);
-      background: radial-gradient(circle at 50% 45%, #231e2c, #0e0c12); overflow: hidden;
+      width: 44px; height: 44px; border-radius: 8px; flex-shrink: 0; border: 1px solid rgba(255, 255, 255, 0.09);
+      background: radial-gradient(circle at 50% 45%, #262030, #0e0c12); overflow: hidden;
       display: flex; align-items: center; justify-content: center; padding: 2px;
     }
-    .master-avatar img { max-width: 100%; max-height: 100%; object-fit: contain; }
-    .master-info { flex: 0 0 auto; width: 100%; min-width: 0; }
-    .master-top-line { display: flex; align-items: baseline; justify-content: center; gap: 4px; flex-wrap: wrap; }
-    .master-name { font-family: Georgia, "Times New Roman", serif; font-size: 12.5px; font-weight: 700; color: var(--gold-bright); }
-    .master-effect { font-size: 10px; color: var(--text-muted); margin-top: 1px; line-height: 1.2; white-space: normal; overflow: visible; }
-    .master-boost { display: block; font-size: 11.5px; font-weight: 800; color: var(--text); }
+    .master-avatar img { width: 100%; height: 100%; object-fit: contain; }
+    .master-info { flex: 1 1 auto; min-width: 0; padding-right: 14px; }
+    .master-top-line { display: flex; align-items: baseline; justify-content: flex-start; gap: 4px; }
+    .master-name { font-family: Georgia, "Times New Roman", serif; font-size: 12.5px; font-weight: 700; color: var(--gold-bright); line-height: 1.15; }
+    .master-effect { font-size: 10px; color: var(--text-muted); margin-top: 2px; line-height: 1.2; }
+    .master-boost { display: block; font-size: 11px; font-weight: 800; color: var(--text); }
     .master-btn.doryani.active .master-boost { color: #f4b668; }
     .master-btn.jado.active .master-boost { color: #6ef0e5; }
-    .master-sub { display: block; font-size: 9.5px; color: var(--text-muted); }
+    .master-sub { display: block; font-size: 9.5px; color: var(--text-muted); white-space: nowrap; }
     .master-status {
       position: absolute; top: 5px; right: 5px;
-      font-size: 8.5px; font-weight: 800; letter-spacing: 0.5px; text-transform: uppercase;
+      font-size: 8px; font-weight: 800; letter-spacing: 0.45px; text-transform: uppercase;
       padding: 1px 5px; border-radius: 999px; background: rgba(255, 255, 255, 0.05); border: 1px solid var(--border); color: var(--text-muted);
     }
     .master-btn.doryani.active .master-status { background: rgba(226, 153, 71, 0.2); border-color: rgba(226, 153, 71, 0.55); color: #f4b668; }
@@ -335,8 +336,18 @@
     tbody tr.item-row.low-value .ev-main { display: none; }
 
     tbody tr.variants-row { background: rgba(16, 14, 21, 0.62); }
-    tbody tr.variants-row.low-value { display: none; }
+    tbody tr.variants-row.low-value { background: rgba(11, 10, 15, 0.56); }
     tbody tr.variants-row td { padding: 0 10px 0 34px; }
+    .variant-right { display: inline-flex; align-items: center; gap: 8px; flex-shrink: 0; }
+    .variant-price {
+      font-size: 11px; font-weight: 700; font-variant-numeric: tabular-nums;
+      padding: 1px 6px; border-radius: 4px;
+      background: rgba(16, 14, 20, 0.85); border: 1px solid rgba(255, 255, 255, 0.1);
+      color: var(--text-muted); white-space: nowrap;
+    }
+    .variant-price.is-div { color: var(--div-color); border-color: rgba(230, 198, 119, 0.34); }
+    .variant-price.is-chaos { color: var(--chaos-color); border-color: rgba(169, 175, 184, 0.28); }
+    .variant-trade-lbl { font-size: 10.5px; color: var(--text-muted); }
     .variants-collapse {
       display: grid; grid-template-rows: 1fr; opacity: 1; transform: translateY(0);
       transition: grid-template-rows 0.26s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.22s ease, transform 0.26s cubic-bezier(0.22, 1, 0.36, 1), padding 0.26s ease;
@@ -633,8 +644,8 @@
   <div class="toast" id="toast"></div>
 
   <script>
-    const STORAGE_KEY = "poe2_boss_calc_v47_multiboss";
-    const PREV_STORAGE_KEY = "poe2_boss_calc_v46_multiboss";
+    const STORAGE_KEY = "poe2_boss_calc_v48_multiboss";
+    const PREV_STORAGE_KEYS = ["poe2_boss_calc_v47_multiboss", "poe2_boss_calc_v46_multiboss"];
     const LEGACY_STORAGE_KEY = "poe2_boss_calc_v45_fixed";
     const TRADE_BASE_URL = "https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast";
     const PRICE_API_URL = "https://murov2112-wq.github.io/poe2-boss-calc/data/prices.json";
@@ -655,6 +666,10 @@
 
     const DEFAULT_GLOVES_VARIANTS = [
       { id: "hf_raven", cls: "cls-raven", label: "Raven-Touched", tradeUrl: "https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAAClWPQQrCMBBFr1L-xk0QSqG0WQqKd5BSYpLWQNqESSpKyN0lglBn9Yf3ZuAnhCjiFsATnI_GreAIWm4k7lYjM6xi0eC4OiJHh1BdrJkfEQzx7Qs4rzOJp1bViYTUFMC-LwP4Lf0csSowTMbGIhRgFDj0y1sjTTyWg7Gp-65um67tkYc87PyExQQ57vZdlI5o81GrvwqTsEEjl_kAAllaFeMAAAA" }
+    ];
+
+    const DEFAULT_FLOCK_VARIANTS = [
+      { id: "rf_raven", cls: "cls-raven", label: "Raven-Touched", tradeUrl: "https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAAClWPwQrCMAyGX2Xk4mUIYzC2PYBnUW8yRu1SV-za0mailL67LSLMnJLv__OTBPDEaPXQBzCWpNHQg0e-OnZTCLEEzRZM7DJjcWJP1DtfHJThDyiB3jZLR3R8lvpenIkJkXiOTInX8HMwPSUspCJ0X0FOCePLKskl7fPCWFddWzV123QQhzhs_AEW6fm4mTctN86tlnD6e0Ew5dP5uT7Vo48U4wAAAA" }
     ];
 
     const ATLAS_MASTERS = {
@@ -730,7 +745,7 @@
           { id: "r6", group: "unique", rarity: "unique", imgUrl: "https://cdn.poe2db.tw/image/Art/2DItems/Jewels/Uniques/SplitPersonality.webp", name: "Split Personality", nameNote: "(Unidentified)", wikiUrl: getWikiUrl("Split Personality"), tradeUrl: "https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAAClWOQQoDIRRDr1Ky9gSeorTLMhRn_MIHR8X_XQzi3YuLAZtVXgIhHaJOm8B25KKcEyyEjlbdHgnDILmTYPEukfXxpCo5uch6wUCvMqtX2yfNIYH99Dt3ycMgcFSqs9jGtmDHyXJ8F14se0rKgcn_HQsuCmFM_QDCSGwHuQAAAA", priceChaos: 19 * 27.6, curr: "div", chance: 3.0, manualState: null, variantsOpen: true, variants: DEFAULT_SPLIT_VARIANTS },
           { id: "r4", group: "unique", rarity: "unique", imgUrl: "https://cdn.poe2db.tw/image/Art/2DItems/Armours/Gloves/Uniques/ChokingMists.webp", name: "Horror's Flight", nameNote: "(Unidentified)", wikiUrl: getWikiUrl("Horror's Flight"), tradeUrl: "https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAAClWOwQrCMBBEf6XMxUu-IEdB8R9Kkdhs60KalN2tIKH_LhGEOqcZ5jFMhVqwTeErympcMjyUxk3CIxF2hxwWgsetiBQ5aXdNPD8NDvZeW3HJs4QXxe4sYSRRuO-kwvf1x4Qc4TBxsgb4ftiHQ6xYWMf7IR8sR8rGE1P8uziFpIS96QPr3isFwwAAAA", priceChaos: 3, curr: "chaos", chance: 10.0, manualState: null, variantsOpen: true, variants: DEFAULT_GLOVES_VARIANTS },
           { id: "r3", group: "unique", rarity: "unique", imgUrl: "https://cdn.poe2db.tw/image/Art/2DItems/Armours/BodyArmours/Uniques/The%20Auspex.webp", name: "The Auspex", wikiUrl: getWikiUrl("The Auspex"), tradeUrl: "https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAAClWOsQrDMAxEfyVozhdk69A_KF1CKGosU4HjuJEMKSb_HnkoODfpno7jCoiiZoGhwJqU1wgDCM15w3cgOHqIuJCxx4e6W5ZEO_Sgv1TZff9mFlbqniRqvHZZ1Vj-CYzOsOegtNXHdEyNLbCwzK_GNyc7isqeyV22eQxiu6pOxVBpobwAAAA", priceChaos: 0.2, curr: "chaos", chance: 17.0, manualState: null },
-          { id: "r5", group: "unique", rarity: "unique", imgUrl: "https://cdn.poe2db.tw/image/Art/2DItems/Weapons/TwoHandWeapons/Staves/Uniques/RoostOfTheRavenKing.webp", name: "The Raven's Flock", wikiUrl: getWikiUrl("The Raven's Flock"), tradeUrl: "https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAAClWOwQoCMQxEf6Xk4mW_YD_As6g3WSS2qRvstkuTFaTsv9sehJrTzJswTAFR1E1gLJBW5RRhBCG7ZXwEgn2AiAtVdp3JnPFN8SDmGJJ9wQD6WVt0omxnjk9zUfS-8lZZG2_l94HRVew5KOUWTPvU2QILi713vpPsKCp7Jvc30WOQOq_dF7n3cKXDAAAA", priceChaos: 1, curr: "chaos", chance: 5.0, manualState: null },
+          { id: "r5", group: "unique", rarity: "unique", imgUrl: "https://cdn.poe2db.tw/image/Art/2DItems/Weapons/TwoHandWeapons/Staves/Uniques/RoostOfTheRavenKing.webp", name: "The Raven's Flock", wikiUrl: getWikiUrl("The Raven's Flock"), tradeUrl: "https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAAClWOwQoCMQxEf6Xk4mW_YD_As6g3WSS2qRvstkuTFaTsv9sehJrTzJswTAFR1E1gLJBW5RRhBCG7ZXwEgn2AiAtVdp3JnPFN8SDmGJJ9wQD6WVt0omxnjk9zUfS-8lZZG2_l94HRVew5KOUWTPvU2QILi713vpPsKCp7Jvc30WOQOq_dF7n3cKXDAAAA", priceChaos: 1, curr: "chaos", chance: 5.0, manualState: null, variantsOpen: true, variants: DEFAULT_FLOCK_VARIANTS },
           { id: "r1", group: "unique", rarity: "unique", imgUrl: "https://cdn.poe2db.tw/image/Art/2DItems/Rings/Uniques/Veilpiercer.webp", name: "Veilpiercer", wikiUrl: getWikiUrl("Veilpiercer"), tradeUrl: "https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAAClWOsQrDMAxEf6Vozhdk6y906FJCUG25EdiOsZQhmPx75aHg3qR7Oo5rIIp6CMwN9qK8Z5hByB0V35HgmiBjImNP4liYqqMKE-hZOrwn0u0UvT04fwz3Lqt6tV8AszccOCrV_liuZbANEotbBz-c7CkrByb_ty1gFNvV9QWINJ-2vAAAAA", priceChaos: 0.2, curr: "chaos", chance: 35.0, manualState: null },
           { id: "r2", group: "unique", rarity: "unique", imgUrl: "https://cdn.poe2db.tw/image/Art/2DItems/Weapons/OneHandWeapons/OneHandMaces/Uniques/Murkmaw.webp", name: "Sadist's Mercy", wikiUrl: getWikiUrl("Sadist's Mercy"), tradeUrl: "https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAAClWOsQrDMAxEfyVo6ZIvyAd0y9SxhKLachE4SrCUIZj8e-Wh4N509w6Oq6CGdihMFbbdeBOYQCkcBd-Z4BpBcCVnD4ysdtNhphJOGMHOvfF7RvlQHGYM5LSt-diz_nqU6DhxNiqtWK6lixVW1vDqcmc5khgnpvj3LmFWf9b0BZ_97TO-AAAA", priceChaos: 0.3, curr: "chaos", chance: 30.0, manualState: null },
           { id: "r9", group: "extra", rarity: "currency", imgUrl: "https://cdn.poe2db.tw/image/Art/2DItems/Currency/Delirium/DeliriumEndgameSocketable.webp", name: "Raven-Touched Shard", wikiUrl: getWikiUrl("Raven-Touched Shard"), ninjaUrl: "https://poe.ninja/poe2/economy/conquerorsofwraeclast/soul-cores/raven-touched-shard", priceChaos: 125.7 * 27.6, curr: "div", chance: 2.5, manualState: null },
@@ -818,6 +833,7 @@
         divRate: 27.6,
         dimThresholdChaos: 5,
         masters: { doryani: false, jado: false },
+        variantPrices: {},
         bosses
       };
     }
@@ -858,13 +874,20 @@
     function loadState() {
       try {
         const raw = localStorage.getItem(STORAGE_KEY);
-        const prevRaw = !raw ? localStorage.getItem(PREV_STORAGE_KEY) : null;
+        let prevRaw = null;
+        if (!raw) {
+          for (const k of PREV_STORAGE_KEYS) {
+            const val = localStorage.getItem(k);
+            if (val) { prevRaw = val; break; }
+          }
+        }
         if (raw || prevRaw) {
           const p = JSON.parse(raw || prevRaw);
           const rate = Math.max(1, round1(p.divRate) || 27.6);
           const dimThresholdChaos = round1(p.dimThresholdChaos ?? 5);
           const masters = { doryani: Boolean(p.masters && p.masters.doryani), jado: Boolean(p.masters && p.masters.jado) };
           if (masters.doryani) masters.jado = false;
+          const variantPrices = (p.variantPrices && typeof p.variantPrices === "object") ? p.variantPrices : {};
           const bosses = {};
           BOSS_ORDER.forEach(id => {
             const bs = mergeBossState(id, p.bosses && p.bosses[id], rate);
@@ -878,6 +901,7 @@
             divRate: rate,
             dimThresholdChaos,
             masters,
+            variantPrices,
             bosses
           };
         }
@@ -947,6 +971,17 @@
     const fmtDivS = (v, s = false) => `${s && v > 0 ? "+" : ""}${(Number.isFinite(v) ? v : 0).toFixed(1)} Div`;
     const fmtPct = (v) => `${parseFloat((Number.isFinite(v) ? v : 0).toFixed(2))}%`;
     const fmtSec = (s) => s < 60 ? `${Math.round(s)}s` : s < 3600 ? `${Math.round(s / 60)}m` : `${(s / 3600).toFixed(1)}h`;
+    const formatVariantPriceHtml = (vid) => {
+      const vp = state.variantPrices && state.variantPrices[vid];
+      if (!vp || !Number.isFinite(parseFloat(vp.price))) {
+        return `<span class="variant-price" data-variant-price="${esc(vid)}" title="Price-check only (не входит в EV)">—</span>`;
+      }
+      const c = normCurr(vp.curr);
+      const val = round1(vp.price);
+      const cls = c === "chaos" ? "is-chaos" : "is-div";
+      const lbl = c === "chaos" ? `${val} Chaos` : `${val} Div`;
+      return `<span class="variant-price ${cls}" data-variant-price="${esc(vid)}" title="Live price-check с Trade (не считается в профит)">${lbl}</span>`;
+    };
     const esc = (s) => String(s || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
     const imgHtml = (item) => `<img src="${esc(item.imgUrl)}" alt="${esc(item.name)}" referrerpolicy="no-referrer" loading="eager" onerror="this.style.visibility='hidden'" />`;
 
@@ -1154,7 +1189,7 @@
           const hasVar = Array.isArray(item.variants) && item.variants.length > 0;
           const openVar = hasVar && item.variantsOpen !== false;
           const tr = document.createElement("tr");
-          tr.className = "item-row" + (low ? " low-value" : "") + (openVar && !low ? " has-variants" : "");
+          tr.className = "item-row" + (low ? " low-value" : "") + (openVar ? " has-variants" : "");
           tr.dataset.id = item.id;
           const curDisp = `${displayPrice(item.priceChaos, item.curr)} ${item.curr === "chaos" ? "Chaos" : "Div"}`;
           const uiTip = low ? `Включить обратно в расчёт (${curDisp})` : `Исключить из расчёта (цена ${curDisp} сохранится)`;
@@ -1187,7 +1222,7 @@
             vr.className = "variants-row" + (low ? " low-value" : "");
             vr.dataset.parentId = item.id;
             const collapseCls = openVar ? "" : " is-collapsed";
-            vr.innerHTML = `<td colspan="4"><div class="variants-collapse${collapseCls}"><div class="variants-collapse-inner"><div class="variants-list">${item.variants.map(v => `<a class="variant-link ${v.cls}" href="${esc(v.tradeUrl)}" target="_blank" rel="noopener noreferrer" title="${esc(v.modStat || v.label)}"><span>${esc(v.label)}</span><span style="font-size:10.5px;color:var(--text-muted)">Trade &#8599;</span></a>`).join("")}</div></div></div></td>`;
+            vr.innerHTML = `<td colspan="4"><div class="variants-collapse${collapseCls}"><div class="variants-collapse-inner"><div class="variants-list">${item.variants.map(v => `<a class="variant-link ${v.cls}" href="${esc(v.tradeUrl)}" target="_blank" rel="noopener noreferrer" title="${esc(v.modStat || v.label)}"><span>${esc(v.label)}</span><span class="variant-right">${formatVariantPriceHtml(v.id)}<span class="variant-trade-lbl">Trade &#8599;</span></span></a>`).join("")}</div></div></div></td>`;
             elLootBody.appendChild(vr);
           }
         });
@@ -1278,7 +1313,7 @@
         const tr = elLootBody.querySelector(`tr.item-row[data-id="${item.id}"]`);
         if (tr) {
           tr.classList.toggle("low-value", low);
-          tr.classList.toggle("has-variants", openVar && !low);
+          tr.classList.toggle("has-variants", openVar);
           const btn = tr.querySelector(".disable-btn");
           const curDisp = `${displayPrice(item.priceChaos, item.curr)} ${item.curr === "chaos" ? "Chaos" : "Div"}`;
           btn.textContent = low ? "Enable" : "Disable";
@@ -1645,7 +1680,7 @@
         item.variantsOpen = item.variantsOpen === false;
         const openVar = item.variantsOpen !== false;
         btn.innerHTML = `${item.variants.length} variants ${openVar ? "&#9662;" : "&#9656;"}`;
-        tr.classList.toggle("has-variants", openVar && !isLow(item));
+        tr.classList.toggle("has-variants", openVar);
         const vr = elLootBody.querySelector(`tr.variants-row[data-parent-id="${item.id}"]`);
         const box = vr && vr.querySelector(".variants-collapse");
         if (box) box.classList.toggle("is-collapsed", !openVar);
@@ -1713,6 +1748,17 @@
                     }
                   }
                 });
+              });
+            }
+
+            if (data && data.variantPrices && typeof data.variantPrices === "object") {
+              if (!state.variantPrices || typeof state.variantPrices !== "object") state.variantPrices = {};
+              Object.entries(data.variantPrices).forEach(([vid, row]) => {
+                if (!row || typeof row !== "object") return;
+                const rawP = parseFloat(row.price);
+                if (Number.isFinite(rawP) && rawP >= 0) {
+                  state.variantPrices[vid] = { price: round1(rawP), curr: normCurr(row.curr) };
+                }
               });
             }
 
