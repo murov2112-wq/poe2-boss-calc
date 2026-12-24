@@ -28,7 +28,7 @@ LEAGUE_CANDIDATES = [
 
 USER_AGENT = os.environ.get(
     "POE2_USER_AGENT",
-    "OAuth poe2-boss-calc/1.6 (contact: murov2112-wq@github)",
+    "OAuth poe2-boss-calc/1.7 (contact: murov2112-wq@github)",
 )
 POESESSID = os.environ.get("POESESSID", "").strip()
 ENABLE_TRADE2 = os.environ.get("POE2_DISABLE_TRADE", "").strip() not in ("1", "true", "yes")
@@ -177,7 +177,7 @@ TRADE2_VARIANT_TARGETS: dict[str, dict] = {
         "corrupted": None,
         "ilvl_min": None,
     },
-    # Raven-Touched variants (uncorrupted first, fallback to any corruption if 0 uncorrupted listed)
+    # Raven-Touched variants (gloves & body armour — uncorrupted first, fallback to any corruption if 0 uncorrupted listed)
     "hf_raven": {
         "name": "Horror's Flight",
         "type": "Engraved Bracers",
@@ -187,9 +187,9 @@ TRADE2_VARIANT_TARGETS: dict[str, dict] = {
         "ilvl_min": None,
         "fallback_any_corrupt": True,
     },
-    "rf_raven": {
-        "name": "The Raven's Flock",
-        "type": "Perching Staff",
+    "au_raven": {
+        "name": "The Auspex",
+        "type": "Exquisite Vest",
         "stats_filters": [{"id": "explicit.stat_3198163869"}],
         "identified": None,
         "corrupted": False,
@@ -531,13 +531,11 @@ def query_trade2_once(
         if status_code == 403:
             return None, "trade2:blocked_403", True
         if status_code != 200 or not isinstance(search_res, dict):
-            # Don't burn another request on error/429
             return None, f"trade2:err_{status_code}", False
 
         query_id = search_res.get("id")
         result_ids = search_res.get("result")
         if not query_id or not isinstance(result_ids, list) or not result_ids:
-            # Truly 0 listings for this status; try fallback status if allowed
             continue
 
         batch = [str(x) for x in result_ids[:10] if x]
@@ -801,7 +799,7 @@ def main() -> None:
             else:
                 print(f"[{item_key}] Trade2 lookup returned no price ({tag or 'empty'}); falling back")
 
-    # 2) Fetch informational variant prices (Split Personality classes + Raven-Touched gloves/staff)
+    # 2) Fetch informational variant prices (Split Personality classes + Raven-Touched gloves/body armour)
     variant_matched = 0
     if ENABLE_TRADE2 and not trade2_blocked:
         for var_key, spec in TRADE2_VARIANT_TARGETS.items():
@@ -822,9 +820,9 @@ def main() -> None:
             else:
                 print(f"[var:{var_key}] Trade2 lookup returned no price ({tag or 'empty'})")
 
-    # Preserve cached variant prices for any variant missed in this run
+    # Preserve cached variant prices for any active variant missed in this run
     for vk, vv in prev_variant_prices.items():
-        if vk not in variant_prices and isinstance(vv, dict) and "price" in vv and "curr" in vv:
+        if vk in TRADE2_VARIANT_TARGETS and vk not in variant_prices and isinstance(vv, dict) and "price" in vv and "curr" in vv:
             variant_prices[vk] = vv
             if vk in prev_variant_sources:
                 variant_sources[vk] = f"cached:{prev_variant_sources[vk]}"
