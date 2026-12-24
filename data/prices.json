@@ -1,14 +1,14 @@
 {
   "schemaVersion": 3,
-  "updatedAt": "2026-12-24T05:53:18.587597+00:00",
+  "updatedAt": "2026-12-24T06:21:51.923040+00:00",
   "league": "Conquerors of Wraeclast",
   "divRate": 24.84,
-  "entryCost": 3.6,
+  "entryCost": 3.73,
   "entryCurr": "div",
   "entries": {
     "tangmazu": {
       "ef_tang_1": {
-        "price": 3.6,
+        "price": 3.73,
         "curr": "div"
       }
     },
@@ -18,23 +18,23 @@
         "curr": "div"
       },
       "ef_arb_2": {
-        "price": 2.41,
+        "price": 2.48,
         "curr": "div"
       },
       "ef_arb_3": {
-        "price": 2.3,
+        "price": 2.33,
         "curr": "div"
       }
     },
     "divinity": {
       "ef_div_1": {
-        "price": 2.01,
+        "price": 1.96,
         "curr": "div"
       }
     },
     "xesht": {
       "ef_xes_1": {
-        "price": 4.89,
+        "price": 4.86,
         "curr": "div"
       }
     },
@@ -52,40 +52,40 @@
     },
     "kulemak": {
       "ef_kul_1": {
-        "price": 3.17,
+        "price": 3.12,
         "curr": "div"
       }
     },
     "sevira": {
       "ef_sev_1": {
-        "price": 2.68,
+        "price": 2.55,
         "curr": "div"
       },
       "ef_sev_2": {
-        "price": 3.03,
+        "price": 2.85,
         "curr": "div"
       },
       "ef_sev_3": {
-        "price": 2.78,
+        "price": 2.64,
         "curr": "div"
       }
     }
   },
   "prices": {
     "a1": {
-      "price": 14.86,
+      "price": 14.11,
       "curr": "div"
     },
     "a2": {
-      "price": 10.71,
+      "price": 10.87,
       "curr": "div"
     },
     "a3": {
-      "price": 7.0,
+      "price": 6.0,
       "curr": "chaos"
     },
     "a6": {
-      "price": 1.65,
+      "price": 1.61,
       "curr": "div"
     },
     "d1": {
@@ -100,6 +100,38 @@
       "price": 4.0,
       "curr": "chaos"
     },
+    "b1": {
+      "price": 2.0,
+      "curr": "chaos"
+    },
+    "b2": {
+      "price": 11.0,
+      "curr": "chaos"
+    },
+    "ab1": {
+      "price": 15.0,
+      "curr": "chaos"
+    },
+    "k1": {
+      "price": 1.81,
+      "curr": "div"
+    },
+    "k2": {
+      "price": 29.0,
+      "curr": "div"
+    },
+    "k10": {
+      "price": 0.6,
+      "curr": "chaos"
+    },
+    "s1": {
+      "price": 29.0,
+      "curr": "div"
+    },
+    "s2": {
+      "price": 0.4,
+      "curr": "chaos"
+    },
     "r6": {
       "price": 11.0,
       "curr": "div"
@@ -107,14 +139,6 @@
     "r4": {
       "price": 1.0,
       "curr": "div"
-    },
-    "x1": {
-      "price": 3.0,
-      "curr": "div"
-    },
-    "x2": {
-      "price": 3.0,
-      "curr": "chaos"
     },
     "r1": {
       "price": 0.2,
@@ -133,11 +157,11 @@
       "curr": "chaos"
     },
     "r7": {
-      "price": 2.9,
+      "price": 2.8,
       "curr": "chaos"
     },
     "r8": {
-      "price": 5.6,
+      "price": 5.8,
       "curr": "chaos"
     },
     "r9": {
@@ -153,11 +177,11 @@
       "curr": "chaos"
     },
     "a7": {
-      "price": 8.6,
+      "price": 8.7,
       "curr": "chaos"
     },
     "a8": {
-      "price": 10.56,
+      "price": 10.43,
       "curr": "div"
     },
     "d2": {
@@ -173,20 +197,28 @@
       "curr": "chaos"
     },
     "d7": {
-      "price": 4.1,
+      "price": 4.3,
       "curr": "chaos"
     },
     "d8": {
-      "price": 1.1,
+      "price": 1.0,
       "curr": "chaos"
     },
     "d9": {
-      "price": 43.83,
+      "price": 44.21,
       "curr": "div"
     },
     "d10": {
-      "price": 19.72,
+      "price": 19.76,
       "curr": "div"
+    },
+    "x1": {
+      "price": 3.0,
+      "curr": "div"
+    },
+    "x2": {
+      "price": 2.4,
+      "curr": "chaos"
     },
     "x3": {
       "price": 1.0,
@@ -209,32 +241,24 @@
       "curr": "chaos"
     },
     "x8": {
-      "price": 173.4,
+      "price": 174.8,
       "curr": "div"
     },
     "x9": {
-      "price": 7.56,
+      "price": 7.39,
       "curr": "div"
     },
     "x10": {
-      "price": 19.85,
+      "price": 19.59,
       "curr": "div"
     },
     "x11": {
-      "price": 16.28,
+      "price": 16.4,
       "curr": "div"
     },
     "x12": {
-      "price": 17.23,
+      "price": 17.06,
       "curr": "div"
-    },
-    "b1": {
-      "price": 2.0,
-      "curr": "chaos"
-    },
-    "b2": {
-      "price": 18.4,
-      "curr": "chaos"
     },
     "b3": {
       "price": 0.3,
@@ -249,28 +273,24 @@
       "curr": "chaos"
     },
     "b6": {
-      "price": 14.51,
+      "price": 14.89,
       "curr": "div"
     },
     "b7": {
-      "price": 3.1,
+      "price": 3.2,
       "curr": "chaos"
     },
     "b8": {
-      "price": 20.5,
+      "price": 21.0,
       "curr": "chaos"
     },
     "b9": {
-      "price": 2.24,
+      "price": 2.19,
       "curr": "div"
     },
     "b10": {
-      "price": 1.65,
+      "price": 2.8,
       "curr": "div"
-    },
-    "ab1": {
-      "price": 9.8,
-      "curr": "chaos"
     },
     "ab4": {
       "price": 0.2,
@@ -289,7 +309,7 @@
       "curr": "chaos"
     },
     "ab7": {
-      "price": 1.2,
+      "price": 1.0,
       "curr": "chaos"
     },
     "ab8": {
@@ -312,24 +332,12 @@
       "price": 1.6,
       "curr": "chaos"
     },
-    "k1": {
-      "price": 1.3,
-      "curr": "div"
-    },
-    "k2": {
-      "price": 20.0,
-      "curr": "div"
-    },
     "k3": {
       "price": 0.1,
       "curr": "chaos"
     },
     "k4": {
       "price": 0.1,
-      "curr": "chaos"
-    },
-    "k10": {
-      "price": 0.3,
       "curr": "chaos"
     },
     "k5": {
@@ -349,15 +357,7 @@
       "curr": "chaos"
     },
     "k9": {
-      "price": 3.2,
-      "curr": "chaos"
-    },
-    "s1": {
-      "price": 24.0,
-      "curr": "div"
-    },
-    "s2": {
-      "price": 0.4,
+      "price": 3.4,
       "curr": "chaos"
     },
     "s3": {
@@ -381,38 +381,44 @@
       "curr": "chaos"
     },
     "s8": {
-      "price": 1.0,
-      "curr": "chaos"
-    },
-    "s9": {
-      "price": 12.7,
-      "curr": "chaos"
-    },
-    "s10": {
-      "price": 4.69,
-      "curr": "div"
-    },
-    "s11": {
       "price": 0.8,
       "curr": "chaos"
     },
+    "s9": {
+      "price": 14.5,
+      "curr": "chaos"
+    },
+    "s10": {
+      "price": 4.73,
+      "curr": "div"
+    },
+    "s11": {
+      "price": 0.9,
+      "curr": "chaos"
+    },
     "s12": {
-      "price": 122.5,
+      "price": 121.5,
       "curr": "div"
     }
   },
   "priceSources": {
-    "a1": "trade2:unid:securable:n=7",
-    "a2": "trade2:unid:securable:n=5",
-    "a3": "trade2:unid:securable:n=6",
-    "a6": "trade2:unid:securable:n=7",
-    "d1": "trade2:unid:securable:n=8",
+    "a1": "trade2:unid:securable:n=5",
+    "a2": "trade2:unid:securable:n=8",
+    "a3": "trade2:unid:securable:n=8",
+    "a6": "trade2:unid:securable:n=8",
+    "d1": "trade2:unid:securable:n=9",
     "d5": "trade2:unid:securable:n=10",
     "d6": "trade2:unid:securable:n=10",
-    "r6": "trade2:unid:securable:n=9",
-    "r4": "trade2:unid:securable:n=8",
-    "x1": "trade2:unid:securable:n=9",
-    "x2": "trade2:unid:securable:n=10",
+    "b1": "trade2:unid:securable:n=10",
+    "b2": "trade2:unid:securable:n=9",
+    "ab1": "trade2:unid:securable:n=3",
+    "k1": "trade2:unid:securable:n=8",
+    "k2": "trade2:unid:securable:n=1",
+    "k10": "trade2:unid:securable:n=10",
+    "s1": "trade2:unid:securable:n=10",
+    "s2": "trade2:unid:securable:n=9",
+    "r6": "trade2:unid:securable:n=7",
+    "r4": "trade2:unid:securable:n=10",
     "r1": "stash:veilpiercer-amethyst-ring",
     "r2": "stash:sadists-mercy-flanged-mace",
     "r3": "stash:the-auspex-exquisite-vest",
@@ -431,6 +437,8 @@
     "d8": "exchange:LineageSupportGems:prototype-seventeen",
     "d9": "exchange:LineageSupportGems:her-declaration",
     "d10": "exchange:LineageSupportGems:seraphs-heart",
+    "x1": "cached:trade2:unid:securable:n=9",
+    "x2": "stash:hand-of-wisdom-and-action-spiral-wraps",
     "x3": "stash:the-pandemonius-lapis-amulet",
     "x4": "stash:xophs-blood-amber-amulet",
     "x5": "stash:choir-of-the-storm-jade-amulet",
@@ -441,8 +449,6 @@
     "x10": "exchange:LineageSupportGems:xophs-pyre",
     "x11": "exchange:LineageSupportGems:tuls-stillness",
     "x12": "exchange:LineageSupportGems:eshs-radiance",
-    "b1": "stash:sylvans-effigy-stoic-sceptre",
-    "b2": "stash:periphery-heartwood-shortbow",
     "b3": "stash:forgotten-warden-primal-markings",
     "b4": "stash:liminal-coil-twisted-wand",
     "b5": "stash:vestige-of-darkness-tenebrous-crown",
@@ -451,10 +457,9 @@
     "b8": "exchange:Idols:carved-cunning",
     "b9": "exchange:Idols:carved-tenacity",
     "b10": "exchange:LineageSupportGems:mórrigans-insight",
-    "ab1": "stash:twisted-empyrean-aberrant-sledge",
     "ab4": "trade2:fallback:online:n=10",
     "ab5": "trade2:fallback:online:n=10",
-    "ab6": "trade2:fallback:online:n=3",
+    "ab6": "trade2:fallback:online:n=4",
     "ab13": "trade2:fallback:online:n=10",
     "ab7": "exchange:LineageSupportGems:olroths-conviction",
     "ab8": "exchange:LineageSupportGems:olroths-hubris",
@@ -462,18 +467,13 @@
     "ab10": "exchange:Runes:emergent-possibility",
     "ab11": "exchange:Runes:emergent-vigour",
     "ab12": "exchange:Runes:emergent-instinct",
-    "k1": "stash:undying-hate-timeless-jewel",
-    "k2": "stash:the-masters-reach-tethering-bands",
     "k3": "stash:the-unborn-lich-ravenous-staff",
     "k4": "stash:darkness-enthroned-fine-belt",
-    "k10": "stash:the-watcher-in-the-dark-rotwood-oar",
     "k5": "exchange:Abyss:ancient-jawbone",
     "k6": "exchange:Abyss:ancient-rib",
     "k7": "exchange:Abyss:ancient-collarbone",
     "k8": "stash:grip-of-kulemak-abyssal-signet",
     "k9": "exchange:LineageSupportGems:tecrods-revenge",
-    "s1": "stash:pale-sovereigns-demand-diamond",
-    "s2": "stash:reins-of-the-lord-scarlet-pendant",
     "s3": "stash:belmunds-bane-winged-dagger",
     "s4": "stash:belmunds-bandolier-loaded-belt",
     "s5": "stash:cradle-of-blood-anemic-flask",
@@ -487,7 +487,7 @@
   },
   "variantPrices": {
     "sp_shadow": {
-      "price": 25.0,
+      "price": 36.5,
       "curr": "div"
     },
     "sp_ranger": {
@@ -499,11 +499,11 @@
       "curr": "div"
     },
     "sp_sorceress": {
-      "price": 22.0,
+      "price": 20.0,
       "curr": "div"
     },
     "sp_mercenary": {
-      "price": 13.0,
+      "price": 15.0,
       "curr": "div"
     },
     "sp_templar": {
@@ -544,7 +544,7 @@
     }
   },
   "variantPriceSources": {
-    "sp_shadow": "trade2:variant:securable:n=9",
+    "sp_shadow": "trade2:variant:securable:n=6",
     "sp_ranger": "trade2:variant:securable:n=10",
     "sp_warrior": "trade2:variant:securable:n=9",
     "sp_sorceress": "trade2:variant:securable:n=10",
@@ -552,12 +552,12 @@
     "sp_templar": "trade2:variant:securable:n=10",
     "hf_raven": "trade2:variant:securable:n=9",
     "au_raven": "trade2:variant:securable:n=8",
-    "cm_massive": "trade2:variant:securable:n=10",
-    "cm_verylarge": "trade2:variant:securable:n=10",
-    "cm_large": "trade2:variant:securable:n=9",
-    "cm_medlarge": "trade2:variant:securable:n=6",
-    "cm_medium": "trade2:variant:securable:n=10",
-    "cm_small": "trade2:variant:securable:n=10"
+    "cm_massive": "cached:trade2:variant:securable:n=10",
+    "cm_verylarge": "cached:trade2:variant:securable:n=10",
+    "cm_large": "cached:trade2:variant:securable:n=9",
+    "cm_medlarge": "cached:trade2:variant:securable:n=6",
+    "cm_medium": "cached:trade2:variant:securable:n=10",
+    "cm_small": "cached:trade2:variant:securable:n=10"
   },
   "variantLinks": {
     "cm_massive": "https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAACi2NzQrCMBCEX0X2HDzUH0qvevUJpEhsVlxIsyHZQkuad3erXuYwH99MgSxWpgxdAY5CHKCDjMOU7NMjVPPliu8FZImo1AYHBl7kBdMPkNMa5-hpINlvwuNwPjanptVcW6h97Q0EO276hYMk9h7d7oZiR07xzZmybv4PrqStntQPqeZpUp0AAAA",
