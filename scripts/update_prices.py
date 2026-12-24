@@ -21,7 +21,7 @@ if hasattr(sys.stdout, "reconfigure"):
     sys.stdout.reconfigure(line_buffering=True)
 
 OUT_PATH = Path("data/prices.json")
-SCHEMA_VERSION = 4
+SCHEMA_VERSION = 5
 
 LEAGUE_CANDIDATES = [
     x.strip()
@@ -52,6 +52,11 @@ TRADE2_BASE_URL = os.environ.get("POE2_TRADE_BASE", "https://www.pathofexile.com
 EXCHANGE_TYPES = [
     "Currency",
     "Fragments",
+    "ForgemarksAndBloodmarks",
+    "Forgemarks",
+    "Bloodmarks",
+    "Verisium",
+    "VerisiumOres",
     "AbyssalBones",
     "Abyss",
     "AbyssBones",
@@ -97,6 +102,8 @@ EXCHANGE_TYPES = [
 # Expanded PoE 2 poe.ninja stash overview types (checked for Uniques + non-unique fallbacks)
 STASH_ITEM_TYPES = [
     "UniqueAccessories",
+    "Verisium",
+    "ForgemarksAndBloodmarks",
     "UniqueWeapons",
     "UniqueArmours",
     "UniqueJewels",
@@ -129,6 +136,9 @@ STASH_ITEM_TYPES = [
 STASH_CURRENCY_TYPES = [
     "Currency",
     "Fragments",
+    "ForgemarksAndBloodmarks",
+    "Verisium",
+    "Idols",
     "Abyss",
     "AbyssalBones",
     "Expedition",
@@ -139,6 +149,11 @@ STASH_CURRENCY_TYPES = [
 # Explicit poe.ninja URL category slug hints (HTTP-verified before writing to prices.json)
 CAT_SLUG_HINTS: dict[str, list[str]] = {
     "Currency": ["currency"],
+    "ForgemarksAndBloodmarks": ["forgemarks-and-bloodmarks"],
+    "Forgemarks": ["forgemarks-and-bloodmarks"],
+    "Bloodmarks": ["forgemarks-and-bloodmarks"],
+    "Verisium": ["verisium"],
+    "VerisiumOres": ["verisium"],
     "Fragments": ["fragments", "currency"],
     "Abyss": ["abyssal-bones", "abyss-bones", "abyss-currency", "abyss", "bones", "currency"],
     "AbyssalBones": ["abyssal-bones", "abyss-bones", "abyss-currency", "abyss", "bones", "currency"],
@@ -327,6 +342,23 @@ NINJA_STRICT_IDS: set[str] = {
     "s8",
     "ab4", "ab5", "ab6", "ab13",
     "k5", "k6", "k7",
+    "b6", "b7", "b8", "b9",
+}
+
+# Verified canonical poe.ninja URL paths (prevents SPA false-200 / wrong-category 404s)
+NINJA_URL_OVERRIDES: dict[str, str] = {
+    "s8": "forgemarks-and-bloodmarks/bloodvial-of-sevira",
+    "ab4": "verisium?name=Warding+Starlit+Ore",
+    "ab5": "verisium?name=Venerable+Starlit+Ore",
+    "ab6": "verisium?name=Revered+Starlit+Ore",
+    "ab13": "verisium?name=Veridical+Starlit+Ore",
+    "k5": "abyssal-bones/ancient-jawbone",
+    "k6": "abyssal-bones/ancient-rib",
+    "k7": "abyssal-bones/ancient-collarbone",
+    "b6": "idols/carved-majesty",
+    "b7": "idols/carved-mischief",
+    "b8": "idols/carved-cunning",
+    "b9": "idols/carved-tenacity",
 }
 
 UNIQUE_ITEMS: dict[str, dict] = {
@@ -745,6 +777,10 @@ TRADE2_VARIANT_TARGETS: dict[str, dict] = {
 
 SHARD_NAMES = ("tangmazu", "arbiters", "xesht", "pinnacles", "darkness_1", "darkness_2", "darkness_3")
 DARKNESS_MIN_EFFECT_ROLL = 80
+DARKNESS_EFFECT_STAT_ID = "explicit.stat_2081918629"  # #% increased effect of Socketed Augment Items
+DARKNESS_KNOWN_SLOT_STATS: list[tuple[str, str, str]] = [
+    ("explicit.stat_1087787187", "Body Armours", "Socketed Augment Items grant bonuses as though Socketed into Body Armours"),
+]
 
 TRADE_CURRENCY_ALIASES: dict[str, list[str]] = {
     "divine": ["divine", "divine-orb"],
@@ -1126,6 +1162,13 @@ def row_to_div_and_chaos(
     cv = pick_number(row, ("chaosValue", "chaosEquivalent"))
     if cv is not None:
         return cv / div_rate, cv
+
+    ev = pick_number(row, ("exaltedValue",))
+    if ev is not None and core_rates:
+        ex_per_div = core_rates.get("exalted") or core_rates.get("exalted-orb")
+        if core_primary in ("divine", "divine-orb") and ex_per_div and ex_per_div > 0:
+            dv2 = ev / ex_per_div
+            return dv2, dv2 * div_rate
 
     return None
 
@@ -1961,38 +2004,52 @@ def resolve_darkness_enthroned_stats(
                     if tmpl not in sample_slot_templates:
                         sample_slot_templates.append(tmpl)
 
-    # 1. Match effect_stat_id (preferring explicit, checking implicit/enchant only if missing)
-    def score_effect_entries(entries: list[dict]) -> list[tuple[int, str, str]]:
-        cands: list[tuple[int, str, str]] = []
-        for entry in entries:
-            eid = str(entry.get("id") or "")
-            text = str(entry.get("text") or "").strip()
-            tl = text.lower()
-            if "|" in eid:
-                continue
-            if "socketed" in tl and "effect" in tl and ("item" in tl or "augment" in tl or "rune" in tl):
-                score = 0
-                if sample_effect_norm and tl == sample_effect_norm:
-                    score += 100
-                if "effect of socketed items" in tl:
-                    score += 50
-                elif "socketed items" in tl and "increased effect" in tl:
-                    score += 40
-                if "belt" in tl or "this item" in tl:
-                    score += 15
-                if "socketed gems" in tl or "abyss" in tl or "jewel" in tl or "skill" in tl:
-                    score -= 40
-                if "#" in tl:
-                    score += 10
-                if score >= 30:
-                    cands.append((score, eid, text))
-        return cands
+    # 1. Match effect_stat_id (exact official stat explicit.stat_2081918629 first, then wording matcher)
+    for entry in all_explicit + all_other:
+        if str(entry.get("id") or "") == DARKNESS_EFFECT_STAT_ID:
+            effect_stat_id = DARKNESS_EFFECT_STAT_ID
+            print(f"[darkness:effect] exact canonical {effect_stat_id}: {entry.get('text')!r}")
+            break
 
-    effect_candidates = score_effect_entries(all_explicit) or score_effect_entries(all_other)
-    if effect_candidates:
-        effect_candidates.sort(key=lambda x: (-x[0], len(x[2])))
-        effect_stat_id = effect_candidates[0][1]
-        print(f"[darkness:effect] matched {effect_stat_id}: {effect_candidates[0][2]!r}")
+    if not effect_stat_id:
+        def score_effect_entries(entries: list[dict]) -> list[tuple[int, str, str]]:
+            cands: list[tuple[int, str, str]] = []
+            for entry in entries:
+                eid = str(entry.get("id") or "")
+                text = str(entry.get("text") or "").strip()
+                tl = text.lower()
+                if "|" in eid:
+                    continue
+                if "socketed" in tl and "effect" in tl and ("item" in tl or "augment" in tl or "rune" in tl):
+                    score = 0
+                    if sample_effect_norm and tl == sample_effect_norm:
+                        score += 100
+                    if "effect of socketed augment items" in tl:
+                        score += 90
+                    elif "effect of socketed augment" in tl:
+                        score += 75
+                    elif "effect of socketed items" in tl:
+                        score += 55
+                    elif "increased effect" in tl and "socketed" in tl and ("augment" in tl or "item" in tl):
+                        score += 45
+                    if "belt" in tl or "this item" in tl:
+                        score += 15
+                    if "socketed gems" in tl or "abyss" in tl or "jewel" in tl or "skill" in tl:
+                        score -= 40
+                    if "#" in tl:
+                        score += 10
+                    if score >= 30:
+                        cands.append((score, eid, text))
+            return cands
+
+        effect_candidates = score_effect_entries(all_explicit) or score_effect_entries(all_other)
+        if effect_candidates:
+            effect_candidates.sort(key=lambda x: (-x[0], len(x[2])))
+            effect_stat_id = effect_candidates[0][1]
+            print(f"[darkness:effect] matched {effect_stat_id}: {effect_candidates[0][2]!r}")
+        else:
+            effect_stat_id = DARKNESS_EFFECT_STAT_ID
+            print(f"[darkness:effect] fallback canonical {effect_stat_id}")
 
     # 2. Match ALL slot-variant stats
     def register_variant(stat_id: str, label_raw: str, mod_text: str) -> None:
@@ -2087,6 +2144,11 @@ def resolve_darkness_enthroned_stats(
                     lbl = _extract_slot_label(text)
                     if lbl:
                         register_variant(eid, lbl, text)
+
+    existing_stat_ids = {v["stat_id"] for v in slot_map.values()}
+    for known_sid, known_lbl, known_mod in DARKNESS_KNOWN_SLOT_STATS:
+        if known_sid not in existing_stat_ids:
+            register_variant(known_sid, known_lbl, known_mod)
 
     variants = sorted(slot_map.values(), key=lambda x: x["id"])
     return effect_stat_id, variants
@@ -2706,6 +2768,7 @@ def run_darkness_shard(
             if len(slots2) > len(slot_variants):
                 slot_variants = slots2
 
+    effect_stat_id = effect_stat_id or DARKNESS_EFFECT_STAT_ID
     print(
         f"[darkness:{shard}] effect_stat={effect_stat_id} "
         f"total_variants={len(slot_variants)} -> {[v['label'] for v in slot_variants]}"
@@ -3177,7 +3240,12 @@ def merge_and_write(partials: list[dict], snap: dict, prev: dict, t0: float) -> 
         )
         if icon_url and item_key not in icons:
             icons[item_key] = icon_url
-        if not is_u and link_obj:
+        if item_key in NINJA_URL_OVERRIDES:
+            item_links[item_key] = {
+                "url": f"https://poe.ninja/poe2/economy/{league_slug}/{NINJA_URL_OVERRIDES[item_key]}",
+                "label": "Ninja",
+            }
+        elif not is_u and link_obj:
             item_links[item_key] = link_obj
 
         if item_key in prices:
