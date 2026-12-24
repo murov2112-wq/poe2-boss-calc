@@ -1,55 +1,147 @@
 {
-  "updatedAt": "2026-12-24T03:50:22.876711+00:00",
+  "updatedAt": "2026-12-24T04:27:34.253665+00:00",
   "league": "Conquerors of Wraeclast",
-  "divRate": 25.23,
-  "entryCost": 3.41,
+  "divRate": 25.06,
+  "entryCost": 3.49,
   "entryCurr": "div",
   "entries": {
     "tangmazu": {
       "ef_tang_1": {
-        "price": 3.41,
+        "price": 3.49,
         "curr": "div"
       }
     },
     "arbiter": {
       "ef_arb_1": {
-        "price": 2.29,
+        "price": 2.31,
         "curr": "div"
       },
       "ef_arb_2": {
-        "price": 2.3,
+        "price": 2.35,
         "curr": "div"
       },
       "ef_arb_3": {
-        "price": 2.25,
+        "price": 2.28,
+        "curr": "div"
+      }
+    },
+    "divinity": {
+      "ef_div_1": {
+        "price": 2.06,
+        "curr": "div"
+      }
+    },
+    "xesht": {
+      "ef_xes_1": {
+        "price": 4.9,
+        "curr": "div"
+      }
+    },
+    "bodach": {
+      "ef_bod_1": {
+        "price": 0.6,
+        "curr": "chaos"
+      }
+    },
+    "aberration": {
+      "ef_abe_1": {
+        "price": 3.7,
+        "curr": "chaos"
+      }
+    },
+    "kulemak": {
+      "ef_kul_1": {
+        "price": 3.21,
+        "curr": "div"
+      }
+    },
+    "sevira": {
+      "ef_sev_1": {
+        "price": 2.77,
+        "curr": "div"
+      },
+      "ef_sev_2": {
+        "price": 3.2,
+        "curr": "div"
+      },
+      "ef_sev_3": {
+        "price": 2.95,
         "curr": "div"
       }
     }
   },
   "prices": {
-    "r6": {
-      "price": 10.0,
-      "curr": "div"
-    },
-    "r4": {
-      "price": 11.0,
-      "curr": "chaos"
-    },
     "a1": {
-      "price": 14.84,
+      "price": 14.76,
       "curr": "div"
     },
     "a2": {
-      "price": 10.19,
+      "price": 9.86,
       "curr": "div"
     },
     "a3": {
-      "price": 7.0,
+      "price": 8.0,
       "curr": "chaos"
     },
     "a6": {
+      "price": 1.4,
+      "curr": "div"
+    },
+    "d1": {
+      "price": 0.1,
+      "curr": "chaos"
+    },
+    "d5": {
+      "price": 2.0,
+      "curr": "chaos"
+    },
+    "d6": {
+      "price": 4.0,
+      "curr": "chaos"
+    },
+    "b1": {
+      "price": 2.0,
+      "curr": "chaos"
+    },
+    "b2": {
+      "price": 13.0,
+      "curr": "chaos"
+    },
+    "ab1": {
+      "price": 13.5,
+      "curr": "chaos"
+    },
+    "k1": {
+      "price": 1.6,
+      "curr": "div"
+    },
+    "k2": {
+      "price": 28.0,
+      "curr": "div"
+    },
+    "s1": {
+      "price": 27.0,
+      "curr": "div"
+    },
+    "s2": {
+      "price": 0.4,
+      "curr": "chaos"
+    },
+    "r6": {
+      "price": 12.0,
+      "curr": "div"
+    },
+    "r4": {
+      "price": 17.0,
+      "curr": "chaos"
+    },
+    "x1": {
       "price": 2.0,
       "curr": "div"
+    },
+    "x2": {
+      "price": 3.0,
+      "curr": "chaos"
     },
     "r1": {
       "price": 0.2,
@@ -72,37 +164,221 @@
       "curr": "chaos"
     },
     "r8": {
-      "price": 5.5,
+      "price": 5.7,
       "curr": "chaos"
     },
     "r9": {
-      "price": 162.8,
+      "price": 168.6,
       "curr": "div"
     },
     "a4": {
-      "price": 0.3,
+      "price": 0.4,
       "curr": "chaos"
     },
     "a5": {
-      "price": 0.9,
+      "price": 1.0,
       "curr": "chaos"
     },
     "a7": {
-      "price": 8.1,
+      "price": 8.3,
       "curr": "chaos"
     },
     "a8": {
-      "price": 10.45,
+      "price": 10.65,
       "curr": "div"
+    },
+    "d2": {
+      "price": 0.2,
+      "curr": "chaos"
+    },
+    "d3": {
+      "price": 1.0,
+      "curr": "chaos"
+    },
+    "d4": {
+      "price": 0.4,
+      "curr": "chaos"
+    },
+    "d7": {
+      "price": 3.9,
+      "curr": "chaos"
+    },
+    "d8": {
+      "price": 0.9,
+      "curr": "chaos"
+    },
+    "d9": {
+      "price": 46.01,
+      "curr": "div"
+    },
+    "d10": {
+      "price": 18.49,
+      "curr": "div"
+    },
+    "x3": {
+      "price": 1.0,
+      "curr": "chaos"
+    },
+    "x4": {
+      "price": 5.0,
+      "curr": "chaos"
+    },
+    "x5": {
+      "price": 0.2,
+      "curr": "chaos"
+    },
+    "x6": {
+      "price": 1.9,
+      "curr": "chaos"
+    },
+    "x7": {
+      "price": 0.1,
+      "curr": "chaos"
+    },
+    "x8": {
+      "price": 174.9,
+      "curr": "div"
+    },
+    "x9": {
+      "price": 7.72,
+      "curr": "div"
+    },
+    "b3": {
+      "price": 0.2,
+      "curr": "chaos"
+    },
+    "b4": {
+      "price": 0.8,
+      "curr": "chaos"
+    },
+    "b5": {
+      "price": 0.2,
+      "curr": "chaos"
+    },
+    "b6": {
+      "price": 14.1,
+      "curr": "div"
+    },
+    "b7": {
+      "price": 2.9,
+      "curr": "chaos"
+    },
+    "b8": {
+      "price": 20.4,
+      "curr": "chaos"
+    },
+    "b9": {
+      "price": 2.14,
+      "curr": "div"
+    },
+    "b10": {
+      "price": 1.22,
+      "curr": "div"
+    },
+    "b12": {
+      "price": 24.6,
+      "curr": "chaos"
+    },
+    "ab2": {
+      "price": 0.1,
+      "curr": "chaos"
+    },
+    "ab3": {
+      "price": 0.2,
+      "curr": "chaos"
+    },
+    "ab7": {
+      "price": 1.0,
+      "curr": "chaos"
+    },
+    "ab8": {
+      "price": 3.0,
+      "curr": "chaos"
+    },
+    "ab9": {
+      "price": 6.84,
+      "curr": "div"
+    },
+    "ab10": {
+      "price": 6.48,
+      "curr": "div"
+    },
+    "ab11": {
+      "price": 12.21,
+      "curr": "div"
+    },
+    "ab12": {
+      "price": 1.5,
+      "curr": "chaos"
+    },
+    "k3": {
+      "price": 0.1,
+      "curr": "chaos"
+    },
+    "k4": {
+      "price": 0.1,
+      "curr": "chaos"
+    },
+    "k5": {
+      "price": 5.91,
+      "curr": "div"
+    },
+    "k6": {
+      "price": 1.88,
+      "curr": "div"
+    },
+    "k7": {
+      "price": 2.8,
+      "curr": "div"
+    },
+    "k8": {
+      "price": 0.1,
+      "curr": "chaos"
+    },
+    "k9": {
+      "price": 3.1,
+      "curr": "chaos"
+    },
+    "s3": {
+      "price": 5.0,
+      "curr": "div"
+    },
+    "s4": {
+      "price": 0.2,
+      "curr": "chaos"
+    },
+    "s5": {
+      "price": 1.97,
+      "curr": "div"
+    },
+    "s6": {
+      "price": 0.8,
+      "curr": "chaos"
+    },
+    "s7": {
+      "price": 10.8,
+      "curr": "chaos"
     }
   },
   "priceSources": {
-    "r6": "trade2:unid:securable:n=10",
-    "r4": "trade2:unid:securable:n=8",
-    "a1": "trade2:unid:securable:n=5",
-    "a2": "trade2:unid:securable:n=8",
-    "a3": "trade2:unid:securable:n=3",
-    "a6": "trade2:unid:securable:n=8",
+    "a1": "trade2:unid:securable:n=8",
+    "a2": "trade2:unid:securable:n=6",
+    "a3": "trade2:unid:securable:n=6",
+    "a6": "trade2:unid:securable:n=6",
+    "d1": "trade2:unid:securable:n=9",
+    "d5": "trade2:unid:securable:n=10",
+    "d6": "trade2:unid:securable:n=10",
+    "b1": "trade2:unid:securable:n=8",
+    "b2": "trade2:unid:securable:n=10",
+    "ab1": "trade2:unid:securable:n=6",
+    "k1": "trade2:unid:securable:n=10",
+    "k2": "trade2:unid:securable:n=3",
+    "s1": "trade2:unid:securable:n=8",
+    "s2": "trade2:unid:securable:n=10",
+    "r6": "trade2:unid:securable:n=9",
+    "r4": "trade2:unid:securable:n=10",
+    "x1": "trade2:unid:securable:n=9",
+    "x2": "trade2:unid:securable:n=10",
     "r1": "stash:veilpiercer-amethyst-ring",
     "r2": "stash:sadists-mercy-flanged-mace",
     "r3": "stash:the-auspex-exquisite-vest",
@@ -113,11 +389,54 @@
     "a4": "stash:solus-ipse-grand-visage",
     "a5": "stash:ab-aeterno-grand-cuisses",
     "a7": "exchange:arbiters-ignition",
-    "a8": "exchange:the-arbiters-reliquary-key"
+    "a8": "exchange:the-arbiters-reliquary-key",
+    "d2": "stash:decree-of-acuity-ancient-visor",
+    "d3": "stash:decree-of-flight-ancient-leggings",
+    "d4": "stash:opportunity-ultimate-life-flask",
+    "d7": "exchange:arbiters-reach",
+    "d8": "exchange:prototype-seventeen",
+    "d9": "exchange:her-declaration",
+    "d10": "exchange:seraphs-heart",
+    "x3": "stash:the-pandemonius-lapis-amulet",
+    "x4": "stash:xophs-blood-amber-amulet",
+    "x5": "stash:choir-of-the-storm-jade-amulet",
+    "x6": "stash:skin-of-the-loyal-garment",
+    "x7": "stash:beyond-reach-visceral-quiver",
+    "x8": "exchange:uul-netols-embrace",
+    "x9": "exchange:xeshts-reliquary-key",
+    "b3": "stash:forgotten-warden-primal-markings",
+    "b4": "stash:liminal-coil-twisted-wand",
+    "b5": "stash:vestige-of-darkness-tenebrous-crown",
+    "b6": "exchange:carved-majesty",
+    "b7": "exchange:carved-mischief",
+    "b8": "exchange:carved-cunning",
+    "b9": "exchange:carved-tenacity",
+    "b10": "exchange:mórrigans-insight",
+    "b12": "exchange:ritualistic-reliquary-key",
+    "ab2": "stash:eyes-of-the-runefather-venerable-defender",
+    "ab3": "stash:the-unleashed-revered-vestments",
+    "ab7": "exchange:olroths-conviction",
+    "ab8": "exchange:olroths-hubris",
+    "ab9": "exchange:emergent-protection",
+    "ab10": "exchange:emergent-possibility",
+    "ab11": "exchange:emergent-vigour",
+    "ab12": "exchange:emergent-instinct",
+    "k3": "stash:the-unborn-lich-ravenous-staff",
+    "k4": "stash:darkness-enthroned-fine-belt",
+    "k5": "exchange:ancient-jawbone",
+    "k6": "exchange:ancient-rib",
+    "k7": "exchange:ancient-collarbone",
+    "k8": "stash:grip-of-kulemak-abyssal-signet",
+    "k9": "exchange:tecrods-revenge",
+    "s3": "stash:belmunds-bane-winged-dagger",
+    "s4": "stash:belmunds-bandolier-loaded-belt",
+    "s5": "stash:cradle-of-blood-anemic-flask",
+    "s6": "stash:penance-conscripted-instrument",
+    "s7": "stash:sable-edge-covetous-blade"
   },
   "variantPrices": {
     "sp_shadow": {
-      "price": 25.0,
+      "price": 23.0,
       "curr": "div"
     },
     "sp_ranger": {
@@ -125,7 +444,7 @@
       "curr": "div"
     },
     "sp_warrior": {
-      "price": 7.0,
+      "price": 8.0,
       "curr": "div"
     },
     "sp_sorceress": {
@@ -133,7 +452,7 @@
       "curr": "div"
     },
     "sp_mercenary": {
-      "price": 8.0,
+      "price": 10.0,
       "curr": "div"
     },
     "sp_templar": {
@@ -141,22 +460,146 @@
       "curr": "div"
     },
     "hf_raven": {
-      "price": 24.0,
+      "price": 23.0,
       "curr": "div"
     },
     "au_raven": {
-      "price": 15.0,
+      "price": 11.0,
       "curr": "chaos"
+    },
+    "cm_massive": {
+      "price": 1.0,
+      "curr": "div"
+    },
+    "cm_verylarge": {
+      "price": 1.0,
+      "curr": "div"
+    },
+    "cm_large": {
+      "price": 3.0,
+      "curr": "div"
+    },
+    "cm_medlarge": {
+      "price": 7.0,
+      "curr": "div"
+    },
+    "cm_medium": {
+      "price": 1.0,
+      "curr": "div"
+    },
+    "cm_small": {
+      "price": 1.0,
+      "curr": "div"
     }
   },
   "variantPriceSources": {
-    "sp_shadow": "trade2:variant:securable:n=10",
-    "sp_ranger": "trade2:variant:securable:n=10",
+    "sp_shadow": "trade2:variant:securable:n=9",
+    "sp_ranger": "trade2:variant:securable:n=9",
     "sp_warrior": "trade2:variant:securable:n=10",
     "sp_sorceress": "trade2:variant:securable:n=10",
-    "sp_mercenary": "trade2:variant:securable:n=10",
+    "sp_mercenary": "trade2:variant:securable:n=9",
     "sp_templar": "trade2:variant:securable:n=10",
     "hf_raven": "trade2:variant:securable:n=9",
-    "au_raven": "trade2:variant:securable:n=8"
+    "au_raven": "trade2:variant:securable:n=8",
+    "cm_massive": "trade2:variant:securable:n=10",
+    "cm_verylarge": "trade2:variant:securable:n=10",
+    "cm_large": "trade2:variant:securable:n=9",
+    "cm_medlarge": "trade2:variant:securable:n=6",
+    "cm_medium": "trade2:variant:securable:n=10",
+    "cm_small": "trade2:variant:securable:n=10"
+  },
+  "variantLinks": {
+    "cm_massive": "https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAACjXMzwrCMAwG8FeRnIeH-Yexq159AhGpa8RA15QmA0e3dzdVJJDD70u-AqJOJ4G-ACcljtCD4DBl9wgIawPRjWh24qiZQ0C_uaC6kXN6sZBAAzqnenEm0-gNaqU1Xss_cl9-UlDMv4C8Mb5ToIF0Wx_uu-O-PbSd7aWD9WbzAfztLaKdAAAA",
+    "cm_verylarge": "https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAACjXMzwrCMAwG8FeRnIeH-Zdd9eoTiIy4Rgx0TWkzcNS9u6kigRx-X_IVyIo6ZegKSFSWAB1kGqaEd0-wNBBwJLOTBE3iPbnVhRRHSfEpmTM0oHOsF2c2Dc6gVlrjtfwj_PKDvVL6BeyM6RU9D6zr-tBv9tt21x5tvw-w3Gw-FZ1lVJ0AAAA",
+    "cm_large": "https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAACjXMwQrCMAwG4FeRnIeHqUN21atPICJ1jRjomtJk4Oj27qaKBHL4_uQvIOp0EugLcFLiCD0IDlN2j4CwNhDdiGYnjpo5BPSbC6obOacXCwk0oHOqF2cyjd6gVlrjtfwj9-UnBcX8C8gb4zsFGki39eG-6_btoT3aXjpYbzYfoZYS8p0AAAA",
+    "cm_medlarge": "https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAACjXMwQrCMAwG4FeRnIeH6UR21atPICLdGjHQNaXJQOn27qaKBHL4_uQvIOp0FugLcFLiCD0IjnN2Q0BYG4huQrMTR80cAvrNBdVNnNOThQQa0HeqF2cyjd6gVlrjtfwj9-UHBcX8C8gb4ysFGkm39eG-O-zbrj3aXjpYbzYfPIz6w50AAAA",
+    "cm_medium": "https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAACjXMwQrCMAwG4FeRnIeHOUV21atPICJ1jRjomtJk4Oj27qaKBHL4_uQvIOp0EugLcFLiCD0IDlN2j4CwNhDdiGYnjpo5BPSbC6obOacXCwk0oHOqF2cyjd6gVlrjtfwj9-UnBcX8C8gb4zsFGki39eG-O3Ttvj3aXjpYbzYfiIeNZZ0AAAA",
+    "cm_small": "https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAACjXMTQoCMQwF4KtI1oOL-oPMVreeQAaJ04iBTlPaDCh17m6qSCCL7yWvQlHUuUBfQZKyROih0DhnvAWCpYOIE5kdJWqWEMivzqQ4SU4PKVygA32ldnFi0-gNWqU1Xuo_wi_fOSjlX8DemJ4p8Mi6bg_XzX7rdu5g--1gGWw-srJdBp0AAAA"
+  },
+  "icons": {
+    "ef_tang_1": "https://assets.poe.ninja/poe2/items/mapfragment/tangamazukey.webp",
+    "ef_arb_1": "https://assets.poe.ninja/poe2/items/pinnaclekeystackable/pinnaclekey1.webp",
+    "ef_arb_2": "https://assets.poe.ninja/poe2/items/pinnaclekeystackable/pinnaclekey2.webp",
+    "ef_arb_3": "https://assets.poe.ninja/poe2/items/pinnaclekeystackable/pinnaclekey3.webp",
+    "ef_div_1": "https://assets.poe.ninja/poe2/items/pinnaclekeystackable/precursorseedeggcombined.webp",
+    "ef_xes_1": "https://assets.poe.ninja/poe2/items/mapfragment/breachlordsac.webp",
+    "ef_bod_1": "https://assets.poe.ninja/poe2/items/pinnaclekeystackable/ritualeffigypieces.webp",
+    "ef_abe_1": "https://assets.poe.ninja/poe2/items/mapfragment/kalguurantriskellion.webp",
+    "ef_kul_1": "https://assets.poe.ninja/poe2/items/mapfragment/kulemaksinvitation.webp",
+    "ef_sev_1": "https://assets.poe.ninja/poe2/items/pinnaclekeystackable/sevirasfirstsignet.webp",
+    "ef_sev_2": "https://assets.poe.ninja/poe2/items/pinnaclekeystackable/sevirassecondsignet.webp",
+    "ef_sev_3": "https://assets.poe.ninja/poe2/items/pinnaclekeystackable/sevirasthirdsignet.webp",
+    "a1": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvSmV3ZWxzL1VuaXF1ZXMvUHJpc21PZkJlbGllZiIsInciOjEsImgiOjEsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/2b712e8d07/PrismOfBelief.png",
+    "a2": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQXJtb3Vycy9Cb2R5QXJtb3Vycy9VbmlxdWVzL01vcmlvckludmljdHVzX00iLCJ3IjoyLCJoIjozLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/6674aa4ff6/MoriorInvictus_M.png",
+    "a3": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvV2VhcG9ucy9PbmVIYW5kV2VhcG9ucy9TY2VwdGVycy9VbmlxdWVzL1NhY3JlZEZsYW1lIiwidyI6MiwiaCI6Mywic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/f6c6572ac6/SacredFlame.png",
+    "a6": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQXJtb3Vycy9HbG92ZXMvVW5pcXVlcy9TaW5lQWVxdW8iLCJ3IjoyLCJoIjoyLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/e243b1f810/SineAequo.png",
+    "d1": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQXJtb3Vycy9Cb2R5QXJtb3Vycy9VbmlxdWVzL1VuZmFsdGVyaW5nRmFpdGgiLCJ3IjoyLCJoIjozLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/80d270d3c3/UnfalteringFaith.png",
+    "d5": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvV2VhcG9ucy9PbmVIYW5kV2VhcG9ucy9PbmVIYW5kU3BlYXJzL1VuaXF1ZXMvVGhlT3JkYWluZWQiLCJ3IjoxLCJoIjo0LCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/6c52dd93b7/TheOrdained.png",
+    "d6": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQW11bGV0cy9VbmlxdWVzL0NoYWluc09mQWRoZXJlbmNlIiwidyI6MSwiaCI6MSwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/643b0dc269/ChainsOfAdherence.png",
+    "b1": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvV2VhcG9ucy9PbmVIYW5kV2VhcG9ucy9TY2VwdGVycy9VbmlxdWVzL1BhY2tsZWFkZXIiLCJ3IjoyLCJoIjozLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/28b19e0530/Packleader.png",
+    "b2": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvV2VhcG9ucy9Ud29IYW5kV2VhcG9ucy9Cb3dzL1VuaXF1ZXMvRmx1dHRlcm1vdGgiLCJ3IjoyLCJoIjo0LCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/65765c2e9d/Fluttermoth.png",
+    "ab1": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvV2VhcG9ucy9Ud29IYW5kV2VhcG9ucy9Ud29IYW5kTWFjZXMvVW5pcXVlcy9TcGlkZXJWZXJpc2l1bU1hdWwiLCJ3IjoyLCJoIjo0LCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/3f1ea4708e/SpiderVerisiumMaul.png",
+    "k1": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvSmV3ZWxzL1VuaXF1ZXMvVW5keWluZ0hhdHJlZCIsInciOjEsImgiOjEsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/077ca94281/UndyingHatred.png",
+    "k2": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQXJtb3Vycy9HbG92ZXMvVW5pcXVlcy9EYXJrcmVhY2giLCJ3IjoyLCJoIjoyLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/417d2f3127/Darkreach.png",
+    "s1": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvSmV3ZWxzL1VuaXF1ZXMvQ29ucXVlcm9yc0RlbWFuZCIsInciOjEsImgiOjEsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/3588dd97d7/ConquerorsDemand.png",
+    "s2": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQW11bGV0cy9VbmlxdWVzL1JlaW5zT2ZUaGVMb3JkIiwidyI6MSwiaCI6MSwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/4c8ba9fa57/ReinsOfTheLord.png",
+    "r6": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvSmV3ZWxzL1VuaXF1ZXMvU3BsaXRQZXJzb25hbGl0eSIsInciOjEsImgiOjEsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/e3de478bb7/SplitPersonality.png",
+    "r4": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQXJtb3Vycy9HbG92ZXMvVW5pcXVlcy9DaG9raW5nTWlzdHMiLCJ3IjoyLCJoIjoyLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/d2084c1833/ChokingMists.png",
+    "x1": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvSmV3ZWxzL0JyZWFjaEpld2VsIiwidyI6MSwiaCI6MSwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/9c17747ff2/BreachJewel.png",
+    "x2": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQXJtb3Vycy9HbG92ZXMvVW5pcXVlcy9IYW5kT2ZXaXNkb21BbmRBY3Rpb24iLCJ3IjoyLCJoIjoyLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/4445974994/HandOfWisdomAndAction.png",
+    "r1": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvUmluZ3MvVW5pcXVlcy9WZWlscGllcmNlciIsInciOjEsImgiOjEsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/7d9940f2db/Veilpiercer.png",
+    "r2": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvV2VhcG9ucy9PbmVIYW5kV2VhcG9ucy9PbmVIYW5kTWFjZXMvVW5pcXVlcy9NdXJrbWF3IiwidyI6MiwiaCI6Mywic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/fde9a13ba1/Murkmaw.png",
+    "r3": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQXJtb3Vycy9Cb2R5QXJtb3Vycy9VbmlxdWVzL1RoZSBBdXNwZXgiLCJ3IjoyLCJoIjozLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/98c20896b0/The%20Auspex.png",
+    "r5": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvV2VhcG9ucy9Ud29IYW5kV2VhcG9ucy9TdGF2ZXMvVW5pcXVlcy9Sb29zdE9mVGhlUmF2ZW5LaW5nIiwidyI6MSwiaCI6NCwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/323e03f2dd/RoostOfTheRavenKing.png",
+    "r7": "https://assets.poe.ninja/poe2/items/supportskillgem/tangmazusthurible.webp",
+    "r8": "https://assets.poe.ninja/poe2/items/supportskillgem/trickstersshard.webp",
+    "r9": "https://assets.poe.ninja/poe2/items/soulcore/deliriumendgamesocketable.webp",
+    "a4": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQXJtb3Vycy9IZWxtZXRzL1VuaXF1ZXMvU29sdXNJcHNlIiwidyI6MiwiaCI6Miwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/38fbfb8aa5/SolusIpse.png",
+    "a5": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQXJtb3Vycy9Cb290cy9VbmlxdWVzL0FiQWV0ZXJubyIsInciOjIsImgiOjIsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/516b4991b9/AbAeterno.png",
+    "a7": "https://assets.poe.ninja/poe2/items/supportskillgem/lineagearbiter.webp",
+    "a8": "https://assets.poe.ninja/poe2/items/vaultkey/twilightorderreliquarykeypinnacle.webp",
+    "d2": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQXJtb3Vycy9IZWxtZXRzL1VuaXF1ZXMvU2lnaHRsZXNzQ29udmljdGlvbiIsInciOjIsImgiOjIsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/eee08a50e0/SightlessConviction.png",
+    "d3": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQXJtb3Vycy9Cb290cy9VbmlxdWVzL0JvdW5kbGVzc0F1dGhvcml0eSIsInciOjIsImgiOjIsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/e7a5b69683/BoundlessAuthority.png",
+    "d4": "https://web.poecdn.com/gen/image/WzksMTQseyJmIjoiMkRJdGVtcy9GbGFza3MvVW5pcXVlcy9UcmFuc2NlbmRhbnRUaGlyc3QiLCJ3IjoxLCJoIjoyLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIiwibGV2ZWwiOjF9XQ/506f0070ec/TranscendantThirst.png",
+    "d7": "https://assets.poe.ninja/poe2/items/supportskillgem/mothersward.webp",
+    "d8": "https://assets.poe.ninja/poe2/items/supportskillgem/prototypeseventeen.webp",
+    "d9": "https://assets.poe.ninja/poe2/items/supportskillgem/mothersdeclaration.webp",
+    "d10": "https://assets.poe.ninja/poe2/items/supportskillgem/seraphsheart.webp",
+    "x3": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQW11bGV0cy9VbmlxdWVzL1RoZVBhbmRlbW9uaXVzIiwidyI6MSwiaCI6MSwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/5757408698/ThePandemonius.png",
+    "x4": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQW11bGV0cy9VbmlxdWVzL1hvcGhzQmxvb2QiLCJ3IjoxLCJoIjoxLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/2e10b554f9/XophsBlood.png",
+    "x5": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQW11bGV0cy9VbmlxdWVzL0Nob2lyT2ZUaGVTdG9ybSIsInciOjEsImgiOjEsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/59c9c7bfc8/ChoirOfTheStorm.png",
+    "x6": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQXJtb3Vycy9Cb2R5QXJtb3Vycy9VbmlxdWVzL1NraW5PZlRoZUxveWFsIiwidyI6MiwiaCI6Mywic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/710deb59df/SkinOfTheLoyal.png",
+    "x7": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvUXVpdmVycy9VbmlxdWVzL0JyZWFjaFF1aXZlciIsInciOjIsImgiOjMsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/32d8ded0e1/BreachQuiver.png",
+    "x8": "https://assets.poe.ninja/poe2/items/supportskillgem/lineageuulnetol.webp",
+    "x9": "https://assets.poe.ninja/poe2/items/vaultkey/twilightorderreliquarykeybreach.webp",
+    "b3": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQXJtb3Vycy9Cb2R5QXJtb3Vycy9VbmlxdWVzL1RoZUFuY2llbnRPcmRlciIsInciOjIsImgiOjMsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/5b296b11b7/TheAncientOrder.png",
+    "b4": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvV2VhcG9ucy9PbmVIYW5kV2VhcG9ucy9XYW5kcy9VbmlxdWVzL0NvaWxPZlVuZG9pbmciLCJ3IjoxLCJoIjozLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/4e9942d0bc/CoilOfUndoing.png",
+    "b5": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQXJtb3Vycy9IZWxtZXRzL1VuaXF1ZXMvQ3Jvd25PZlRoZVdlbmRpZ28iLCJ3IjoyLCJoIjoyLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/b86ea1e0ec/CrownOfTheWendigo.png",
+    "b6": "https://assets.poe.ninja/poe2/items/soulcore/ritualmajesticbeasts.webp",
+    "b7": "https://assets.poe.ninja/poe2/items/soulcore/ritualmischievouscreatures.webp",
+    "b8": "https://assets.poe.ninja/poe2/items/soulcore/ritualambushpredators.webp",
+    "b9": "https://assets.poe.ninja/poe2/items/soulcore/ritualtenaciousbeasts.webp",
+    "b10": "https://assets.poe.ninja/poe2/items/supportskillgem/morrigansrefuge.webp",
+    "b12": "https://assets.poe.ninja/poe2/items/vaultkey/twilightorderreliquarykeyritual.webp",
+    "ab2": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvT2ZmaGFuZC9TaGllbGRzL1VuaXF1ZXMvVmluZHJvbXlyIiwidyI6MiwiaCI6Mywic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/36f6e24fa8/Vindromyr.png",
+    "ab3": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQXJtb3Vycy9Cb2R5QXJtb3Vycy9VbmlxdWVzL0VuZHVyZmFlZHlyIiwidyI6MiwiaCI6Mywic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/b03dc32cda/Endurfaedyr.png",
+    "ab7": "https://assets.poe.ninja/poe2/items/supportskillgem/olrothsconviction.webp",
+    "ab8": "https://assets.poe.ninja/poe2/items/supportskillgem/olrothshubris.webp",
+    "ab9": "https://assets.poe.ninja/poe2/items/soulcore/expeditionvalorancientaugment.webp",
+    "ab10": "https://assets.poe.ninja/poe2/items/soulcore/expeditionscienceancientaugment.webp",
+    "ab11": "https://assets.poe.ninja/poe2/items/soulcore/expeditionreligionancientaugment.webp",
+    "ab12": "https://assets.poe.ninja/poe2/items/soulcore/expeditionwarancientaugment.webp",
+    "k3": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvV2VhcG9ucy9Ud29IYW5kV2VhcG9ucy9TdGF2ZXMvVW5pcXVlcy9LdWxlbWFrc0JpcnRoIiwidyI6MSwiaCI6NCwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/8460c512f8/KulemaksBirth.png",
+    "k4": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQmVsdHMvVW5pcXVlcy9EYXJrbmVzc0VudGhyb25lZCIsInciOjIsImgiOjEsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/9bbef2f97f/DarknessEnthroned.png",
+    "k5": "https://assets.poe.ninja/poe2/items/stackablecurrency/ancientjawbone.webp",
+    "k6": "https://assets.poe.ninja/poe2/items/stackablecurrency/ancientribs.webp",
+    "k7": "https://assets.poe.ninja/poe2/items/stackablecurrency/ancientclavicle.webp",
+    "k8": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvUmluZ3MvVW5pcXVlcy9Ub2tlbk9mUGFzc2FnZTA1IiwidyI6MSwiaCI6MSwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/ccd3997a06/TokenOfPassage05.png",
+    "k9": "https://assets.poe.ninja/poe2/items/supportskillgem/lineagetecrod.webp",
+    "s3": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvV2VhcG9ucy9PbmVIYW5kV2VhcG9ucy9EYWdnZXJzL1VuaXF1ZXMvQmVsbXVuZHNCYW5lIiwidyI6MSwiaCI6Mywic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/80d83e8296/BelmundsBane.png",
+    "s4": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQmVsdHMvVW5pcXVlcy9CZWxtdW5kc0JhbmRvbGllciIsInciOjIsImgiOjEsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/6f5815540d/BelmundsBandolier.png",
+    "s5": "https://web.poecdn.com/gen/image/WzksMTQseyJmIjoiMkRJdGVtcy9GbGFza3MvVW5pcXVlcy9DcmFkbGVPZkJsb29kIiwidyI6MSwiaCI6Miwic2NhbGUiOjEsInJlYWxtIjoicG9lMiIsImxldmVsIjoxfV0/a4d8ff756f/CradleOfBlood.png",
+    "s6": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvV2VhcG9ucy9Ud29IYW5kV2VhcG9ucy9Dcm9zc2Jvd3MvVW5pcXVlcy9WYW1waXJpY0Nyb3NzYm93IiwidyI6MiwiaCI6NCwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/8f6feccf19/VampiricCrossbow.png",
+    "s7": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvV2VhcG9ucy9Ud29IYW5kV2VhcG9ucy9Ud29IYW5kU3dvcmRzL1VuaXF1ZS9SZWFjaE9mTmlnaHQiLCJ3IjoyLCJoIjo0LCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/2f16be5e28/ReachOfNight.png"
   }
 }
