@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-24T03:35:01.163392+00:00",
+  "updatedAt": "2026-12-24T03:40:08.746515+00:00",
   "league": "Conquerors of Wraeclast",
   "divRate": 25.23,
   "entryCost": 3.41,
@@ -27,30 +27,6 @@
     }
   },
   "prices": {
-    "r6": {
-      "price": 10.0,
-      "curr": "div"
-    },
-    "r4": {
-      "price": 17.0,
-      "curr": "chaos"
-    },
-    "a1": {
-      "price": 14.86,
-      "curr": "div"
-    },
-    "a2": {
-      "price": 10.23,
-      "curr": "div"
-    },
-    "a3": {
-      "price": 9.0,
-      "curr": "chaos"
-    },
-    "a6": {
-      "price": 2.0,
-      "curr": "div"
-    },
     "r1": {
       "price": 0.2,
       "curr": "chaos"
@@ -63,9 +39,17 @@
       "price": 0.2,
       "curr": "chaos"
     },
+    "r4": {
+      "price": 17.0,
+      "curr": "chaos"
+    },
     "r5": {
       "price": 2.0,
       "curr": "chaos"
+    },
+    "r6": {
+      "price": 10.0,
+      "curr": "div"
     },
     "r7": {
       "price": 3.0,
@@ -79,6 +63,18 @@
       "price": 162.8,
       "curr": "div"
     },
+    "a1": {
+      "price": 14.86,
+      "curr": "div"
+    },
+    "a2": {
+      "price": 10.23,
+      "curr": "div"
+    },
+    "a3": {
+      "price": 4.0,
+      "curr": "chaos"
+    },
     "a4": {
       "price": 0.3,
       "curr": "chaos"
@@ -86,6 +82,10 @@
     "a5": {
       "price": 0.9,
       "curr": "chaos"
+    },
+    "a6": {
+      "price": 1.84,
+      "curr": "div"
     },
     "a7": {
       "price": 8.1,
@@ -97,21 +97,21 @@
     }
   },
   "priceSources": {
-    "r6": "trade2:unid:securable:n=10",
-    "r4": "trade2:unid:securable:n=10",
-    "a1": "trade2:unid:securable:n=6",
-    "a2": "trade2:unid:securable:n=9",
-    "a3": "trade2:unid:securable:n=7",
-    "a6": "trade2:unid:securable:n=9",
     "r1": "stash:veilpiercer-amethyst-ring",
     "r2": "stash:sadists-mercy-flanged-mace",
     "r3": "stash:the-auspex-exquisite-vest",
+    "r4": "cached:trade2:unid:securable:n=10",
     "r5": "stash:the-ravens-flock-perching-staff",
+    "r6": "cached:trade2:unid:securable:n=10",
     "r7": "exchange:tangmazus-thurible",
     "r8": "exchange:tricksters-shard",
     "r9": "exchange:raven-touched-shard",
+    "a1": "cached:trade2:unid:securable:n=6",
+    "a2": "cached:trade2:unid:securable:n=9",
+    "a3": "stash:sacred-flame-shrine-sceptre",
     "a4": "stash:solus-ipse-grand-visage",
     "a5": "stash:ab-aeterno-grand-cuisses",
+    "a6": "stash:sine-aequo-grand-manchettes",
     "a7": "exchange:arbiters-ignition",
     "a8": "exchange:the-arbiters-reliquary-key"
   },
@@ -146,12 +146,12 @@
     }
   },
   "variantPriceSources": {
-    "sp_shadow": "trade2:variant:securable:n=10",
-    "sp_ranger": "trade2:variant:securable:n=10",
-    "sp_warrior": "trade2:variant:securable:n=10",
-    "sp_sorceress": "trade2:variant:securable:n=10",
-    "sp_mercenary": "trade2:variant:securable:n=10",
-    "sp_templar": "trade2:variant:securable:n=10",
-    "hf_raven": "trade2:variant:securable:n=9"
+    "sp_shadow": "cached:trade2:variant:securable:n=10",
+    "sp_ranger": "cached:trade2:variant:securable:n=10",
+    "sp_warrior": "cached:trade2:variant:securable:n=10",
+    "sp_sorceress": "cached:trade2:variant:securable:n=10",
+    "sp_mercenary": "cached:trade2:variant:securable:n=10",
+    "sp_templar": "cached:trade2:variant:securable:n=10",
+    "hf_raven": "cached:trade2:variant:securable:n=9"
   }
 }
