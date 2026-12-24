@@ -21,6 +21,7 @@ if hasattr(sys.stdout, "reconfigure"):
     sys.stdout.reconfigure(line_buffering=True)
 
 OUT_PATH = Path("data/prices.json")
+SCHEMA_VERSION = 3
 
 LEAGUE_CANDIDATES = [
     x.strip()
@@ -33,9 +34,9 @@ LEAGUE_CANDIDATES = [
 
 USER_AGENT = os.environ.get(
     "POE2_USER_AGENT",
-    "OAuth poe2-boss-calc/2.1 (contact: murov2112-wq@github)",
+    "OAuth poe2-boss-calc/3.0 (contact: murov2112-wq@github)",
 )
-WIKI_USER_AGENT = "poe2-boss-calc/2.1 (https://github.com/murov2112-wq/poe2-boss-calc)"
+WIKI_USER_AGENT = "poe2-boss-calc/3.0 (https://github.com/murov2112-wq/poe2-boss-calc)"
 ENABLE_WIKI_TOOLTIPS = os.environ.get("POE2_DISABLE_WIKI", "").strip() not in ("1", "true", "yes")
 REFRESH_TOOLTIPS = os.environ.get("POE2_REFRESH_TOOLTIPS", "").strip() in ("1", "true", "yes")
 WIKI_API_URLS = [
@@ -55,12 +56,21 @@ EXCHANGE_TYPES = [
     "Runes",
     "Idols",
     "Abyss",
+    "AbyssalBones",
     "Expedition",
     "Breach",
     "Ritual",
     "Delirium",
     "Omens",
     "Talismans",
+    "Essences",
+    "Ultimatum",
+    "Augments",
+    "Socketables",
+    "UncutGems",
+    "Catalysts",
+    "DistilledEmotions",
+    "ReliquaryKeys",
 ]
 
 STASH_ITEM_TYPES = [
@@ -69,6 +79,8 @@ STASH_ITEM_TYPES = [
     "UniqueArmours",
     "UniqueJewels",
     "UniqueFlasks",
+    "UniqueRelics",
+    "UniqueCharms",
 ]
 
 ENTRY_TARGETS: dict[str, dict[str, list[str]]] = {
@@ -102,6 +114,21 @@ ENTRY_TARGETS: dict[str, dict[str, list[str]]] = {
     },
 }
 
+ENTRY_DISPLAY_NAMES: dict[str, str] = {
+    "ef_tang_1": "Raven's Reflection",
+    "ef_arb_1": "Ancient Crisis Fragment",
+    "ef_arb_2": "Faded Crisis Fragment",
+    "ef_arb_3": "Weathered Crisis Fragment",
+    "ef_div_1": "Origin Core",
+    "ef_xes_1": "Breachlord Sac",
+    "ef_bod_1": "Call of the Shadows",
+    "ef_abe_1": "The Triskelion Reforged",
+    "ef_kul_1": "Kulemak's Invitation",
+    "ef_sev_1": "Sevira's First Signet",
+    "ef_sev_2": "Sevira's Second Signet",
+    "ef_sev_3": "Sevira's Third Signet",
+}
+
 ITEM_TARGETS: dict[str, list[str]] = {
     # 1. Tangmazu, The Raven Trickster
     "r1": ["veilpiercer"],
@@ -121,8 +148,8 @@ ITEM_TARGETS: dict[str, list[str]] = {
     "a5": ["ab aeterno", "ab-aeterno"],
     "a6": ["sine aequo", "sine-aequo"],
     "a7": ["arbiter's ignition", "arbiters-ignition"],
-    "a8": ["the arbiter's reliquary key", "the-arbiters-reliquary-key"],
-    # 3. The Arbiter of Divinity
+    "a8": ["the arbiter's reliquary key", "the-arbiters-reliquary-key", "arbiter's reliquary key"],
+    # 3. The Arbiter of Divinity (Uber)
     "d1": ["decree of loyalty", "decree-of-loyalty"],
     "d2": ["decree of acuity", "decree-of-acuity"],
     "d3": ["decree of flight", "decree-of-flight"],
@@ -175,7 +202,7 @@ ITEM_TARGETS: dict[str, list[str]] = {
     "k2": ["the master's reach", "the-masters-reach"],
     "k3": ["the unborn lich", "the-unborn-lich"],
     "k4": ["darkness enthroned", "darkness-enthroned"],
-    "k10": ["the watcher in the dark", "the-watcher-in-the-dark"],
+    "k10": ["the watcher in the dark", "the-watcher-in-the-dark", "watcher in the dark"],
     "k5": ["ancient jawbone", "ancient-jawbone"],
     "k6": ["ancient rib", "ancient-rib"],
     "k7": ["ancient collarbone", "ancient-collarbone"],
@@ -194,6 +221,72 @@ ITEM_TARGETS: dict[str, list[str]] = {
     "s10": ["sevira's devotion", "seviras-devotion"],
     "s11": ["sevira's malice", "seviras-malice"],
     "s12": ["silas' hunger", "silas's hunger", "silas-hunger"],
+}
+
+# Canonical unique items (strictly matched against poe.ninja Unique* stash or GGG Trade2 Unid,
+# NEVER falsely matched against Currency Exchange items; always get GGG-verified Unid Trade2 links).
+UNIQUE_ITEMS: dict[str, dict] = {
+    # Raven
+    "r1": {"name": "Veilpiercer"},
+    "r2": {"name": "Sadist's Mercy"},
+    "r3": {"name": "The Auspex"},
+    "r4": {"name": "Horror's Flight"},
+    "r5": {"name": "The Raven's Flock"},
+    "r6": {"name": "Split Personality"},
+    # Arbiter of Ash
+    "a1": {"name": "Prism of Belief", "ilvl_min": 84},
+    "a2": {"name": "Morior Invictus", "ilvl_min": 84},
+    "a3": {"name": "Sacred Flame"},
+    "a4": {"name": "Solus Ipse"},
+    "a5": {"name": "Ab Aeterno"},
+    "a6": {"name": "Sine Aequo"},
+    # Arbiter of Divinity
+    "d1": {"name": "Decree of Loyalty"},
+    "d2": {"name": "Decree of Acuity"},
+    "d3": {"name": "Decree of Flight"},
+    "d4": {"name": "Opportunity"},
+    "d5": {"name": "The Ordained"},
+    "d6": {"name": "Immaculate Adherence"},
+    # Xesht
+    "x1": {"name": "Controlled Metamorphosis"},
+    "x2": {"name": "Hand of Wisdom and Action"},
+    "x3": {"name": "The Pandemonius"},
+    "x4": {"name": "Xoph's Blood"},
+    "x5": {"name": "Choir of the Storm"},
+    "x6": {"name": "Skin of the Loyal"},
+    "x7": {"name": "Beyond Reach"},
+    # The Bodach
+    "b1": {"name": "Sylvan's Effigy"},
+    "b2": {"name": "Periphery"},
+    "b3": {"name": "Forgotten Warden"},
+    "b4": {"name": "Liminal Coil"},
+    "b5": {"name": "Vestige of Darkness"},
+    # The Aberration
+    "ab1": {"name": "Twisted Empyrean"},
+    # Vessel of Kulemak
+    "k1": {"name": "Undying Hate"},
+    "k2": {"name": "The Master's Reach"},
+    "k3": {"name": "The Unborn Lich"},
+    "k4": {"name": "Darkness Enthroned"},
+    "k10": {"name": "The Watcher in the Dark"},
+    "k8": {"name": "Grip of Kulemak"},
+    # Sevira
+    "s1": {"name": "Pale Sovereign's Demand"},
+    "s2": {"name": "Reins of the Lord"},
+    "s3": {"name": "Belmund's Bane"},
+    "s4": {"name": "Belmund's Bandolier"},
+    "s5": {"name": "Cradle of Blood"},
+    "s6": {"name": "Penance"},
+    "s7": {"name": "Sable Edge"},
+}
+
+# Starlit Ores on The Aberration: if the Ore itself is untradeable (not on poe.ninja and 0 listings on Trade2),
+# fall back to the exact Unique item forged from that Ore!
+ORE_UNIQUE_FALLBACKS: dict[str, str] = {
+    "ab5": "Eyes of the Runefather",
+    "ab4": "Duality",
+    "ab13": "Eventide Petals",
+    "ab6": "The Unleashed",
 }
 
 WIKI_TOOLTIP_TITLES: dict[str, str] = {
@@ -274,13 +367,13 @@ WIKI_TOOLTIP_TITLES: dict[str, str] = {
 }
 
 # High-value / Unidentified gamble uniques fetched directly from official PoE 2 Trade API.
+# Note: `type` is auto-resolved from official GGG /api/trade2/data/items so it can NEVER be wrong/stale.
 # Sharded across 4 parallel GitHub Actions VMs (each <= 10 queries) to avoid GGG rate limits.
 TRADE2_ITEM_TARGETS: dict[str, dict] = {
     # Shard: tangmazu (2 uniques + 8 variants = 10 queries)
     "r6": {
         "shard": "tangmazu",
         "name": "Split Personality",
-        "type": "Ruby",
         "identified": False,
         "corrupted": None,
         "ilvl_min": None,
@@ -289,7 +382,6 @@ TRADE2_ITEM_TARGETS: dict[str, dict] = {
     "r4": {
         "shard": "tangmazu",
         "name": "Horror's Flight",
-        "type": "Engraved Bracers",
         "identified": False,
         "corrupted": None,
         "ilvl_min": None,
@@ -299,7 +391,6 @@ TRADE2_ITEM_TARGETS: dict[str, dict] = {
     "a1": {
         "shard": "arbiters",
         "name": "Prism of Belief",
-        "type": "Diamond",
         "identified": False,
         "corrupted": None,
         "ilvl_min": 84,
@@ -308,7 +399,6 @@ TRADE2_ITEM_TARGETS: dict[str, dict] = {
     "a2": {
         "shard": "arbiters",
         "name": "Morior Invictus",
-        "type": "Grand Regalia",
         "identified": False,
         "corrupted": None,
         "ilvl_min": 84,
@@ -317,7 +407,6 @@ TRADE2_ITEM_TARGETS: dict[str, dict] = {
     "a3": {
         "shard": "arbiters",
         "name": "Sacred Flame",
-        "type": "Shrine Sceptre",
         "identified": False,
         "corrupted": None,
         "ilvl_min": None,
@@ -326,7 +415,6 @@ TRADE2_ITEM_TARGETS: dict[str, dict] = {
     "a6": {
         "shard": "arbiters",
         "name": "Sine Aequo",
-        "type": "Grand Manchettes",
         "identified": False,
         "corrupted": None,
         "ilvl_min": None,
@@ -335,7 +423,6 @@ TRADE2_ITEM_TARGETS: dict[str, dict] = {
     "d1": {
         "shard": "arbiters",
         "name": "Decree of Loyalty",
-        "type": "Ancient Mail",
         "identified": False,
         "corrupted": None,
         "ilvl_min": None,
@@ -344,7 +431,6 @@ TRADE2_ITEM_TARGETS: dict[str, dict] = {
     "d5": {
         "shard": "arbiters",
         "name": "The Ordained",
-        "type": "Grand Spear",
         "identified": False,
         "corrupted": None,
         "ilvl_min": None,
@@ -353,7 +439,6 @@ TRADE2_ITEM_TARGETS: dict[str, dict] = {
     "d6": {
         "shard": "arbiters",
         "name": "Immaculate Adherence",
-        "type": "Solar Amulet",
         "identified": False,
         "corrupted": None,
         "ilvl_min": None,
@@ -363,7 +448,6 @@ TRADE2_ITEM_TARGETS: dict[str, dict] = {
     "x1": {
         "shard": "xesht",
         "name": "Controlled Metamorphosis",
-        "type": "Diamond",
         "identified": False,
         "corrupted": None,
         "ilvl_min": None,
@@ -372,17 +456,15 @@ TRADE2_ITEM_TARGETS: dict[str, dict] = {
     "x2": {
         "shard": "xesht",
         "name": "Hand of Wisdom and Action",
-        "type": "Spiral Wraps",
         "identified": False,
         "corrupted": None,
         "ilvl_min": None,
         "fallback_clean": True,
     },
-    # Shard: pinnacles (Bodach 2 + Aberration 1 + Kulemak 2 + Sevira 2 = 7 queries)
+    # Shard: pinnacles (Bodach 2 + Aberration 1 + Kulemak 3 + Sevira 2 = 8 queries)
     "b1": {
         "shard": "pinnacles",
         "name": "Sylvan's Effigy",
-        "type": "Stoic Sceptre",
         "identified": False,
         "corrupted": None,
         "ilvl_min": None,
@@ -391,7 +473,6 @@ TRADE2_ITEM_TARGETS: dict[str, dict] = {
     "b2": {
         "shard": "pinnacles",
         "name": "Periphery",
-        "type": "Heartwood Shortbow",
         "identified": False,
         "corrupted": None,
         "ilvl_min": None,
@@ -400,7 +481,6 @@ TRADE2_ITEM_TARGETS: dict[str, dict] = {
     "ab1": {
         "shard": "pinnacles",
         "name": "Twisted Empyrean",
-        "type": "Aberrant Sledge",
         "identified": False,
         "corrupted": None,
         "ilvl_min": None,
@@ -409,7 +489,6 @@ TRADE2_ITEM_TARGETS: dict[str, dict] = {
     "k1": {
         "shard": "pinnacles",
         "name": "Undying Hate",
-        "type": "Timeless Jewel",
         "identified": False,
         "corrupted": None,
         "ilvl_min": None,
@@ -418,7 +497,6 @@ TRADE2_ITEM_TARGETS: dict[str, dict] = {
     "k2": {
         "shard": "pinnacles",
         "name": "The Master's Reach",
-        "type": "Tethering Bands",
         "identified": False,
         "corrupted": None,
         "ilvl_min": None,
@@ -427,7 +505,6 @@ TRADE2_ITEM_TARGETS: dict[str, dict] = {
     "k10": {
         "shard": "pinnacles",
         "name": "The Watcher in the Dark",
-        "type": None,
         "identified": False,
         "corrupted": None,
         "ilvl_min": None,
@@ -436,7 +513,6 @@ TRADE2_ITEM_TARGETS: dict[str, dict] = {
     "s1": {
         "shard": "pinnacles",
         "name": "Pale Sovereign's Demand",
-        "type": "Diamond",
         "identified": False,
         "corrupted": None,
         "ilvl_min": None,
@@ -445,7 +521,6 @@ TRADE2_ITEM_TARGETS: dict[str, dict] = {
     "s2": {
         "shard": "pinnacles",
         "name": "Reins of the Lord",
-        "type": "Scarlet Pendant",
         "identified": False,
         "corrupted": None,
         "ilvl_min": None,
@@ -455,7 +530,6 @@ TRADE2_ITEM_TARGETS: dict[str, dict] = {
 
 # Informational variant price-checks (displayed next to variants in UI, NOT counted toward EV/profit).
 TRADE2_VARIANT_TARGETS: dict[str, dict] = {
-    # Shard: tangmazu — Split Personality starting point variants
     "sp_shadow": {
         "shard": "tangmazu",
         "stats_filters": [{"id": "explicit.stat_2218479786"}],
@@ -498,11 +572,9 @@ TRADE2_VARIANT_TARGETS: dict[str, dict] = {
         "corrupted": None,
         "ilvl_min": None,
     },
-    # Shard: tangmazu — Raven-Touched variants (gloves & body armour)
     "hf_raven": {
         "shard": "tangmazu",
         "name": "Horror's Flight",
-        "type": "Engraved Bracers",
         "stats_filters": [{"id": "explicit.stat_3198163869"}],
         "identified": None,
         "corrupted": False,
@@ -512,15 +584,12 @@ TRADE2_VARIANT_TARGETS: dict[str, dict] = {
     "au_raven": {
         "shard": "tangmazu",
         "name": "The Auspex",
-        "type": "Exquisite Vest",
         "stats_filters": [{"id": "explicit.stat_3198163869"}],
         "identified": None,
         "corrupted": False,
         "ilvl_min": None,
         "fallback_any_corrupt": True,
     },
-    # Shard: xesht — Controlled Metamorphosis 6 Ring variants
-    # Stat IDs are auto-verified against official /api/trade2/data/stats on each run (Large = |6 confirmed).
     "cm_massive": {
         "shard": "xesht",
         "name": "Controlled Metamorphosis",
@@ -612,6 +681,15 @@ def norm(text: str) -> str:
     return s.strip("-")
 
 
+def camel_to_kebab(name: str) -> str:
+    s = re.sub(r"([a-z0-9])([A-Z])", r"\1-\2", str(name or ""))
+    return s.lower()
+
+
+def league_to_ninja_slug(league: str) -> str:
+    return re.sub(r"[^a-z0-9]+", "", str(league or "").lower())
+
+
 def normalize_icon_url(raw: str | None) -> str | None:
     if not raw or not isinstance(raw, str):
         return None
@@ -633,6 +711,43 @@ def encode_trade2_search_url(league: str, query_body: dict) -> str:
     token = base64.urlsafe_b64encode(bytes(gz)).decode("ascii").rstrip("=")
     q_league = urllib.parse.quote(league, safe="")
     return f"{TRADE2_BASE_URL}/trade2/search/poe2/{q_league}/{token}"
+
+
+def build_trade2_web_url(
+    league: str,
+    name: str | None = None,
+    item_type: str | None = None,
+    identified: bool | None = None,
+    corrupted: bool | None = None,
+    ilvl_min: int | None = None,
+    stats_filters: list[dict] | None = None,
+) -> str:
+    body: dict = {
+        "status": {"option": "securable"},
+        "stats": [{"type": "and", "filters": list(stats_filters or [])}],
+    }
+    if name:
+        body["name"] = name
+    if item_type:
+        body["type"] = item_type
+
+    filters: dict = {}
+    if ilvl_min:
+        filters["type_filters"] = {"filters": {"ilvl": {"min": int(ilvl_min)}}}
+    misc: dict = {}
+    if identified is False:
+        misc["identified"] = {"option": "false"}
+    elif identified is True:
+        misc["identified"] = {"option": "true"}
+    if corrupted is False:
+        misc["corrupted"] = {"option": "false"}
+    elif corrupted is True:
+        misc["corrupted"] = {"option": "true"}
+    if misc:
+        filters["misc_filters"] = {"filters": misc}
+    if filters:
+        body["filters"] = filters
+    return encode_trade2_search_url(league, body)
 
 
 def build_headers(is_trade2: bool = False, is_post: bool = False, is_wiki: bool = False) -> dict[str, str]:
@@ -714,6 +829,80 @@ def fetch_json(
     return None, 429, 0.0
 
 
+def parse_trade2_item_catalog(payload: dict | list | None) -> dict[str, dict]:
+    """Parse official GGG /api/trade2/data/items into exact unique & non-unique lookups."""
+    uniques: dict[str, dict[str, str]] = {}
+    non_uniques: dict[str, dict[str, str]] = {}
+    if not isinstance(payload, dict) or not isinstance(payload.get("result"), list):
+        return {"uniques": uniques, "non_uniques": non_uniques}
+
+    for group in payload["result"]:
+        if not isinstance(group, dict) or not isinstance(group.get("entries"), list):
+            continue
+        for entry in group["entries"]:
+            if not isinstance(entry, dict):
+                continue
+            name = str(entry.get("name") or "").strip()
+            item_type = str(entry.get("type") or "").strip()
+            text = str(entry.get("text") or "").strip()
+            flags = entry.get("flags") if isinstance(entry.get("flags"), dict) else {}
+            is_unique = bool(flags.get("unique")) or bool(name)
+            if is_unique and name:
+                nk = norm(name)
+                if nk and nk not in uniques:
+                    uniques[nk] = {"name": name, "type": item_type}
+            elif item_type:
+                tk = norm(item_type)
+                if tk and tk not in non_uniques:
+                    non_uniques[tk] = {"type": item_type}
+                if text:
+                    xk = norm(text)
+                    if xk and xk not in non_uniques:
+                        non_uniques[xk] = {"type": item_type}
+
+    return {"uniques": uniques, "non_uniques": non_uniques}
+
+
+def fetch_trade2_item_catalog() -> dict[str, dict]:
+    url = f"{TRADE2_BASE_URL}/api/trade2/data/items"
+    res, code, _ = fetch_json(url, is_trade2=True)
+    if code == 200 and res:
+        cat = parse_trade2_item_catalog(res)
+        print(
+            f"[catalog] loaded GGG Trade2 items: "
+            f"{len(cat['uniques'])} uniques, {len(cat['non_uniques'])} non-uniques"
+        )
+        return cat
+    print(f"WARNING: failed to load GGG Trade2 item catalog (code={code})")
+    return {"uniques": {}, "non_uniques": {}}
+
+
+def resolve_spec_with_catalog(spec: dict, catalog: dict[str, dict]) -> dict:
+    """Ensure a Trade2 query spec uses exact GGG official name + type (never a guessed wrong type)."""
+    out = dict(spec)
+    uniques = catalog.get("uniques") or {}
+    non_uniques = catalog.get("non_uniques") or {}
+
+    if out.get("name"):
+        hit = uniques.get(norm(out["name"]))
+        if hit:
+            out["name"] = hit["name"]
+            if hit.get("type"):
+                out["type"] = hit["type"]
+            else:
+                out.pop("type", None)
+        else:
+            # If catalog didn't have this unique (or failed to load), omit unverified type
+            if "type" in out and out["name"] not in ("Controlled Metamorphosis",):
+                out.pop("type", None)
+    elif out.get("type"):
+        hit = non_uniques.get(norm(out["type"]))
+        if hit and hit.get("type"):
+            out["type"] = hit["type"]
+
+    return out
+
+
 def load_existing() -> dict:
     if OUT_PATH.exists():
         try:
@@ -723,6 +912,7 @@ def load_existing() -> dict:
         except Exception:
             pass
     return {
+        "schemaVersion": SCHEMA_VERSION,
         "divRate": None,
         "entryCost": 3.3,
         "entryCurr": "div",
@@ -730,6 +920,7 @@ def load_existing() -> dict:
         "prices": {},
         "variantPrices": {},
         "variantLinks": {},
+        "itemLinks": {},
         "icons": {},
         "tooltips": {},
     }
@@ -767,13 +958,25 @@ def extract_lines(payload: dict | list | None) -> list[dict]:
     return []
 
 
-def row_to_div_and_chaos(row: dict, core_primary: str, div_rate: float) -> tuple[float, float] | None:
+def row_to_div_and_chaos(
+    row: dict,
+    core_primary: str,
+    div_rate: float,
+    core_rates: dict[str, float] | None = None,
+) -> tuple[float, float] | None:
     pv = pick_number(row, ("primaryValue", "value"))
     if pv is not None:
         if core_primary in ("divine", "divine-orb"):
             return pv, pv * div_rate
         if core_primary in ("chaos", "chaos-orb"):
             return pv / div_rate, pv
+        if core_rates:
+            if core_rates.get("divine", 0) > 0:
+                dv = pv * core_rates["divine"]
+                return dv, dv * div_rate
+            if core_rates.get("chaos", 0) > 0:
+                cv = pv * core_rates["chaos"]
+                return cv / div_rate, cv
 
     dv = pick_number(row, ("divineValue",))
     if dv is not None:
@@ -796,7 +999,7 @@ def build_div_per_currency(
     div_rate: float,
     core_primary: str,
     core_rates: dict[str, float],
-    exchange_by_id: dict[str, tuple[dict, str]],
+    exchange_by_id: dict[str, tuple[dict, str, dict[str, float]]],
 ) -> dict[str, float]:
     """Build mapping: trade2 currency slug -> value in Divine Orbs."""
     div_per: dict[str, float] = {
@@ -813,8 +1016,8 @@ def build_div_per_currency(
         elif core_primary in ("chaos", "chaos-orb"):
             div_per[nk] = (1.0 / units_per_primary) / div_rate
 
-    for rid, (row, primary) in exchange_by_id.items():
-        pair = row_to_div_and_chaos(row, primary, div_rate)
+    for rid, (row, primary, rates) in exchange_by_id.items():
+        pair = row_to_div_and_chaos(row, primary, div_rate, rates)
         if pair and pair[0] > 0:
             div_per.setdefault(rid, pair[0])
 
@@ -831,6 +1034,9 @@ def build_div_per_currency(
     return resolved
 
 
+# ==============================================================================
+# Live poe2wiki.net tooltip fetcher (Cargo + rendered .item-box HTML + wikitext)
+# ==============================================================================
 
 def clean_wiki_markup(text: str | None) -> list[str]:
     if not text or not isinstance(text, str):
@@ -1359,10 +1565,6 @@ def fetch_wiki_tooltips(prev_tooltips: dict, icons: dict[str, str]) -> dict[str,
 
 
 def resolve_cm_ring_stats(stats_payload: dict | list | None) -> dict[str, str]:
-    """
-    Resolve official Trade2 stat IDs for Controlled Metamorphosis rings
-    from /api/trade2/data/stats (supports both hash-suffixed entries and option arrays).
-    """
     resolved: dict[str, str] = {}
     if not isinstance(stats_payload, dict) or not isinstance(stats_payload.get("result"), list):
         return resolved
@@ -1464,7 +1666,6 @@ def compute_robust_div_price(
     listings: list[dict],
     div_per_currency: dict[str, float],
 ) -> tuple[float | None, int, str | None]:
-    """Convert listings to Divine Orbs, deduplicate by seller, trim lowest outliers, take median."""
     seen_sellers: set[str] = set()
     div_values: list[float] = []
     icon_url: str | None = None
@@ -1596,24 +1797,34 @@ def fetch_trade2_item_price(
     return None, "", False, None
 
 
-def match_target(row: dict, alias_norms: set[str], id_to_name: dict[str, str]) -> bool:
+# ==============================================================================
+# Strict exact matching on poe.ninja (NO prefix collisions / NO random prices!)
+# ==============================================================================
+
+def match_exchange_row(row: dict, alias_norms: set[str], meta: dict) -> bool:
     candidates = [
-        row.get("name"),
         row.get("id"),
-        row.get("detailsId"),
-        id_to_name.get(str(row.get("id") or "")),
+        row.get("name"),
+        meta.get("name"),
+        meta.get("detailsId"),
     ]
     for raw in candidates:
         n = norm(raw)
-        if not n:
-            continue
-        if n in alias_norms or any(n.startswith(a + "-") for a in alias_norms):
+        if n and n in alias_norms:
             return True
     return False
 
 
-def stash_sort_key(entry: tuple[dict, str]) -> tuple:
-    row, _ = entry
+def match_stash_row(row: dict, alias_norms: set[str]) -> bool:
+    name = row.get("name")
+    if name:
+        return norm(name) in alias_norms
+    did = row.get("detailsId")
+    return bool(did and norm(did) in alias_norms)
+
+
+def stash_sort_key(entry: tuple[dict, str, dict[str, float]]) -> tuple:
+    row, _, _ = entry
     base = str(row.get("baseType") or "").lower()
     is_foil = 1 if row.get("itemClass") == 9 else 0
     is_corrupted = 1 if row.get("corrupted") else 0
@@ -1624,42 +1835,64 @@ def stash_sort_key(entry: tuple[dict, str]) -> tuple:
 
 def find_price(
     aliases: list[str],
-    exchange_entries: list[tuple[dict, str, dict[str, str], dict[str, str]]],
-    stash_entries: list[tuple[dict, str]],
+    exchange_entries: list[tuple[dict, str, dict[str, float], str, dict]],
+    stash_entries: list[tuple[dict, str, dict[str, float]]],
     div_rate: float,
-) -> tuple[dict | None, str, str | None]:
-    alias_norms = {norm(a) for a in aliases}
+    league_slug: str,
+    item_kind: str = "any",
+) -> tuple[dict | None, str, str | None, dict | None]:
+    """
+    Strictly match an item on poe.ninja.
+    item_kind:
+      - "unique": search ONLY stash_entries (Unique*)
+      - "exchange": search ONLY exchange_entries
+      - "any": search exchange_entries first, then stash_entries
+    Returns: (price_fmt, source_tag, icon_url, link_obj)
+    """
+    alias_norms = {norm(a) for a in aliases if norm(a)}
 
-    for row, primary, id_to_name, id_to_icon in exchange_entries:
-        if match_target(row, alias_norms, id_to_name):
-            pair = row_to_div_and_chaos(row, primary, div_rate)
+    if item_kind in ("exchange", "any"):
+        for row, primary, rates, entity_type, meta in exchange_entries:
+            if match_exchange_row(row, alias_norms, meta):
+                pair = row_to_div_and_chaos(row, primary, div_rate, rates)
+                if pair:
+                    icon = normalize_icon_url(
+                        row.get("image") or row.get("icon") or meta.get("image") or meta.get("icon")
+                    )
+                    slug = str(meta.get("detailsId") or row.get("id") or "").strip()
+                    cat_slug = camel_to_kebab(entity_type)
+                    link_obj = None
+                    if league_slug and cat_slug and slug:
+                        link_obj = {
+                            "url": f"https://poe.ninja/poe2/economy/{league_slug}/{cat_slug}/{slug}",
+                            "label": "Ninja",
+                        }
+                    return format_price(pair[0], pair[1]), f"exchange:{entity_type}:{row.get('id')}", icon, link_obj
+
+    if item_kind in ("unique", "any"):
+        matched_stash = [
+            (row, primary, rates)
+            for row, primary, rates in stash_entries
+            if match_stash_row(row, alias_norms)
+        ]
+        if matched_stash:
+            matched_stash.sort(key=stash_sort_key)
+            best_row, best_primary, best_rates = matched_stash[0]
+            pair = row_to_div_and_chaos(best_row, best_primary, div_rate, best_rates)
             if pair:
-                icon = normalize_icon_url(row.get("image") or row.get("icon") or id_to_icon.get(str(row.get("id") or "")))
-                return format_price(pair[0], pair[1]), f"exchange:{row.get('id')}", icon
+                icon = normalize_icon_url(best_row.get("icon") or best_row.get("image"))
+                return format_price(pair[0], pair[1]), f"stash:{best_row.get('detailsId') or best_row.get('name')}", icon, None
 
-    matched_stash = [
-        (row, primary)
-        for row, primary in stash_entries
-        if match_target(row, alias_norms, {})
-    ]
-    if matched_stash:
-        matched_stash.sort(key=stash_sort_key)
-        best_row, best_primary = matched_stash[0]
-        pair = row_to_div_and_chaos(best_row, best_primary, div_rate)
-        if pair:
-            icon = normalize_icon_url(best_row.get("icon") or best_row.get("image"))
-            return format_price(pair[0], pair[1]), f"stash:{best_row.get('detailsId') or best_row.get('name')}", icon
-
-    return None, "", None
+    return None, "", None, None
 
 
 def fetch_poe_ninja_snapshot(prev_div: float | None, currency_only: bool = False) -> dict:
     matched_league: str | None = None
-    exchange_entries: list[tuple[dict, str, dict[str, str], dict[str, str]]] = []
-    stash_entries: list[tuple[dict, str]] = []
+    exchange_entries: list[tuple[dict, str, dict[str, float], str, dict]] = []
+    stash_entries: list[tuple[dict, str, dict[str, float]]] = []
     core_primary = "divine"
     core_rates: dict[str, float] = {}
-    exchange_by_id: dict[str, tuple[dict, str]] = {}
+    exchange_by_id: dict[str, tuple[dict, str, dict[str, float]]] = {}
 
     ex_types = ["Currency"] if currency_only else EXCHANGE_TYPES
     st_types = [] if currency_only else STASH_ITEM_TYPES
@@ -1684,23 +1917,19 @@ def fetch_poe_ninja_snapshot(prev_div: float | None, currency_only: bool = False
                 core_primary = primary
             core_rates.update(rates)
 
-            id_to_name: dict[str, str] = {}
-            id_to_icon: dict[str, str] = {}
+            id_to_meta: dict[str, dict] = {}
             if isinstance(data, dict) and isinstance(data.get("items"), list):
                 for meta in data["items"]:
                     if isinstance(meta, dict) and meta.get("id"):
-                        mid = str(meta["id"])
-                        if meta.get("name"):
-                            id_to_name[mid] = str(meta["name"])
-                        ico = normalize_icon_url(meta.get("image") or meta.get("icon"))
-                        if ico:
-                            id_to_icon[mid] = ico
+                        id_to_meta[str(meta["id"])] = meta
 
             for row in lines:
-                exchange_entries.append((row, primary, id_to_name, id_to_icon))
+                mid = str(row.get("id") or "")
+                meta = id_to_meta.get(mid) or {}
+                exchange_entries.append((row, primary, rates, entity_type, meta))
                 rid = norm(row.get("id") or row.get("name"))
-                if rid:
-                    exchange_by_id[rid] = (row, primary)
+                if rid and rid not in exchange_by_id:
+                    exchange_by_id[rid] = (row, primary, rates)
 
         seen_stash_ids: set[str] = set()
         for entity_type in st_types:
@@ -1722,7 +1951,7 @@ def fetch_poe_ninja_snapshot(prev_div: float | None, currency_only: bool = False
                 dedup_key = f"{row.get('id')}|{row.get('detailsId')}|{row.get('corrupted')}"
                 if dedup_key not in seen_stash_ids:
                     seen_stash_ids.add(dedup_key)
-                    stash_entries.append((row, primary))
+                    stash_entries.append((row, primary, rates))
 
         if got_any:
             matched_league = league
@@ -1732,7 +1961,7 @@ def fetch_poe_ninja_snapshot(prev_div: float | None, currency_only: bool = False
     if "chaos" in core_rates and core_rates["chaos"] > 1.0:
         live_div_rate = core_rates["chaos"]
     elif "chaos" in exchange_by_id:
-        chaos_row, _ = exchange_by_id["chaos"]
+        chaos_row, _, _ = exchange_by_id["chaos"]
         raw_c = pick_number(chaos_row, ("primaryValue", "value"))
         if raw_c and 0 < raw_c < 1.0:
             live_div_rate = 1.0 / raw_c
@@ -1750,6 +1979,7 @@ def fetch_poe_ninja_snapshot(prev_div: float | None, currency_only: bool = False
     div_per_currency = build_div_per_currency(div_rate, core_primary, core_rates, exchange_by_id)
     return {
         "league": active_league,
+        "league_slug": league_to_ninja_slug(active_league),
         "div_rate": div_rate,
         "div_per_currency": div_per_currency,
         "exchange_entries": exchange_entries,
@@ -1764,7 +1994,7 @@ def run_trade2_subset(
     shard: str | None = None,
 ) -> dict:
     item_specs = {
-        k: v for k, v in TRADE2_ITEM_TARGETS.items()
+        k: dict(v) for k, v in TRADE2_ITEM_TARGETS.items()
         if shard is None or v.get("shard") == shard
     }
     var_specs = {
@@ -1777,6 +2007,7 @@ def run_trade2_subset(
     variant_prices: dict[str, dict] = {}
     variant_sources: dict[str, str] = {}
     variant_links: dict[str, str] = {}
+    item_links: dict[str, dict] = {}
     icons: dict[str, str] = {}
 
     if not ENABLE_TRADE2:
@@ -1787,6 +2018,7 @@ def run_trade2_subset(
             "variantPrices": variant_prices,
             "variantPriceSources": variant_sources,
             "variantLinks": variant_links,
+            "itemLinks": item_links,
             "icons": icons,
             "trade2_matched": 0,
             "trade2_unid_matched": 0,
@@ -1795,7 +2027,13 @@ def run_trade2_subset(
             "variant_total": len(var_specs),
         }
 
-    # Auto-resolve Controlled Metamorphosis ring stat IDs if this shard includes CM rings
+    # Resolve official GGG item names & base types (1 GET request, no penalty)
+    catalog = fetch_trade2_item_catalog()
+    for k in list(item_specs.keys()):
+        item_specs[k] = resolve_spec_with_catalog(item_specs[k], catalog)
+    for k in list(var_specs.keys()):
+        var_specs[k] = resolve_spec_with_catalog(var_specs[k], catalog)
+
     if any(spec.get("cm_ring") for spec in var_specs.values()):
         stats_url = f"{TRADE2_BASE_URL}/api/trade2/data/stats"
         stats_res, stats_code, _ = fetch_json(stats_url, is_trade2=True)
@@ -1807,28 +2045,39 @@ def run_trade2_subset(
                     ring_key = spec.get("cm_ring")
                     if ring_key and ring_key in cm_map:
                         spec["stats_filters"] = [{"id": cm_map[ring_key]}]
-                        link_body = {
-                            "status": {"option": "securable"},
-                            "name": spec["name"],
-                            "type": spec["type"],
-                            "stats": [{"type": "and", "filters": [{"id": cm_map[ring_key]}]}],
-                        }
-                        variant_links[vk] = encode_trade2_search_url(active_league, link_body)
+                        variant_links[vk] = build_trade2_web_url(
+                            active_league,
+                            name=spec.get("name"),
+                            item_type=spec.get("type"),
+                            stats_filters=[{"id": cm_map[ring_key]}],
+                        )
 
     trade2_blocked = False
     trade2_matched = 0
     trade2_unid_matched = 0
 
     for item_key, spec in item_specs.items():
+        # Always emit verified Trade2 Unid URL from catalog even if 0 listings exist
+        item_links[item_key] = {
+            "url": build_trade2_web_url(
+                active_league,
+                name=spec.get("name"),
+                item_type=spec.get("type"),
+                identified=spec.get("identified"),
+                corrupted=spec.get("corrupted"),
+                ilvl_min=spec.get("ilvl_min"),
+            ),
+            "label": "Trade",
+        }
         if trade2_blocked:
-            break
+            continue
         fmt, tag, blocked, icon_url = fetch_trade2_item_price(
             active_league, spec, div_rate, div_per_currency
         )
         if blocked:
             trade2_blocked = True
             print("WARNING: Trade2 API returned 403 (Cloudflare/WAF); skipping remaining Trade2 queries")
-            break
+            continue
         if icon_url:
             icons[item_key] = icon_url
         if fmt:
@@ -1844,6 +2093,14 @@ def run_trade2_subset(
     variant_matched = 0
     if not trade2_blocked:
         for var_key, spec in var_specs.items():
+            if spec.get("name") and var_key not in variant_links:
+                variant_links[var_key] = build_trade2_web_url(
+                    active_league,
+                    name=spec.get("name"),
+                    item_type=spec.get("type"),
+                    corrupted=spec.get("corrupted"),
+                    stats_filters=spec.get("stats_filters"),
+                )
             if trade2_blocked:
                 break
             fmt, tag, blocked, _ = fetch_trade2_item_price(
@@ -1868,6 +2125,7 @@ def run_trade2_subset(
         "variantPrices": variant_prices,
         "variantPriceSources": variant_sources,
         "variantLinks": variant_links,
+        "itemLinks": item_links,
         "icons": icons,
         "trade2_matched": trade2_matched,
         "trade2_unid_matched": trade2_unid_matched,
@@ -1879,38 +2137,126 @@ def run_trade2_subset(
 
 def merge_and_write(partials: list[dict], snap: dict, prev: dict, t0: float) -> None:
     active_league = snap["league"]
+    league_slug = snap["league_slug"]
     div_rate = snap["div_rate"]
+    div_per_currency = snap["div_per_currency"]
     exchange_entries = snap["exchange_entries"]
     stash_entries = snap["stash_entries"]
 
-    prev_entries = prev.get("entries") if isinstance(prev.get("entries"), dict) else {}
-    prev_prices = prev.get("prices") if isinstance(prev.get("prices"), dict) else {}
-    prev_sources = prev.get("priceSources") if isinstance(prev.get("priceSources"), dict) else {}
+    # Discard stale v2 prices on schema upgrade so no old prefix-collided price survives
+    same_schema = prev.get("schemaVersion") == SCHEMA_VERSION
+    prev_entries = prev.get("entries") if (same_schema and isinstance(prev.get("entries"), dict)) else {}
+    prev_prices = prev.get("prices") if (same_schema and isinstance(prev.get("prices"), dict)) else {}
+    prev_sources = prev.get("priceSources") if (same_schema and isinstance(prev.get("priceSources"), dict)) else {}
     prev_variant_prices = prev.get("variantPrices") if isinstance(prev.get("variantPrices"), dict) else {}
     prev_variant_sources = prev.get("variantPriceSources") if isinstance(prev.get("variantPriceSources"), dict) else {}
     prev_variant_links = prev.get("variantLinks") if isinstance(prev.get("variantLinks"), dict) else {}
-    prev_icons = prev.get("icons") if isinstance(prev.get("icons"), dict) else {}
+    prev_item_links = prev.get("itemLinks") if (same_schema and isinstance(prev.get("itemLinks"), dict)) else {}
+    prev_icons = prev.get("icons") if (same_schema and isinstance(prev.get("icons"), dict)) else {}
     prev_tooltips = prev.get("tooltips") if isinstance(prev.get("tooltips"), dict) else {}
 
+    catalog = fetch_trade2_item_catalog() if ENABLE_TRADE2 else {"uniques": {}, "non_uniques": {}}
+
     icons: dict[str, str] = dict(prev_icons)
+    item_links: dict[str, dict] = dict(prev_item_links)
     entries: dict[str, dict[str, dict]] = {}
     matched_entries = 0
     total_entries = 0
+    trade2_fallback_blocked = not ENABLE_TRADE2
+    trade2_fallback_count = 0
 
+    def try_trade2_fallback(item_id: str, display_name: str, is_unique: bool = False) -> tuple[dict | None, str, dict | None]:
+        nonlocal trade2_fallback_blocked, trade2_fallback_count
+        uniques = catalog.get("uniques") or {}
+        non_uniques = catalog.get("non_uniques") or {}
+
+        spec: dict | None = None
+        if is_unique:
+            hit = uniques.get(norm(display_name))
+            spec = {
+                "name": hit["name"] if hit else display_name,
+                "identified": False,
+                "corrupted": None,
+                "ilvl_min": None,
+                "fallback_clean": True,
+            }
+            if hit and hit.get("type"):
+                spec["type"] = hit["type"]
+        else:
+            hit = non_uniques.get(norm(display_name))
+            if hit and hit.get("type"):
+                spec = {
+                    "type": hit["type"],
+                    "identified": None,
+                    "corrupted": None,
+                    "ilvl_min": None,
+                }
+            else:
+                # Check if GGG actually lists it as a Unique (e.g. special item)
+                uhit = uniques.get(norm(display_name))
+                if uhit:
+                    spec = {
+                        "name": uhit["name"],
+                        "identified": None,
+                        "corrupted": None,
+                        "ilvl_min": None,
+                    }
+                    if uhit.get("type"):
+                        spec["type"] = uhit["type"]
+                else:
+                    return None, "", None
+
+        link_obj = {
+            "url": build_trade2_web_url(
+                active_league,
+                name=spec.get("name"),
+                item_type=spec.get("type"),
+                identified=spec.get("identified"),
+            ),
+            "label": "Trade",
+        }
+        if trade2_fallback_blocked or trade2_fallback_count >= 12:
+            return None, "", link_obj
+
+        trade2_fallback_count += 1
+        fmt, tag, blocked, icon_url = fetch_trade2_item_price(
+            active_league, spec, div_rate, div_per_currency, default_mode="fallback"
+        )
+        if blocked:
+            trade2_fallback_blocked = True
+            return None, "trade2:blocked_403", link_obj
+        if icon_url and item_id not in icons:
+            icons[item_id] = icon_url
+        return fmt, tag, link_obj
+
+    # 1. Sync all Entry Fragments (strict exchange match, with Trade2 fallback if missing)
     for boss_id, frag_map in ENTRY_TARGETS.items():
         entries[boss_id] = {}
         prev_boss_entries = prev_entries.get(boss_id) if isinstance(prev_entries.get(boss_id), dict) else {}
         for frag_id, aliases in frag_map.items():
             total_entries += 1
-            fmt, tag, icon_url = find_price(aliases, exchange_entries, stash_entries, div_rate)
+            fmt, tag, icon_url, link_obj = find_price(
+                aliases, exchange_entries, stash_entries, div_rate, league_slug, item_kind="exchange"
+            )
             if icon_url:
                 icons[frag_id] = icon_url
+            if link_obj:
+                item_links[frag_id] = link_obj
             if fmt:
                 entries[boss_id][frag_id] = fmt
                 matched_entries += 1
                 print(f"[entry:{boss_id}:{frag_id}] {fmt['price']} {fmt['curr']} ({tag})")
-            elif isinstance(prev_boss_entries.get(frag_id), dict) and "price" in prev_boss_entries[frag_id]:
-                entries[boss_id][frag_id] = prev_boss_entries[frag_id]
+            else:
+                disp = ENTRY_DISPLAY_NAMES.get(frag_id, aliases[0])
+                fb_fmt, fb_tag, fb_link = try_trade2_fallback(frag_id, disp, is_unique=False)
+                if fb_link:
+                    item_links[frag_id] = fb_link
+                if fb_fmt:
+                    entries[boss_id][frag_id] = fb_fmt
+                    matched_entries += 1
+                    print(f"[entry:{boss_id}:{frag_id}] {fb_fmt['price']} {fb_fmt['curr']} ({fb_tag})")
+                elif isinstance(prev_boss_entries.get(frag_id), dict) and "price" in prev_boss_entries[frag_id]:
+                    entries[boss_id][frag_id] = prev_boss_entries[frag_id]
 
     tang_entry = entries.get("tangmazu", {}).get("ef_tang_1")
     entry_cost = tang_entry["price"] if tang_entry else prev.get("entryCost", 3.3)
@@ -1946,6 +2292,9 @@ def merge_and_write(partials: list[dict], snap: dict, prev: dict, t0: float) -> 
         for k, v in (part.get("variantLinks") or {}).items():
             if k in TRADE2_VARIANT_TARGETS and isinstance(v, str):
                 variant_links[k] = v
+        for k, v in (part.get("itemLinks") or {}).items():
+            if (k in ITEM_TARGETS or k in ENTRY_DISPLAY_NAMES) and isinstance(v, dict) and isinstance(v.get("url"), str):
+                item_links[k] = v
         for k, v in (part.get("icons") or {}).items():
             if isinstance(v, str) and v:
                 icons[k] = v
@@ -1960,11 +2309,31 @@ def merge_and_write(partials: list[dict], snap: dict, prev: dict, t0: float) -> 
             if vk in prev_variant_sources:
                 variant_sources[vk] = f"cached:{prev_variant_sources[vk]}"
 
-    # Fetch Exchange items + remaining uniques + icons via instant poe.ninja API
+    # Generate GGG-verified Unid Trade2 links for ALL unique items across all 8 bosses
+    for uid, uspec in UNIQUE_ITEMS.items():
+        resolved_u = resolve_spec_with_catalog({"name": uspec["name"]}, catalog)
+        item_links[uid] = {
+            "url": build_trade2_web_url(
+                active_league,
+                name=resolved_u.get("name"),
+                item_type=resolved_u.get("type"),
+                identified=False,
+                ilvl_min=uspec.get("ilvl_min"),
+            ),
+            "label": "Trade",
+        }
+
+    # 2. Match remaining items strictly on poe.ninja (+ Trade2 fallback / Starlit Ore unique fallback)
     for item_key, aliases in ITEM_TARGETS.items():
-        fmt, tag, icon_url = find_price(aliases, exchange_entries, stash_entries, div_rate)
+        is_u = item_key in UNIQUE_ITEMS
+        kind = "unique" if is_u else "exchange"
+        fmt, tag, icon_url, link_obj = find_price(
+            aliases, exchange_entries, stash_entries, div_rate, league_slug, item_kind=kind
+        )
         if icon_url and item_key not in icons:
             icons[item_key] = icon_url
+        if not is_u and link_obj:
+            item_links[item_key] = link_obj
 
         if item_key in prices:
             continue
@@ -1989,8 +2358,51 @@ def merge_and_write(partials: list[dict], snap: dict, prev: dict, t0: float) -> 
             prices[item_key] = fmt
             price_sources[item_key] = tag
             print(f"[{item_key}] {fmt['price']} {fmt['curr']} ({tag})")
+            continue
 
-    # Preserve any missing prices from previous run
+        # Non-unique item not found on poe.ninja exchange -> try Trade2 directly!
+        if not is_u:
+            disp_name = WIKI_TOOLTIP_TITLES.get(item_key, aliases[0])
+            fb_fmt, fb_tag, fb_link = try_trade2_fallback(item_key, disp_name, is_unique=False)
+            if fb_link:
+                item_links[item_key] = fb_link
+            if fb_fmt:
+                prices[item_key] = fb_fmt
+                price_sources[item_key] = fb_tag
+                print(f"[{item_key}] {fb_fmt['price']} {fb_fmt['curr']} ({fb_tag})")
+                continue
+
+            # Special fallback for Aberration Starlit Ores (if untradeable -> price the resulting Unique!)
+            if item_key in ORE_UNIQUE_FALLBACKS:
+                res_unique = ORE_UNIQUE_FALLBACKS[item_key]
+                u_fmt, u_tag, u_icon, _ = find_price(
+                    [res_unique], exchange_entries, stash_entries, div_rate, league_slug, item_kind="unique"
+                )
+                resolved_u = resolve_spec_with_catalog({"name": res_unique}, catalog)
+                item_links[item_key] = {
+                    "url": build_trade2_web_url(
+                        active_league,
+                        name=resolved_u.get("name"),
+                        item_type=resolved_u.get("type"),
+                        identified=False,
+                    ),
+                    "label": "Trade",
+                }
+                if u_fmt:
+                    prices[item_key] = u_fmt
+                    price_sources[item_key] = f"ore_unique:{u_tag}"
+                    print(f"[{item_key}] ore->unique {res_unique}: {u_fmt['price']} {u_fmt['curr']} ({u_tag})")
+                    continue
+                u_fb, u_fb_tag, u_fb_link = try_trade2_fallback(item_key, res_unique, is_unique=True)
+                if u_fb_link:
+                    item_links[item_key] = u_fb_link
+                if u_fb:
+                    prices[item_key] = u_fb
+                    price_sources[item_key] = f"ore_unique:{u_fb_tag}"
+                    print(f"[{item_key}] ore->unique {res_unique}: {u_fb['price']} {u_fb['curr']} ({u_fb_tag})")
+                    continue
+
+    # Preserve any missing prices from previous run (only within same schema version)
     for k, v in prev_prices.items():
         if k in ITEM_TARGETS and k not in prices and isinstance(v, dict) and "price" in v and "curr" in v:
             prices[k] = v
@@ -2000,6 +2412,7 @@ def merge_and_write(partials: list[dict], snap: dict, prev: dict, t0: float) -> 
     tooltips = fetch_wiki_tooltips(prev_tooltips, icons)
 
     payload = {
+        "schemaVersion": SCHEMA_VERSION,
         "updatedAt": datetime.now(timezone.utc).isoformat(),
         "league": active_league,
         "divRate": div_rate,
@@ -2011,6 +2424,7 @@ def merge_and_write(partials: list[dict], snap: dict, prev: dict, t0: float) -> 
         "variantPrices": variant_prices,
         "variantPriceSources": variant_sources,
         "variantLinks": variant_links,
+        "itemLinks": item_links,
         "icons": icons,
         "tooltips": tooltips,
     }
@@ -2023,12 +2437,12 @@ def merge_and_write(partials: list[dict], snap: dict, prev: dict, t0: float) -> 
 
     elapsed = time.monotonic() - t0
     print(
-        f"DONE in {elapsed:.1f}s league={payload['league']} divRate={div_rate} "
+        f"DONE in {elapsed:.1f}s schema=v{SCHEMA_VERSION} league={payload['league']} divRate={div_rate} "
         f"entries={matched_entries}/{total_entries} "
         f"trade2={trade2_matched}/{len(TRADE2_ITEM_TARGETS)} "
         f"(unid={trade2_unid_matched}/{len(TRADE2_ITEM_TARGETS)}) "
         f"variants={variant_matched}/{len(TRADE2_VARIANT_TARGETS)} "
-        f"icons={len(icons)} tooltips={len(tooltips)}/{len(WIKI_TOOLTIP_TITLES)} "
+        f"links={len(item_links)} icons={len(icons)} tooltips={len(tooltips)}/{len(WIKI_TOOLTIP_TITLES)} "
         f"matched_items={len(prices)}/{len(ITEM_TARGETS)}"
     )
 
