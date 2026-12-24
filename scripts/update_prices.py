@@ -25,11 +25,11 @@ LEAGUE_CANDIDATES = [
 
 USER_AGENT = os.environ.get(
     "POE2_USER_AGENT",
-    "OAuth poe2-boss-calc/1.2 (contact: murov2112-wq@github)",
+    "OAuth poe2-boss-calc/1.3 (contact: murov2112-wq@github)",
 )
 POESESSID = os.environ.get("POESESSID", "").strip()
 ENABLE_TRADE2 = os.environ.get("POE2_DISABLE_TRADE", "").strip() not in ("1", "true", "yes")
-TRADE2_DELAY_SEC = float(os.environ.get("POE2_TRADE_DELAY", "2.5"))
+TRADE2_DELAY_SEC = float(os.environ.get("POE2_TRADE_DELAY", "2.8"))
 TRADE2_BASE_URL = os.environ.get("POE2_TRADE_BASE", "https://www.pathofexile.com").rstrip("/")
 
 EXCHANGE_TYPES = [
@@ -81,28 +81,96 @@ ITEM_TARGETS: dict[str, list[str]] = {
     "a8": ["the arbiter's reliquary key", "the-arbiters-reliquary-key"],
 }
 
-# Unidentified uniques fetched directly from official PoE 2 Trade API
-# (matches the exact Trade2 search filters used on the site, including ilvl >= 84 for Uber Arbiter)
-UNID_TRADE_TARGETS: dict[str, dict] = {
+# All 12 boss uniques fetched directly from official PoE 2 Trade API.
+# Priority order: 4 Unidentified high-value drops first, then Arbiter uniques, then Raven uniques.
+# Currency Exchange items (fragments, shards, lineage gems, reliquary key) remain on poe.ninja Exchange.
+TRADE2_ITEM_TARGETS: dict[str, dict] = {
+    # --- Unidentified gamble drops ---
     "r6": {
         "name": "Split Personality",
         "type": "Ruby",
+        "identified": False,
+        "corrupted": None,
         "ilvl_min": None,
     },
     "r4": {
         "name": "Horror's Flight",
         "type": "Engraved Bracers",
+        "identified": False,
+        "corrupted": None,
         "ilvl_min": None,
     },
     "a1": {
         "name": "Prism of Belief",
         "type": "Diamond",
+        "identified": False,
+        "corrupted": None,
         "ilvl_min": 84,
     },
     "a2": {
         "name": "Morior Invictus",
         "type": "Grand Regalia",
+        "identified": False,
+        "corrupted": None,
         "ilvl_min": 84,
+    },
+    # --- Arbiter of Ash regular uniques (clean uncorrupted floor) ---
+    "a3": {
+        "name": "Sacred Flame",
+        "type": "Shrine Sceptre",
+        "identified": None,
+        "corrupted": False,
+        "ilvl_min": None,
+    },
+    "a6": {
+        "name": "Sine Aequo",
+        "type": "Grand Manchettes",
+        "identified": None,
+        "corrupted": False,
+        "ilvl_min": None,
+    },
+    "a4": {
+        "name": "Solus Ipse",
+        "type": "Grand Visage",
+        "identified": None,
+        "corrupted": False,
+        "ilvl_min": None,
+    },
+    "a5": {
+        "name": "Ab Aeterno",
+        "type": "Grand Cuisses",
+        "identified": None,
+        "corrupted": False,
+        "ilvl_min": None,
+    },
+    # --- The Raven Trickster regular uniques (clean uncorrupted floor) ---
+    "r3": {
+        "name": "The Auspex",
+        "type": "Exquisite Vest",
+        "identified": None,
+        "corrupted": False,
+        "ilvl_min": None,
+    },
+    "r5": {
+        "name": "The Raven's Flock",
+        "type": "Perching Staff",
+        "identified": None,
+        "corrupted": False,
+        "ilvl_min": None,
+    },
+    "r1": {
+        "name": "Veilpiercer",
+        "type": "Amethyst Ring",
+        "identified": None,
+        "corrupted": False,
+        "ilvl_min": None,
+    },
+    "r2": {
+        "name": "Sadist's Mercy",
+        "type": "Flanged Mace",
+        "identified": None,
+        "corrupted": False,
+        "ilvl_min": None,
     },
 }
 
@@ -120,6 +188,8 @@ TRADE_CURRENCY_ALIASES: dict[str, list[str]] = {
     "mirror": ["mirror", "mirror-of-kalandra"],
     "transmute": ["transmute", "orb-of-transmutation"],
     "aug": ["aug", "orb-of-augmentation"],
+    "gcp": ["gcp", "gemcutters-prism"],
+    "artificers": ["artificers", "artificers-orb"],
 }
 
 
@@ -142,7 +212,42 @@ def build_headers(is_trade2: bool = False, is_post: bool = False) -> dict[str, s
     return headers
 
 
-def fetch_json(url: str, data: dict | None = None, is_trade2: bool = False) -> tuple[dict | list | None, int | None]:
+def calc_rate_limit_wait(headers) -> float:
+    """Inspect GGG X-Rate-Limit-* headers and return a safe pause in seconds."""
+    if not headers:
+        return 0.0
+    wait = 0.0
+    for limit_hdr, state_hdr in (
+        ("X-Rate-Limit-Ip", "X-Rate-Limit-Ip-State"),
+        ("X-Rate-Limit-Account", "X-Rate-Limit-Account-State"),
+    ):
+        lim_raw = headers.get(limit_hdr) or ""
+        st_raw = headers.get(state_hdr) or ""
+        if not lim_raw or not st_raw:
+            continue
+        lim_parts = [p.strip() for p in lim_raw.split(",") if p.strip()]
+        st_parts = [p.strip() for p in st_raw.split(",") if p.strip()]
+        for lp, sp in zip(lim_parts, st_parts):
+            try:
+                max_hits, period, _ = (int(x) for x in lp.split(":")[:3])
+                cur_hits, _, active_penalty = (int(x) for x in sp.split(":")[:3])
+                if active_penalty > 0:
+                    wait = max(wait, min(float(active_penalty) + 1.0, 30.0))
+                elif cur_hits >= max_hits:
+                    wait = max(wait, min(float(period) + 1.0, 25.0))
+                elif cur_hits >= max_hits - 1:
+                    pace = float(period) / max(max_hits, 1)
+                    wait = max(wait, min(max(pace + 1.5, 4.0), 15.0))
+            except Exception:
+                continue
+    return wait
+
+
+def fetch_json(
+    url: str,
+    data: dict | None = None,
+    is_trade2: bool = False,
+) -> tuple[dict | list | None, int | None, float]:
     body = json.dumps(data).encode("utf-8") if data is not None else None
     req = urllib.request.Request(
         url,
@@ -152,28 +257,32 @@ def fetch_json(url: str, data: dict | None = None, is_trade2: bool = False) -> t
     )
     try:
         with urllib.request.urlopen(req, timeout=20) as resp:
-            return json.loads(resp.read().decode("utf-8", errors="replace")), resp.status
+            rl_wait = calc_rate_limit_wait(resp.headers) if is_trade2 else 0.0
+            payload = json.loads(resp.read().decode("utf-8", errors="replace"))
+            return payload, resp.status, rl_wait
     except urllib.error.HTTPError as e:
         if e.code == 429 and is_trade2:
-            retry_after = float(e.headers.get("Retry-After") or 5)
-            wait_s = min(max(retry_after, 2.0), 15.0)
+            retry_after = float(e.headers.get("Retry-After") or 8)
+            wait_s = min(max(retry_after, 3.0), 30.0)
             print(f"[trade2 429] sleeping {wait_s:.1f}s before retry: {url}")
             time.sleep(wait_s)
             try:
                 with urllib.request.urlopen(req, timeout=20) as resp:
-                    return json.loads(resp.read().decode("utf-8", errors="replace")), resp.status
+                    rl_wait = calc_rate_limit_wait(resp.headers)
+                    payload = json.loads(resp.read().decode("utf-8", errors="replace"))
+                    return payload, resp.status, rl_wait
             except urllib.error.HTTPError as e2:
                 print(f"[http {e2.code}] {url}")
-                return None, e2.code
+                return None, e2.code, 0.0
             except Exception as e2:
                 print(f"[err] {url}: {e2}")
-                return None, None
+                return None, None, 0.0
         if e.code != 404:
             print(f"[http {e.code}] {url}")
-        return None, e.code
+        return None, e.code, 0.0
     except Exception as e:
         print(f"[err] {url}: {e}")
-        return None, None
+        return None, None, 0.0
 
 
 def load_existing() -> dict:
@@ -256,7 +365,6 @@ def build_div_per_currency(
         "chaos": 1.0 / div_rate,
     }
 
-    # 1) Populate from poe.ninja core.rates (units per 1 primary currency)
     for k, units_per_primary in core_rates.items():
         if units_per_primary <= 0:
             continue
@@ -266,13 +374,11 @@ def build_div_per_currency(
         elif core_primary in ("chaos", "chaos-orb"):
             div_per[nk] = (1.0 / units_per_primary) / div_rate
 
-    # 2) Populate from poe.ninja exchange overview rows (more currencies: exalted, mirror, annul, etc.)
     for rid, (row, primary) in exchange_by_id.items():
         pair = row_to_div_and_chaos(row, primary, div_rate)
         if pair and pair[0] > 0:
             div_per.setdefault(rid, pair[0])
 
-    # 3) Map official Trade2 short slugs to known poe.ninja IDs
     resolved: dict[str, float] = dict(div_per)
     for trade_slug, aliases in TRADE_CURRENCY_ALIASES.items():
         if trade_slug in resolved and resolved[trade_slug] > 0:
@@ -286,25 +392,35 @@ def build_div_per_currency(
     return resolved
 
 
-def build_trade2_unid_query(spec: dict, status_option: str = "securable") -> dict:
+def build_trade2_query(spec: dict, status_option: str = "securable") -> dict:
+    misc_filters: dict = {}
+    if spec.get("identified") is False:
+        misc_filters["identified"] = {"option": "false"}
+    elif spec.get("identified") is True:
+        misc_filters["identified"] = {"option": "true"}
+
+    if spec.get("corrupted") is False:
+        misc_filters["corrupted"] = {"option": "false"}
+    elif spec.get("corrupted") is True:
+        misc_filters["corrupted"] = {"option": "true"}
+
     filters: dict = {
-        "misc_filters": {
-            "filters": {
-                "identified": {"option": "false"},
-            }
-        },
         "trade_filters": {
             "filters": {
                 "sale_type": {"option": "priced"},
             }
         },
     }
+    if misc_filters:
+        filters["misc_filters"] = {"filters": misc_filters}
+
     if spec.get("ilvl_min"):
         filters["type_filters"] = {
             "filters": {
                 "ilvl": {"min": int(spec["ilvl_min"])},
             }
         }
+
     return {
         "query": {
             "status": {"option": status_option},
@@ -366,24 +482,25 @@ def compute_robust_div_price(listings: list[dict], div_per_currency: dict[str, f
     return float(statistics.median(sample)), n
 
 
-def fetch_trade2_unid_price(
+def fetch_trade2_item_price(
     league: str,
     spec: dict,
     div_rate: float,
     div_per_currency: dict[str, float],
 ) -> tuple[dict | None, str, bool]:
     """
-    Fetch unidentified unique price via official PoE 2 Trade API.
+    Fetch unique item price via official PoE 2 Trade API.
     Returns (formatted_price, source_tag, hard_blocked).
     hard_blocked=True means 403 Cloudflare/WAF block -> stop querying Trade2 for remaining items.
     """
     q_league = urllib.parse.quote(league, safe="")
     search_url = f"{TRADE2_BASE_URL}/api/trade2/search/poe2/{q_league}"
+    mode = "unid" if spec.get("identified") is False else "clean"
 
     for status_opt in ("securable", "online"):
-        payload = build_trade2_unid_query(spec, status_option=status_opt)
-        search_res, status_code = fetch_json(search_url, data=payload, is_trade2=True)
-        time.sleep(TRADE2_DELAY_SEC)
+        payload = build_trade2_query(spec, status_option=status_opt)
+        search_res, status_code, rl_wait = fetch_json(search_url, data=payload, is_trade2=True)
+        time.sleep(max(TRADE2_DELAY_SEC, rl_wait))
 
         if status_code == 403:
             return None, "trade2:blocked_403", True
@@ -403,8 +520,8 @@ def fetch_trade2_unid_price(
             f"{TRADE2_BASE_URL}/api/trade2/fetch/{','.join(batch)}"
             f"?query={urllib.parse.quote(str(query_id), safe='')}&realm=poe2"
         )
-        fetch_res, fetch_code = fetch_json(fetch_url, is_trade2=True)
-        time.sleep(TRADE2_DELAY_SEC)
+        fetch_res, fetch_code, rl_wait2 = fetch_json(fetch_url, is_trade2=True)
+        time.sleep(max(TRADE2_DELAY_SEC, rl_wait2))
 
         if fetch_code == 403:
             return None, "trade2:blocked_403", True
@@ -414,7 +531,7 @@ def fetch_trade2_unid_price(
         div_val, used_n = compute_robust_div_price(fetch_res["result"], div_per_currency)
         if div_val is not None and div_val > 0:
             chaos_val = div_val * div_rate
-            tag = f"trade2:unid:{status_opt}:n={used_n}"
+            tag = f"trade2:{mode}:{status_opt}:n={used_n}"
             return format_price(div_val, chaos_val), tag, False
 
     return None, "", False
@@ -495,7 +612,7 @@ def main() -> None:
                 "https://poe.ninja/poe2/api/economy/exchange/current/overview"
                 f"?league={q_league}&type={entity_type}"
             )
-            data, _ = fetch_json(url)
+            data, _, _ = fetch_json(url)
             lines = extract_lines(data)
             if not lines:
                 continue
@@ -524,7 +641,7 @@ def main() -> None:
                 "https://poe.ninja/poe2/api/economy/stash/current/item/overview"
                 f"?league={q_league}&type={entity_type}"
             )
-            data, _ = fetch_json(url)
+            data, _, _ = fetch_json(url)
             lines = extract_lines(data)
             if not lines:
                 continue
@@ -583,7 +700,6 @@ def main() -> None:
             elif isinstance(prev_boss_entries.get(frag_id), dict) and "price" in prev_boss_entries[frag_id]:
                 entries[boss_id][frag_id] = prev_boss_entries[frag_id]
 
-    # Backward-compatible top-level Tangmazu entry fields
     tang_entry = entries.get("tangmazu", {}).get("ef_tang_1")
     entry_cost = tang_entry["price"] if tang_entry else prev.get("entryCost", 3.3)
     entry_curr = tang_entry["curr"] if tang_entry else prev.get("entryCurr", "div")
@@ -594,14 +710,14 @@ def main() -> None:
     prices: dict[str, dict] = {}
     price_sources: dict[str, str] = {}
 
-    # 1) Fetch Unidentified boss uniques via official PoE 2 Trade API
+    # 1) Fetch all 12 boss uniques directly via official PoE 2 Trade API
     trade2_blocked = False
     trade2_matched = 0
     if ENABLE_TRADE2:
-        for item_key, spec in UNID_TRADE_TARGETS.items():
+        for item_key, spec in TRADE2_ITEM_TARGETS.items():
             if trade2_blocked:
                 break
-            fmt, tag, blocked = fetch_trade2_unid_price(
+            fmt, tag, blocked = fetch_trade2_item_price(
                 active_league, spec, div_rate, div_per_currency
             )
             if blocked:
@@ -614,22 +730,23 @@ def main() -> None:
                 trade2_matched += 1
                 print(f"[{item_key}] {fmt['price']} {fmt['curr']} ({tag})")
             else:
-                print(f"[{item_key}] Trade2 Unid lookup returned no price")
+                print(f"[{item_key}] Trade2 lookup returned no price; falling back")
 
-    # 2) Fetch remaining items from poe.ninja (without overwriting successful Trade2 Unid prices
-    #    and without overwriting previously cached Trade2 Unid prices with identified stash prices)
+    # 2) Fetch Exchange items + fallback for any unique that Trade2 didn't return
     for item_key, aliases in ITEM_TARGETS.items():
         if item_key in prices:
             continue
 
-        if item_key in UNID_TRADE_TARGETS:
+        # Never overwrite previously cached Unid prices with identified poe.ninja stash prices
+        spec = TRADE2_ITEM_TARGETS.get(item_key)
+        if spec and spec.get("identified") is False:
             prev_row = prev_prices.get(item_key)
             prev_src = str(prev_sources.get(item_key) or "")
             if (
                 isinstance(prev_row, dict)
                 and "price" in prev_row
                 and "curr" in prev_row
-                and prev_src.startswith("trade2:")
+                and ("trade2:unid" in prev_src)
             ):
                 prices[item_key] = prev_row
                 price_sources[item_key] = f"cached:{prev_src}"
@@ -669,7 +786,7 @@ def main() -> None:
     print(
         f"DONE league={payload['league']} divRate={div_rate} "
         f"entries={matched_entries}/{total_entries} "
-        f"trade2_unid={trade2_matched}/{len(UNID_TRADE_TARGETS)} "
+        f"trade2={trade2_matched}/{len(TRADE2_ITEM_TARGETS)} "
         f"matched_items={len(prices)}/{len(ITEM_TARGETS)}"
     )
 
