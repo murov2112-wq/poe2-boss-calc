@@ -1,4 +1,4 @@
-s
+name: Sync PoE2 Prices
 
 on:
   schedule:
