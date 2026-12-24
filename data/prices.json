@@ -1,8 +1,8 @@
 {
-  "schemaVersion": 3,
-  "updatedAt": "2026-12-24T06:21:51.923040+00:00",
+  "schemaVersion": 4,
+  "updatedAt": "2026-12-24T07:09:18.735966+00:00",
   "league": "Conquerors of Wraeclast",
-  "divRate": 24.84,
+  "divRate": 24.63,
   "entryCost": 3.73,
   "entryCurr": "div",
   "entries": {
@@ -73,11 +73,11 @@
   },
   "prices": {
     "a1": {
-      "price": 14.11,
+      "price": 14.01,
       "curr": "div"
     },
     "a2": {
-      "price": 10.87,
+      "price": 10.7,
       "curr": "div"
     },
     "a3": {
@@ -85,7 +85,7 @@
       "curr": "chaos"
     },
     "a6": {
-      "price": 1.61,
+      "price": 1.5,
       "curr": "div"
     },
     "d1": {
@@ -93,19 +93,19 @@
       "curr": "chaos"
     },
     "d5": {
-      "price": 2.0,
+      "price": 5.0,
       "curr": "chaos"
     },
     "d6": {
-      "price": 4.0,
+      "price": 3.0,
       "curr": "chaos"
     },
     "b1": {
-      "price": 2.0,
+      "price": 3.0,
       "curr": "chaos"
     },
     "b2": {
-      "price": 11.0,
+      "price": 10.0,
       "curr": "chaos"
     },
     "ab1": {
@@ -113,11 +113,11 @@
       "curr": "chaos"
     },
     "k1": {
-      "price": 1.81,
+      "price": 2.03,
       "curr": "div"
     },
     "k2": {
-      "price": 29.0,
+      "price": 29.5,
       "curr": "div"
     },
     "k10": {
@@ -125,7 +125,7 @@
       "curr": "chaos"
     },
     "s1": {
-      "price": 29.0,
+      "price": 30.0,
       "curr": "div"
     },
     "s2": {
@@ -140,6 +140,14 @@
       "price": 1.0,
       "curr": "div"
     },
+    "x1": {
+      "price": 2.07,
+      "curr": "div"
+    },
+    "x2": {
+      "price": 3.0,
+      "curr": "chaos"
+    },
     "r1": {
       "price": 0.2,
       "curr": "chaos"
@@ -153,7 +161,7 @@
       "curr": "chaos"
     },
     "r5": {
-      "price": 2.0,
+      "price": 1.9,
       "curr": "chaos"
     },
     "r7": {
@@ -161,11 +169,11 @@
       "curr": "chaos"
     },
     "r8": {
-      "price": 5.8,
+      "price": 5.7,
       "curr": "chaos"
     },
     "r9": {
-      "price": 177.0,
+      "price": 186.7,
       "curr": "div"
     },
     "a4": {
@@ -177,7 +185,7 @@
       "curr": "chaos"
     },
     "a7": {
-      "price": 8.7,
+      "price": 8.6,
       "curr": "chaos"
     },
     "a8": {
@@ -211,14 +219,6 @@
     "d10": {
       "price": 19.76,
       "curr": "div"
-    },
-    "x1": {
-      "price": 3.0,
-      "curr": "div"
-    },
-    "x2": {
-      "price": 2.4,
-      "curr": "chaos"
     },
     "x3": {
       "price": 1.0,
@@ -281,7 +281,7 @@
       "curr": "chaos"
     },
     "b8": {
-      "price": 21.0,
+      "price": 20.8,
       "curr": "chaos"
     },
     "b9": {
@@ -292,22 +292,6 @@
       "price": 2.8,
       "curr": "div"
     },
-    "ab4": {
-      "price": 0.2,
-      "curr": "chaos"
-    },
-    "ab5": {
-      "price": 0.2,
-      "curr": "chaos"
-    },
-    "ab6": {
-      "price": 1.0,
-      "curr": "div"
-    },
-    "ab13": {
-      "price": 1.0,
-      "curr": "chaos"
-    },
     "ab7": {
       "price": 1.0,
       "curr": "chaos"
@@ -317,19 +301,19 @@
       "curr": "chaos"
     },
     "ab9": {
-      "price": 7.24,
+      "price": 8.28,
       "curr": "div"
     },
     "ab10": {
-      "price": 6.63,
+      "price": 6.83,
       "curr": "div"
     },
     "ab11": {
-      "price": 12.91,
+      "price": 13.78,
       "curr": "div"
     },
     "ab12": {
-      "price": 1.6,
+      "price": 1.8,
       "curr": "chaos"
     },
     "k3": {
@@ -341,15 +325,15 @@
       "curr": "chaos"
     },
     "k5": {
-      "price": 5.83,
+      "price": 5.85,
       "curr": "div"
     },
     "k6": {
-      "price": 1.89,
+      "price": 1.93,
       "curr": "div"
     },
     "k7": {
-      "price": 2.79,
+      "price": 2.78,
       "curr": "div"
     },
     "k8": {
@@ -373,19 +357,15 @@
       "curr": "div"
     },
     "s6": {
-      "price": 0.8,
+      "price": 0.7,
       "curr": "chaos"
     },
     "s7": {
-      "price": 10.7,
-      "curr": "chaos"
-    },
-    "s8": {
-      "price": 0.8,
+      "price": 10.6,
       "curr": "chaos"
     },
     "s9": {
-      "price": 14.5,
+      "price": 14.4,
       "curr": "chaos"
     },
     "s10": {
@@ -403,95 +383,110 @@
   },
   "priceSources": {
     "a1": "trade2:unid:securable:n=5",
-    "a2": "trade2:unid:securable:n=8",
-    "a3": "trade2:unid:securable:n=8",
-    "a6": "trade2:unid:securable:n=8",
+    "a2": "trade2:unid:securable:n=6",
+    "a3": "trade2:unid:securable:n=5",
+    "a6": "trade2:unid:securable:n=7",
     "d1": "trade2:unid:securable:n=9",
     "d5": "trade2:unid:securable:n=10",
     "d6": "trade2:unid:securable:n=10",
     "b1": "trade2:unid:securable:n=10",
     "b2": "trade2:unid:securable:n=9",
-    "ab1": "trade2:unid:securable:n=3",
-    "k1": "trade2:unid:securable:n=8",
-    "k2": "trade2:unid:securable:n=1",
+    "ab1": "trade2:unid:securable:n=4",
+    "k1": "trade2:unid:securable:n=10",
+    "k2": "trade2:unid:securable:n=2",
     "k10": "trade2:unid:securable:n=10",
     "s1": "trade2:unid:securable:n=10",
     "s2": "trade2:unid:securable:n=9",
-    "r6": "trade2:unid:securable:n=7",
-    "r4": "trade2:unid:securable:n=10",
-    "r1": "stash:veilpiercer-amethyst-ring",
-    "r2": "stash:sadists-mercy-flanged-mace",
-    "r3": "stash:the-auspex-exquisite-vest",
-    "r5": "stash:the-ravens-flock-perching-staff",
+    "r6": "trade2:unid:securable:n=10",
+    "r4": "trade2:unid:securable:n=8",
+    "x1": "trade2:unid:securable:n=8",
+    "x2": "trade2:unid:securable:n=10",
+    "r1": "stash:UniqueAccessories:veilpiercer-amethyst-ring",
+    "r2": "stash:UniqueWeapons:sadists-mercy-flanged-mace",
+    "r3": "stash:UniqueArmours:the-auspex-exquisite-vest",
+    "r5": "stash:UniqueWeapons:the-ravens-flock-perching-staff",
     "r7": "exchange:LineageSupportGems:tangmazus-thurible",
     "r8": "exchange:LineageSupportGems:tricksters-shard",
     "r9": "exchange:SoulCores:raven-touched-shard",
-    "a4": "stash:solus-ipse-grand-visage",
-    "a5": "stash:ab-aeterno-grand-cuisses",
+    "a4": "stash:UniqueArmours:solus-ipse-grand-visage",
+    "a5": "stash:UniqueArmours:ab-aeterno-grand-cuisses",
     "a7": "exchange:LineageSupportGems:arbiters-ignition",
     "a8": "exchange:Fragments:the-arbiters-reliquary-key",
-    "d2": "stash:decree-of-acuity-ancient-visor",
-    "d3": "stash:decree-of-flight-ancient-leggings",
-    "d4": "stash:opportunity-ultimate-life-flask",
+    "d2": "stash:UniqueArmours:decree-of-acuity-ancient-visor",
+    "d3": "stash:UniqueArmours:decree-of-flight-ancient-leggings",
+    "d4": "stash:UniqueFlasks:opportunity-ultimate-life-flask",
     "d7": "exchange:LineageSupportGems:arbiters-reach",
     "d8": "exchange:LineageSupportGems:prototype-seventeen",
     "d9": "exchange:LineageSupportGems:her-declaration",
     "d10": "exchange:LineageSupportGems:seraphs-heart",
-    "x1": "cached:trade2:unid:securable:n=9",
-    "x2": "stash:hand-of-wisdom-and-action-spiral-wraps",
-    "x3": "stash:the-pandemonius-lapis-amulet",
-    "x4": "stash:xophs-blood-amber-amulet",
-    "x5": "stash:choir-of-the-storm-jade-amulet",
-    "x6": "stash:skin-of-the-loyal-garment",
-    "x7": "stash:beyond-reach-visceral-quiver",
+    "x3": "stash:UniqueAccessories:the-pandemonius-lapis-amulet",
+    "x4": "stash:UniqueAccessories:xophs-blood-amber-amulet",
+    "x5": "stash:UniqueAccessories:choir-of-the-storm-jade-amulet",
+    "x6": "stash:UniqueArmours:skin-of-the-loyal-garment",
+    "x7": "stash:UniqueArmours:beyond-reach-visceral-quiver",
     "x8": "exchange:LineageSupportGems:uul-netols-embrace",
     "x9": "exchange:Fragments:xeshts-reliquary-key",
     "x10": "exchange:LineageSupportGems:xophs-pyre",
     "x11": "exchange:LineageSupportGems:tuls-stillness",
     "x12": "exchange:LineageSupportGems:eshs-radiance",
-    "b3": "stash:forgotten-warden-primal-markings",
-    "b4": "stash:liminal-coil-twisted-wand",
-    "b5": "stash:vestige-of-darkness-tenebrous-crown",
+    "b3": "stash:UniqueArmours:forgotten-warden-primal-markings",
+    "b4": "stash:UniqueWeapons:liminal-coil-twisted-wand",
+    "b5": "stash:UniqueArmours:vestige-of-darkness-tenebrous-crown",
     "b6": "exchange:Idols:carved-majesty",
     "b7": "exchange:Idols:carved-mischief",
     "b8": "exchange:Idols:carved-cunning",
     "b9": "exchange:Idols:carved-tenacity",
     "b10": "exchange:LineageSupportGems:mórrigans-insight",
-    "ab4": "trade2:fallback:online:n=10",
-    "ab5": "trade2:fallback:online:n=10",
-    "ab6": "trade2:fallback:online:n=4",
-    "ab13": "trade2:fallback:online:n=10",
     "ab7": "exchange:LineageSupportGems:olroths-conviction",
     "ab8": "exchange:LineageSupportGems:olroths-hubris",
     "ab9": "exchange:Runes:emergent-protection",
     "ab10": "exchange:Runes:emergent-possibility",
     "ab11": "exchange:Runes:emergent-vigour",
     "ab12": "exchange:Runes:emergent-instinct",
-    "k3": "stash:the-unborn-lich-ravenous-staff",
-    "k4": "stash:darkness-enthroned-fine-belt",
+    "k3": "stash:UniqueWeapons:the-unborn-lich-ravenous-staff",
+    "k4": "stash:UniqueAccessories:darkness-enthroned-fine-belt",
     "k5": "exchange:Abyss:ancient-jawbone",
     "k6": "exchange:Abyss:ancient-rib",
     "k7": "exchange:Abyss:ancient-collarbone",
-    "k8": "stash:grip-of-kulemak-abyssal-signet",
+    "k8": "stash:UniqueAccessories:grip-of-kulemak-abyssal-signet",
     "k9": "exchange:LineageSupportGems:tecrods-revenge",
-    "s3": "stash:belmunds-bane-winged-dagger",
-    "s4": "stash:belmunds-bandolier-loaded-belt",
-    "s5": "stash:cradle-of-blood-anemic-flask",
-    "s6": "stash:penance-conscripted-instrument",
-    "s7": "stash:sable-edge-covetous-blade",
-    "s8": "trade2:fallback:online:n=9",
+    "s3": "stash:UniqueWeapons:belmunds-bane-winged-dagger",
+    "s4": "stash:UniqueAccessories:belmunds-bandolier-loaded-belt",
+    "s5": "stash:UniqueFlasks:cradle-of-blood-anemic-flask",
+    "s6": "stash:UniqueWeapons:penance-conscripted-instrument",
+    "s7": "stash:UniqueWeapons:sable-edge-covetous-blade",
     "s9": "exchange:LineageSupportGems:greatwolfs-bane",
     "s10": "exchange:LineageSupportGems:seviras-devotion",
     "s11": "exchange:LineageSupportGems:seviras-malice",
     "s12": "exchange:LineageSupportGems:silas-hunger"
   },
   "variantPrices": {
+    "de_body_armour": {
+      "price": 1.0,
+      "curr": "chaos"
+    },
+    "de_helmet": {
+      "price": 0.2,
+      "curr": "chaos"
+    },
+    "de_boots": {
+      "price": 0.2,
+      "curr": "chaos"
+    },
+    "de_shield": {
+      "price": 0.1,
+      "curr": "chaos"
+    },
+    "de_gloves": {
+      "price": 0.2,
+      "curr": "chaos"
+    },
     "sp_shadow": {
-      "price": 36.5,
+      "price": 40.0,
       "curr": "div"
     },
     "sp_ranger": {
-      "price": 10.0,
+      "price": 9.0,
       "curr": "div"
     },
     "sp_warrior": {
@@ -507,7 +502,7 @@
       "curr": "div"
     },
     "sp_templar": {
-      "price": 8.0,
+      "price": 10.0,
       "curr": "div"
     },
     "hf_raven": {
@@ -527,11 +522,11 @@
       "curr": "div"
     },
     "cm_large": {
-      "price": 5.0,
+      "price": 7.0,
       "curr": "div"
     },
     "cm_medlarge": {
-      "price": 6.0,
+      "price": 5.0,
       "curr": "div"
     },
     "cm_medium": {
@@ -544,20 +539,25 @@
     }
   },
   "variantPriceSources": {
-    "sp_shadow": "trade2:variant:securable:n=6",
-    "sp_ranger": "trade2:variant:securable:n=10",
+    "de_body_armour": "trade2:darkness80:securable:n=10",
+    "de_helmet": "trade2:darkness80:securable:n=10",
+    "de_boots": "trade2:darkness80:securable:n=9",
+    "de_shield": "trade2:darkness80:securable:n=10",
+    "de_gloves": "trade2:darkness80:securable:n=10",
+    "sp_shadow": "trade2:variant:securable:n=4",
+    "sp_ranger": "trade2:variant:securable:n=9",
     "sp_warrior": "trade2:variant:securable:n=9",
-    "sp_sorceress": "trade2:variant:securable:n=10",
+    "sp_sorceress": "trade2:variant:securable:n=6",
     "sp_mercenary": "trade2:variant:securable:n=10",
-    "sp_templar": "trade2:variant:securable:n=10",
+    "sp_templar": "trade2:variant:securable:n=9",
     "hf_raven": "trade2:variant:securable:n=9",
     "au_raven": "trade2:variant:securable:n=8",
-    "cm_massive": "cached:trade2:variant:securable:n=10",
-    "cm_verylarge": "cached:trade2:variant:securable:n=10",
-    "cm_large": "cached:trade2:variant:securable:n=9",
-    "cm_medlarge": "cached:trade2:variant:securable:n=6",
-    "cm_medium": "cached:trade2:variant:securable:n=10",
-    "cm_small": "cached:trade2:variant:securable:n=10"
+    "cm_massive": "trade2:variant:securable:n=10",
+    "cm_verylarge": "trade2:variant:securable:n=10",
+    "cm_large": "trade2:variant:securable:n=5",
+    "cm_medlarge": "trade2:variant:securable:n=7",
+    "cm_medium": "trade2:variant:securable:n=10",
+    "cm_small": "trade2:variant:securable:n=10"
   },
   "variantLinks": {
     "cm_massive": "https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAACi2NzQrCMBCEX0X2HDzUH0qvevUJpEhsVlxIsyHZQkuad3erXuYwH99MgSxWpgxdAY5CHKCDjMOU7NMjVPPliu8FZImo1AYHBl7kBdMPkNMa5-hpINlvwuNwPjanptVcW6h97Q0EO276hYMk9h7d7oZiR07xzZmybv4PrqStntQPqeZpUp0AAAA",
@@ -567,7 +567,51 @@
     "cm_medium": "https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAACi2NwQrCMBBEf0X2HDzUKtKrXv0CKRKbFRfSbEi20JLm392qlznM480UyGJlytAV4CjEATrIOEzJPj1CNV-u-F5AlohKbXBg4EVeMP0AOa1xjp4Gkv0mPA6ntjk2Z821hdrX3kCw46ZfOEhi79Htbih25BTfnCnr5v_gStrqSf0A_6ivmZ0AAAA",
     "cm_small": "https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAACi2NwQrCMBBEf0X2HDxEK9KrXv0CKRKbFRfSbEi2YIn5d7fqZQ7zeDMVijiZC_QVOAlxhB4KjnN294DQzJcrvlaQJaFSFz0YeFAQzD9AXmt8pUAjyXYVbrvD3nb2qPm20IY2GIhuWvUTR8kcAvrNBcVNnNOTCxXd_B-cSVs9aR_Uj0z8nQAAAA",
     "hf_raven": "https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAAClWPwQrCMAxAf2Xk4mUIYzC2HQXFf5AxYhtnoWtLm4lS9u-26mHmlOSRlyRCYOQlQB_BOlbWQA-BxOLxqgnW8sMTvkTgl6NE0Ugo4aY0k_8CJVObnk4roXifB8a66tqqqdumg3VYhxIMznn4bL23fheKk1bTnZPoZz2ayeODZHHwKLJ4syLCrIIYN_UmFcm4OCb598INdUjn53gDIse-4eMAAAA",
-    "au_raven": "https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAAClWOwQqDMAyGX0VyloEIot522BuMXYZIVyMLVO2aFCrFd1_ddnA5Jfn4P_4ILEo8QxthsULLDC0wau_UwyBs-YcnfI8gq8VE1TxADiMZQfcFNKQ3BmtIk5z2QF8WTV1UZV01sHVbl8Ospj18fWJ29mwxJMdPeAkvT0yC2Q1Zju4IE7HuD_dh1Ytz3goOf91HZTj13ucNQAQeDdwAAAA"
+    "au_raven": "https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAAClWOwQqDMAyGX0VyloEIot522BuMXYZIVyMLVO2aFCrFd1_ddnA5Jfn4P_4ILEo8QxthsULLDC0wau_UwyBs-YcnfI8gq8VE1TxADiMZQfcFNKQ3BmtIk5z2QF8WTV1UZV01sHVbl8Ospj18fWJ29mwxJMdPeAkvT0yC2Q1Zju4IE7HuD_dh1Ytz3goOf91HZTj13ucNQAQeDdwAAAA",
+    "de_body_armour": "https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAACi3MwQrCMBCE4Vcpcw5iTyk9ivoSUkpsVwzGTUi2oIS8u4l6nY_5M5IY2RLGDB_EesaIRMsWzdURivp65UuGvANVNbxC4WadUPyBXetMr-DsYmXXDnO_H7QedD9olKlMCmye7Xw08cGUUndiuUfP1Fr_8NkydQdygvIBkSfO-JcAAAA",
+    "de_boots": "https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAACi3MUQrCMBCE4auUeQ5SLFTto6iXkCKxXTEYNyHZghJydxP1dT7mT4iiZYkYEpwX4xgDIk1L0FdLyOrrhc8J8vZUVPMMhZuxQuEHZi4zvbw1k5FVPVzWm67b9e227ZHHPCqwftbzQYcHU4zNkeUeHFNt_cMnw9TsyQryB5tceoCXAAAA",
+    "de_gloves": "https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAACi3MUQrCMBCE4auUeQ6iSLX2UdRLSJHYrhiMm5BsQQm5u4n6Oh_zJ0TRMkf0Cc6LcYwekcY56KslZPX1wucEeXsqqnmCws1YofADM5WZXt6a0ciiHi6rrt20u-V23SEPeVBg_azngw4PphibI8s9OKba-odPhqnZkxXkD12q3LGXAAAA",
+    "de_helmet": "https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAACi3MUQrCMBCE4auUeQ5CaQPSR1EvIaXEdsVg3JRkC0rI3U3U1_mYPyGKkS1iSPCrWM8YEGnegrk6QlZfL3xJkPdKRQ0vULhZJxR-YJcy02t1drayq4ep7fW-6zvdauQxjwpsnvV8NOHBFGNzYrkHz1Rb__DZMjUHcoL8AZtZ7_aXAAAA",
+    "de_shield": "https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAACi3MUQrCMBCE4auUeS5SJWDpo6iXKEViu2IwbkKyBSXk7ibq63zMnxBFyxoxJDgvxjEGRJrXoK-WkNuvFx4T5O2pqOYFLW7GCoUfmKXM9PLWzEY29XDZdUr1267fK-QpTy1YP-v5qMODKcbmxHIPjqm2_uGzYWoOZAX5A47QSCyXAAAA"
+  },
+  "itemVariants": {
+    "k4": [
+      {
+        "id": "de_body_armour",
+        "cls": "cls-de-body",
+        "label": "Body Armour",
+        "modStat": "This item gains bonuses from Socketed Items as though it was a Body Armour",
+        "tradeUrl": "https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAACi3MwQrCMBCE4Vcpcw5iTyk9ivoSUkpsVwzGTUi2oIS8u4l6nY_5M5IY2RLGDB_EesaIRMsWzdURivp65UuGvANVNbxC4WadUPyBXetMr-DsYmXXDnO_H7QedD9olKlMCmye7Xw08cGUUndiuUfP1Fr_8NkydQdygvIBkSfO-JcAAAA"
+      },
+      {
+        "id": "de_boots",
+        "cls": "cls-de-boots",
+        "label": "Boots",
+        "modStat": "This item gains bonuses from Socketed Items as though it was Boots",
+        "tradeUrl": "https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAACi3MUQrCMBCE4auUeQ5SLFTto6iXkCKxXTEYNyHZghJydxP1dT7mT4iiZYkYEpwX4xgDIk1L0FdLyOrrhc8J8vZUVPMMhZuxQuEHZi4zvbw1k5FVPVzWm67b9e227ZHHPCqwftbzQYcHU4zNkeUeHFNt_cMnw9TsyQryB5tceoCXAAAA"
+      },
+      {
+        "id": "de_gloves",
+        "cls": "cls-de-gloves",
+        "label": "Gloves",
+        "modStat": "This item gains bonuses from Socketed Items as though it was Gloves",
+        "tradeUrl": "https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAACi3MUQrCMBCE4auUeQ6iSLX2UdRLSJHYrhiMm5BsQQm5u4n6Oh_zJ0TRMkf0Cc6LcYwekcY56KslZPX1wucEeXsqqnmCws1YofADM5WZXt6a0ciiHi6rrt20u-V23SEPeVBg_azngw4PphibI8s9OKba-odPhqnZkxXkD12q3LGXAAAA"
+      },
+      {
+        "id": "de_helmet",
+        "cls": "cls-de-helmet",
+        "label": "Helmet",
+        "modStat": "This item gains bonuses from Socketed Items as though it was a Helmet",
+        "tradeUrl": "https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAACi3MUQrCMBCE4auUeQ5CaQPSR1EvIaXEdsVg3JRkC0rI3U3U1_mYPyGKkS1iSPCrWM8YEGnegrk6QlZfL3xJkPdKRQ0vULhZJxR-YJcy02t1drayq4ep7fW-6zvdauQxjwpsnvV8NOHBFGNzYrkHz1Rb__DZMjUHcoL8AZtZ7_aXAAAA"
+      },
+      {
+        "id": "de_shield",
+        "cls": "cls-de-shield",
+        "label": "Shield",
+        "modStat": "This item gains bonuses from Socketed Items as though it was a Shield",
+        "tradeUrl": "https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAACi3MUQrCMBCE4auUeS5SJWDpo6iXKEViu2IwbkKyBSXk7ibq63zMnxBFyxoxJDgvxjEGRJrXoK-WkNuvFx4T5O2pqOYFLW7GCoUfmKXM9PLWzEY29XDZdUr1267fK-QpTy1YP-v5qMODKcbmxHIPjqm2_uGzYWoOZAX5A47QSCyXAAAA"
+      }
+    ]
   },
   "itemLinks": {
     "ef_tang_1": {
@@ -595,7 +639,7 @@
       "label": "Ninja"
     },
     "ef_bod_1": {
-      "url": "https://poe.ninja/poe2/economy/conquerorsofwraeclast/fragments/call-of-the-shadows",
+      "url": "https://poe.ninja/poe2/economy/conquerorsofwraeclast/ritual/call-of-the-shadows",
       "label": "Ninja"
     },
     "ef_abe_1": {
@@ -644,6 +688,10 @@
     },
     "d6": {
       "url": "https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAAClXOsQoDIQwG4Fc5MvsEt93YuWM5SqqRBqIeGoci9-7Vo4PNlPAl4W9QFLUWWBukQzlFWKGQrRlfQnCayzs_GujnoK4YHRjwLEp5wH7uBiKGYbcQ0FZBpWVzb8oULfXl3-U9CeZlC1VI5xcNAhf7nOapZUdR2TO5v4wepfR8o75Gpo1GxAAAAA",
+      "label": "Trade"
+    },
+    "k4": {
+      "url": "https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAACk2OwQrDMAxDf6XonC_ocWz7iVFG1jrMLHVK7B5G6L83GTvEJ5knCRWoedsVY0HajJNghNK8Z_-KhMP9eMWPAvtuVKmXBQ6Bo1FuYDomB_FrY1efP0Kqw03snZNQs_5zdxYaLhStTxesrPOz-zvJC4lx4NrSzws-ap3W7gSdHYx2vwAAAA",
       "label": "Trade"
     },
     "b1": {
@@ -766,10 +814,6 @@
       "url": "https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAAClXOPQrDMAwF4KsYzT5BztCpP1MJRUlkIkjkYCmFYnL32KWDq0ni04OXQQ1tV-gyxM04CnSgNO4Jh4Xg8F8v_Mxgn42KokzgIfBilCr0R-9BcK12n8k9ZIhJ3IXHufz9Qld8k8Rd3c0whDafYWUdX83drDyRGAem6a9gwEVLuTonfMWYB8EAAAA",
       "label": "Trade"
     },
-    "k4": {
-      "url": "https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAACk2OwQrDMAxDf6XonC_ocWz7iVFG1jrMLHVK7B5G6L83GTvEJ5knCRWoedsVY0HajJNghNK8Z_-KhMP9eMWPAvtuVKmXBQ6Bo1FuYDomB_FrY1efP0Kqw03snZNQs_5zdxYaLhStTxesrPOz-zvJC4lx4NrSzws-ap3W7gSdHYx2vwAAAA",
-      "label": "Trade"
-    },
     "k8": {
       "url": "https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAAClXOPQrDMAwF4KsYzT5Btk4dOnYsoSixXET9EyJ5CCZ3r106uJokPj14FURRi8BUIW_KOcEEQmvZcQkEp_1640cFPTZqismBBc9Bae8wn7OFhLHbdefNZG9uJVDEd_v7hS7LIYLB3PmVSMd8hciyPod7WNlRUvZM7q-gxyCtXJ8PoVlPd8EAAAA",
       "label": "Trade"
@@ -803,7 +847,7 @@
       "label": "Ninja"
     },
     "r9": {
-      "url": "https://poe.ninja/poe2/economy/conquerorsofwraeclast/soul-cores/raven-touched-shard",
+      "url": "https://poe.ninja/poe2/economy/conquerorsofwraeclast/ritual/raven-touched-shard",
       "label": "Ninja"
     },
     "a7": {
@@ -851,19 +895,19 @@
       "label": "Ninja"
     },
     "b6": {
-      "url": "https://poe.ninja/poe2/economy/conquerorsofwraeclast/idols/carved-majesty",
+      "url": "https://poe.ninja/poe2/economy/conquerorsofwraeclast/expedition/carved-majesty",
       "label": "Ninja"
     },
     "b7": {
-      "url": "https://poe.ninja/poe2/economy/conquerorsofwraeclast/idols/carved-mischief",
+      "url": "https://poe.ninja/poe2/economy/conquerorsofwraeclast/expedition/carved-mischief",
       "label": "Ninja"
     },
     "b8": {
-      "url": "https://poe.ninja/poe2/economy/conquerorsofwraeclast/idols/carved-cunning",
+      "url": "https://poe.ninja/poe2/economy/conquerorsofwraeclast/expedition/carved-cunning",
       "label": "Ninja"
     },
     "b9": {
-      "url": "https://poe.ninja/poe2/economy/conquerorsofwraeclast/idols/carved-tenacity",
+      "url": "https://poe.ninja/poe2/economy/conquerorsofwraeclast/expedition/carved-tenacity",
       "label": "Ninja"
     },
     "b10": {
@@ -872,22 +916,6 @@
     },
     "b11": {
       "url": "https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAACjXMQQqAIBAF0KvE37TxBC7rGOFiMqMBUdFxEeLds6D1g9dQhKQW6IaYhGOARnG2Ztq9Q1efD94a5E5uKIUDCid7cfkF0436bSW5aC7Tktl7pmBH8QCHVrCbYwAAAA",
-      "label": "Trade"
-    },
-    "ab4": {
-      "url": "https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAACjXMMQqAIBQG4KvEP3sCL9HQ0BAOr7QQROX5HEK8exY0f_A1FCGpBbohZfEpQqO4ozLtwaGrzwdvDXJnN5SihcLpgzh-wXSjfluJrY_XtAhx8DLNPI4HKEh3CGQAAAA",
-      "label": "Trade"
-    },
-    "ab5": {
-      "url": "https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAACqtWKi5JLCktVrKqVsovKMnMz1OyUipOTS4tSkzKSVWq1QHLA6Wjq5VKKgtSgbKJeSlKOkppmTklqUUgidjaWB2YXFhqXipYp0JwSWJRTmaJgn8R0BQAb_Z-1WYAAAA",
-      "label": "Trade"
-    },
-    "ab6": {
-      "url": "https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAACjXMQQqAIBAF0KvEX3sCLxHUMlxYTiCIyjgGId49C1o_eA1FrNQC3ZCy-BShUeiobPdA6OrzwVuD3JmG2uigcPogxC-YbtRvC13E5KZVLAcv08zjeAD0U_4kZAAAAA",
-      "label": "Trade"
-    },
-    "ab13": {
-      "url": "https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAACjXMMQqAMAwF0KvIn3uCXsJBcBGHWCMESitpOkjx7lbB-cFrKEZWC3xDPk1ygkfhUJW2yLjd552XBrtO7kpph8Mh0VhfWO_V_Tazyi6B4jAZaRQbRu3LA8XU9htmAAAA",
       "label": "Trade"
     },
     "ab7": {
@@ -899,19 +927,19 @@
       "label": "Ninja"
     },
     "ab9": {
-      "url": "https://poe.ninja/poe2/economy/conquerorsofwraeclast/runes/emergent-protection",
+      "url": "https://poe.ninja/poe2/economy/conquerorsofwraeclast/expedition/emergent-protection",
       "label": "Ninja"
     },
     "ab10": {
-      "url": "https://poe.ninja/poe2/economy/conquerorsofwraeclast/runes/emergent-possibility",
+      "url": "https://poe.ninja/poe2/economy/conquerorsofwraeclast/expedition/emergent-possibility",
       "label": "Ninja"
     },
     "ab11": {
-      "url": "https://poe.ninja/poe2/economy/conquerorsofwraeclast/runes/emergent-vigour",
+      "url": "https://poe.ninja/poe2/economy/conquerorsofwraeclast/expedition/emergent-vigour",
       "label": "Ninja"
     },
     "ab12": {
-      "url": "https://poe.ninja/poe2/economy/conquerorsofwraeclast/runes/emergent-instinct",
+      "url": "https://poe.ninja/poe2/economy/conquerorsofwraeclast/expedition/emergent-instinct",
       "label": "Ninja"
     },
     "k5": {
@@ -929,10 +957,6 @@
     "k9": {
       "url": "https://poe.ninja/poe2/economy/conquerorsofwraeclast/lineage-support-gems/tecrods-revenge",
       "label": "Ninja"
-    },
-    "s8": {
-      "url": "https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAACjXJTQqAIBAG0KvEt_YELbtCy3Ax5QiCOKGjEOLd-4He9nUUJa0Fc4ecGiRhRuGjZtojY5jvn9469Dr5WUoOBj5E5fyGHdb8t0QR1wLFSfy0cguZMG6V7QoKZAAAAA",
-      "label": "Trade"
     },
     "s9": {
       "url": "https://poe.ninja/poe2/economy/conquerorsofwraeclast/lineage-support-gems/greatwolfs-bane",
@@ -971,6 +995,15 @@
     "d1": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQXJtb3Vycy9Cb2R5QXJtb3Vycy9VbmlxdWVzL1VuZmFsdGVyaW5nRmFpdGgiLCJ3IjoyLCJoIjozLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/80d270d3c3/UnfalteringFaith.png",
     "d5": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvV2VhcG9ucy9PbmVIYW5kV2VhcG9ucy9PbmVIYW5kU3BlYXJzL1VuaXF1ZXMvVGhlT3JkYWluZWQiLCJ3IjoxLCJoIjo0LCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/6c52dd93b7/TheOrdained.png",
     "d6": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQW11bGV0cy9VbmlxdWVzL0NoYWluc09mQWRoZXJlbmNlIiwidyI6MSwiaCI6MSwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/643b0dc269/ChainsOfAdherence.png",
+    "k4": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQmVsdHMvVW5pcXVlcy9EYXJrbmVzc0VudGhyb25lZCIsInciOjIsImgiOjEsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/9bbef2f97f/DarknessEnthroned.png",
+    "b1": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvV2VhcG9ucy9PbmVIYW5kV2VhcG9ucy9TY2VwdGVycy9VbmlxdWVzL1BhY2tsZWFkZXIiLCJ3IjoyLCJoIjozLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/28b19e0530/Packleader.png",
+    "b2": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvV2VhcG9ucy9Ud29IYW5kV2VhcG9ucy9Cb3dzL1VuaXF1ZXMvRmx1dHRlcm1vdGgiLCJ3IjoyLCJoIjo0LCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/65765c2e9d/Fluttermoth.png",
+    "ab1": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvV2VhcG9ucy9Ud29IYW5kV2VhcG9ucy9Ud29IYW5kTWFjZXMvVW5pcXVlcy9TcGlkZXJWZXJpc2l1bU1hdWwiLCJ3IjoyLCJoIjo0LCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/3f1ea4708e/SpiderVerisiumMaul.png",
+    "k1": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvSmV3ZWxzL1VuaXF1ZXMvVW5keWluZ0hhdHJlZCIsInciOjEsImgiOjEsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/077ca94281/UndyingHatred.png",
+    "k2": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQXJtb3Vycy9HbG92ZXMvVW5pcXVlcy9EYXJrcmVhY2giLCJ3IjoyLCJoIjoyLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/417d2f3127/Darkreach.png",
+    "k10": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvV2VhcG9ucy9Ud29IYW5kV2VhcG9ucy9TdGF2ZXMvVW5pcXVlcy9TY3VsbFN0YWZmIiwidyI6MSwiaCI6NCwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/bbc81c7ad7/ScullStaff.png",
+    "s1": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvSmV3ZWxzL1VuaXF1ZXMvQ29ucXVlcm9yc0RlbWFuZCIsInciOjEsImgiOjEsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/3588dd97d7/ConquerorsDemand.png",
+    "s2": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQW11bGV0cy9VbmlxdWVzL1JlaW5zT2ZUaGVMb3JkIiwidyI6MSwiaCI6MSwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/4c8ba9fa57/ReinsOfTheLord.png",
     "r6": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvSmV3ZWxzL1VuaXF1ZXMvU3BsaXRQZXJzb25hbGl0eSIsInciOjEsImgiOjEsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/e3de478bb7/SplitPersonality.png",
     "r4": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQXJtb3Vycy9HbG92ZXMvVW5pcXVlcy9DaG9raW5nTWlzdHMiLCJ3IjoyLCJoIjoyLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/d2084c1833/ChokingMists.png",
     "x1": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvSmV3ZWxzL0JyZWFjaEpld2VsIiwidyI6MSwiaCI6MSwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/9c17747ff2/BreachJewel.png",
@@ -1003,8 +1036,6 @@
     "x10": "https://assets.poe.ninja/poe2/items/supportskillgem/lineagexoph.webp",
     "x11": "https://assets.poe.ninja/poe2/items/supportskillgem/lineagetul.webp",
     "x12": "https://assets.poe.ninja/poe2/items/supportskillgem/lineageesh.webp",
-    "b1": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvV2VhcG9ucy9PbmVIYW5kV2VhcG9ucy9TY2VwdGVycy9VbmlxdWVzL1BhY2tsZWFkZXIiLCJ3IjoyLCJoIjozLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/28b19e0530/Packleader.png",
-    "b2": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvV2VhcG9ucy9Ud29IYW5kV2VhcG9ucy9Cb3dzL1VuaXF1ZXMvRmx1dHRlcm1vdGgiLCJ3IjoyLCJoIjo0LCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/65765c2e9d/Fluttermoth.png",
     "b3": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQXJtb3Vycy9Cb2R5QXJtb3Vycy9VbmlxdWVzL1RoZUFuY2llbnRPcmRlciIsInciOjIsImgiOjMsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/5b296b11b7/TheAncientOrder.png",
     "b4": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvV2VhcG9ucy9PbmVIYW5kV2VhcG9ucy9XYW5kcy9VbmlxdWVzL0NvaWxPZlVuZG9pbmciLCJ3IjoxLCJoIjozLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/4e9942d0bc/CoilOfUndoing.png",
     "b5": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQXJtb3Vycy9IZWxtZXRzL1VuaXF1ZXMvQ3Jvd25PZlRoZVdlbmRpZ28iLCJ3IjoyLCJoIjoyLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/b86ea1e0ec/CrownOfTheWendigo.png",
@@ -1013,35 +1044,23 @@
     "b8": "https://assets.poe.ninja/poe2/items/soulcore/ritualambushpredators.webp",
     "b9": "https://assets.poe.ninja/poe2/items/soulcore/ritualtenaciousbeasts.webp",
     "b10": "https://assets.poe.ninja/poe2/items/supportskillgem/morrigansrefuge.webp",
-    "ab1": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvV2VhcG9ucy9Ud29IYW5kV2VhcG9ucy9Ud29IYW5kTWFjZXMvVW5pcXVlcy9TcGlkZXJWZXJpc2l1bU1hdWwiLCJ3IjoyLCJoIjo0LCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/3f1ea4708e/SpiderVerisiumMaul.png",
-    "ab4": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3JhZnRpbmcvVmVyaXNpdW0vVmVyaXNpdW1PcmVfU3RhcmxpdF8yeDRfV2VhcG9uIiwidyI6MiwiaCI6NCwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/867fdcd5d1/VerisiumOre_Starlit_2x4_Weapon.png",
-    "ab5": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3JhZnRpbmcvVmVyaXNpdW0vVmVyaXNpdW1PcmVfU3RhcmxpdF8yeDMiLCJ3IjoyLCJoIjozLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/8938de83b5/VerisiumOre_Starlit_2x3.png",
-    "ab6": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3JhZnRpbmcvVmVyaXNpdW0vVmVyaXNpdW1PcmVfU3RhcmxpdF8yeDRfQXJtb3VyIiwidyI6MiwiaCI6NCwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/122f650d39/VerisiumOre_Starlit_2x4_Armour.png",
-    "ab13": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3JhZnRpbmcvVmVyaXNpdW0vVmVyaXNpdW1PcmVfU3RhcmxpdF8xeDEiLCJ3IjoxLCJoIjoxLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/57c2663071/VerisiumOre_Starlit_1x1.png",
     "ab7": "https://assets.poe.ninja/poe2/items/supportskillgem/olrothsconviction.webp",
     "ab8": "https://assets.poe.ninja/poe2/items/supportskillgem/olrothshubris.webp",
     "ab9": "https://assets.poe.ninja/poe2/items/soulcore/expeditionvalorancientaugment.webp",
     "ab10": "https://assets.poe.ninja/poe2/items/soulcore/expeditionscienceancientaugment.webp",
     "ab11": "https://assets.poe.ninja/poe2/items/soulcore/expeditionreligionancientaugment.webp",
     "ab12": "https://assets.poe.ninja/poe2/items/soulcore/expeditionwarancientaugment.webp",
-    "k1": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvSmV3ZWxzL1VuaXF1ZXMvVW5keWluZ0hhdHJlZCIsInciOjEsImgiOjEsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/077ca94281/UndyingHatred.png",
-    "k2": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQXJtb3Vycy9HbG92ZXMvVW5pcXVlcy9EYXJrcmVhY2giLCJ3IjoyLCJoIjoyLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/417d2f3127/Darkreach.png",
     "k3": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvV2VhcG9ucy9Ud29IYW5kV2VhcG9ucy9TdGF2ZXMvVW5pcXVlcy9LdWxlbWFrc0JpcnRoIiwidyI6MSwiaCI6NCwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/8460c512f8/KulemaksBirth.png",
-    "k4": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQmVsdHMvVW5pcXVlcy9EYXJrbmVzc0VudGhyb25lZCIsInciOjIsImgiOjEsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/9bbef2f97f/DarknessEnthroned.png",
-    "k10": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvV2VhcG9ucy9Ud29IYW5kV2VhcG9ucy9TdGF2ZXMvVW5pcXVlcy9TY3VsbFN0YWZmIiwidyI6MSwiaCI6NCwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/bbc81c7ad7/ScullStaff.png",
     "k5": "https://assets.poe.ninja/poe2/items/stackablecurrency/ancientjawbone.webp",
     "k6": "https://assets.poe.ninja/poe2/items/stackablecurrency/ancientribs.webp",
     "k7": "https://assets.poe.ninja/poe2/items/stackablecurrency/ancientclavicle.webp",
     "k8": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvUmluZ3MvVW5pcXVlcy9Ub2tlbk9mUGFzc2FnZTA1IiwidyI6MSwiaCI6MSwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/ccd3997a06/TokenOfPassage05.png",
     "k9": "https://assets.poe.ninja/poe2/items/supportskillgem/lineagetecrod.webp",
-    "s1": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvSmV3ZWxzL1VuaXF1ZXMvQ29ucXVlcm9yc0RlbWFuZCIsInciOjEsImgiOjEsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/3588dd97d7/ConquerorsDemand.png",
-    "s2": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQW11bGV0cy9VbmlxdWVzL1JlaW5zT2ZUaGVMb3JkIiwidyI6MSwiaCI6MSwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/4c8ba9fa57/ReinsOfTheLord.png",
     "s3": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvV2VhcG9ucy9PbmVIYW5kV2VhcG9ucy9EYWdnZXJzL1VuaXF1ZXMvQmVsbXVuZHNCYW5lIiwidyI6MSwiaCI6Mywic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/80d83e8296/BelmundsBane.png",
     "s4": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQmVsdHMvVW5pcXVlcy9CZWxtdW5kc0JhbmRvbGllciIsInciOjIsImgiOjEsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/6f5815540d/BelmundsBandolier.png",
     "s5": "https://web.poecdn.com/gen/image/WzksMTQseyJmIjoiMkRJdGVtcy9GbGFza3MvVW5pcXVlcy9DcmFkbGVPZkJsb29kIiwidyI6MSwiaCI6Miwic2NhbGUiOjEsInJlYWxtIjoicG9lMiIsImxldmVsIjoxfV0/a4d8ff756f/CradleOfBlood.png",
     "s6": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvV2VhcG9ucy9Ud29IYW5kV2VhcG9ucy9Dcm9zc2Jvd3MvVW5pcXVlcy9WYW1waXJpY0Nyb3NzYm93IiwidyI6MiwiaCI6NCwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/8f6feccf19/VampiricCrossbow.png",
     "s7": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvV2VhcG9ucy9Ud29IYW5kV2VhcG9ucy9Ud29IYW5kU3dvcmRzL1VuaXF1ZS9SZWFjaE9mTmlnaHQiLCJ3IjoyLCJoIjo0LCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/2f16be5e28/ReachOfNight.png",
-    "s8": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQ29ucXVlcm9yc29mV3JhZWNsYXN0L1ZhbXBpcmVCb3NzQmxvb2RWaWFsMSIsInciOjEsImgiOjEsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/22ab4a65ed/VampireBossBloodVial1.png",
     "s9": "https://assets.poe.ninja/poe2/items/supportskillgem/seviraswrath.webp",
     "s10": "https://assets.poe.ninja/poe2/items/supportskillgem/sevirasdevotion.webp",
     "s11": "https://assets.poe.ninja/poe2/items/supportskillgem/sevirasmalice.webp",
