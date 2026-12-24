@@ -2,26 +2,74 @@ name: Sync PoE2 Prices
 
 on:
   schedule:
-    - cron: "0 * * * *"
+    - cron: "*/30 * * * *"
   workflow_dispatch:
 
 permissions:
   contents: write
 
+concurrency:
+  group: sync-prices
+  cancel-in-progress: false
+
 jobs:
-  sync:
+  fetch-trade2:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [tangmazu, arbiters, xesht, pinnacles]
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Fetch Trade2 shard (${{ matrix.shard }})
+        env:
+          POESESSID: ${{ secrets.POESESSID }}
+        run: python scripts/update_prices.py --shard ${{ matrix.shard }} --out partials/${{ matrix.shard }}.json
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: shard-${{ matrix.shard }}
+          path: partials/${{ matrix.shard }}.json
+          if-no-files-found: warn
+          retention-days: 1
+
+  merge-and-commit:
+    needs: fetch-trade2
+    if: always()
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+
       - uses: actions/setup-python@v5
         with:
-          python-version: "3.12"
-      - name: Update prices.json
-        run: python scripts/update_prices.py
+          python-version: "3.11"
+
+      - uses: actions/download-artifact@v4
+        with:
+          path: partials
+          pattern: shard-*
+          merge-multiple: true
+
+      - name: Merge shards & sync poe.ninja
+        run: python scripts/update_prices.py --merge partials
+
       - name: Commit changes
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          cp data/prices.json /tmp/prices.json
+          git fetch origin main
+          git reset --hard origin/main
+          cp /tmp/prices.json data/prices.json
           git add data/prices.json
-          git diff --staged --quiet || git commit -m "chore: update prices.json"
-          git push
+          if git diff --cached --quiet; then
+            echo "No changes to commit"
+          else
+            git commit -m "chore: update prices.json"
+            git push origin HEAD:main
+          fi
