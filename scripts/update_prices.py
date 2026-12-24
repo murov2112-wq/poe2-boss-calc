@@ -12,6 +12,9 @@ import urllib.request
 from datetime import datetime, timezone
 from pathlib import Path
 
+if hasattr(sys.stdout, "reconfigure"):
+    sys.stdout.reconfigure(line_buffering=True)
+
 OUT_PATH = Path("data/prices.json")
 
 LEAGUE_CANDIDATES = [
@@ -25,11 +28,11 @@ LEAGUE_CANDIDATES = [
 
 USER_AGENT = os.environ.get(
     "POE2_USER_AGENT",
-    "OAuth poe2-boss-calc/1.5 (contact: murov2112-wq@github)",
+    "OAuth poe2-boss-calc/1.6 (contact: murov2112-wq@github)",
 )
 POESESSID = os.environ.get("POESESSID", "").strip()
 ENABLE_TRADE2 = os.environ.get("POE2_DISABLE_TRADE", "").strip() not in ("1", "true", "yes")
-TRADE2_DELAY_SEC = float(os.environ.get("POE2_TRADE_DELAY", "2.8"))
+TRADE2_DELAY_SEC = float(os.environ.get("POE2_TRADE_DELAY", "2.2"))
 TRADE2_BASE_URL = os.environ.get("POE2_TRADE_BASE", "https://www.pathofexile.com").rstrip("/")
 
 EXCHANGE_TYPES = [
@@ -81,12 +84,10 @@ ITEM_TARGETS: dict[str, list[str]] = {
     "a8": ["the arbiter's reliquary key", "the-arbiters-reliquary-key"],
 }
 
-# All 12 boss uniques fetched directly from official PoE 2 Trade API as Unidentified (identified: false).
-# Priority order: 4 high-value gamble drops first, then remaining Arbiter & Raven uniques.
-# If a low-tier unique has 0 Unidentified listings on trade, fallback_clean=True falls back to clean uncorrupted listings.
-# Currency Exchange items (fragments, shards, lineage gems, reliquary key) remain on poe.ninja Exchange.
+# Only the 6 meaningful Unid / higher-value boss uniques go through official PoE 2 Trade API.
+# Cheap 0.2-3 Chaos uniques (r1, r2, r3, r5, a4, a5) use instant poe.ninja stash prices
+# to keep the total Trade2 query budget fast (~1.5-2 min) and well within GGG rate limits.
 TRADE2_ITEM_TARGETS: dict[str, dict] = {
-    # --- High-value Unidentified gamble drops (strictly Unid, never overwrite cached Unid with identified) ---
     "r6": {
         "name": "Split Personality",
         "type": "Ruby",
@@ -119,7 +120,6 @@ TRADE2_ITEM_TARGETS: dict[str, dict] = {
         "ilvl_min": 84,
         "fallback_clean": False,
     },
-    # --- Arbiter of Ash remaining uniques (Unidentified first, clean fallback if 0 unid listings) ---
     "a3": {
         "name": "Sacred Flame",
         "type": "Shrine Sceptre",
@@ -131,55 +131,6 @@ TRADE2_ITEM_TARGETS: dict[str, dict] = {
     "a6": {
         "name": "Sine Aequo",
         "type": "Grand Manchettes",
-        "identified": False,
-        "corrupted": None,
-        "ilvl_min": None,
-        "fallback_clean": True,
-    },
-    "a4": {
-        "name": "Solus Ipse",
-        "type": "Grand Visage",
-        "identified": False,
-        "corrupted": None,
-        "ilvl_min": None,
-        "fallback_clean": True,
-    },
-    "a5": {
-        "name": "Ab Aeterno",
-        "type": "Grand Cuisses",
-        "identified": False,
-        "corrupted": None,
-        "ilvl_min": None,
-        "fallback_clean": True,
-    },
-    # --- The Raven Trickster remaining uniques (Unidentified first, clean fallback if 0 unid listings) ---
-    "r3": {
-        "name": "The Auspex",
-        "type": "Exquisite Vest",
-        "identified": False,
-        "corrupted": None,
-        "ilvl_min": None,
-        "fallback_clean": True,
-    },
-    "r5": {
-        "name": "The Raven's Flock",
-        "type": "Perching Staff",
-        "identified": False,
-        "corrupted": None,
-        "ilvl_min": None,
-        "fallback_clean": True,
-    },
-    "r1": {
-        "name": "Veilpiercer",
-        "type": "Amethyst Ring",
-        "identified": False,
-        "corrupted": None,
-        "ilvl_min": None,
-        "fallback_clean": True,
-    },
-    "r2": {
-        "name": "Sadist's Mercy",
-        "type": "Flanged Mace",
         "identified": False,
         "corrupted": None,
         "ilvl_min": None,
@@ -226,7 +177,7 @@ TRADE2_VARIANT_TARGETS: dict[str, dict] = {
         "corrupted": None,
         "ilvl_min": None,
     },
-    # Raven-Touched variants (uncorrupted)
+    # Raven-Touched variants (uncorrupted first, fallback to any corruption if 0 uncorrupted listed)
     "hf_raven": {
         "name": "Horror's Flight",
         "type": "Engraved Bracers",
@@ -234,6 +185,7 @@ TRADE2_VARIANT_TARGETS: dict[str, dict] = {
         "identified": None,
         "corrupted": False,
         "ilvl_min": None,
+        "fallback_any_corrupt": True,
     },
     "rf_raven": {
         "name": "The Raven's Flock",
@@ -242,6 +194,7 @@ TRADE2_VARIANT_TARGETS: dict[str, dict] = {
         "identified": None,
         "corrupted": False,
         "ilvl_min": None,
+        "fallback_any_corrupt": True,
     },
 }
 
@@ -303,12 +256,12 @@ def calc_rate_limit_wait(headers) -> float:
                 max_hits, period, _ = (int(x) for x in lp.split(":")[:3])
                 cur_hits, _, active_penalty = (int(x) for x in sp.split(":")[:3])
                 if active_penalty > 0:
-                    wait = max(wait, min(float(active_penalty) + 1.0, 30.0))
+                    wait = max(wait, min(float(active_penalty) + 1.5, 65.0))
                 elif cur_hits >= max_hits:
-                    wait = max(wait, min(float(period) + 1.0, 25.0))
-                elif cur_hits >= max_hits - 1:
+                    wait = max(wait, min(float(period) + 1.5, 65.0))
+                elif cur_hits >= max_hits - 1 and period <= 15:
                     pace = float(period) / max(max_hits, 1)
-                    wait = max(wait, min(max(pace + 1.5, 4.0), 15.0))
+                    wait = max(wait, min(max(pace + 1.0, 3.0), 12.0))
             except Exception:
                 continue
     return wait
@@ -326,34 +279,27 @@ def fetch_json(
         headers=build_headers(is_trade2=is_trade2, is_post=(data is not None)),
         method="POST" if data is not None else "GET",
     )
-    try:
-        with urllib.request.urlopen(req, timeout=20) as resp:
-            rl_wait = calc_rate_limit_wait(resp.headers) if is_trade2 else 0.0
-            payload = json.loads(resp.read().decode("utf-8", errors="replace"))
-            return payload, resp.status, rl_wait
-    except urllib.error.HTTPError as e:
-        if e.code == 429 and is_trade2:
-            retry_after = float(e.headers.get("Retry-After") or 8)
-            wait_s = min(max(retry_after, 3.0), 30.0)
-            print(f"[trade2 429] sleeping {wait_s:.1f}s before retry: {url}")
-            time.sleep(wait_s)
-            try:
-                with urllib.request.urlopen(req, timeout=20) as resp:
-                    rl_wait = calc_rate_limit_wait(resp.headers)
-                    payload = json.loads(resp.read().decode("utf-8", errors="replace"))
-                    return payload, resp.status, rl_wait
-            except urllib.error.HTTPError as e2:
-                print(f"[http {e2.code}] {url}")
-                return None, e2.code, 0.0
-            except Exception as e2:
-                print(f"[err] {url}: {e2}")
-                return None, None, 0.0
-        if e.code != 404:
-            print(f"[http {e.code}] {url}")
-        return None, e.code, 0.0
-    except Exception as e:
-        print(f"[err] {url}: {e}")
-        return None, None, 0.0
+    max_attempts = 3 if is_trade2 else 1
+    for attempt in range(1, max_attempts + 1):
+        try:
+            with urllib.request.urlopen(req, timeout=20) as resp:
+                rl_wait = calc_rate_limit_wait(resp.headers) if is_trade2 else 0.0
+                payload = json.loads(resp.read().decode("utf-8", errors="replace"))
+                return payload, resp.status, rl_wait
+        except urllib.error.HTTPError as e:
+            if e.code == 429 and is_trade2 and attempt < max_attempts:
+                retry_after = float(e.headers.get("Retry-After") or 12)
+                wait_s = min(max(retry_after + 1.0, 4.0), 65.0)
+                print(f"[trade2 429] attempt {attempt}/{max_attempts}, sleeping {wait_s:.1f}s")
+                time.sleep(wait_s)
+                continue
+            if e.code != 404:
+                print(f"[http {e.code}] {url}")
+            return None, e.code, 0.0
+        except Exception as e:
+            print(f"[err] {url}: {e}")
+            return None, None, 0.0
+    return None, 429, 0.0
 
 
 def load_existing() -> dict:
@@ -571,23 +517,27 @@ def query_trade2_once(
     div_rate: float,
     div_per_currency: dict[str, float],
     mode: str,
+    allow_online_fallback: bool = True,
 ) -> tuple[dict | None, str, bool]:
     q_league = urllib.parse.quote(league, safe="")
     search_url = f"{TRADE2_BASE_URL}/api/trade2/search/poe2/{q_league}"
 
-    for status_opt in ("securable", "online"):
+    statuses = ("securable", "online") if allow_online_fallback else ("securable",)
+    for status_opt in statuses:
         payload = build_trade2_query(spec, status_option=status_opt)
         search_res, status_code, rl_wait = fetch_json(search_url, data=payload, is_trade2=True)
         time.sleep(max(TRADE2_DELAY_SEC, rl_wait))
 
         if status_code == 403:
             return None, "trade2:blocked_403", True
-        if not isinstance(search_res, dict):
-            continue
+        if status_code != 200 or not isinstance(search_res, dict):
+            # Don't burn another request on error/429
+            return None, f"trade2:err_{status_code}", False
 
         query_id = search_res.get("id")
         result_ids = search_res.get("result")
         if not query_id or not isinstance(result_ids, list) or not result_ids:
+            # Truly 0 listings for this status; try fallback status if allowed
             continue
 
         batch = [str(x) for x in result_ids[:10] if x]
@@ -603,8 +553,8 @@ def query_trade2_once(
 
         if fetch_code == 403:
             return None, "trade2:blocked_403", True
-        if not isinstance(fetch_res, dict) or not isinstance(fetch_res.get("result"), list):
-            continue
+        if fetch_code != 200 or not isinstance(fetch_res, dict) or not isinstance(fetch_res.get("result"), list):
+            return None, f"trade2:fetch_err_{fetch_code}", False
 
         div_val, used_n = compute_robust_div_price(fetch_res["result"], div_per_currency)
         if div_val is not None and div_val > 0:
@@ -624,20 +574,26 @@ def fetch_trade2_item_price(
 ) -> tuple[dict | None, str, bool]:
     """
     Fetch unique item or variant price via official PoE 2 Trade API.
-    If 0 Unid listings exist and fallback_clean=True, retries with clean uncorrupted listings.
+    Tries securable first (fast); only falls back when a valid 200 response had 0 listings.
     """
     mode = "unid" if spec.get("identified") is False else default_mode
-    fmt, tag, blocked = query_trade2_once(league, spec, div_rate, div_per_currency, mode=mode)
-    if blocked or fmt:
+    fmt, tag, blocked = query_trade2_once(
+        league, spec, div_rate, div_per_currency, mode=mode, allow_online_fallback=True
+    )
+    if blocked or fmt or tag.startswith("trade2:err_") or tag.startswith("trade2:fetch_err_"):
         return fmt, tag, blocked
 
     if spec.get("identified") is False and spec.get("fallback_clean"):
-        clean_spec = {
-            **spec,
-            "identified": None,
-            "corrupted": False,
-        }
-        return query_trade2_once(league, clean_spec, div_rate, div_per_currency, mode="clean_fallback")
+        clean_spec = {**spec, "identified": None, "corrupted": False}
+        return query_trade2_once(
+            league, clean_spec, div_rate, div_per_currency, mode="clean_fallback", allow_online_fallback=False
+        )
+
+    if spec.get("corrupted") is False and spec.get("fallback_any_corrupt"):
+        any_spec = {**spec, "corrupted": None}
+        return query_trade2_once(
+            league, any_spec, div_rate, div_per_currency, mode="any_corrupt", allow_online_fallback=True
+        )
 
     return None, "", False
 
@@ -698,6 +654,7 @@ def find_price(
 
 
 def main() -> None:
+    t0 = time.monotonic()
     prev = load_existing()
     prev_div = pick_number(prev, ("divRate",))
 
@@ -819,7 +776,7 @@ def main() -> None:
     variant_prices: dict[str, dict] = {}
     variant_sources: dict[str, str] = {}
 
-    # 1) Fetch all 12 boss uniques directly via official PoE 2 Trade API (Unidentified)
+    # 1) Fetch the 6 key boss uniques via official PoE 2 Trade API (Unidentified)
     trade2_blocked = False
     trade2_matched = 0
     trade2_unid_matched = 0
@@ -842,7 +799,7 @@ def main() -> None:
                     trade2_unid_matched += 1
                 print(f"[{item_key}] {fmt['price']} {fmt['curr']} ({tag})")
             else:
-                print(f"[{item_key}] Trade2 lookup returned no price; falling back")
+                print(f"[{item_key}] Trade2 lookup returned no price ({tag or 'empty'}); falling back")
 
     # 2) Fetch informational variant prices (Split Personality classes + Raven-Touched gloves/staff)
     variant_matched = 0
@@ -863,7 +820,7 @@ def main() -> None:
                 variant_matched += 1
                 print(f"[var:{var_key}] {fmt['price']} {fmt['curr']} ({tag})")
             else:
-                print(f"[var:{var_key}] Trade2 lookup returned no price")
+                print(f"[var:{var_key}] Trade2 lookup returned no price ({tag or 'empty'})")
 
     # Preserve cached variant prices for any variant missed in this run
     for vk, vv in prev_variant_prices.items():
@@ -872,7 +829,7 @@ def main() -> None:
             if vk in prev_variant_sources:
                 variant_sources[vk] = f"cached:{prev_variant_sources[vk]}"
 
-    # 3) Fetch Exchange items + fallback for any unique that Trade2 didn't return
+    # 3) Fetch Exchange items + remaining cheap uniques via instant poe.ninja API
     for item_key, aliases in ITEM_TARGETS.items():
         if item_key in prices:
             continue
@@ -925,8 +882,9 @@ def main() -> None:
         encoding="utf-8",
     )
 
+    elapsed = time.monotonic() - t0
     print(
-        f"DONE league={payload['league']} divRate={div_rate} "
+        f"DONE in {elapsed:.1f}s league={payload['league']} divRate={div_rate} "
         f"entries={matched_entries}/{total_entries} "
         f"trade2={trade2_matched}/{len(TRADE2_ITEM_TARGETS)} "
         f"(unid={trade2_unid_matched}/{len(TRADE2_ITEM_TARGETS)}) "
