@@ -1,32 +1,48 @@
 {
-  "updatedAt": "2026-12-24T01:52:02.050968+00:00",
+  "updatedAt": "2026-12-24T02:41:30.871360+00:00",
   "league": "Conquerors of Wraeclast",
-  "divRate": 25.72,
-  "entryCost": 3.31,
+  "divRate": 25.54,
+  "entryCost": 3.35,
   "entryCurr": "div",
   "entries": {
     "tangmazu": {
       "ef_tang_1": {
-        "price": 3.31,
+        "price": 3.35,
         "curr": "div"
       }
     },
     "arbiter": {
       "ef_arb_1": {
-        "price": 2.23,
+        "price": 2.26,
         "curr": "div"
       },
       "ef_arb_2": {
-        "price": 2.2,
+        "price": 2.24,
         "curr": "div"
       },
       "ef_arb_3": {
-        "price": 2.13,
+        "price": 2.18,
         "curr": "div"
       }
     }
   },
   "prices": {
+    "r6": {
+      "price": 11.0,
+      "curr": "div"
+    },
+    "r4": {
+      "price": 17.0,
+      "curr": "chaos"
+    },
+    "a1": {
+      "price": 15.66,
+      "curr": "div"
+    },
+    "a2": {
+      "price": 10.18,
+      "curr": "div"
+    },
     "r1": {
       "price": 0.2,
       "curr": "chaos"
@@ -39,32 +55,20 @@
       "price": 0.2,
       "curr": "chaos"
     },
-    "r4": {
-      "price": 4.8,
-      "curr": "chaos"
-    },
     "r5": {
       "price": 2.0,
       "curr": "chaos"
     },
     "r7": {
-      "price": 3.2,
+      "price": 3.1,
       "curr": "chaos"
     },
     "r8": {
-      "price": 5.3,
+      "price": 5.5,
       "curr": "chaos"
     },
     "r9": {
-      "price": 149.9,
-      "curr": "div"
-    },
-    "a1": {
-      "price": 0.1,
-      "curr": "chaos"
-    },
-    "a2": {
-      "price": 4.12,
+      "price": 155.2,
       "curr": "div"
     },
     "a3": {
@@ -76,7 +80,7 @@
       "curr": "chaos"
     },
     "a5": {
-      "price": 1.0,
+      "price": 0.9,
       "curr": "chaos"
     },
     "a6": {
@@ -84,12 +88,31 @@
       "curr": "div"
     },
     "a7": {
-      "price": 8.5,
+      "price": 8.2,
       "curr": "chaos"
     },
     "a8": {
-      "price": 11.91,
+      "price": 11.39,
       "curr": "div"
     }
+  },
+  "priceSources": {
+    "r6": "trade2:unid:securable:n=10",
+    "r4": "trade2:unid:securable:n=9",
+    "a1": "trade2:unid:securable:n=6",
+    "a2": "trade2:unid:securable:n=8",
+    "r1": "stash:veilpiercer-amethyst-ring",
+    "r2": "stash:sadists-mercy-flanged-mace",
+    "r3": "stash:the-auspex-exquisite-vest",
+    "r5": "stash:the-ravens-flock-perching-staff",
+    "r7": "exchange:tangmazus-thurible",
+    "r8": "exchange:tricksters-shard",
+    "r9": "exchange:raven-touched-shard",
+    "a3": "stash:sacred-flame-shrine-sceptre",
+    "a4": "stash:solus-ipse-grand-visage",
+    "a5": "stash:ab-aeterno-grand-cuisses",
+    "a6": "stash:sine-aequo-grand-manchettes",
+    "a7": "exchange:arbiters-ignition",
+    "a8": "exchange:the-arbiters-reliquary-key"
   }
 }
