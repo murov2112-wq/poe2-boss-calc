@@ -734,8 +734,9 @@
   <div class="toast" id="toast"></div>
 
   <script>
-    const STORAGE_KEY = "poe2_boss_calc_v54_ninja_k4_clean";
+    const STORAGE_KEY = "poe2_boss_calc_v55_k4_catha";
     const PREV_STORAGE_KEYS = [
+      "poe2_boss_calc_v54_ninja_k4_clean",
       "poe2_boss_calc_v53_themed_k4_auto",
       "poe2_boss_calc_v52_perboss_links",
       "poe2_boss_calc_v51_8bosses_uber",
@@ -1249,11 +1250,10 @@
           const p = JSON.parse(raw || prevRaw);
           const rate = Math.max(1, round1(p.divRate) || 27.6);
           const dimThresholdChaos = round1(p.dimThresholdChaos ?? 5);
-          const variantPrices = (p.variantPrices && typeof p.variantPrices === "object") ? { ...p.variantPrices } : {};
+          const variantPrices = (!isMigration && p.variantPrices && typeof p.variantPrices === "object") ? { ...p.variantPrices } : {};
           delete variantPrices.rf_raven;
           const variantLinks = (!isMigration && p.variantLinks && typeof p.variantLinks === "object") ? { ...p.variantLinks } : {};
           const itemVariants = (!isMigration && p.itemVariants && typeof p.itemVariants === "object") ? { ...p.itemVariants } : {};
-          // Clear stale v52 itemLinks on migration so old Trade links on Starlit Ores & 404 /abyss/ links vanish
           const itemLinks = (!isMigration && p.itemLinks && typeof p.itemLinks === "object") ? { ...p.itemLinks } : {};
           const icons = (p.icons && typeof p.icons === "object") ? { ...p.icons } : {};
           const tooltips = (p.tooltips && typeof p.tooltips === "object") ? { ...p.tooltips } : {};
@@ -2400,7 +2400,7 @@
             }
 
             if (data && data.itemVariants && typeof data.itemVariants === "object") {
-              const nextIv = { ...(state.itemVariants || {}) };
+              const nextIv = {};
               Object.entries(data.itemVariants).forEach(([iid, arr]) => {
                 if (Array.isArray(arr) && arr.length > 0) nextIv[iid] = arr;
               });
