@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-24T04:27:34.253665+00:00",
+  "updatedAt": "2026-12-24T04:49:57.740864+00:00",
   "league": "Conquerors of Wraeclast",
   "divRate": 25.06,
   "entryCost": 3.49,
@@ -71,34 +71,6 @@
     }
   },
   "prices": {
-    "a1": {
-      "price": 14.76,
-      "curr": "div"
-    },
-    "a2": {
-      "price": 9.86,
-      "curr": "div"
-    },
-    "a3": {
-      "price": 8.0,
-      "curr": "chaos"
-    },
-    "a6": {
-      "price": 1.4,
-      "curr": "div"
-    },
-    "d1": {
-      "price": 0.1,
-      "curr": "chaos"
-    },
-    "d5": {
-      "price": 2.0,
-      "curr": "chaos"
-    },
-    "d6": {
-      "price": 4.0,
-      "curr": "chaos"
-    },
     "b1": {
       "price": 2.0,
       "curr": "chaos"
@@ -108,7 +80,7 @@
       "curr": "chaos"
     },
     "ab1": {
-      "price": 13.5,
+      "price": 14.0,
       "curr": "chaos"
     },
     "k1": {
@@ -119,8 +91,12 @@
       "price": 28.0,
       "curr": "div"
     },
+    "k10": {
+      "price": 0.6,
+      "curr": "chaos"
+    },
     "s1": {
-      "price": 27.0,
+      "price": 28.0,
       "curr": "div"
     },
     "s2": {
@@ -132,11 +108,11 @@
       "curr": "div"
     },
     "r4": {
-      "price": 17.0,
-      "curr": "chaos"
+      "price": 1.0,
+      "curr": "div"
     },
     "x1": {
-      "price": 2.0,
+      "price": 3.0,
       "curr": "div"
     },
     "x2": {
@@ -171,6 +147,18 @@
       "price": 168.6,
       "curr": "div"
     },
+    "a1": {
+      "price": 14.76,
+      "curr": "div"
+    },
+    "a2": {
+      "price": 9.86,
+      "curr": "div"
+    },
+    "a3": {
+      "price": 3.9,
+      "curr": "chaos"
+    },
     "a4": {
       "price": 0.4,
       "curr": "chaos"
@@ -179,6 +167,10 @@
       "price": 1.0,
       "curr": "chaos"
     },
+    "a6": {
+      "price": 1.75,
+      "curr": "div"
+    },
     "a7": {
       "price": 8.3,
       "curr": "chaos"
@@ -186,6 +178,10 @@
     "a8": {
       "price": 10.65,
       "curr": "div"
+    },
+    "d1": {
+      "price": 0.1,
+      "curr": "chaos"
     },
     "d2": {
       "price": 0.2,
@@ -197,6 +193,14 @@
     },
     "d4": {
       "price": 0.4,
+      "curr": "chaos"
+    },
+    "d5": {
+      "price": 1.0,
+      "curr": "chaos"
+    },
+    "d6": {
+      "price": 4.0,
       "curr": "chaos"
     },
     "d7": {
@@ -243,8 +247,20 @@
       "price": 7.72,
       "curr": "div"
     },
+    "x10": {
+      "price": 20.07,
+      "curr": "div"
+    },
+    "x11": {
+      "price": 16.02,
+      "curr": "div"
+    },
+    "x12": {
+      "price": 17.21,
+      "curr": "div"
+    },
     "b3": {
-      "price": 0.2,
+      "price": 0.3,
       "curr": "chaos"
     },
     "b4": {
@@ -274,18 +290,6 @@
     "b10": {
       "price": 1.22,
       "curr": "div"
-    },
-    "b12": {
-      "price": 24.6,
-      "curr": "chaos"
-    },
-    "ab2": {
-      "price": 0.1,
-      "curr": "chaos"
-    },
-    "ab3": {
-      "price": 0.2,
-      "curr": "chaos"
     },
     "ab7": {
       "price": 1.0,
@@ -358,26 +362,36 @@
     "s7": {
       "price": 10.8,
       "curr": "chaos"
+    },
+    "s9": {
+      "price": 11.8,
+      "curr": "chaos"
+    },
+    "s10": {
+      "price": 4.71,
+      "curr": "div"
+    },
+    "s11": {
+      "price": 0.7,
+      "curr": "chaos"
+    },
+    "s12": {
+      "price": 119.4,
+      "curr": "div"
     }
   },
   "priceSources": {
-    "a1": "trade2:unid:securable:n=8",
-    "a2": "trade2:unid:securable:n=6",
-    "a3": "trade2:unid:securable:n=6",
-    "a6": "trade2:unid:securable:n=6",
-    "d1": "trade2:unid:securable:n=9",
-    "d5": "trade2:unid:securable:n=10",
-    "d6": "trade2:unid:securable:n=10",
-    "b1": "trade2:unid:securable:n=8",
-    "b2": "trade2:unid:securable:n=10",
-    "ab1": "trade2:unid:securable:n=6",
+    "b1": "trade2:unid:securable:n=10",
+    "b2": "trade2:unid:securable:n=8",
+    "ab1": "trade2:unid:securable:n=5",
     "k1": "trade2:unid:securable:n=10",
-    "k2": "trade2:unid:securable:n=3",
-    "s1": "trade2:unid:securable:n=8",
+    "k2": "trade2:unid:securable:n=4",
+    "k10": "trade2:unid:securable:n=10",
+    "s1": "trade2:unid:securable:n=10",
     "s2": "trade2:unid:securable:n=10",
     "r6": "trade2:unid:securable:n=9",
-    "r4": "trade2:unid:securable:n=10",
-    "x1": "trade2:unid:securable:n=9",
+    "r4": "trade2:unid:securable:n=8",
+    "x1": "trade2:unid:securable:n=7",
     "x2": "trade2:unid:securable:n=10",
     "r1": "stash:veilpiercer-amethyst-ring",
     "r2": "stash:sadists-mercy-flanged-mace",
@@ -386,13 +400,20 @@
     "r7": "exchange:tangmazus-thurible",
     "r8": "exchange:tricksters-shard",
     "r9": "exchange:raven-touched-shard",
+    "a1": "cached:trade2:unid:securable:n=8",
+    "a2": "cached:trade2:unid:securable:n=6",
+    "a3": "stash:sacred-flame-shrine-sceptre",
     "a4": "stash:solus-ipse-grand-visage",
     "a5": "stash:ab-aeterno-grand-cuisses",
+    "a6": "stash:sine-aequo-grand-manchettes",
     "a7": "exchange:arbiters-ignition",
     "a8": "exchange:the-arbiters-reliquary-key",
+    "d1": "stash:decree-of-loyalty-ancient-mail",
     "d2": "stash:decree-of-acuity-ancient-visor",
     "d3": "stash:decree-of-flight-ancient-leggings",
     "d4": "stash:opportunity-ultimate-life-flask",
+    "d5": "stash:the-ordained-grand-spear",
+    "d6": "cached:trade2:unid:securable:n=10",
     "d7": "exchange:arbiters-reach",
     "d8": "exchange:prototype-seventeen",
     "d9": "exchange:her-declaration",
@@ -404,6 +425,9 @@
     "x7": "stash:beyond-reach-visceral-quiver",
     "x8": "exchange:uul-netols-embrace",
     "x9": "exchange:xeshts-reliquary-key",
+    "x10": "exchange:xophs-pyre",
+    "x11": "exchange:tuls-stillness",
+    "x12": "exchange:eshs-radiance",
     "b3": "stash:forgotten-warden-primal-markings",
     "b4": "stash:liminal-coil-twisted-wand",
     "b5": "stash:vestige-of-darkness-tenebrous-crown",
@@ -412,9 +436,6 @@
     "b8": "exchange:carved-cunning",
     "b9": "exchange:carved-tenacity",
     "b10": "exchange:mórrigans-insight",
-    "b12": "exchange:ritualistic-reliquary-key",
-    "ab2": "stash:eyes-of-the-runefather-venerable-defender",
-    "ab3": "stash:the-unleashed-revered-vestments",
     "ab7": "exchange:olroths-conviction",
     "ab8": "exchange:olroths-hubris",
     "ab9": "exchange:emergent-protection",
@@ -432,11 +453,15 @@
     "s4": "stash:belmunds-bandolier-loaded-belt",
     "s5": "stash:cradle-of-blood-anemic-flask",
     "s6": "stash:penance-conscripted-instrument",
-    "s7": "stash:sable-edge-covetous-blade"
+    "s7": "stash:sable-edge-covetous-blade",
+    "s9": "exchange:greatwolfs-bane",
+    "s10": "exchange:seviras-devotion",
+    "s11": "exchange:seviras-malice",
+    "s12": "exchange:silas-hunger"
   },
   "variantPrices": {
     "sp_shadow": {
-      "price": 23.0,
+      "price": 19.0,
       "curr": "div"
     },
     "sp_ranger": {
@@ -444,7 +469,7 @@
       "curr": "div"
     },
     "sp_warrior": {
-      "price": 8.0,
+      "price": 7.0,
       "curr": "div"
     },
     "sp_sorceress": {
@@ -452,7 +477,7 @@
       "curr": "div"
     },
     "sp_mercenary": {
-      "price": 10.0,
+      "price": 11.0,
       "curr": "div"
     },
     "sp_templar": {
@@ -460,11 +485,11 @@
       "curr": "div"
     },
     "hf_raven": {
-      "price": 23.0,
+      "price": 21.0,
       "curr": "div"
     },
     "au_raven": {
-      "price": 11.0,
+      "price": 10.0,
       "curr": "chaos"
     },
     "cm_massive": {
@@ -493,9 +518,9 @@
     }
   },
   "variantPriceSources": {
-    "sp_shadow": "trade2:variant:securable:n=9",
-    "sp_ranger": "trade2:variant:securable:n=9",
-    "sp_warrior": "trade2:variant:securable:n=10",
+    "sp_shadow": "trade2:variant:securable:n=10",
+    "sp_ranger": "trade2:variant:securable:n=10",
+    "sp_warrior": "trade2:variant:securable:n=9",
     "sp_sorceress": "trade2:variant:securable:n=10",
     "sp_mercenary": "trade2:variant:securable:n=9",
     "sp_templar": "trade2:variant:securable:n=10",
@@ -600,6 +625,1045 @@
     "s4": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQmVsdHMvVW5pcXVlcy9CZWxtdW5kc0JhbmRvbGllciIsInciOjIsImgiOjEsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/6f5815540d/BelmundsBandolier.png",
     "s5": "https://web.poecdn.com/gen/image/WzksMTQseyJmIjoiMkRJdGVtcy9GbGFza3MvVW5pcXVlcy9DcmFkbGVPZkJsb29kIiwidyI6MSwiaCI6Miwic2NhbGUiOjEsInJlYWxtIjoicG9lMiIsImxldmVsIjoxfV0/a4d8ff756f/CradleOfBlood.png",
     "s6": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvV2VhcG9ucy9Ud29IYW5kV2VhcG9ucy9Dcm9zc2Jvd3MvVW5pcXVlcy9WYW1waXJpY0Nyb3NzYm93IiwidyI6MiwiaCI6NCwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/8f6feccf19/VampiricCrossbow.png",
-    "s7": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvV2VhcG9ucy9Ud29IYW5kV2VhcG9ucy9Ud29IYW5kU3dvcmRzL1VuaXF1ZS9SZWFjaE9mTmlnaHQiLCJ3IjoyLCJoIjo0LCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/2f16be5e28/ReachOfNight.png"
+    "s7": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvV2VhcG9ucy9Ud29IYW5kV2VhcG9ucy9Ud29IYW5kU3dvcmRzL1VuaXF1ZS9SZWFjaE9mTmlnaHQiLCJ3IjoyLCJoIjo0LCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/2f16be5e28/ReachOfNight.png",
+    "k10": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvV2VhcG9ucy9Ud29IYW5kV2VhcG9ucy9TdGF2ZXMvVW5pcXVlcy9TY3VsbFN0YWZmIiwidyI6MSwiaCI6NCwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/bbc81c7ad7/ScullStaff.png",
+    "x10": "https://assets.poe.ninja/poe2/items/supportskillgem/lineagexoph.webp",
+    "x11": "https://assets.poe.ninja/poe2/items/supportskillgem/lineagetul.webp",
+    "x12": "https://assets.poe.ninja/poe2/items/supportskillgem/lineageesh.webp",
+    "s9": "https://assets.poe.ninja/poe2/items/supportskillgem/seviraswrath.webp",
+    "s10": "https://assets.poe.ninja/poe2/items/supportskillgem/sevirasdevotion.webp",
+    "s11": "https://assets.poe.ninja/poe2/items/supportskillgem/sevirasmalice.webp",
+    "s12": "https://assets.poe.ninja/poe2/items/supportskillgem/sevirashunger.webp",
+    "b11": "https://www.poe2wiki.net/images/thumb/8/8b/Catha%27s_Brilliance_inventory_icon.png/78px-Catha%27s_Brilliance_inventory_icon.png",
+    "ab4": "https://www.poe2wiki.net/images/thumb/d/dd/Warding_Starlit_Ore_inventory_icon.png/156px-Warding_Starlit_Ore_inventory_icon.png",
+    "ab5": "https://www.poe2wiki.net/images/thumb/1/1d/Venerable_Starlit_Ore_inventory_icon.png/156px-Venerable_Starlit_Ore_inventory_icon.png",
+    "ab6": "https://www.poe2wiki.net/images/thumb/4/4f/Revered_Starlit_Ore_inventory_icon.png/156px-Revered_Starlit_Ore_inventory_icon.png",
+    "ab13": "https://www.poe2wiki.net/images/thumb/8/8b/Veridical_Starlit_Ore_inventory_icon.png/78px-Veridical_Starlit_Ore_inventory_icon.png",
+    "s8": "https://www.poe2wiki.net/images/thumb/e/ed/Bloodvial_of_Sevira_inventory_icon.png/78px-Bloodvial_of_Sevira_inventory_icon.png"
+  },
+  "tooltips": {
+    "ef_div_1": {
+      "stats": [
+        "Bring to the apex of the Tower of Origins."
+      ],
+      "flavour": "A paradox, whose very existence would change... everything."
+    },
+    "ef_xes_1": {
+      "stats": [
+        "Bring this to the Dreamer in the Monastery of the Keepers."
+      ],
+      "flavour": "Locked within the unseen fabric lie the chains of power and control."
+    },
+    "ef_bod_1": {
+      "stats": [
+        "Attach five of this item to the effigy in Caer Tarth to be able to perform the Rite of the Nameless."
+      ],
+      "flavour": "Answer the whispers... as they did."
+    },
+    "ef_abe_1": {
+      "stats": [
+        "Travel to the Ruins of Kingsmarch and speak to Makoru to reach the Fallen Star where this item can be used."
+      ],
+      "flavour": "A masterwork of runecraft."
+    },
+    "ef_kul_1": {
+      "stats": [
+        "Something awaits you in the Well."
+      ]
+    },
+    "ef_sev_1": {
+      "stats": [
+        "Can be placed in the mouth of the Bloodbound Guardians in the Sanguar Sanctuary."
+      ],
+      "flavour": "My devotion, an eternal font, from which you feed..."
+    },
+    "ef_sev_2": {
+      "stats": [
+        "Can be placed in the mouth of the Bloodbound Guardians in the Sanguar Sanctuary."
+      ],
+      "flavour": "Your wisdom, an infinite gift, with which you lead..."
+    },
+    "ef_sev_3": {
+      "stats": [
+        "Can be placed in the mouth of the Bloodbound Guardians in the Sanguar Sanctuary."
+      ],
+      "flavour": "Our time is nigh. Upon our oath, the world shall bleed..."
+    },
+    "d1": {
+      "base": "Ancient Mail",
+      "props": [
+        "Armour: (546-819)",
+        "Energy Shield: (152-228)",
+        "Movement Speed: -4.0%"
+      ],
+      "req": "Level 70, 67 Str, 67 Int",
+      "stats": [
+        "(100-200)% increased Armour and Energy Shield",
+        "+(15-25) to Strength and Intelligence",
+        "+(1-5)% to Maximum Chaos Resistance",
+        "Convert 1% of maximum Life to twice as much Armour per 1% Chaos Resistance above 0%",
+        "Defend with (150-200)% of Armour while you have Energy Shield",
+        "Damage over Time cannot bypass your Energy Shield"
+      ],
+      "flavour": "\"Hold firm. Let no word but the Mothers' turn your head. Through your unfaltering fealty, you achieve perfection.\""
+    },
+    "d2": {
+      "base": "Ancient Visor",
+      "props": [
+        "Armour: (447-626)",
+        "Evasion: (407-570)"
+      ],
+      "req": "Level 65, 59 Str, 59 Dex",
+      "stats": [
+        "(150-250)% increased Armour and Evasion",
+        "+(25-35) to Dexterity",
+        "Gain (15-30)% of Evasion Rating as extra Armour",
+        "You are Blind",
+        "The Effect of Blind on you is reversed"
+      ],
+      "flavour": "\"Focus. Hone your mind. Your lessers rely on the tangible. Shed your senses, and raze them from this physical realm.\""
+    },
+    "d3": {
+      "base": "Ancient Leggings",
+      "props": [
+        "Armour: (335-402)",
+        "Energy Shield: (92-111)"
+      ],
+      "req": "Level 65, 56 Str, 56 Int",
+      "stats": [
+        "30% increased Movement Speed",
+        "(150-200)% increased Armour and Energy Shield",
+        "(20-30)% faster Dodge Roll",
+        "Gain Guard equal to (10-20)% of missing Energy Shield for 4 seconds when you Dodge Roll",
+        "Maximum amount of Guard is based on maximum Energy Shield instead",
+        "Divine Flight"
+      ],
+      "flavour": "\"Soar. Be swift. Let none trespass here, from above or below, lest your purpose be forfeit.\""
+    },
+    "d4": {
+      "base": "Ultimate Life Flask",
+      "itemClass": "Recovers (1840-2300) Life over (6.00-4.00) Seconds",
+      "props": [
+        "Consumes (2-5) of 75 Charges on use"
+      ],
+      "req": "Level 60",
+      "implicit": "Right click to drink. Can only hold charges while in belt. Refill at Wells or by killing monsters.",
+      "stats": [
+        "Effect is not removed when Unreserved Life is Filled",
+        "Cannot be Used manually",
+        "Used when you release a skill with Perfect Timing",
+        "Skills have (80-120)% longer Perfect Timing window during effect",
+        "(100-150)% increased Amount Recovered",
+        "(50-25)% reduced Recovery rate",
+        "(75-50)% reduced Charges per use"
+      ],
+      "flavour": "\"Calculations complete, and He is assembled. Our immaculate tactics are set in motion.\""
+    },
+    "d5": {
+      "base": "Grand Spear",
+      "req": "Level 79, 68 Str, 109 Dex",
+      "implicit": "Spear\nPhysical Damage: (112-140) to (168-210)\nElemental Damage: 1 to (200-300)\nCritical Strike Chance: (8.00-12.00)%\nAttacks per Second: 1.40\nWeapon Range: 1.5 metres",
+      "stats": [
+        "Grants Skill: Spear Throw",
+        "Grants Skill: Level (18-20) Module Error: No skills found with q_where = skill.skill_id=\"RighteousDescent\"",
+        "25% increased Melee Strike Range with this weapon",
+        "(100-150)% increased Physical Damage",
+        "Adds 1 to (200-300) Lightning Damage",
+        "+(3-7)% to Critical Hit Chance",
+        "Life Leech recovers based on your Lightning damage as well as Physical damage",
+        "Create a Fragment of Divinity in your Presence every 4 seconds"
+      ],
+      "flavour": "May the Lightless drown in the violence of His devotion."
+    },
+    "d6": {
+      "base": "Solar Amulet",
+      "req": "Level 30",
+      "implicit": "+(10-15) to Spirit",
+      "stats": [
+        "100% of Damage is taken from Mana before Life",
+        "Cannot have Energy Shield",
+        "Convert 100% of maximum Energy Shield to maximum Divinity",
+        "(0-100)% increased maximum Divinity",
+        "50% reduced maximum Divinity per Corrupted Item Equipped",
+        "Skills Cost Divinity instead of Mana or Life"
+      ],
+      "flavour": "To stray is to condemn this world to sin."
+    },
+    "d7": {
+      "itemClass": "Support, Lineage, Buff, Persistent, Duration",
+      "props": [
+        "Category: Arbiter's Reach",
+        "Additional Reservation: 30 Spirit"
+      ],
+      "req": "Level 65",
+      "implicit": "Supports Persistent Buff Skills, causing you periodically grant Guard to allies in your Presence while the Skill is active.",
+      "stats": [
+        "Allies in your Presence gain Guard equal to 10% of your maximum Life for 6 seconds, every 6 seconds while",
+        "a Supported Skill is active"
+      ],
+      "flavour": "\"They designed our salvation. No longer shall our people's grief be in vain. From their hands, perfection is wrought. Within His reach, we are safe.\""
+    },
+    "d8": {
+      "itemClass": "Support, Lineage",
+      "props": [
+        "Category: Prototype Seventeen"
+      ],
+      "req": "Level 65",
+      "implicit": "Supports non-Channelling Skills you use yourself that Hit, causing them to gain Critical Hit chance based on your Rage, but also remove all Rage upon Critically Hitting.",
+      "stats": [
+        "Supported Skills get 20% increased Critical Hit chance per 5 Rage",
+        "Lose all Rage when you deal a Critical Hit with Supported Skills"
+      ],
+      "flavour": "\"The murals tell a story of creation, of design... the Precursors delved into the secrets of life itself. In their war with the Abyssals, they sought to breed warriors, grown in legions, to fight back...\""
+    },
+    "d9": {
+      "itemClass": "Support, Lineage, Buff, Persistent",
+      "props": [
+        "Category: Her Declaration",
+        "Additional Reservation: 30 Spirit"
+      ],
+      "req": "Level 65",
+      "implicit": "Supports Persistent Buff Skills, causing targets that enter your Presence to become Intimidated while the Skill is active.",
+      "stats": [
+        "Enemies entering your Presence while a Supported Skill is active are Intimidated for 4 seconds"
+      ],
+      "flavour": "\"The laws are binding. They are absolute. If they believe it is their choice to enforce them, all the better. Upholding our solemn duty is imperative.\""
+    },
+    "d10": {
+      "itemClass": "Support, Lineage, Buff, Persistent",
+      "props": [
+        "Category: Seraph's Heart",
+        "Additional Reservation: 45 Spirit"
+      ],
+      "req": "Level 65",
+      "implicit": "Supports Persistent Buff Skills, providing a chance for targets to calculate their Hits as though your Resistances were 90% while the Skill is active.",
+      "stats": [
+        "Enemy Hits have 20% chance to treat all your Resistances as being 90% while a Supported Skill is active"
+      ],
+      "flavour": "Intricate machinery imperceptibly woven into a biological foundation. It felt delicate in her hands. In him, it would be her greatest achievement."
+    },
+    "x1": {
+      "base": "Diamond",
+      "props": [
+        "Limited to: 1",
+        "Radius: Variable"
+      ],
+      "implicit": "Place into an allocated Jewel Socket on the Passive Skill Tree. Right click to remove from the Socket.",
+      "stats": [
+        "Only affects Passives in (Very Small-Massive) Ring",
+        "Passives in Radius can be Allocated without being connected to your tree",
+        "-(20-5)% to all Elemental Resistances"
+      ],
+      "flavour": "Our world was dying, but we chose to survive. We broke free from the chains within."
+    },
+    "x2": {
+      "base": "Spiral Wraps",
+      "props": [
+        "Evasion: 43",
+        "Energy Shield: 15"
+      ],
+      "req": "Level 33, 24 Dex, 24 Int",
+      "stats": [
+        "+(15-25) to Dexterity",
+        "+(15-25) to Intelligence",
+        "1% increased Attack Speed per 20 Dexterity",
+        "Adds 1 to 10 Lightning Damage to Attacks per 20 Intelligence"
+      ],
+      "flavour": "She thinks and we act. She acts and we think. Fragments of the whole that washes clean the skies."
+    },
+    "x3": {
+      "base": "Lapis Amulet",
+      "req": "Level 52",
+      "implicit": "Grants Skill: Level (18-20) Heart of Ice\n+(10-15) to Intelligence",
+      "stats": [
+        "+(50-100)% to Cold Resistance",
+        "Hits treat Frozen Enemy Monster Elemental Resistance values as inverted",
+        "Blind Chilled enemies on Hit"
+      ],
+      "flavour": "A single moment sets in motion an eternal fall, beneath which all are buried."
+    },
+    "x4": {
+      "base": "Amber Amulet",
+      "req": "Level 52",
+      "implicit": "+(10-15) to Strength",
+      "stats": [
+        "(10-20)% increased maximum Life",
+        "+(50-100)% to Fire Resistance",
+        "(10-20)% of Non-Fire Damage is taken as Fire damage",
+        "Enemies in your Presence have -25% to Fire Resistance",
+        "Avatar of Fire"
+      ],
+      "flavour": "We are his blood. Through us he carries his burning message."
+    },
+    "x5": {
+      "base": "Jade Amulet",
+      "req": "Level 55",
+      "implicit": "Grants Skill: Level (17-20) Lightning Bolt\n+(10-15) to Dexterity",
+      "stats": [
+        "+(50-100)% to Lightning Resistance",
+        "Critical Hits Ignore Enemy Monster Lightning Resistance",
+        "Trigger Lightning Bolt Skill on Critical Hit"
+      ],
+      "flavour": "But the fool did not bow. The fool stood and questioned. And the fool was unwritten."
+    },
+    "x6": {
+      "base": "Garment",
+      "stats": [
+        "+(5-40)% to all Elemental Resistances",
+        "Elemental Ailment Threshold is increased by Uncapped Chaos Resistance",
+        "Armour is increased by Uncapped Fire Resistance",
+        "Energy Shield is increased by Uncapped Cold Resistance",
+        "Evasion Rating is increased by Uncapped Lightning Resistance"
+      ],
+      "flavour": "We happily give our limbs. A net woven to keep safe the bones of the Lords."
+    },
+    "x7": {
+      "base": "Visceral Quiver",
+      "req": "Level 64",
+      "implicit": "(20-30)% increased Critical Hit Chance for Attacks",
+      "stats": [
+        "(15-10)% reduced Attack Speed",
+        "Chaos Damage from Hits also Contributes to Freeze Buildup",
+        "Chaos Damage from Hits also Contributes to Electrocute Buildup",
+        "Attacks Gain (10-20)% of Physical Damage as extra Chaos Damage"
+      ],
+      "flavour": "The limit of our knowledge is a barrier that protects us from ourselves."
+    },
+    "x8": {
+      "itemClass": "Support, Lineage, Physical, Chaos",
+      "props": [
+        "Category: Breachlord",
+        "Cost & Reservation Multiplier: 120%"
+      ],
+      "req": "Level 65 Support Requirements: +5 Str",
+      "implicit": "Supports Skills that Hit, granting extra Chaos damage and causing Chaos damage to Break Armour.",
+      "stats": [
+        "Break Armour equal to 5% of Chaos Damage dealt by Supported Skills",
+        "Supported Skills Gain 40% of Physical Damage as Extra Chaos Damage"
+      ],
+      "flavour": "\"The Lords could not breathe, so they grew new lungs. The Lords could not venture, so they grew new skin. The Lords were alone, so they grew us, to serve them.\""
+    },
+    "x9": {
+      "stats": [
+        "Open a Reliquary portal by using this item at The Reliquary Vault. Can only be used once."
+      ],
+      "flavour": "They knew the truth, but had no choice Generations hence, perhaps, one day, there would be a chance"
+    },
+    "x10": {
+      "itemClass": "Support, Lineage, Fire, Chaos",
+      "props": [
+        "Category: Breachlord",
+        "Cost & Reservation Multiplier: 120%"
+      ],
+      "req": "Level 65 Support Requirements: +5 Str",
+      "implicit": "Supports Skills thatHit, granting extra Chaos damage and causing Chaos damage to Contribute to Ignite.",
+      "stats": [
+        "Chaos Damage from Hits with Supported Skills also Contributes to Flammability and Ignite Magnitudes",
+        "Supported Skills Gain 40% of Fire Damage as Extra Chaos Damage"
+      ],
+      "flavour": "\"They drank until only dust remained. Ate until their gums bled rust. Such was their greed, the only thing that remains of the Broken Sun... is the Red Pyre, the Torus Eternal.\""
+    },
+    "x11": {
+      "itemClass": "Support, Lineage, Cold, Chaos",
+      "props": [
+        "Category: Breachlord",
+        "Cost & Reservation Multiplier: 120%"
+      ],
+      "req": "Level 65 Support Requirements: +5 Dex",
+      "implicit": "Supports Skills that Hit, granting extra Chaos damage and causing Chaos damage to Contribute to Freeze Buildup.",
+      "stats": [
+        "Chaos Damage from Hits with Supported Skills also Contributes to Freeze Buildup",
+        "Supported Skills Gain 40% of Cold Damage as Extra Chaos Damage"
+      ],
+      "flavour": "\"Countless graves glow silently in endless rows that stretch on unseen. The living lie within, but do not decay, do not die. Their eyes remain open, their essence stilled, waiting.\""
+    },
+    "x12": {
+      "itemClass": "Support, Lineage, Lightning, Chaos",
+      "props": [
+        "Category: Breachlord",
+        "Cost & Reservation Multiplier: 120%"
+      ],
+      "req": "Level 65 Support Requirements: +5 Int",
+      "implicit": "Supports Skills that Hit, granting extra Chaos damage and causing Chaos damage to Contribute to Shock.",
+      "stats": [
+        "Chaos Damage from Hits with Supported Skills also Contributes to Shock Chance",
+        "Supported Skills Gain 40% of Lightning Damage as Extra Chaos Damage"
+      ],
+      "flavour": "\"Where life once thrived, now only metal grows, inching like endless worms through the ash. Where silence fell, now sourceless thought whispers numbers in the dark.\""
+    },
+    "b1": {
+      "base": "Stoic Sceptre",
+      "req": "Level 62, 12 Int",
+      "implicit": "Sceptre\nSpirit: (150-175)",
+      "stats": [
+        "Grants Skill: Level (17-20) Discipline",
+        "Grants Skill: Level (17-20) Module Error: No skills found with q_where = skill.skill_id=\"AzmerianWolf\"",
+        "(50-75)% increased Spirit",
+        "Allies in your Presence Regenerate (50-100) Life per second",
+        "+(6-12) to all Attributes",
+        "Companions deal (50-100)% increased damage to your Marked targets",
+        "You can have any number of Companions of different types"
+      ],
+      "flavour": "Darkness howls through ancient bones, a wistful cry on hollow winds. The moon listens. The pack gathers."
+    },
+    "b2": {
+      "base": "Heartwood Shortbow",
+      "itemClass": "Bow",
+      "props": [
+        "Physical Damage: 41-76",
+        "Elemental Damage: (48-59) to (75-97), (35-53) to (65-80), (1-8) to (123-152)",
+        "Critical Strike Chance: 5.00%",
+        "Attacks per Second: 1.25"
+      ],
+      "req": "Level 67, 134 Dex",
+      "implicit": "Grants Skill: Level (17-20) Azmerian Swarms",
+      "stats": [
+        "Adds (48-59) to (75-97) Fire Damage",
+        "Adds (35-53) to (65-80) Cold Damage",
+        "Adds (1-8) to (123-152) Lightning Damage",
+        "(7-17)% increased Attack Speed",
+        "Elemental Damage from Hits Contributes to Flammability, Ignite, and Chill Magnitudes, Freeze Buildup, and Shock Chance"
+      ],
+      "flavour": "As the Maji approached the edge of Nothingness, she strung fragments of the Wildwood's carcass together. When she nocked her arrow, she pulled upon the elements of life itself."
+    },
+    "b3": {
+      "base": "Primal Markings",
+      "req": "Level 70, 67 Dex, 67 Int",
+      "implicit": "Evasion: (670-804)\nEnergy Shield: (205-246)\nMovement Speed: -3.0%",
+      "stats": [
+        "Grants Skill: Level (17-20) Spirit Vessel",
+        "+(70-100) to Deflection Rating per 50 missing Energy Shield",
+        "(150-200)% increased Evasion and Energy Shield",
+        "+(20-30) to Dexterity",
+        "Companions have (30-50)% increased maximum Life",
+        "(10-15)% of Damage from Deflected Hits is taken from Damageable Companion's Life before you"
+      ],
+      "flavour": "A gift from the Draíocht, lost in Darkness. The bronze hums. The cloth sighs. Living pieces of her, yearning to exist."
+    },
+    "b4": {
+      "base": "Twisted Wand",
+      "itemClass": "Wand",
+      "req": "Level 65, 114 Int",
+      "implicit": "Grants Skill: Level (19-20) Module Error: No skills found with q_where = skill.skill_id=\"CoilingBolts\"",
+      "stats": [
+        "(71-113)% increased Spell Damage",
+        "(7-13)% increased Cast Speed",
+        "Magnitudes of Curses you inflict are zero",
+        "Curses you inflict ignore Curse limit",
+        "Spell Hits Gain (23-31)% of Damage as Extra Chaos Damage per Curse on target",
+        "Spell Hits Gain (23-31)% of Damage as Extra Physical Damage per Curse on target"
+      ],
+      "flavour": "In that moment, Viridi's bones became branches, weaving over the Darkness. She coiled around the nothing, trapping it within her everything."
+    },
+    "b5": {
+      "base": "Tenebrous Crown",
+      "props": [
+        "Armour: (447-537)",
+        "Energy Shield: (125-150)"
+      ],
+      "req": "Level 65, 59 Str, 59 Int",
+      "stats": [
+        "(150-200)% increased Armour and Energy Shield",
+        "+(20-30) to Strength and Intelligence",
+        "Physical damage from Hits Contributes to Chill Magnitude and Freeze Buildup",
+        "Enemies in your Presence are Blinded",
+        "The Bodach haunts your Presence"
+      ],
+      "flavour": "\"Your covetous hands bring the Unlight ever closer to consuming your realm.\""
+    },
+    "b6": {
+      "props": [
+        "Limited to: 1 Ancient Augment",
+        "Bonded:",
+        "Body Armours: 5% increased Spirit",
+        "Gloves: Companions deal 30% increased Damage",
+        "Boots: Minions have 12% increased maximum Life"
+      ],
+      "req": "Level 60",
+      "implicit": "Place into an empty Augment Socket in a Weapon or Armour to apply its effect to that item. Once socketed it cannot be retrieved but can be replaced by other Augment items.",
+      "stats": [
+        "Body Armours: +3 to Spirit per Idol socketed in your Equipment",
+        "Gloves: Companions gain Onslaught for 4 seconds on Hitting your Marked targets",
+        "Boots: 1% increased Movement Speed while Sprinting per Persistent Minion"
+      ],
+      "flavour": "\"Carry this carving, lest the Bodach find you. If you've no idol to offer, it carves your bones instead.\" - Chronicler of Fables"
+    },
+    "b7": {
+      "props": [
+        "Limited to: 1 Ancient Augment",
+        "Bonded:",
+        "Helmets: Buffs on you expire 10% slower",
+        "Gloves: 20% increased Block chance",
+        "Body Armours: 25% increased Stun Threshold"
+      ],
+      "req": "Level 60",
+      "implicit": "Place into an empty Augment Socket in a Weapon or Armour to apply its effect to that item. Once socketed it cannot be retrieved but can be replaced by other Augment items.",
+      "stats": [
+        "Helmets: Gain Guard equal to 10% of maximum Life for 4 seconds on taking Savage Hit",
+        "Gloves: +5% to maximum Block chance if you've Blocked a Hit with a Blocking Skill Recently",
+        "Body Armours: 200% increased Stun Threshold if you've been Stunned Recently"
+      ],
+      "flavour": "\"Wander not, lest the Bodach walk with you. You'll walk 'til your feet open the earth, where its Darkness awaits.\" - Chronicler of Fables"
+    },
+    "b8": {
+      "props": [
+        "Limited to: 1 Ancient Augment",
+        "Bonded:",
+        "Helmets: 30% increased Accuracy Rating",
+        "Body Armours: 8% increased Deflection Rating",
+        "Boots: Buffs on you expire 10% slower"
+      ],
+      "req": "Level 60",
+      "implicit": "Place into an empty Augment Socket in a Weapon or Armour to apply its effect to that item. Once socketed it cannot be retrieved but can be replaced by other Augment items.",
+      "stats": [
+        "Helmets: Enemies which are on Full Life cannot Evade your Hits",
+        "Body Armours: Prevent +5% of Damage from Deflected Hits if you've",
+        "Deflected no Hits Recently",
+        "Boots: Gain Onslaught for 4 seconds when your Marks Activate"
+      ],
+      "flavour": "\"Remember this tale, lest you hear the Bodach. If you listen to its words, you'll never listen again.\" - Chronicler of Fables"
+    },
+    "b9": {
+      "props": [
+        "Limited to: 1 Ancient Augment",
+        "Bonded:",
+        "Helmets: 20% increased Blind Effect",
+        "Gloves: 15% increased Critical Hit Chance",
+        "Boots: 8% increased Movement Speed while Sprinting"
+      ],
+      "req": "Level 60",
+      "implicit": "Place into an empty Augment Socket in a Weapon or Armour to apply its effect to that item. Once socketed it cannot be retrieved but can be replaced by other Augment items.",
+      "stats": [
+        "Helmets: Enemies have no Critical Damage Bonus for 4 seconds after you Blind them",
+        "Gloves: Enemies you Critically Hit get 100% reduced Life Regeneration Rate for 4 seconds",
+        "Boots: Your speed is unaffected by Slows while Sprinting"
+      ],
+      "flavour": "\"Stay in the light, lest the Bodach take you. You'll disappear so completely none will know you existed.\" - Chronicler of Fables"
+    },
+    "b10": {
+      "itemClass": "Support, Lineage, Trigger, Cold, Duration, Payoff",
+      "props": [
+        "Category: Biting Frost"
+      ],
+      "req": "Level 65",
+      "implicit": "Supports any Skill that Hits, causing it to deal more damage and trigger Nature's Exchange when consuming Freeze on targets. Cannot Support Skills that already Consume Freeze.",
+      "stats": [
+        "Supported Skills trigger Nature's Exchange when Consuming Freeze",
+        "Supported Skills cannot cause Freeze buildup",
+        "Supported Skills Consume Freeze on enemies to deal 50% more Damage",
+        "Nature's Exchange",
+        "Cooldown Time: 8 sec",
+        "Buff duration is 8 seconds",
+        "Grants (16-531) Guard",
+        "Grants (3-106) to (5-159) Cold Thorns damage"
+      ],
+      "flavour": "\"Wild energy is as misunderstood as the Mórrigan itself. Many revere life, yet revile death. What is dead feeds the living. Death is but one aspect of the whole.\""
+    },
+    "b11": {
+      "itemClass": "Support, Lineage, Minion, AoE, Fire",
+      "props": [
+        "Category: Infernal Legion"
+      ],
+      "req": "Level 65",
+      "implicit": "Supports Skills which summon Companions, causing enemies near those Companions to be Blinded and Ignited. The damage of the Ignite is based on the Life of the Supported Minion.",
+      "stats": [
+        "Minions from Supported Skills Blind Enemies within a 2 metre radius",
+        "Minions from Supported Skills Ignite Enemies within a radius of 2 metres as though dealing Base Fire Damage equal to 10% of Minion's Maximum Life"
+      ],
+      "flavour": "\"The yellow sap... the Vivid flow... it is the energy of harmony between disparate forces. They call it the Catha, an aspect of the Goddess. It is so much more.\""
+    },
+    "ab1": {
+      "base": "Aberrant Sledge",
+      "req": "Level 70, 163 Str",
+      "implicit": "Two Hand Mace\nPhysical Damage: (122.4-136) to (253.8-282)\nElemental Damage: (150-200) to (350-400)\nCritical Strike Chance: (9.00-11.00)%\nAttacks per Second: 1.20\nWeapon Range: 1.5 metres",
+      "stats": [
+        "Grants Skill: Level (18-20) Module Error: No skills found with q_where = skill.skill_id=\"StarbornOnslaught\"",
+        "(80-100)% increased Physical Damage",
+        "Adds (150-200) to (350-400) Cold Damage",
+        "+(300-400) to maximum Mana",
+        "+(4-6)% to Critical Hit Chance",
+        "(10-20)% of Damage is taken from Mana before Life",
+        "Attacks with this Weapon have Added Cold Damage equal to (6-8)% to (10-12)% of maximum Mana",
+        "Convert 100% of Fire Damage with Mace Skills to Cold Damage"
+      ],
+      "flavour": "Infinite mutations over endless eons borne upon it in a singular moment."
+    },
+    "ab4": {
+      "stats": [
+        "Can be used at the Verisium Anvil to forge a new Unique item."
+      ]
+    },
+    "ab5": {
+      "stats": [
+        "Can be used at the Verisium Anvil to forge a new Unique item."
+      ]
+    },
+    "ab6": {
+      "stats": [
+        "Can be used at the Verisium Anvil to forge a new Unique item."
+      ]
+    },
+    "ab13": {
+      "stats": [
+        "Can be used at the Verisium Anvil to forge a new Unique item."
+      ]
+    },
+    "ab7": {
+      "itemClass": "Support, Lineage",
+      "props": [
+        "Category: Olroth's Conviction"
+      ],
+      "req": "Level 65",
+      "implicit": "Supports Skills that can Empower a specific number of other Skills, causing them to apply to more Skill uses.",
+      "stats": [
+        "Supported Skills Cost +500 Runic Ward",
+        "Supported Skills Empower 2 additional Skill uses"
+      ],
+      "flavour": "The Empty-Eyed Fiend emerged from darkness. Olroth raised his sword, gem in its pommel. The Fiend smiled. Olroth swung. Its head rolled, sockets ablaze with delight."
+    },
+    "ab8": {
+      "itemClass": "Support, Lineage",
+      "props": [
+        "Category: Runic Infusion"
+      ],
+      "req": "Level 65",
+      "implicit": "Supports Attacks you use or Trigger yourself that Hit, causing them to cost Runic Ward to use but deal additional Physical and Cold damage based on their Runic Ward cost, in addition to causing Physical damage to Contribute to Freeze buildup. Cannot Support Channelling Skills, Sustained Skills, or Skills without a cost.",
+      "stats": [
+        "Physical Damage from Hits also Contributes to Freeze Buildup",
+        "Supported Skills cost an additional 20% of",
+        "maximum Runic Ward",
+        "Supported Skills deal added Cold damage equal",
+        "to 15% of Runic Ward cost",
+        "Supported Skills deal added Physical damage equal",
+        "to 15% of Runic Ward cost"
+      ],
+      "flavour": "The gem warmed his palm. \"Our fear of this power cost many lives. No longer!\" With his own hands, Olroth sealed that expedition's demise."
+    },
+    "ab9": {
+      "props": [
+        "Limited to: 1 Ancient Augment",
+        "Bonded:",
+        "Helmets: 40% increased Endurance Charge Duration",
+        "Gloves: Regenerate 0.5% of maximum Life per second",
+        "Boots: 20% increased Guard gained"
+      ],
+      "req": "Level 60",
+      "implicit": "Place into an empty Augment Socket in a Weapon or Armour to apply its effect to that item. Once socketed it cannot be retrieved but can be replaced by other Augment items.",
+      "stats": [
+        "Helmets: Gain 1 Endurance Charge on reaching Low Life, only once every 2 seconds",
+        "Gloves: Banners also grant 2% of Life Regenerated per second to affected targets",
+        "Boots: When you stop Sprinting, gain Guard equal to 4% of maximum Life per second spent Sprinting, up to a maximum of 20%, for 4 seconds"
+      ],
+      "flavour": "It flexed its molten limbs and caressed its metal bones. It meticulously rearranged itself until it was complete."
+    },
+    "ab10": {
+      "props": [
+        "Limited to: 1 Ancient Augment",
+        "Bonded:",
+        "Body Armours: +13% to Chaos Resistance",
+        "Gloves: 20% increased Elemental Damage",
+        "Boots: 15% increased Runic Ward Cost Efficiency"
+      ],
+      "req": "Level 60",
+      "implicit": "Place into an empty Augment Socket in a Weapon or Armour to apply its effect to that item. Once socketed it cannot be retrieved but can be replaced by other Augment items.",
+      "stats": [
+        "Body Armours: 15% of Chaos Damage from Hits taken as Damage of a random Element",
+        "Gloves: Gain 1% of Damage as Extra Damage of a random Element per",
+        "Rune Socketed in Equipped Items",
+        "Boots: 50% increased Runic Ward Regeneration Rate while Sprinting"
+      ],
+      "flavour": "The once infinitesimal creature erupted. It was not torn apart, but expanded, filled with the matter and will of the stars."
+    },
+    "ab11": {
+      "props": [
+        "Limited to: 1 Ancient Augment",
+        "Bonded:",
+        "Helmets: +20 to Spirit",
+        "Body Armours: +20 to Strength",
+        "Boots: 20% increased Effect of Consecrated Ground you create"
+      ],
+      "req": "Level 60",
+      "implicit": "Place into an empty Augment Socket in a Weapon or Armour to apply its effect to that item. Once socketed it cannot be retrieved but can be replaced by other Augment items.",
+      "stats": [
+        "Helmets: +1 to maximum Life per 8 Armour on Equipped Helmet",
+        "Body Armours: Gain Maximum Energy Shield equal to 50% of total",
+        "Strength Requirements of Equipped Armour Items",
+        "Boots: Hits against you have no Critical Damage Bonus while on Consecrated Ground"
+      ],
+      "flavour": "The creature languished in Corruption, driven by hunger alone. The sky opened, and crushed the creature beneath its gift."
+    },
+    "ab12": {
+      "props": [
+        "Limited to: 1 Ancient Augment",
+        "Bonded:",
+        "Helmets: 30% increased Immobilisation Buildup",
+        "Gloves: 20% increased Life Regeneration rate",
+        "Body Armours: 30% increased Thorns damage"
+      ],
+      "req": "Level 60",
+      "implicit": "Place into an empty Augment Socket in a Weapon or Armour to apply its effect to that item. Once socketed it cannot be retrieved but can be replaced by other Augment items.",
+      "stats": [
+        "Helmets: Targets that are Blinded, Maimed, and Bleeding cannot Evade your Hits",
+        "Gloves: Regenerate 5% of maximum Life per Second if you have used a Command Skill Recently",
+        "Body Armours: Thorns Damage is Lucky against targets with Fully Broken Armour"
+      ],
+      "flavour": "Awareness shot through its Verisium consciousness. It cursed the sky, and its rage reverberated throughout its earthen cradle."
+    },
+    "k1": {
+      "base": "Timeless Jewel",
+      "props": [
+        "Limited to: 1 Historic",
+        "Radius: Very Large"
+      ],
+      "implicit": "Place into an allocated Jewel Socket on the Passive Skill Tree. Right click to remove from the Socket.\nCan be Desecrated 4 Times.\nDesecration makes the item unstable.",
+      "stats": [
+        "Glorifying the defilement of (79-30977) souls in tribute to (Amanamu-Ulaman-Kurgal-Tecrod-Kulemak)",
+        "Passives in radius are Conquered by the Abyssals",
+        "Desecration makes this item Unstable",
+        "Historic",
+        "<Can gain 0-4 custom Desecrated Modifiers> (Hidden)"
+      ],
+      "flavour": "They believed themselves driven by necessity, but that desperation made them monstrous."
+    },
+    "k2": {
+      "base": "Tethering Bands",
+      "props": [
+        "Armour: 98",
+        "Energy Shield: 27"
+      ],
+      "req": "Level 65, 55 Str, 55 Int",
+      "implicit": "Grants Skill: Level (19-20) Untether",
+      "stats": [
+        "(200-300)% increased Armour and Energy Shield",
+        "+(75-125) to maximum Life",
+        "+(15-25) to Intelligence",
+        "Reveal Weaknesses against Rare and Unique enemies",
+        "Eat a Soul on Hitting an enemy with an Open Weakness",
+        "(80-100)% of damage taken from enemies with an Open Weakness Recouped as Life"
+      ],
+      "flavour": "The Master's tether wraps itself around the soul. Should he be denied, he will unmercifully set it free."
+    },
+    "k3": {
+      "base": "Ravenous Staff",
+      "itemClass": "Staff",
+      "req": "Level 65, 114 Int",
+      "implicit": "Grants Skill: Level (18-20) Feast of Flesh",
+      "stats": [
+        "(60-80)% increased Desecrated Modifier magnitudes",
+        "<Custom Desecrated prefix>",
+        "<Lich's Desecrated prefix>",
+        "<Lich's Desecrated suffix>",
+        "<Lich's Desecrated prefix or suffix>",
+        "<List of mods>(86-99)% increased Fire Damage",
+        "(14-23)% increased Ignite Magnitude(25-40)% chance to build an additional Combo on Hit(86-99)% increased Cold Damage",
+        "(14-23)% increased Freeze BuildupRecover (4-6)% of Maximum Mana when you expend at least 10 Combo(86-99)% increased Lightning Damage",
+        "(14-23)% increased Magnitude of Shock you inflictRecover (6-12)% of Maximum Life when you expend at least 10 ComboGain (40-50)% of Damage as Extra Chaos Damage+(35-50) to Spirit(71-81)% more Spell Damage with Spells that cost Life(148-178)% increased Spell Damage with Spells that cost Life(25-35)% increased Archon Buff duration+(20-25)% to Block chance(25-35)% of Spell Mana Cost Converted to Life Cost+(1-2) to maximum number of Elemental Infusions(4-5)% increased Spell Damage per 100 maximum ManaArchon recovery period expires (25-35)% faster(26-36)% increased Cast Speed while on Full Mana+(3-4) maximum stacks of Puppet Master(40-64)% increased Magnitude of Damaging Ailments you inflict(4-5)% increased Spell Damage per 100 Maximum Life(30-40)% increased Cast Speed when on Low Life(25-35)% chance for Spell Skills to fire 2 additional Projectiles(86-99)% increased Chaos Damage",
+        "(14-23)% increased Magnitude of Ailments you inflict(100-160)% increased Chaos Damage",
+        "Enemies you kill have a (5-10)% chance to explode, dealing a quarter of their maximum Life as Chaos damage(100-160)% increased Chaos Damage",
+        "Enemies you Curse have -(8-5)% to Chaos Resistance(10-20)% increased Duration of Elemental Ailments on Enemies",
+        "(100-160)% increased Elemental Damage(100-160)% increased Spell Physical Damage",
+        "(40-50)% increased Pin Buildup+(40-60) to Spirit",
+        "(6-10)% increased Spirit Reservation Efficiency of Skills(28-56)% increased Magnitude of Unholy Might buffs you grant",
+        "You have Unholy Might"
+      ],
+      "flavour": "In ghastly pits beneath the world, Kulemak grows countless new bodies, each more powerful than the last. Not all of his abominations survive."
+    },
+    "k4": {
+      "base": "Fine Belt",
+      "req": "Level 62",
+      "implicit": "Has (1-2) Charm Slots\nFlasks gain (0.25-0.33) charges per Second",
+      "stats": [
+        "(50-100)% increased effect of Socketed Augment Items",
+        "Has 2 Augment Sockets (Hidden)",
+        "This item gains bonuses from Socketed Items as though it was <Random socketable equipment type>This item gains bonuses from Socketed Items as though it was a HelmetThis item gains bonuses from Socketed Items as though it was BootsThis item gains bonuses from Socketed Items as though it was a Body ArmourThis item gains bonuses from Socketed Items as though it was a Body ArmourThis item gains bonuses from Socketed Items as though it was BootsThis item gains bonuses from Socketed Items as though it was GlovesThis item gains bonuses from Socketed Items as though it was a HelmetThis item gains bonuses from Socketed Items as though it was a ShieldThis item gains bonuses from Socketed Items as though it was Gloves"
+      ],
+      "flavour": "Kulemak sat triumphant, raising the crown. Darkness coiled the world in eternal night. Victory, a mere moment, came crashing down. No conqueror, no conquered, only searing Light."
+    },
+    "k10": {
+      "base": "Rotwood Oar",
+      "itemClass": "Staff",
+      "req": "Level 65, 114 Int",
+      "implicit": "Grants Skill: Level (18-20) Abyssal Pact\nGrants Skill: Level (18-20) Lightless Stalker",
+      "stats": [
+        "+(100-150) to Spirit",
+        "+1 to Level of all Minion Skills",
+        "(10-20)% reduced Cast Speed",
+        "Minions deal (80-120)% increased Damage",
+        "Minions explode on death, dealing (8-12)% of their maximum life as Physical Damage to enemies within 2 metres",
+        "<Custom Desecrated modifier>Allies in your Presence have +(11-18)% to all Elemental ResistancesAllies in your Presence have (8-15)% increased Cast SpeedAllies in your Presence have (26-41)% increased Critical Hit ChanceAllies in your Presence Regenerate (29.1-33) Life per second(11-21)% increased Area of Effect of Curses(11-18)% increased Curse Magnitudes(12-16)% increased Mana Cost Efficiency(68-91)% increased Mana Regeneration RateMinions have (41-50)% increased maximum Life(46-55)% increased Presence Area of Effect(12-16)% increased Spirit Reservation Efficiency of Skills"
+      ],
+      "flavour": "With Kulemak destroyed and the Abyssals defeated, the Master Below All could do nothing but wait... and plan. As the cold crept in, an age of gods and heroes began."
+    },
+    "k5": {
+      "props": [
+        "Stack Size: 20",
+        "Minimum Modifier Level: 40"
+      ],
+      "implicit": "Right click this item then left click a Rare item to apply it.",
+      "stats": [
+        "Desecrates a Rare Weapon or Quiver"
+      ]
+    },
+    "k6": {
+      "props": [
+        "Stack Size: 20",
+        "Minimum Modifier Level: 40"
+      ],
+      "implicit": "Right click this item then left click a Rare item to apply it.",
+      "stats": [
+        "Desecrates a Rare Armour"
+      ]
+    },
+    "k7": {
+      "props": [
+        "Stack Size: 20",
+        "Minimum Modifier Level: 40"
+      ],
+      "implicit": "Right click this item then left click a Rare item to apply it.",
+      "stats": [
+        "Desecrates a Rare Amulet, Ring or Belt"
+      ]
+    },
+    "k8": {
+      "base": "Abyssal Signet",
+      "req": "Level 40",
+      "implicit": "Inflict Abyssal Wasting on Hit",
+      "stats": [
+        "(30-20)% reduced Presence Area of Effect",
+        "(30-20)% reduced Light Radius",
+        "<Can gain 0-4 custom Desecrated Modifiers> (Hidden)Targets affected by Abyssal Wasting in your Presence have double PowerTargets affected by Abyssal Wasting you inflict are Hindered(60-100)% increased Magnitude of Abyssal Wasting you inflictAbyssal Wasting you inflict has Infinite Duration(10-20)% chance to gain Onslaught for 3 seconds when you kill an",
+        "enemy affected by Abyssal WastingAbyssal Wasting you inflict also prevents targets from dealing Critical HitsGain 1 Rage when you kill an enemy affected by Abyssal WastingAbyssal Wasting also applies -(15-10)% to Fire Resistance+(20-30)% of Armour also applies to Elemental DamageGain (8-12)% of Damage as Extra Fire Damage+(20-25) to Spirit while you have at least 200 Strength(30-40)% increased Armour",
+        "+(20-30)% of Armour also applies to Elemental DamageDebuffs you inflict have (12-20)% increased Slow Magnitude",
+        "(20-10)% reduced Slowing Potency of Debuffs on YouGain (8-12)% of Damage as Extra Fire Damage",
+        "(4-6)% increased Strength(30-40)% increased Ignite Magnitude(30-40)% increased Armour(15-25)% increased Area of Effect of CursesDebuffs you inflict have (12-20)% increased Slow Magnitude(6-10)% increased Spirit(4-6)% increased Strength+1 to Maximum Endurance ChargesHits against you have (20-30)% reduced Critical Damage Bonus(20-10)% reduced Slowing Potency of Debuffs on You(10-16)% increased Skill Effect Duration(6-10)% increased Spirit Reservation Efficiency of Skills(80-100)% increased Thorns damage if you've consumed an Endurance Charge RecentlyYou and Allies in your Presence have +(17-23)% to Chaos ResistanceTargets affected by Abyssal Wasting you inflict are DebilitatedAbyssal Wasting you inflict also gives targets 10% chance to explode on death, dealing a tenth of their life as Physical DamageAbyssal Wasting you inflict also prevents targets from inflicting Elemental AilmentsAbyssal Wasting also applies -(15-10)% to Cold Resistance10% chance to revive one of your Persistent Minions when you kill an",
+        "enemy affected by Abyssal WastingGain 1 Volatility when you kill an enemy affected by Abyssal Wasting(5-10)% chance to inflict Withered with Hits against targets affected by Abyssal Wasting(30-40)% increased Magnitude of Chill you inflict(25-40)% increased Critical Hit ChanceGain (8-12)% of Damage as Extra Cold Damage(10-14)% of Damage is taken from Mana before LifeRecover (3-5)% of your maximum Mana when an Enemy dies in your Presence(15-25)% faster start of Energy Shield Recharge+(20-25) to Spirit while you have at least 200 IntelligenceGain Arcane Surge when a Minion DiesGain Arcane Surge when a Minion Dies",
+        "You and Allies in your Presence have (11-16)% increased Cast Speed(30-40)% increased maximum Energy Shield",
+        "(15-25)% faster start of Energy Shield RechargeGain (8-12)% of Damage as Extra Cold Damage",
+        "(4-6)% increased Intelligence(5-10)% increased maximum Mana",
+        "(10-14)% of Damage is taken from Mana before Life(30-40)% increased maximum Energy Shield(4-6)% increased IntelligenceSpell Skills have (12-18)% increased Area of Effect(5-10)% increased maximum Mana+1 to Maximum Power Charges2% increased Cast Speed per 20 Spirit(10-20)% increased Cost Efficiency of Skills if you've consumed a Power Charge RecentlyYou and Allies in your Presence have (11-16)% increased Cast Speed(40-50)% increased chance to inflict Ailments against Enemies affected by Abyssal WastingTargets affected by Abyssal Wasting you inflict are BlindedEnemies you kill while they are affected by Abyssal Wasting",
+        "grant 100% increased Flask Charges(30-40)% increased Immobilisation buildup against targets affected by Abyssal WastingAbyssal Wasting also applies -(15-10)% to Lightning ResistanceProjectiles have (40-50)% chance for an additional Projectile when Forking(15-25)% increased Critical Damage BonusGain (8-12)% of Damage as Extra Lightning DamageRecover (2-3)% of your maximum Life when an Enemy dies in your PresenceGain Deflection Rating equal to (10-20)% of Evasion Rating+(20-25) to Spirit while you have at least 200 DexterityGain Onslaught for 4 seconds when a Minion DiesGain Onslaught for 4 seconds when a Minion Dies",
+        "You and Allies in your Presence have (7-12)% increased Attack SpeedProjectiles have (40-50)% chance for an additional Projectile when Forking",
+        "Projectiles have (15-20)% chance to Chain an additional time from terrainGain (8-12)% of Damage as Extra Lightning Damage",
+        "(4-6)% increased Dexterity(30-40)% increased Evasion Rating",
+        "Gain Deflection Rating equal to (10-20)% of Evasion Rating(5-10)% increased maximum Life",
+        "Recover (2-3)% of your maximum Life when an Enemy dies in your Presence(12-18)% increased Area of Effect for Attacks(4-6)% increased Dexterity(30-40)% increased Evasion Rating(20-30)% increased amount of Life Leeched if you've consumed a Frenzy Charge Recently+1 to Maximum Frenzy Charges(5-10)% increased maximum Life1% increased Attack Speed per 20 SpiritProjectiles have (10-16)% chance to Chain an additional time from terrain(30-40)% increased Magnitude of Shock you inflictYou and Allies in your Presence have (7-12)% increased Attack Speed"
+      ],
+      "flavour": "Drink deeply of the Well. Let the Abyss coil within."
+    },
+    "k9": {
+      "itemClass": "Support, Lineage, Minion, Persistent, Duration",
+      "props": [
+        "Category: Last Gasp"
+      ],
+      "req": "Level 65 Support Requirements: +5 Int",
+      "implicit": "Supports Skills that create Reviving Minions, causing those Minions to fight on when they are fatally wounded, gaining Soul Eater and a burst of speed then dying after a short delay.",
+      "stats": [
+        "Minions from Supported Skills die 20 seconds after their Life is reduced to 0",
+        "Minions from Supported Skills gain Soul Eater when their Life is reduced to 0",
+        "Minions from Supported Skills gain 40% increased Attack and Cast Speed when their Life is reduced to 0"
+      ],
+      "flavour": "The Lich Lords destroyed his body, but with his dying fury, Tecrod found a way. He lurks deep, in the blood, in the flesh, in the Well... perhaps walking among them even now, unseen."
+    },
+    "s1": {
+      "base": "Diamond",
+      "props": [
+        "Limited to: 1"
+      ],
+      "implicit": "Place into an allocated Jewel Socket on the Passive Skill Tree. Right click to remove from the Socket.",
+      "stats": [
+        "Grants <random Lesser Affinity>",
+        "Grants <random Moderate Affinity>",
+        "Grants <(0-1) random Greater Affinity>"
+      ],
+      "flavour": "Her endeavours to halt the Waking Decay demanded blood, and the nations fell over themselves to answer her call. Each offering was a new thread to unravel the Flaw of Flesh, though treading new ground does result in some failures..."
+    },
+    "s2": {
+      "base": "Scarlet Pendant",
+      "req": "Level 60",
+      "implicit": "(15-25)% of Skill Mana Costs Converted to Life Costs",
+      "stats": [
+        "(25-50)% increased Armour",
+        "+(175-225) to maximum Life",
+        "(20-30)% increased Magnitude of Bleeding you inflict",
+        "Losing Life causes you to gain that much Corrupted Blood",
+        "(100-25)% reduced additional Life Loss from Corrupted Blood",
+        "When Corrupted Blood reaches half your maximum Life, remove it to gain Petrified Blood"
+      ],
+      "flavour": "\"My wife, her sons, the city of Sarn – all deserve death. Let their ungrateful blood flow. Let the city burn. Drink your fill of their penance. Tonight, we begin anew.\" - Emperor Romira Phrecian"
+    },
+    "s3": {
+      "base": "Winged Dagger",
+      "itemClass": "Dagger",
+      "props": [
+        "Physical Damage: 23-69",
+        "Critical Strike Chance: 15.00%",
+        "Attacks per Second: 1.40",
+        "Weapon Range: 1.4 metres"
+      ],
+      "req": "Level 61, 69 Dex, 49 Int",
+      "implicit": "Grants Skill: Level (14-20) Batwing Brume\nProjectile Attacks Chain an additional time",
+      "stats": [
+        "(200-300)% increased Physical Damage",
+        "+(5-7.5)% to Critical Hit Chance",
+        "Hits with this Weapon Impale 5 times",
+        "Extracting Impales causes you to recover 1% of Extracted damage as life over 4 seconds",
+        "Targets you have Extracted Impale from cannot ever recover life"
+      ],
+      "flavour": "The Sanguar drew closer. The bloodied hunter was quick. His sword flashed. Bats shrieked and scattered. The Sovereign was gone. Belmund's corpse remained, her dagger in his heart."
+    },
+    "s4": {
+      "base": "Loaded Belt",
+      "req": "Level 65",
+      "implicit": "Has (1-2) Charm Slots\nAmmunition Skills load (100-150)% increased number of Bolts\nGrenade Skills have +1 Cooldown Use",
+      "stats": [
+        "+(15-25) to Strength and Dexterity",
+        "+(200-300) to Armour and Evasion Rating",
+        "25% chance when you Reload an empty clip for that Crossbow skill to not expend Ammunition for 4 seconds",
+        "(50-75)% increased Crossbow Reload speed"
+      ],
+      "flavour": "Riben Fell's courtyard filled with the sound of Belmund's practice each night. Bleary-eyed, his deft hands rained torrential fire upon his marks. He would not sleep until the Sanguar were slain."
+    },
+    "s5": {
+      "base": "Anemic Flask",
+      "itemClass": "Recovers 333 Mana over 3.00 Seconds",
+      "props": [
+        "Consumes 10 of 50 Charges on use"
+      ],
+      "req": "Level 60",
+      "implicit": "Right click to drink. Can only hold charges while in belt. Refill at Wells or by killing monsters.",
+      "stats": [
+        "No Mana Recovery",
+        "Gains (2-5) Charges when you use a skill per 1% of maximum Life in that Skill's Upfront Cost",
+        "(200-400)% increased maximum Charges",
+        "Requires no charge to use",
+        "Consumes all charges when used to grant Bloodwell for (8-12) seconds"
+      ],
+      "flavour": "Her skin crawled at the sound of its cries. Something stirred within the basin. She opened a vein, blood streaming into the hungry vial. In time, she too would be fed."
+    },
+    "s6": {
+      "base": "Conscripted Instrument",
+      "req": "Level 65, 89 Str, 89 Dex",
+      "implicit": "Crossbow\nPhysical Damage: (98-112) to (336-384)\nCritical Strike Chance: 5.00%\nAttacks per Second: (1.15-1.32)\nReload Time: (1.00-0.87)",
+      "stats": [
+        "Grants Skill: Level (1-20) Graven Stakes",
+        "(250-300)% increased Physical Damage",
+        "(30-50)% increased Projectile Speed",
+        "(30-20)% reduced Attack Speed",
+        "You can apply +(10-15) Maximum Impales on targets",
+        "Inactive Ammunition Skills Overload a bolt every second",
+        "Enemies killed with this Weapon explode, dealing 1% of their maximum Life as Physical Damage per Impale on them to targets within 2 metres"
+      ],
+      "flavour": "\"In the name of Avella, Martyr of Dawn, I wield your sin against you! Mine own soul be damned! I will do whatever it takes to find her.\" - Emile of the Dawn Crusade"
+    },
+    "s7": {
+      "base": "Covetous Blade",
+      "itemClass": "Two Hand Sword",
+      "props": [
+        "Physical Damage: 62-104",
+        "Elemental Damage: (118-138) to (212-242)",
+        "Critical Strike Chance: 5.00%",
+        "Attacks per Second: 1.25",
+        "Weapon Range: 1.6 metres"
+      ],
+      "req": "Level 65, 84 Str, 59 Dex",
+      "implicit": "Grants Skill: Feasting Blade\nLeeches (15-20)% of Physical Damage as Life",
+      "stats": [
+        "Adds (118-138) to (212-242) Cold Damage",
+        "Gain (15-25)% of Damage as Extra Cold Damage against Frozen targets",
+        "+(5-7)% to Critical Hit Chance",
+        "+(20-30) to Dexterity",
+        "(200-300)% increased Freeze Buildup inflicted on Parried targets"
+      ],
+      "flavour": "Pierce the surface. Charge into the depths. Let the waters crest and break over you. Emerge anew, one with the unstoppable Flow."
+    },
+    "s8": {
+      "props": [
+        "Stack Size: 20"
+      ],
+      "implicit": "Right click this item then left click an amulet or ring to apply it.",
+      "stats": [
+        "Applies a Bloodmark in place of a suffix modifier of your choice",
+        "on an Amulet or Belt"
+      ]
+    },
+    "s9": {
+      "itemClass": "Support, Lineage, Attack, Trigger, AoE, Physical",
+      "props": [
+        "Category: Lunar Bombardment",
+        "Cost & Reservation Multiplier: 120%"
+      ],
+      "req": "Level 65 Support Requirements: +5 Str",
+      "implicit": "Supports Skills which generate Charges. Generating an Endurance Charge with Supported Skills provides a Buff that causes your next Attacks to Trigger Bloodmoon Beams.",
+      "stats": [
+        "Provides a Buff that causes your next 1 Attacks to trigger Bloodmoon Beams when you generate an Endurance Charge with Supported Skills",
+        "Base",
+        "Cooldown Time: 2 sec",
+        "Attack Damage: (60-217)% of base",
+        "Inflicts Corrupted Blood on Hit equal to 100% of Damage Dealt",
+        "Impact radius is 1.6 metres",
+        "Calls down a Bloodmoon Beam on a target and up to (4-5) other targets, all within 6 metres of you"
+      ],
+      "flavour": "He pleaded with the moon's cold judgement. The Greatwolf howled, a mournful question. His impure blood boiled in answer."
+    },
+    "s10": {
+      "itemClass": "Support, Lineage, Attack, Trigger, AoE, Physical, Duration",
+      "props": [
+        "Category: Sevira's Devotion"
+      ],
+      "req": "Level 65 Support Requirements: +5 Str",
+      "implicit": "Supports Attacks that Hit, triggering Blood Nova from the struck enemy.",
+      "stats": [
+        "Supported Skills Trigger Blood Nova on Attack Hit",
+        "Nova",
+        "Cooldown Time: 4 sec",
+        "Critical Hit Chance: 8%",
+        "Attack Damage: (100-264)% of base",
+        "Consumes Life to deal Physical Attack damage that is not based on your Weapon and leave a pool of Blood Ground.",
+        "Can't be Evaded",
+        "Nova radius is 2 metres",
+        "Consumes 25% of current Life to deal that much base Physical Attack damage",
+        "Blood Ground",
+        "Cooldown Time: 4 sec",
+        "Attack Damage: 100% of base",
+        "Consumes Life to deal Physical Attack damage that is not based on your Weapon and leave a pool of Blood Ground.",
+        "Deals 10.1 Physical damage per second",
+        "Can't be Evaded",
+        "Blood ground radius is 1.6 metres",
+        "Blood ground duration is 4 seconds"
+      ],
+      "flavour": "\"Give yourself to me, fully. Your blood is my blood. The pain you feel is pittance compared to the wellspring of immortality I offer.\""
+    },
+    "s11": {
+      "itemClass": "Support, Lineage, Payoff",
+      "props": [
+        "Category: Biting Frost",
+        "Supports any Skill that Hits, causing it to Consume Freeze on the target to inflict Corrupted Blood. Cannot Support Skills that already Consume Freeze."
+      ],
+      "req": "Level 65 Support Requirements: +5 Int",
+      "implicit": "Place into a Skill's Support Gem socket in the Skills Panel to apply its effects to that Skill. You cannot have multiple Support Gems of the same Category socketed within one Skill.",
+      "stats": [
+        "Supported Skills Consume Freeze on enemies to inflict Corrupted Blood equal to 60% of Damage dealt",
+        "Hit Damage from Supported Skills does not",
+        "remove Corrupted Blood",
+        "Supported Skills cannot cause Freeze buildup"
+      ],
+      "flavour": "\"Wring blood from ice, as water from stone.\" A cloud of breath was all that stirred until frozen veins burst with crimson warmth."
+    },
+    "s12": {
+      "itemClass": "Support, Lineage, Attack, Melee, Strike",
+      "props": [
+        "Category: Boosted Strike",
+        "Cost & Reservation Multiplier: 120%",
+        "Supports Strikes you use yourself, providing them a powerful Vampiric Boost at the cost of inflicting Corrupted Blood on you.",
+        "Cannot Support Skills used by Minions."
+      ],
+      "req": "Level 65 Support Requirements: +5 Dex",
+      "implicit": "Place into a Skill's Support Gem socket in the Skills Panel to apply its effects to that Skill. You cannot have multiple Support Gems of the same Category socketed within one Skill.",
+      "stats": [
+        "Supported Skills are Vampirically Boosted",
+        "Gain Corrupted Blood equal to 10% of your maximum Life on Hit with Supported Skills"
+      ],
+      "flavour": "Until the Flaw of Flesh is cured, the demand for blood will continue to rise. Though I may slumber, I lend my strength to my most loyal acolytes."
+    }
   }
 }
