@@ -92,6 +92,12 @@
     .btn-sync { background: linear-gradient(180deg, #213748, #162431); border-color: #4d88b5; color: #a8dcff; font-weight: 600; }
     .btn-sync .sync-icon { display: inline-block; transition: transform 0.35s ease; }
     .btn-sync.spinning .sync-icon { transform: rotate(360deg); }
+    .sync-updated {
+      font-size: 11px; color: var(--text-muted); font-variant-numeric: tabular-nums;
+      white-space: nowrap; padding: 0 2px;
+    }
+    .sync-updated.is-fresh { color: var(--profit); opacity: 0.88; }
+    .sync-updated.is-stale { color: var(--warn); }
     .btn-danger-soft { background: rgba(242, 92, 84, 0.06); border: 1px solid rgba(242, 92, 84, 0.42); color: #e29691; }
     .btn-danger-soft:hover { background: rgba(242, 92, 84, 0.16); border-color: rgba(242, 92, 84, 0.75); color: #ffb4af; }
 
@@ -140,14 +146,14 @@
       border-color: var(--gold);
       background: linear-gradient(135deg, rgba(212, 175, 106, 0.14), rgba(28, 25, 34, 0.96));
     }
-    .boss-tab[data-boss-id="tangmazu"].active { border-color: rgba(176, 134, 240, 0.8); background: linear-gradient(135deg, rgba(138, 88, 214, 0.18), rgba(24, 20, 32, 0.96)); }
-    .boss-tab[data-boss-id="arbiter"].active { border-color: rgba(235, 138, 62, 0.8); background: linear-gradient(135deg, rgba(220, 96, 26, 0.18), rgba(28, 20, 18, 0.96)); }
-    .boss-tab[data-boss-id="divinity"].active { border-color: rgba(242, 209, 124, 0.82); background: linear-gradient(135deg, rgba(224, 186, 92, 0.18), rgba(28, 24, 18, 0.96)); }
-    .boss-tab[data-boss-id="xesht"].active { border-color: rgba(204, 102, 232, 0.8); background: linear-gradient(135deg, rgba(168, 62, 204, 0.18), rgba(26, 18, 32, 0.96)); }
-    .boss-tab[data-boss-id="bodach"].active { border-color: rgba(214, 78, 96, 0.8); background: linear-gradient(135deg, rgba(178, 48, 72, 0.18), rgba(28, 18, 22, 0.96)); }
-    .boss-tab[data-boss-id="aberration"].active { border-color: rgba(76, 186, 224, 0.8); background: linear-gradient(135deg, rgba(48, 146, 192, 0.18), rgba(16, 24, 30, 0.96)); }
-    .boss-tab[data-boss-id="kulemak"].active { border-color: rgba(86, 214, 124, 0.8); background: linear-gradient(135deg, rgba(52, 168, 92, 0.18), rgba(16, 26, 20, 0.96)); }
-    .boss-tab[data-boss-id="sevira"].active { border-color: rgba(232, 68, 86, 0.82); background: linear-gradient(135deg, rgba(196, 38, 56, 0.2), rgba(28, 16, 18, 0.96)); }
+    .boss-tab[data-boss-id="tangmazu"]:hover, .boss-tab[data-boss-id="tangmazu"].active { border-color: rgba(176, 134, 240, 0.8); background: linear-gradient(135deg, rgba(138, 88, 214, 0.18), rgba(24, 20, 32, 0.96)); box-shadow: 0 0 12px rgba(176, 134, 240, 0.22); }
+    .boss-tab[data-boss-id="arbiter"]:hover, .boss-tab[data-boss-id="arbiter"].active { border-color: rgba(235, 138, 62, 0.8); background: linear-gradient(135deg, rgba(220, 96, 26, 0.18), rgba(28, 20, 18, 0.96)); box-shadow: 0 0 12px rgba(235, 138, 62, 0.22); }
+    .boss-tab[data-boss-id="divinity"]:hover, .boss-tab[data-boss-id="divinity"].active { border-color: rgba(242, 209, 124, 0.82); background: linear-gradient(135deg, rgba(224, 186, 92, 0.18), rgba(28, 24, 18, 0.96)); box-shadow: 0 0 12px rgba(242, 209, 124, 0.22); }
+    .boss-tab[data-boss-id="xesht"]:hover, .boss-tab[data-boss-id="xesht"].active { border-color: rgba(204, 102, 232, 0.8); background: linear-gradient(135deg, rgba(168, 62, 204, 0.18), rgba(26, 18, 32, 0.96)); box-shadow: 0 0 12px rgba(204, 102, 232, 0.22); }
+    .boss-tab[data-boss-id="bodach"]:hover, .boss-tab[data-boss-id="bodach"].active { border-color: rgba(214, 78, 96, 0.8); background: linear-gradient(135deg, rgba(178, 48, 72, 0.18), rgba(28, 18, 22, 0.96)); box-shadow: 0 0 12px rgba(214, 78, 96, 0.22); }
+    .boss-tab[data-boss-id="aberration"]:hover, .boss-tab[data-boss-id="aberration"].active { border-color: rgba(76, 186, 224, 0.8); background: linear-gradient(135deg, rgba(48, 146, 192, 0.18), rgba(16, 24, 30, 0.96)); box-shadow: 0 0 12px rgba(76, 186, 224, 0.22); }
+    .boss-tab[data-boss-id="kulemak"]:hover, .boss-tab[data-boss-id="kulemak"].active { border-color: rgba(86, 214, 124, 0.8); background: linear-gradient(135deg, rgba(52, 168, 92, 0.18), rgba(16, 26, 20, 0.96)); box-shadow: 0 0 12px rgba(86, 214, 124, 0.22); }
+    .boss-tab[data-boss-id="sevira"]:hover, .boss-tab[data-boss-id="sevira"].active { border-color: rgba(232, 68, 86, 0.82); background: linear-gradient(135deg, rgba(196, 38, 56, 0.2), rgba(28, 16, 18, 0.96)); box-shadow: 0 0 12px rgba(232, 68, 86, 0.24); }
 
     .boss-tab-top { display: flex; align-items: center; gap: 7px; min-width: 0; }
     .boss-tab-bottom { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
@@ -534,6 +540,17 @@
     .milestone-top { font-size: 9px; color: var(--text-muted); font-weight: 600; white-space: nowrap; }
     .milestone-net { font-size: 10.5px; font-weight: 700; font-variant-numeric: tabular-nums; margin-top: 1px; line-height: 1.2; }
     .milestone-prob { font-size: 9.5px; font-weight: 600; color: var(--text-muted); font-variant-numeric: tabular-nums; line-height: 1.2; }
+    .safe-budget-box {
+      margin-top: 7px; padding: 7px 9px; border-radius: 7px;
+      background: var(--bg-card); border: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    }
+    .safe-budget-box.is-safe { border-color: rgba(212, 175, 106, 0.35); background: rgba(212, 175, 106, 0.06); }
+    .safe-budget-box.is-unsafe { border-color: rgba(242, 92, 84, 0.38); background: rgba(242, 92, 84, 0.08); }
+    .safe-budget-title { font-size: 9px; text-transform: uppercase; letter-spacing: 0.5px; color: var(--text-muted); font-weight: 700; }
+    .safe-budget-sub { font-size: 9.5px; color: var(--text-muted); margin-top: 1px; }
+    .safe-budget-val { font-size: 13px; font-weight: 700; font-variant-numeric: tabular-nums; color: var(--gold-bright); white-space: nowrap; }
+    .safe-budget-box.is-unsafe .safe-budget-val { font-size: 10.5px; color: var(--loss); }
 
     .poe-tooltip {
       position: fixed; z-index: 999; width: 396px; max-width: calc(100vw - 24px); max-height: calc(100vh - 24px); overflow-y: auto;
@@ -592,6 +609,7 @@
           <span class="chaos-lbl">Chaos</span>
         </div>
         <button class="btn btn-sync" id="btnSyncPrices"><span class="sync-icon">&#8635;</span> Sync Prices</button>
+        <span class="sync-updated" id="syncUpdatedLabel" title="Last prices.json update">Updated: —</span>
         <button class="btn btn-danger-soft" id="btnReset">Reset</button>
       </div>
     </div>
@@ -725,6 +743,13 @@
           </div>
           <div class="formula-box" id="formulaBox"></div>
           <div class="milestones-grid" id="milestonesGrid"></div>
+          <div class="safe-budget-box" id="safeBudgetBox">
+            <div>
+              <div class="safe-budget-title">Budget to Farm Safely (95%)</div>
+              <div class="safe-budget-sub" id="safeBudgetSub">covers cold streak for 95% of players</div>
+            </div>
+            <div class="safe-budget-val" id="safeBudgetVal">—</div>
+          </div>
         </div>
       </div>
     </aside>
@@ -1028,13 +1053,13 @@
           { id: "x3", group: "unique", rarity: "unique", imgUrl: "", name: "The Pandemonius", nameNote: "(Unid)", wikiUrl: getWikiUrl("The Pandemonius"), tradeUrl: "https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAAClXOPQrDMAwF4KuUN_sEOUWGbiUUJ5aJwD8hUoZicvfKnVxNEt9DvAZRr5dgaqiHci2YILRdp18T4XY_N3416OcgU18CHCInpbPDci8Oxeduz50eswUo18L2dcg1ZJbtPdzDyoGKcmQKf0WiT2Il-nwBeEnrwakAAAA", priceChaos: 10, curr: "chaos", chance: 16.4, manualState: null },
           { id: "x4", group: "unique", rarity: "unique", imgUrl: "", name: "Xoph's Blood", nameNote: "(Unid)", wikiUrl: getWikiUrl("Xoph's Blood"), tradeUrl: "https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAAClXOMQrDMAwF0KuUv3TxCTL2FIUSghLLVODYJlKGYnL32pmSP-nzNPwKNbJdMVTkYpITBigv-0ZzZBzu9MafCvsVbkrJwyFINN46jMfokGjt9s7l-9THK-Z8e6pYRZfp0i-neE4mQdjfVgSK2hb0_AG7VqF5pgAAAA", priceChaos: 3, curr: "chaos", chance: 17.6, manualState: null },
           { id: "x5", group: "unique", rarity: "unique", imgUrl: "", name: "Choir of the Storm", nameNote: "(Unid)", wikiUrl: getWikiUrl("Choir of the Storm"), tradeUrl: "https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAAClXOOwrDMBAE0KuIqXUCtzlCymDCxlrhBX2MtC6C8N0juVKm2uFtMQ1VSc-KpSEfKjlhQeXtLPQJjMve3vnVoN-Du1JysPASlMuA9VotEsVhjz1LMdkb3dk8NZc4vzZEqdt76tMpjpOKF3Z_WzyF2neM_ABLRvPbrAAAAA", priceChaos: 2, curr: "chaos", chance: 15.2, manualState: null },
-          { id: "x6", group: "unique", rarity: "unique", imgUrl: "", name: "Skin of the Loyal", nameNote: "(Unid)", wikiUrl: getWikiUrl("Skin of the Loyal"), tradeUrl: "https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAAClXOMQ7DIAwF0KugP3OCnKFbxyqq3GBUqwSi2BkilLsXOtE_-et5-BVqZIdiqiibScmYoLwcO70S4_I_b_yosHPjppQDPKIk473DfM0emdZu949kV6KzN7tbOSmNnxWr6PIc-nBK4GwShcPflEhJ24yeL8Dxsu2rAAAA", priceChaos: 2, curr: "chaos", chance: 6.0, manualState: null },
+          { id: "x6", group: "unique", rarity: "unique", imgUrl: "", name: "Skin of the Loyal", nameNote: "(Unid)", wikiUrl: getWikiUrl("Skin of the Loyal"), tradeUrl: "https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAAClXOMQ7DIAwF0KugP3OCnKFbxyqq3GBUqwSi2BkilLsXOtE_-et5-BVqZIdiqiibScmYoLwcO70S4_I_b_yosHPjppQDPKIk473DfM0emdZu949kV6KzN7tbOSmNnxWr6PIc-nBK4GwShcPflEhJ24yeL8Dxsu2rAAAA", priceChaos: 2, curr: "chaos", chance: 5.8, manualState: null },
           { id: "x7", group: "unique", rarity: "unique", imgUrl: "", name: "Beyond Reach", nameNote: "(Unid)", wikiUrl: getWikiUrl("Beyond Reach"), tradeUrl: "https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAAClXOMQrDMAwF0KuUP_sEGXOEriUU1ZapwJFDrAzB5O61M7l_0udp-BXFyI6CqSJvJlkxobA_dvokxuVub_yqsHPjpqQBDlGS8d5huRYHpbXbzGfW8Hgy-e_4VLFK8e-hD6cEVpMoHP5WREqlLej5ARkZI5SmAAAA", priceChaos: 1, curr: "chaos", chance: 20.8, manualState: null },
-          { id: "x9", group: "extra", rarity: "currency", imgUrl: "", name: "Xesht's Reliquary Key", wikiUrl: getWikiUrl("Xesht's Reliquary Key"), ninjaUrl: "https://poe.ninja/poe2/economy/conquerorsofwraeclast/fragments/xeshts-reliquary-key", priceChaos: 5 * 27.6, curr: "div", chance: 1.1, manualState: null },
-          { id: "x8", group: "extra", rarity: "gem", imgUrl: "", name: "Uul-Netol's Embrace", wikiUrl: getWikiUrl("Uul-Netol's Embrace"), ninjaUrl: "https://poe.ninja/poe2/economy/conquerorsofwraeclast/lineage-support-gems/uul-netols-embrace", priceChaos: 15, curr: "chaos", chance: 3.0, manualState: null },
-          { id: "x11", group: "extra", rarity: "gem", imgUrl: "", name: "Tul's Stillness", wikiUrl: getWikiUrl("Tul's Stillness"), ninjaUrl: "https://poe.ninja/poe2/economy/conquerorsofwraeclast/lineage-support-gems/tuls-stillness", priceChaos: 15, curr: "chaos", chance: 3.0, manualState: null },
-          { id: "x10", group: "extra", rarity: "gem", imgUrl: "", name: "Xoph's Pyre", wikiUrl: getWikiUrl("Xoph's Pyre"), ninjaUrl: "https://poe.ninja/poe2/economy/conquerorsofwraeclast/lineage-support-gems/xophs-pyre", priceChaos: 15, curr: "chaos", chance: 2.0, manualState: null },
-          { id: "x12", group: "extra", rarity: "gem", imgUrl: "", name: "Esh's Radiance", wikiUrl: getWikiUrl("Esh's Radiance"), ninjaUrl: "https://poe.ninja/poe2/economy/conquerorsofwraeclast/lineage-support-gems/eshs-radiance", priceChaos: 15, curr: "chaos", chance: 2.0, manualState: null }
+          { id: "x9", group: "extra", rarity: "currency", imgUrl: "", name: "Xesht's Reliquary Key", wikiUrl: getWikiUrl("Xesht's Reliquary Key"), ninjaUrl: "https://poe.ninja/poe2/economy/conquerorsofwraeclast/fragments/xeshts-reliquary-key", priceChaos: 5 * 27.6, curr: "div", chance: 1.2, manualState: null },
+          { id: "x8", group: "extra", rarity: "gem", imgUrl: "", name: "Uul-Netol's Embrace", wikiUrl: getWikiUrl("Uul-Netol's Embrace"), ninjaUrl: "https://poe.ninja/poe2/economy/conquerorsofwraeclast/lineage-support-gems/uul-netols-embrace", priceChaos: 15, curr: "chaos", chance: 1.51, manualState: null },
+          { id: "x11", group: "extra", rarity: "gem", imgUrl: "", name: "Tul's Stillness", wikiUrl: getWikiUrl("Tul's Stillness"), ninjaUrl: "https://poe.ninja/poe2/economy/conquerorsofwraeclast/lineage-support-gems/tuls-stillness", priceChaos: 15, curr: "chaos", chance: 1.73, manualState: null },
+          { id: "x10", group: "extra", rarity: "gem", imgUrl: "", name: "Xoph's Pyre", wikiUrl: getWikiUrl("Xoph's Pyre"), ninjaUrl: "https://poe.ninja/poe2/economy/conquerorsofwraeclast/lineage-support-gems/xophs-pyre", priceChaos: 15, curr: "chaos", chance: 0.97, manualState: null },
+          { id: "x12", group: "extra", rarity: "gem", imgUrl: "", name: "Esh's Radiance", wikiUrl: getWikiUrl("Esh's Radiance"), ninjaUrl: "https://poe.ninja/poe2/economy/conquerorsofwraeclast/lineage-support-gems/eshs-radiance", priceChaos: 15, curr: "chaos", chance: 1.08, manualState: null }
         ]
       },
       bodach: {
@@ -1187,6 +1212,7 @@
         itemLinks: {},
         icons: {},
         tooltips: {},
+        updatedAt: null,
         bosses
       };
     }
@@ -1257,6 +1283,7 @@
           const itemLinks = (!isMigration && p.itemLinks && typeof p.itemLinks === "object") ? { ...p.itemLinks } : {};
           const icons = (p.icons && typeof p.icons === "object") ? { ...p.icons } : {};
           const tooltips = (p.tooltips && typeof p.tooltips === "object") ? { ...p.tooltips } : {};
+          const updatedAt = typeof p.updatedAt === "string" ? p.updatedAt : null;
           const bosses = {};
           BOSS_ORDER.forEach(id => {
             bosses[id] = mergeBossState(id, p.bosses && p.bosses[id], rate, itemVariants, isMigration);
@@ -1271,6 +1298,7 @@
             itemLinks,
             icons,
             tooltips,
+            updatedAt,
             bosses
           };
         }
@@ -1978,6 +2006,23 @@
         }).join("");
       }
 
+      const sbBox = document.getElementById("safeBudgetBox");
+      const sbVal = document.getElementById("safeBudgetVal");
+      const sbSub = document.getElementById("safeBudgetSub");
+      if (sbBox && sbVal && sbSub) {
+        const safeDiv = calcSafeBudget95(bs, entryDiv, 300, 3000);
+        sbBox.classList.remove("is-safe", "is-unsafe");
+        if (safeDiv === null) {
+          sbBox.classList.add("is-unsafe");
+          sbVal.textContent = "Unsafe";
+          sbSub.textContent = "Negative EV — unsafe to farm";
+        } else {
+          sbBox.classList.add("is-safe");
+          sbVal.textContent = `${safeDiv} Div`;
+          sbSub.textContent = "covers cold streak for 95% of players";
+        }
+      }
+
       updateBossTabBadges();
       saveState();
     }
@@ -2317,6 +2362,109 @@
       }
     });
 
+    function calcSafeBudget95(bossState, entryDiv, runs = 300, trials = 3000) {
+      const { evTotal } = computeEvForBoss(bossState);
+      if (evTotal <= entryDiv + 1e-6) return null;
+
+      const m = getBossMasters(bossState);
+      const pool = bossState.items.filter(i => i.group === "unique");
+      const guarPool = bossState.items.filter(i => i.group === "guaranteed" && i.guaranteedPool);
+      const guarFixed = bossState.items.filter(i => i.group === "guaranteed" && !i.guaranteedPool);
+      const extras = bossState.items.filter(i => i.group === "extra");
+
+      const poolSum = pool.reduce((acc, it) => acc + (parseFloat(it.chance) || 0), 0) || 100;
+      const poolCdf = [];
+      let accP = 0;
+      pool.forEach(it => {
+        accP += (parseFloat(it.chance) || 0) / poolSum;
+        poolCdf.push({ cum: accP, val: isLow(it) ? 0 : chaosToDiv(it.priceChaos) });
+      });
+
+      const gSum = guarPool.reduce((acc, it) => acc + (parseFloat(it.chance) || 0), 0) || 100;
+      const gCdf = [];
+      let accG = 0;
+      guarPool.forEach(it => {
+        accG += (parseFloat(it.chance) || 0) / gSum;
+        gCdf.push({ cum: accG, val: isLow(it) ? 0 : chaosToDiv(it.priceChaos) });
+      });
+
+      const indep = [];
+      guarFixed.forEach(it => {
+        if (isLow(it)) return;
+        const p = Math.min(1, (parseFloat(it.chance) || 0) / 100);
+        const v = chaosToDiv(it.priceChaos);
+        if (p > 0 && v > 0) indep.push({ p, v });
+      });
+      extras.forEach(it => {
+        if (isLow(it)) return;
+        const p = (it.rarity === "gem" && m.jado)
+          ? Math.min(1, ((parseFloat(it.chance) || 0) * JADO_MULT) / 100)
+          : Math.min(1, (parseFloat(it.chance) || 0) / 100);
+        const v = chaosToDiv(it.priceChaos);
+        if (p > 0 && v > 0) indep.push({ p, v });
+      });
+
+      const pickPool = (cdf) => {
+        const r = Math.random();
+        for (let i = 0; i < cdf.length; i++) {
+          if (r <= cdf[i].cum) return cdf[i].val;
+        }
+        return cdf.length ? cdf[cdf.length - 1].val : 0;
+      };
+
+      const maxDrawdowns = new Float64Array(trials);
+      for (let t = 0; t < trials; t++) {
+        let balance = 0;
+        let minBalance = 0;
+        for (let r = 0; r < runs; r++) {
+          balance -= entryDiv;
+          if (poolCdf.length) {
+            balance += pickPool(poolCdf);
+            if (m.doryani && Math.random() < 0.25) balance += pickPool(poolCdf);
+          }
+          if (gCdf.length) balance += pickPool(gCdf);
+          for (let i = 0; i < indep.length; i++) {
+            if (Math.random() < indep[i].p) balance += indep[i].v;
+          }
+          if (balance < minBalance) minBalance = balance;
+        }
+        maxDrawdowns[t] = -minBalance;
+      }
+      maxDrawdowns.sort();
+      return Math.ceil(maxDrawdowns[Math.floor(trials * 0.95)]);
+    }
+
+    function renderSyncUpdated() {
+      const el = document.getElementById("syncUpdatedLabel");
+      if (!el) return;
+      const raw = state.updatedAt;
+      if (!raw) {
+        el.textContent = "Updated: —";
+        el.title = "No sync data yet";
+        el.className = "sync-updated";
+        return;
+      }
+      const ts = Date.parse(raw);
+      if (!Number.isFinite(ts)) {
+        el.textContent = "Updated: —";
+        el.title = String(raw);
+        el.className = "sync-updated";
+        return;
+      }
+      const diffMin = Math.max(0, Math.floor((Date.now() - ts) / 60000));
+      let ago = "";
+      if (diffMin < 1) ago = "just now";
+      else if (diffMin < 60) ago = `${diffMin}m ago`;
+      else {
+        const h = Math.floor(diffMin / 60);
+        const m = diffMin % 60;
+        ago = h < 24 ? (m > 0 ? `${h}h ${m}m ago` : `${h}h ago`) : `${Math.floor(h / 24)}d ago`;
+      }
+      el.textContent = `Updated ${ago}`;
+      el.title = `Last prices.json update: ${new Date(ts).toLocaleString()} (UTC: ${raw})`;
+      el.className = "sync-updated " + (diffMin <= 45 ? "is-fresh" : (diffMin >= 90 ? "is-stale" : ""));
+    }
+
     async function syncLivePrices(silent = false) {
       if (syncInFlight) return;
       syncInFlight = true;
@@ -2434,7 +2582,11 @@
               state.tooltips = nextTt;
             }
 
-            sortAllBosses(); renderBossTabs(); renderBossHeader(); syncTop(); renderTable(); recalc(); saveState();
+            if (data && typeof data.updatedAt === "string" && data.updatedAt.trim()) {
+              state.updatedAt = data.updatedAt.trim();
+            }
+
+            sortAllBosses(); renderBossTabs(); renderBossHeader(); syncTop(); renderTable(); recalc(); saveState(); renderSyncUpdated();
             if (!silent) showToast("Prices synced for all 8 bosses");
             return;
           }
@@ -2467,6 +2619,8 @@
 
     applyDynamicVariants();
     sortAllBosses(); renderStatic(); renderBossTabs(); renderBossHeader(); syncTop(); renderTable(); recalc();
+    renderSyncUpdated();
+    setInterval(renderSyncUpdated, 60000);
     syncLivePrices(true);
   </script>
 </body>
