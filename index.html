@@ -22,7 +22,7 @@
       --profit: #3ddc84;
       --profit-bg: rgba(61, 220, 132, 0.12);
       --loss: #f25c54;
-      --loss-bg: rgba(242, 92, 84, 0.12);
+      --loss-bg: rgba(84, 108, 242, 0.12);
       --warn: #f4b942;
       --warn-bg: rgba(244, 185, 66, 0.12);
       --poe-unique: #e29947;
@@ -470,6 +470,38 @@
     .variant-link.cls-de-misc:hover { background: rgba(140, 132, 150, 0.16); border-color: rgba(140, 132, 150, 0.58); color: #e6e0ed; }
 
     .variant-toggle-btn { background: rgba(212, 175, 106, 0.07); border: 1px solid rgba(212, 175, 106, 0.22); color: var(--gold); font-size: 10px; padding: 1px 5px; border-radius: 4px; cursor: pointer; }
+
+    .morior-box { border-left: 2px solid rgba(212, 175, 106, 0.25); padding-left: 9px; }
+    .morior-head, .morior-row {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 86px 86px 86px;
+      align-items: center;
+      gap: 6px;
+    }
+    .morior-head {
+      padding: 2px 8px 4px;
+      font-size: 9.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.45px;
+      color: var(--text-muted);
+    }
+    .morior-head span:not(:first-child) { text-align: right; }
+    .morior-row {
+      padding: 4px 8px; border-radius: 4px;
+      background: rgba(255, 255, 255, 0.02);
+      border: 1px solid rgba(46, 40, 54, 0.55);
+      font-size: 11.5px; color: var(--text);
+    }
+    .morior-mods-lbl { font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .morior-price-link {
+      display: inline-flex; align-items: center; justify-content: flex-end; gap: 3px;
+      padding: 2px 6px; border-radius: 4px; text-decoration: none;
+      font-size: 11px; font-weight: 700; font-variant-numeric: tabular-nums;
+      background: rgba(16, 14, 20, 0.85); border: 1px solid rgba(255, 255, 255, 0.1);
+      color: var(--text-muted); transition: border-color 0.14s, background 0.14s;
+    }
+    .morior-price-link:hover { border-color: var(--gold); background: rgba(212, 175, 106, 0.12); }
+    .morior-price-link.is-div { color: var(--div-color); border-color: rgba(230, 198, 119, 0.34); }
+    .morior-price-link.is-chaos { color: var(--chaos-color); border-color: rgba(169, 175, 184, 0.28); }
+    .morior-price-link.is-empty { opacity: 0.5; }
 
     .hint { font-size: 12px; color: var(--text-muted); }
 
@@ -1213,6 +1245,7 @@
         icons: {},
         tooltips: {},
         updatedAt: null,
+        morior: null,
         bosses
       };
     }
@@ -1284,6 +1317,7 @@
           const icons = (p.icons && typeof p.icons === "object") ? { ...p.icons } : {};
           const tooltips = (p.tooltips && typeof p.tooltips === "object") ? { ...p.tooltips } : {};
           const updatedAt = typeof p.updatedAt === "string" ? p.updatedAt : null;
+          const morior = (!isMigration && p.morior && typeof p.morior === "object") ? p.morior : null;
           const bosses = {};
           BOSS_ORDER.forEach(id => {
             bosses[id] = mergeBossState(id, p.bosses && p.bosses[id], rate, itemVariants, isMigration);
@@ -1299,6 +1333,7 @@
             icons,
             tooltips,
             updatedAt,
+            morior,
             bosses
           };
         }
@@ -1384,6 +1419,7 @@
       return normCurr(vp.curr) === "chaos" ? p : p * getRate();
     };
     const isVariantsOpen = (item, low = isLow(item)) => {
+      if (item.id === "a2") return item.variantsOpen !== false;
       if (!Array.isArray(item.variants) || item.variants.length === 0) return false;
       if (item.keepVariantsOpen) return item.variantsOpenManual !== false;
       return low ? item.variantsOpenWhenLow === true : item.variantsOpen !== false;
@@ -1399,6 +1435,43 @@
       const cls = c === "chaos" ? "is-chaos" : "is-div";
       const lbl = c === "chaos" ? `${val} Chaos` : `${val} Div`;
       return `<span class="variant-price ${cls}" data-variant-price="${esc(vid)}" title="Live price-check с Trade (не считается в профит)">${lbl}</span>`;
+    };
+    const getMoriorCombos = () => {
+      const list = state.morior && Array.isArray(state.morior.combos) ? state.morior.combos : [];
+      if (list.length > 0) return list;
+      return [{
+        id: "mor_global_def_spirit_all_res",
+        label: "Global Def + Spirit + All Res",
+        u4: {}, c4: {}, c5: {}
+      }];
+    };
+    const renderMoriorCellHtml = (cell, bucketTitle) => {
+      const url = cell && typeof cell.url === "string" && cell.url.startsWith("https://") ? cell.url : "";
+      const rawP = cell && Number.isFinite(parseFloat(cell.price)) ? round1(cell.price) : null;
+      const c = cell ? normCurr(cell.curr) : "div";
+      const cls = rawP === null ? "is-empty" : (c === "chaos" ? "is-chaos" : "is-div");
+      const txt = rawP === null ? "—" : (c === "chaos" ? `${rawP}c` : `${rawP} Div`);
+      if (!url) {
+        return `<span class="morior-price-link ${cls}" title="${esc(bucketTitle)}">${txt}</span>`;
+      }
+      return `<a class="morior-price-link ${cls}" href="${esc(url)}" target="_blank" rel="noopener noreferrer" title="${esc(bucketTitle)} — открыть Trade">${txt} &#8599;</a>`;
+    };
+    const renderMoriorVariantsHtml = () => {
+      const combos = getMoriorCombos();
+      return `<div class="morior-box">
+        <div class="morior-head">
+          <span>Mod Combination</span>
+          <span>4s Uncorr</span>
+          <span>4s Corr</span>
+          <span>5s Corr</span>
+        </div>
+        ${combos.map(c => `<div class="morior-row">
+          <span class="morior-mods-lbl" title="${esc(c.label)}">${esc(c.label)}</span>
+          ${renderMoriorCellHtml(c.u4, "4 sockets, Uncorrupted")}
+          ${renderMoriorCellHtml(c.c4, "4 sockets, Corrupted")}
+          ${renderMoriorCellHtml(c.c5, "5+ sockets, Corrupted")}
+        </div>`).join("")}
+      </div>`;
     };
     const esc = (s) => String(s || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
     const getInitials = (name) => {
@@ -1747,7 +1820,8 @@
         hdr.innerHTML = `<td colspan="4">${title}</td>`; elLootBody.appendChild(hdr);
         items.forEach(item => {
           const low = isLow(item);
-          const hasVar = Array.isArray(item.variants) && item.variants.length > 0;
+          const isMorior = item.id === "a2";
+          const hasVar = isMorior || (Array.isArray(item.variants) && item.variants.length > 0);
           const openVar = isVariantsOpen(item, low);
           const tr = document.createElement("tr");
           tr.className = "item-row" + (low ? " low-value" : "") + (openVar ? " has-variants" : "");
@@ -1755,11 +1829,13 @@
           const curDisp = `${displayPrice(item.priceChaos, item.curr)} ${item.curr === "chaos" ? "Chaos" : "Div"}`;
           const uiTip = low ? `Включить обратно в расчёт (${curDisp})` : `Исключить из расчёта (цена ${curDisp} сохранится)`;
           const actionLink = getItemActionLink(item);
-          const varLabel = hasVar
-            ? ((item.variants.length === 1 && item.variants[0].id === "de_pending")
-              ? "80%+ slots"
-              : `${item.variants.length} variants`)
-            : "";
+          const varLabel = isMorior
+            ? `${getMoriorCombos().length} ${getMoriorCombos().length === 1 ? "combo" : "combos"}`
+            : (hasVar
+              ? ((item.variants.length === 1 && item.variants[0].id === "de_pending")
+                ? "80%+ slots"
+                : `${item.variants.length} variants`)
+              : "");
           tr.innerHTML = `
             <td class="td-name"><div class="name-row-flex">
               <a class="item-cell" href="${esc(item.wikiUrl)}" target="_blank" rel="noopener noreferrer" data-tooltip-id="${item.id}">
@@ -1786,11 +1862,17 @@
             vr.className = "variants-row" + (low ? " low-value" : "");
             vr.dataset.parentId = item.id;
             const collapseCls = openVar ? "" : " is-collapsed";
-            const sortedVariants = item.variants
-              .map((v, idx) => ({ v, idx, p: variantPriceChaos(v.id) }))
-              .sort((a, b) => b.p - a.p || a.idx - b.idx)
-              .map(x => x.v);
-            vr.innerHTML = `<td colspan="4"><div class="variants-collapse${collapseCls}"><div class="variants-collapse-inner"><div class="variants-list">${sortedVariants.map(v => `<a class="variant-link ${v.cls}" href="${esc(getVariantTradeUrl(v))}" target="_blank" rel="noopener noreferrer" title="${esc(v.modStat || v.label)}"><span>${esc(v.label)}</span><span class="variant-right">${formatVariantPriceHtml(v.id)}<span class="variant-trade-lbl">Trade &#8599;</span></span></a>`).join("")}</div></div></div></td>`;
+            let innerHtml = "";
+            if (isMorior) {
+              innerHtml = renderMoriorVariantsHtml();
+            } else {
+              const sortedVariants = item.variants
+                .map((v, idx) => ({ v, idx, p: variantPriceChaos(v.id) }))
+                .sort((a, b) => b.p - a.p || a.idx - b.idx)
+                .map(x => x.v);
+              innerHtml = `<div class="variants-list">${sortedVariants.map(v => `<a class="variant-link ${v.cls}" href="${esc(getVariantTradeUrl(v))}" target="_blank" rel="noopener noreferrer" title="${esc(v.modStat || v.label)}"><span>${esc(v.label)}</span><span class="variant-right">${formatVariantPriceHtml(v.id)}<span class="variant-trade-lbl">Trade &#8599;</span></span></a>`).join("")}</div>`;
+            }
+            vr.innerHTML = `<td colspan="4"><div class="variants-collapse${collapseCls}"><div class="variants-collapse-inner">${innerHtml}</div></div></td>`;
             elLootBody.appendChild(vr);
           }
         });
@@ -1882,7 +1964,8 @@
         const low = isLow(item); if (low) ignored++;
         const isUnique = item.group === "unique";
         const isGuar = item.group === "guaranteed";
-        const hasVar = Array.isArray(item.variants) && item.variants.length > 0;
+        const isMorior = item.id === "a2";
+        const hasVar = isMorior || (Array.isArray(item.variants) && item.variants.length > 0);
         const openVar = isVariantsOpen(item, low);
         const baseChance = parseFloat(item.chance) || 0;
 
@@ -1931,9 +2014,11 @@
           }
           if (hasVar) {
             const vBtn = tr.querySelector(".variant-toggle-btn");
-            const vLbl = (item.variants.length === 1 && item.variants[0].id === "de_pending")
-              ? "80%+ slots"
-              : `${item.variants.length} variants`;
+            const vLbl = isMorior
+              ? `${getMoriorCombos().length} ${getMoriorCombos().length === 1 ? "combo" : "combos"}`
+              : ((item.variants.length === 1 && item.variants[0].id === "de_pending")
+                ? "80%+ slots"
+                : `${item.variants.length} variants`);
             if (vBtn) vBtn.innerHTML = `${vLbl} ${openVar ? "&#9662;" : "&#9656;"}`;
           }
         }
@@ -2338,7 +2423,10 @@
         showToast(`${item.name} enabled (${displayPrice(item.priceChaos, item.curr)} ${item.curr === "chaos" ? "Chaos" : "Div"})`);
       } else if (a === "toggleVariants") {
         const low = isLow(item);
-        if (item.keepVariantsOpen) {
+        const isMorior = item.id === "a2";
+        if (isMorior) {
+          item.variantsOpen = item.variantsOpen === false;
+        } else if (item.keepVariantsOpen) {
           item.variantsOpenManual = item.variantsOpenManual === false;
         } else if (low) {
           item.variantsOpenWhenLow = !(item.variantsOpenWhenLow === true);
@@ -2346,12 +2434,14 @@
           item.variantsOpen = item.variantsOpen === false;
         }
         const openVar = isVariantsOpen(item, low);
-        const hasVar = Array.isArray(item.variants) && item.variants.length > 0;
-        const vLbl = hasVar
-          ? ((item.variants.length === 1 && item.variants[0].id === "de_pending")
-            ? "80%+ slots"
-            : `${item.variants.length} variants`)
-          : "";
+        const hasVar = isMorior || (Array.isArray(item.variants) && item.variants.length > 0);
+        const vLbl = isMorior
+          ? `${getMoriorCombos().length} ${getMoriorCombos().length === 1 ? "combo" : "combos"}`
+          : (hasVar
+            ? ((item.variants.length === 1 && item.variants[0].id === "de_pending")
+              ? "80%+ slots"
+              : `${item.variants.length} variants`)
+            : "");
         btn.innerHTML = `${vLbl} ${openVar ? "&#9662;" : "&#9656;"}`;
         tr.classList.toggle("has-variants", openVar);
         const vr = elLootBody.querySelector(`tr.variants-row[data-parent-id="${item.id}"]`);
@@ -2580,6 +2670,10 @@
                 if (tt && typeof tt === "object") nextTt[id] = tt;
               });
               state.tooltips = nextTt;
+            }
+
+            if (data && data.morior && typeof data.morior === "object") {
+              state.morior = data.morior;
             }
 
             if (data && typeof data.updatedAt === "string" && data.updatedAt.trim()) {
