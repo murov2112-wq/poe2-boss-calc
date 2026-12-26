@@ -4,15 +4,16 @@ import argparse
 import base64
 import gzip
 import html as html_lib
+import itertools
 import json
 import os
 import re
 import statistics
 import sys
 import time
+import unicodedata
 import urllib.error
 import urllib.parse
-import unicodedata
 import urllib.request
 from datetime import datetime, timezone
 from html.parser import HTMLParser
@@ -797,18 +798,55 @@ TRADE2_VARIANT_TARGETS: dict[str, dict] = {
     },
 }
 
-SHARD_NAMES = ("tangmazu", "arbiters", "xesht", "pinnacles", "darkness_1", "darkness_2", "darkness_3")
+SHARD_NAMES = (
+    "tangmazu", "arbiters", "xesht", "pinnacles",
+    "darkness_1", "darkness_2", "darkness_3",
+    "morior_1", "morior_2", "morior_3",
+)
 DARKNESS_MIN_EFFECT_ROLL = 80
 DARKNESS_EFFECT_STAT_ID = "explicit.stat_2081918629"  # #% increased effect of Socketed Augment Items
 DARKNESS_ANCHOR_SLOT_STAT_ID = "explicit.stat_1087787187"  # Verified Body Armours slot stat on Darkness Enthroned
+
+# ==============================================================================
+# Morior Invictus — Option B (Optimal 25 combos across morior_1..3 + floor + all 10 mods)
+# ==============================================================================
 MORIOR_DEFAULT_SOCKET_FILTER = {"group": "equipment_filters", "id": "rune_sockets"}
-MORIOR_TEST_COMBOS: list[dict] = [
-    {
-        "id": "mor_global_def_spirit_all_res",
-        "label": "Global Def + Spirit + All Res",
-        "mods": ["global_def", "spirit", "all_res"],
-    },
-]
+MORIOR_ALL_MODS: tuple[dict, ...] = (
+    {"key": "spirit",     "label": "Spirit",      "tier": "S"},
+    {"key": "global_def", "label": "Global Def",  "tier": "S"},
+    {"key": "all_res",    "label": "All Res",     "tier": "A"},
+    {"key": "all_attr",   "label": "All Attr",    "tier": "A"},
+    {"key": "life",       "label": "Life",        "tier": "B"},
+    {"key": "mana",       "label": "Mana",        "tier": "B"},
+    {"key": "chaos_res",  "label": "Chaos Res",   "tier": "B"},
+    {"key": "stun",       "label": "Stun Thresh", "tier": "F"},
+    {"key": "life_regen", "label": "Life Regen",  "tier": "F"},
+    {"key": "crit_red",   "label": "Crit Red",    "tier": "F"},
+)
+MORIOR_MOD_META: dict[str, dict] = {m["key"]: m for m in MORIOR_ALL_MODS}
+MORIOR_COMBAT_MOD_KEYS: tuple[str, ...] = (
+    "spirit", "global_def", "all_res", "all_attr", "life", "mana", "chaos_res"
+)
+MORIOR_CORE_MOD_KEYS: set[str] = {"spirit", "global_def"}
+
+
+def build_morior_combos_option_b() -> list[dict]:
+    """25 optimal 3-mod combos from top-7 combat mods requiring Spirit or Global Def."""
+    combos: list[dict] = []
+    for trio in itertools.combinations(MORIOR_COMBAT_MOD_KEYS, 3):
+        if not (MORIOR_CORE_MOD_KEYS.intersection(trio)):
+            continue
+        cid = "mor_" + "_".join(trio)
+        lbl = " + ".join(MORIOR_MOD_META[k]["label"] for k in trio)
+        combos.append({
+            "id": cid,
+            "label": lbl,
+            "mods": list(trio),
+        })
+    return combos
+
+
+MORIOR_OPTIMAL_COMBOS: list[dict] = build_morior_combos_option_b()
 
 TRADE_CURRENCY_ALIASES: dict[str, list[str]] = {
     "divine": ["divine", "divine-orb"],
@@ -1934,7 +1972,7 @@ def fetch_wiki_tooltips(prev_tooltips: dict, icons: dict[str, str]) -> dict[str,
 
 
 # ==============================================================================
-# Trade2 Stat Resolvers (Controlled Metamorphosis + Darkness Enthroned!)
+# Trade2 Stat Resolvers (Controlled Metamorphosis + Darkness Enthroned + Morior!)
 # ==============================================================================
 
 def resolve_cm_ring_stats(stats_payload: dict | list | None) -> dict[str, str]:
@@ -2004,7 +2042,6 @@ def _extract_slot_label(text: str) -> str | None:
 
 
 def _split_anchor_template(text: str) -> tuple[str, str] | None:
-    """Split a verified Darkness Enthroned slot mod around its equipment slot phrase."""
     tl = str(text or "").strip().lower()
     if not tl:
         return None
@@ -2041,13 +2078,6 @@ def resolve_darkness_enthroned_stats(
     stats_payload: dict | list | None,
     sample_explicit_mods: list[str] | None = None,
 ) -> tuple[str | None, list[dict]]:
-    """
-    Discover Darkness Enthroned's exact official GGG Trade2 stat IDs with ZERO garbage:
-    1) effect_stat_id: explicit.stat_2081918629 (#% increased effect of Socketed Augment Items)
-    2) slot_variants: matched by exact prefix/suffix template extracted from the verified
-       anchor stat explicit.stat_1087787187 (Body Armours) in GGG's live /api/trade2/data/stats,
-       with live Trade2 explicitMods sampling as secondary fallback.
-    """
     effect_stat_id: str | None = None
     slot_map: dict[str, dict] = {}
     if not isinstance(stats_payload, dict) or not isinstance(stats_payload.get("result"), list):
@@ -2068,7 +2098,6 @@ def resolve_darkness_enthroned_stats(
             elif gid in ("implicit", "enchant", "desecrated", "fractured") or eid.startswith(("implicit.", "enchant.", "desecrated.")):
                 all_other.append(entry)
 
-    # 1. Resolve effect_stat_id (canonical explicit.stat_2081918629 first)
     for entry in all_explicit + all_other:
         if str(entry.get("id") or "") == DARKNESS_EFFECT_STAT_ID:
             effect_stat_id = DARKNESS_EFFECT_STAT_ID
@@ -2122,7 +2151,6 @@ def resolve_darkness_enthroned_stats(
                 "stat_id": stat_id,
             }
 
-    # 2A. Anchor-based exact template matching using verified explicit.stat_1087787187!
     templates: list[tuple[str, str]] = []
     anchor_entry = None
     for entry in all_explicit + all_other:
@@ -2148,7 +2176,6 @@ def resolve_darkness_enthroned_stats(
                 templates.append(tpl)
                 print(f"[darkness:anchor_tpl] prefix={tpl[0]!r} suffix={tpl[1]!r}")
 
-    # 2B. Live Trade2 explicitMods sample templates (if passed)
     if sample_explicit_mods:
         for mod in sample_explicit_mods:
             ml = mod.lower()
@@ -2157,7 +2184,6 @@ def resolve_darkness_enthroned_stats(
                 if tpl and tpl not in templates:
                     templates.append(tpl)
 
-    # Apply exact prefix/suffix templates strictly to explicit stats
     if templates and not slot_map:
         for entry in all_explicit:
             eid = str(entry.get("id") or "")
@@ -2170,7 +2196,6 @@ def resolve_darkness_enthroned_stats(
                     register_variant(eid, slot_lbl, text)
                     break
 
-    # 2C. Strict regex fallback ONLY if neither anchor nor sample matched anything
     if not slot_map:
         strict_re = re.compile(
             r"(?:socketed|augment|rune|this item|in this).*?(?:as though|as if|count as).*?"
@@ -2253,6 +2278,7 @@ def build_trade2_query(spec: dict, status_option: str = "securable") -> dict:
 def compute_robust_div_price(
     listings: list[dict],
     div_per_currency: dict[str, float],
+    rare_mode: bool = False,
 ) -> tuple[float | None, int, str | None]:
     seen_sellers: set[str] = set()
     div_values: list[float] = []
@@ -2294,12 +2320,23 @@ def compute_robust_div_price(
 
     div_values.sort()
     n = len(div_values)
-    if n >= 6:
-        sample = div_values[2:7]
-    elif n >= 4:
-        sample = div_values[1:min(n, 6)]
+    if rare_mode:
+        # Gentle anti-pricefix for rare variants / Morior combos:
+        # drop at most 1 obvious lowball (<75% of 2nd cheapest) instead of skipping 2 listings
+        if n >= 4:
+            if div_values[0] < 0.75 * div_values[1]:
+                sample = div_values[1:min(n, 4)]
+            else:
+                sample = div_values[:3]
+        else:
+            sample = div_values
     else:
-        sample = div_values
+        if n >= 6:
+            sample = div_values[2:7]
+        elif n >= 4:
+            sample = div_values[1:min(n, 6)]
+        else:
+            sample = div_values
 
     return float(statistics.median(sample)), n, icon_url
 
@@ -2314,6 +2351,7 @@ def query_trade2_once(
 ) -> tuple[dict | None, str, bool, str | None]:
     q_league = urllib.parse.quote(league, safe="")
     search_url = f"{TRADE2_BASE_URL}/api/trade2/search/poe2/{q_league}"
+    is_rare_variant = mode in ("variant", "darkness80", "any_corrupt") or mode.startswith("mor_")
 
     statuses = ("securable", "online") if allow_online_fallback else ("securable",)
     for status_opt in statuses:
@@ -2347,7 +2385,9 @@ def query_trade2_once(
         if fetch_code != 200 or not isinstance(fetch_res, dict) or not isinstance(fetch_res.get("result"), list):
             return None, f"trade2:fetch_err_{fetch_code}", False, None
 
-        div_val, used_n, icon_url = compute_robust_div_price(fetch_res["result"], div_per_currency)
+        div_val, used_n, icon_url = compute_robust_div_price(
+            fetch_res["result"], div_per_currency, rare_mode=is_rare_variant
+        )
         if div_val is not None and div_val > 0:
             chaos_val = div_val * div_rate
             tag = f"trade2:{mode}:{status_opt}:n={used_n}"
@@ -2514,7 +2554,6 @@ def find_price(
             and (item_kind != "ninja_all" or allow_any_stash_if_strict_miss or not entity_type.startswith("Unique"))
             and match_stash_row(row, alias_norms)
         ]
-        # Prefer non-unique stash rows over unique ones if ninja_all allowed fallback
         if item_kind == "ninja_all" and allow_any_stash_if_strict_miss and matched_stash:
             non_u = [x for x in matched_stash if not x[3].startswith("Unique")]
             if non_u:
@@ -2763,7 +2802,6 @@ def run_darkness_shard(
     div_per_currency: dict[str, float],
     shard: str,
 ) -> dict:
-    """Discover ALL Darkness Enthroned slot mods from GGG Trade2 API and price roll >= 80%."""
     prices: dict[str, dict] = {}
     price_sources: dict[str, str] = {}
     variant_prices: dict[str, dict] = {}
@@ -2779,7 +2817,7 @@ def run_darkness_shard(
             "prices": prices, "priceSources": price_sources,
             "variantPrices": variant_prices, "variantPriceSources": variant_sources,
             "variantLinks": variant_links, "itemVariants": item_variants,
-            "itemLinks": item_links, "icons": icons,
+            "itemLinks": item_links, "icons": icons, "morior": {},
             "trade2_matched": 0, "trade2_unid_matched": 0, "trade2_total": 0,
             "variant_matched": 0, "variant_total": 0,
         }
@@ -2804,7 +2842,7 @@ def run_darkness_shard(
             "prices": prices, "priceSources": price_sources,
             "variantPrices": variant_prices, "variantPriceSources": variant_sources,
             "variantLinks": variant_links, "itemVariants": item_variants,
-            "itemLinks": item_links, "icons": icons,
+            "itemLinks": item_links, "icons": icons, "morior": {},
             "trade2_matched": 0, "trade2_unid_matched": 0, "trade2_total": 0,
             "variant_matched": 0, "variant_total": 0,
         }
@@ -2830,7 +2868,7 @@ def run_darkness_shard(
             "prices": prices, "priceSources": price_sources,
             "variantPrices": variant_prices, "variantPriceSources": variant_sources,
             "variantLinks": variant_links, "itemVariants": item_variants,
-            "itemLinks": item_links, "icons": icons,
+            "itemLinks": item_links, "icons": icons, "morior": {},
             "trade2_matched": 0, "trade2_unid_matched": 0, "trade2_total": 0,
             "variant_matched": 0, "variant_total": 0,
         }
@@ -2856,7 +2894,6 @@ def run_darkness_shard(
         variant_links[v["id"]] = url
     item_variants["k4"] = full_k4_list
 
-    # Split deterministically across darkness_1 (0), darkness_2 (1), darkness_3 (2)
     shard_map = {"darkness_1": 0, "darkness_2": 1, "darkness_3": 2}
     slice_idx = shard_map.get(shard)
     my_vars = [
@@ -2907,6 +2944,7 @@ def run_darkness_shard(
         "itemVariants": item_variants,
         "itemLinks": item_links,
         "icons": icons,
+        "morior": {},
         "trade2_matched": 0,
         "trade2_unid_matched": 0,
         "trade2_total": 0,
@@ -2914,6 +2952,10 @@ def run_darkness_shard(
         "variant_total": len(my_vars),
     }
 
+
+# ==============================================================================
+# Morior Invictus 10-Mod Stat Resolver + Option B Sharded Price Checker
+# ==============================================================================
 
 def resolve_trade2_socket_filter() -> dict[str, str]:
     url = f"{TRADE2_BASE_URL}/api/trade2/data/filters"
@@ -2982,6 +3024,33 @@ def sample_morior_explicit_mods(league: str, item_name: str, item_type: str | No
     return mods
 
 
+def classify_morior_mod(text: str) -> str | None:
+    tl = str(text or "").lower().strip()
+    if not tl:
+        return None
+    if "spirit" in tl and not any(b in tl for b in ("reservation", "efficiency", "minion", "cost")):
+        return "spirit"
+    if "global defences" in tl or ("armour" in tl and "evasion" in tl and "energy shield" in tl):
+        return "global_def"
+    if "all elemental resistance" in tl or "all elemental resistances" in tl:
+        return "all_res"
+    if "all attributes" in tl or ("attributes" in tl and "requirement" not in tl and "damage" not in tl and "minion" not in tl):
+        return "all_attr"
+    if ("regenerate" in tl and "life" in tl) or "life regeneration" in tl:
+        return "life_regen"
+    if "maximum life" in tl and not any(b in tl for b in ("regen", "leech", "recoup", "flask", "minion", "cost")):
+        return "life"
+    if "maximum mana" in tl and not any(b in tl for b in ("regen", "leech", "recoup", "flask", "cost")):
+        return "mana"
+    if "chaos resistance" in tl and not any(b in tl for b in ("penetration", "damage", "maximum chaos")):
+        return "chaos_res"
+    if "stun threshold" in tl:
+        return "stun"
+    if ("critical" in tl and ("extra damage" in tl or "damage bonus" in tl) and ("reduced" in tl or "less" in tl)):
+        return "crit_red"
+    return None
+
+
 def resolve_morior_stats(stats_payload: dict | list | None, sample_mods: list[str]) -> dict[str, dict]:
     if not isinstance(stats_payload, dict) or not isinstance(stats_payload.get("result"), list):
         return {}
@@ -3013,7 +3082,8 @@ def resolve_morior_stats(stats_payload: dict | list | None, sample_mods: list[st
         "per soul core or rune", "per socketed rune", "per socketed soul core",
         "per socketed augment", "per socket filled", "per filled socket",
     )
-    cands: dict[str, list[tuple[int, str, str]]] = {"global_def": [], "spirit": [], "all_res": []}
+    all_keys = [m["key"] for m in MORIOR_ALL_MODS]
+    cands: dict[str, list[tuple[int, str, str]]] = {k: [] for k in all_keys}
     for e in all_explicit:
         eid = str(e.get("id") or "")
         txt = str(e.get("text") or "").strip()
@@ -3028,14 +3098,8 @@ def resolve_morior_stats(stats_payload: dict | list | None, sample_mods: list[st
         if any(b in tl for b in ("gem", "skill", "abyss", "jewel", "red socket", "green socket", "blue socket", "white socket")):
             continue
 
-        key = None
-        if "spirit" in tl and not any(b in tl for b in ("reservation", "efficiency", "minion", "cost")):
-            key = "spirit"
-        elif "global defences" in tl or ("armour" in tl and "evasion" in tl and "energy shield" in tl):
-            key = "global_def"
-        elif "all elemental resistance" in tl or "all elemental resistances" in tl:
-            key = "all_res"
-        if not key:
+        key = classify_morior_mod(txt)
+        if not key or key not in cands:
             continue
 
         score = (200 if is_exact else 0) + (100 if has_suf else 0) + (50 if has_mk else 0)
@@ -3045,10 +3109,19 @@ def resolve_morior_stats(stats_payload: dict | list | None, sample_mods: list[st
             score += 10
         if key == "global_def" and "global defences" in tl:
             score += 20
+        if key == "life" and "%" in txt:
+            score += 15
+        if key == "mana" and "%" in txt:
+            score += 15
+        if key == "all_attr":
+            if "all attributes" in tl:
+                score += 20
+            if "%" in txt:
+                score += 15
         cands[key].append((score, eid, txt))
 
     out: dict[str, dict] = {}
-    for k in ("global_def", "spirit", "all_res"):
+    for k in all_keys:
         if cands[k]:
             cands[k].sort(key=lambda x: (-x[0], len(x[2])))
             _, bid, btxt = cands[k][0]
@@ -3060,12 +3133,26 @@ def resolve_morior_stats(stats_payload: dict | list | None, sample_mods: list[st
     return out
 
 
-def fetch_morior_combos(
+def run_morior_shard(
     active_league: str,
-    catalog: dict[str, dict],
     div_rate: float,
     div_per_currency: dict[str, float],
+    shard: str,
 ) -> dict:
+    """Option B (Optimal 25 combos): sharded cleanly across morior_1, morior_2, morior_3."""
+    empty_ret = {
+        "shard": shard,
+        "prices": {}, "priceSources": {},
+        "variantPrices": {}, "variantPriceSources": {},
+        "variantLinks": {}, "itemVariants": {},
+        "itemLinks": {}, "icons": {}, "morior": {},
+        "trade2_matched": 0, "trade2_unid_matched": 0, "trade2_total": 0,
+        "variant_matched": 0, "variant_total": 0,
+    }
+    if not ENABLE_TRADE2:
+        return empty_ret
+
+    catalog = fetch_trade2_item_catalog()
     base = resolve_spec_with_catalog({"name": "Morior Invictus", "type": "Grand Regalia"}, catalog)
     item_name = base.get("name") or "Morior Invictus"
     item_type = base.get("type") or "Grand Regalia"
@@ -3073,11 +3160,18 @@ def fetch_morior_combos(
 
     stats_res, stats_code, _ = fetch_json(f"{TRADE2_BASE_URL}/api/trade2/data/stats", is_trade2=True)
     if stats_code != 200 or not stats_res:
-        print(f"WARNING: Morior stats fetch failed (code={stats_code})")
-        return {}
+        print(f"WARNING: Morior stats fetch failed on {shard} (code={stats_code})")
+        return empty_ret
 
     sample_mods = sample_morior_explicit_mods(active_league, item_name, item_type)
     resolved_mods = resolve_morior_stats(stats_res, sample_mods)
+
+    shard_map = {"morior_1": 0, "morior_2": 1, "morior_3": 2}
+    slice_idx = shard_map.get(shard)
+    my_combos = [
+        c for i, c in enumerate(MORIOR_OPTIMAL_COMBOS)
+        if slice_idx is None or (i % 3 == slice_idx)
+    ]
 
     buckets = (
         ("u4", False, 4, 4),
@@ -3085,9 +3179,51 @@ def fetch_morior_combos(
         ("c5", True, 5, None),
     )
 
-    combos_out: list[dict] = []
     blocked_all = False
-    for cdef in MORIOR_TEST_COMBOS:
+    floor_out: dict[str, dict] = {}
+    matched_cells = 0
+    total_cells = len(my_combos) * len(buckets)
+
+    # Fetch base floor (4s uncorr & 4s corr with no stat filter) on morior_1 / full run
+    if slice_idx in (None, 0):
+        for bkey, is_corr, s_min, s_max in (("u4", False, 4, 4), ("c4", True, 4, 4)):
+            f_url = build_trade2_web_url(
+                active_league,
+                name=item_name,
+                item_type=item_type,
+                identified=True,
+                corrupted=is_corr,
+                sockets_min=s_min,
+                sockets_max=s_max,
+                socket_filter=socket_filter,
+            )
+            fcell: dict = {"url": f_url}
+            if not blocked_all:
+                spec = {
+                    "name": item_name,
+                    "type": item_type,
+                    "identified": True,
+                    "corrupted": is_corr,
+                    "sockets_min": s_min,
+                    "sockets_max": s_max,
+                    "socket_filter": socket_filter,
+                    "stats_filters": [],
+                }
+                fmt, tag, blocked, _ = query_trade2_once(
+                    active_league, spec, div_rate, div_per_currency,
+                    mode=f"mor_floor_{bkey}", allow_online_fallback=True,
+                )
+                if blocked:
+                    blocked_all = True
+                elif fmt:
+                    fcell["price"] = fmt["price"]
+                    fcell["curr"] = fmt["curr"]
+                    fcell["src"] = tag
+                    print(f"[morior:floor:{bkey}] {fmt['price']} {fmt['curr']} ({tag})")
+            floor_out[bkey] = fcell
+
+    combos_out: list[dict] = []
+    for cdef in my_combos:
         stat_ids = [resolved_mods.get(m, {}).get("statId", "") for m in cdef["mods"]]
         if not all(stat_ids):
             print(f"[morior:{cdef['id']}] skipped — unresolved stat IDs: {stat_ids}")
@@ -3124,10 +3260,12 @@ def fetch_morior_combos(
                 )
                 if blocked:
                     blocked_all = True
+                    print(f"WARNING: Trade2 API returned 403 on {shard}; stopping remaining Morior queries")
                 elif fmt:
                     cell["price"] = fmt["price"]
                     cell["curr"] = fmt["curr"]
                     cell["src"] = tag
+                    matched_cells += 1
                     print(f"[morior:{cdef['id']}:{bkey}] {fmt['price']} {fmt['curr']} ({tag})")
                 else:
                     print(f"[morior:{cdef['id']}:{bkey}] empty")
@@ -3135,11 +3273,112 @@ def fetch_morior_combos(
         combos_out.append(row)
 
     return {
-        "league": active_league,
-        "socketFilter": socket_filter,
-        "mods": resolved_mods,
-        "combos": combos_out,
+        "shard": shard,
+        "prices": {},
+        "priceSources": {},
+        "variantPrices": {},
+        "variantPriceSources": {},
+        "variantLinks": {},
+        "itemVariants": {},
+        "itemLinks": {},
+        "icons": {},
+        "morior": {
+            "league": active_league,
+            "itemName": item_name,
+            "itemType": item_type,
+            "socketFilter": socket_filter,
+            "mods": resolved_mods,
+            "floor": floor_out,
+            "combos": combos_out,
+        },
+        "trade2_matched": 0,
+        "trade2_unid_matched": 0,
+        "trade2_total": 0,
+        "variant_matched": matched_cells,
+        "variant_total": total_cells,
     }
+
+
+def merge_morior_data(prev_morior: dict, partial_moriors: list[dict]) -> dict:
+    """Merge Morior Invictus results cleanly across morior_1..3 shards with cached fallback."""
+    merged: dict = {
+        "league": prev_morior.get("league") if isinstance(prev_morior, dict) else "",
+        "itemName": (prev_morior.get("itemName") if isinstance(prev_morior, dict) else None) or "Morior Invictus",
+        "itemType": (prev_morior.get("itemType") if isinstance(prev_morior, dict) else None) or "Grand Regalia",
+        "socketFilter": (
+            dict(prev_morior["socketFilter"])
+            if isinstance(prev_morior, dict) and isinstance(prev_morior.get("socketFilter"), dict)
+            else dict(MORIOR_DEFAULT_SOCKET_FILTER)
+        ),
+        "mods": dict(prev_morior.get("mods") or {}) if isinstance(prev_morior, dict) else {},
+        "floor": dict(prev_morior.get("floor") or {}) if isinstance(prev_morior, dict) else {},
+    }
+
+    valid_ids = {c["id"] for c in MORIOR_OPTIMAL_COMBOS}
+    order_idx = {c["id"]: i for i, c in enumerate(MORIOR_OPTIMAL_COMBOS)}
+    combos_by_id: dict[str, dict] = {}
+
+    if isinstance(prev_morior, dict) and isinstance(prev_morior.get("combos"), list):
+        for c in prev_morior["combos"]:
+            if isinstance(c, dict) and c.get("id") in valid_ids:
+                combos_by_id[c["id"]] = json.loads(json.dumps(c))
+
+    def merge_cell(prev_cell: dict | None, new_cell: dict | None) -> dict:
+        out = dict(prev_cell) if isinstance(prev_cell, dict) else {}
+        if not isinstance(new_cell, dict):
+            return out
+        if isinstance(new_cell.get("url"), str) and new_cell["url"]:
+            out["url"] = new_cell["url"]
+        if "price" in new_cell and "curr" in new_cell:
+            out["price"] = new_cell["price"]
+            out["curr"] = new_cell["curr"]
+            if "src" in new_cell:
+                out["src"] = new_cell["src"]
+        elif "price" in out and isinstance(out.get("src"), str) and not out["src"].startswith("cached:"):
+            out["src"] = f"cached:{out['src']}"
+        return out
+
+    for pm in partial_moriors:
+        if not isinstance(pm, dict):
+            continue
+        if pm.get("league"):
+            merged["league"] = pm["league"]
+        if pm.get("itemName"):
+            merged["itemName"] = pm["itemName"]
+        if pm.get("itemType"):
+            merged["itemType"] = pm["itemType"]
+        if isinstance(pm.get("socketFilter"), dict) and pm["socketFilter"].get("id"):
+            merged["socketFilter"] = dict(pm["socketFilter"])
+        if isinstance(pm.get("mods"), dict):
+            for mk, mv in pm["mods"].items():
+                if isinstance(mv, dict) and mv.get("statId"):
+                    merged["mods"][mk] = mv
+                elif mk not in merged["mods"]:
+                    merged["mods"][mk] = mv
+        if isinstance(pm.get("floor"), dict):
+            for fk, fv in pm["floor"].items():
+                if isinstance(fv, dict):
+                    merged["floor"][fk] = merge_cell(merged["floor"].get(fk), fv)
+        if isinstance(pm.get("combos"), list):
+            for c in pm["combos"]:
+                if not isinstance(c, dict) or c.get("id") not in valid_ids:
+                    continue
+                cid = c["id"]
+                prev_row = combos_by_id.get(cid) or {}
+                next_row = {
+                    "id": cid,
+                    "label": c.get("label") or prev_row.get("label") or cid,
+                    "mods": c.get("mods") or prev_row.get("mods") or [],
+                }
+                for bkey in ("u4", "c4", "c5"):
+                    next_row[bkey] = merge_cell(prev_row.get(bkey), c.get(bkey))
+                combos_by_id[cid] = next_row
+
+    merged["combos"] = [
+        combos_by_id[cid]
+        for cid in sorted(combos_by_id.keys(), key=lambda x: order_idx.get(x, 999))
+    ]
+    return merged
 
 
 def run_trade2_subset(
@@ -3150,6 +3389,8 @@ def run_trade2_subset(
 ) -> dict:
     if shard in ("darkness_1", "darkness_2", "darkness_3"):
         return run_darkness_shard(active_league, div_rate, div_per_currency, shard)
+    if shard in ("morior_1", "morior_2", "morior_3"):
+        return run_morior_shard(active_league, div_rate, div_per_currency, shard)
 
     item_specs = {
         k: dict(v) for k, v in TRADE2_ITEM_TARGETS.items()
@@ -3271,10 +3512,6 @@ def run_trade2_subset(
             else:
                 print(f"[var:{var_key}] Trade2 lookup returned no price ({tag or 'empty'})")
 
-    morior_out: dict = {}
-    if not trade2_blocked and shard in (None, "arbiters"):
-        morior_out = fetch_morior_combos(active_league, catalog, div_rate, div_per_currency)
-
     return {
         "shard": shard or "all",
         "prices": prices,
@@ -3285,7 +3522,7 @@ def run_trade2_subset(
         "itemVariants": item_variants,
         "itemLinks": item_links,
         "icons": icons,
-        "morior": morior_out,
+        "morior": {},
         "trade2_matched": trade2_matched,
         "trade2_unid_matched": trade2_unid_matched,
         "trade2_total": len(item_specs),
@@ -3317,7 +3554,6 @@ def merge_and_write(partials: list[dict], snap: dict, prev: dict, t0: float) -> 
     prev_icons = prev.get("icons") if (same_schema and isinstance(prev.get("icons"), dict)) else {}
     prev_tooltips = prev.get("tooltips") if isinstance(prev.get("tooltips"), dict) else {}
     prev_morior = prev.get("morior") if (same_schema and isinstance(prev.get("morior"), dict)) else {}
-    morior_data: dict = dict(prev_morior)
 
     catalog = fetch_trade2_item_catalog() if ENABLE_TRADE2 else {"uniques": {}, "non_uniques": {}}
 
@@ -3392,7 +3628,7 @@ def merge_and_write(partials: list[dict], snap: dict, prev: dict, t0: float) -> 
             icons[item_id] = icon_url
         return fmt, tag, link_obj
 
-    # 1. Sync all Entry Fragments (strict poe.ninja exchange + stash fallback)
+    # 1. Sync all Entry Fragments
     for boss_id, frag_map in ENTRY_TARGETS.items():
         entries[boss_id] = {}
         prev_boss_entries = prev_entries.get(boss_id) if isinstance(prev_entries.get(boss_id), dict) else {}
@@ -3444,6 +3680,7 @@ def merge_and_write(partials: list[dict], snap: dict, prev: dict, t0: float) -> 
     item_variants: dict[str, list[dict]] = {
         k: v for k, v in prev_item_variants.items() if isinstance(v, list)
     }
+    partial_moriors: list[dict] = []
 
     trade2_matched = 0
     trade2_unid_matched = 0
@@ -3482,11 +3719,13 @@ def merge_and_write(partials: list[dict], snap: dict, prev: dict, t0: float) -> 
             if isinstance(v, str) and v:
                 icons[k] = v
         pm = part.get("morior")
-        if isinstance(pm, dict) and pm.get("combos"):
-            morior_data = pm
+        if isinstance(pm, dict) and (pm.get("combos") or pm.get("mods") or pm.get("floor")):
+            partial_moriors.append(pm)
         trade2_matched += int(part.get("trade2_matched") or 0)
         trade2_unid_matched += int(part.get("trade2_unid_matched") or 0)
         variant_matched += int(part.get("variant_matched") or 0)
+
+    morior_data = merge_morior_data(prev_morior, partial_moriors)
 
     active_de_ids = {
         v["id"] for v in item_variants.get("k4", [])
@@ -3500,19 +3739,16 @@ def merge_and_write(partials: list[dict], snap: dict, prev: dict, t0: float) -> 
             return vk in active_de_ids
         return False
 
-    # Preserve cached variant prices only for active keys missed in this run
     for vk, vv in prev_variant_prices.items():
         if is_active_variant_key(vk) and vk not in variant_prices and isinstance(vv, dict) and "price" in vv and "curr" in vv:
             variant_prices[vk] = vv
             if vk in prev_variant_sources:
                 variant_sources[vk] = f"cached:{prev_variant_sources[vk]}"
 
-    # Drop any orphaned de_* keys that are not in the current k4 variant list
     variant_prices = {k: v for k, v in variant_prices.items() if is_active_variant_key(k)}
     variant_sources = {k: v for k, v in variant_sources.items() if is_active_variant_key(k)}
     variant_links = {k: v for k, v in variant_links.items() if is_active_variant_key(k)}
 
-    # Generate GGG-verified Unid Trade2 links for ALL canonical unique items across all 8 bosses
     for uid, uspec in UNIQUE_ITEMS.items():
         resolved_u = resolve_spec_with_catalog({"name": uspec["name"]}, catalog)
         item_links[uid] = {
@@ -3630,12 +3866,14 @@ def merge_and_write(partials: list[dict], snap: dict, prev: dict, t0: float) -> 
 
     elapsed = time.monotonic() - t0
     k4_cnt = len(item_variants.get("k4", []))
+    mor_cnt = len(morior_data.get("combos", []))
     print(
         f"DONE in {elapsed:.1f}s schema=v{SCHEMA_VERSION} league={payload['league']} divRate={div_rate} "
         f"entries={matched_entries}/{total_entries} "
         f"trade2={trade2_matched}/{len(TRADE2_ITEM_TARGETS)} "
         f"(unid={trade2_unid_matched}/{len(TRADE2_ITEM_TARGETS)}) "
         f"variants={variant_matched}/{len(TRADE2_VARIANT_TARGETS)+k4_cnt} k4_slots={k4_cnt} "
+        f"morior_combos={mor_cnt}/{len(MORIOR_OPTIMAL_COMBOS)} "
         f"links={len(item_links)} icons={len(icons)} tooltips={len(tooltips)}/{len(WIKI_TOOLTIP_TITLES)} "
         f"matched_items={len(prices)}/{len(ITEM_TARGETS)}"
     )
@@ -3683,7 +3921,8 @@ def main() -> None:
     snap = fetch_poe_ninja_snapshot(prev_div, currency_only=False)
     part_main = run_trade2_subset(snap["league"], snap["div_rate"], snap["div_per_currency"], shard=None)
     part_dark = run_darkness_shard(snap["league"], snap["div_rate"], snap["div_per_currency"], shard="darkness_all")
-    merge_and_write([part_main, part_dark], snap, prev, t0)
+    part_mor = run_morior_shard(snap["league"], snap["div_rate"], snap["div_per_currency"], shard="morior_all")
+    merge_and_write([part_main, part_dark, part_mor], snap, prev, t0)
 
 
 if __name__ == "__main__":
