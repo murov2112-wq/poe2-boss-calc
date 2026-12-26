@@ -1,6 +1,6 @@
 {
   "schemaVersion": 6,
-  "updatedAt": "2026-12-26T03:35:10.121709+00:00",
+  "updatedAt": "2026-12-26T04:11:38.956844+00:00",
   "league": "Conquerors of Wraeclast",
   "divRate": 24.99,
   "entryCost": 3.41,
@@ -14,27 +14,27 @@
     },
     "arbiter": {
       "ef_arb_1": {
-        "price": 2.67,
+        "price": 2.69,
         "curr": "div"
       },
       "ef_arb_2": {
-        "price": 2.68,
+        "price": 2.69,
         "curr": "div"
       },
       "ef_arb_3": {
-        "price": 2.61,
+        "price": 2.62,
         "curr": "div"
       }
     },
     "divinity": {
       "ef_div_1": {
-        "price": 1.81,
+        "price": 1.82,
         "curr": "div"
       }
     },
     "xesht": {
       "ef_xes_1": {
-        "price": 5.55,
+        "price": 5.61,
         "curr": "div"
       }
     },
@@ -46,46 +46,46 @@
     },
     "aberration": {
       "ef_abe_1": {
-        "price": 4.5,
+        "price": 4.3,
         "curr": "chaos"
       }
     },
     "kulemak": {
       "ef_kul_1": {
-        "price": 3.16,
+        "price": 3.11,
         "curr": "div"
       }
     },
     "sevira": {
       "ef_sev_1": {
-        "price": 2.12,
+        "price": 2.1,
         "curr": "div"
       },
       "ef_sev_2": {
-        "price": 3.33,
+        "price": 3.29,
         "curr": "div"
       },
       "ef_sev_3": {
-        "price": 2.91,
+        "price": 2.79,
         "curr": "div"
       }
     }
   },
   "prices": {
     "a1": {
-      "price": 19.53,
+      "price": 19.0,
       "curr": "div"
     },
     "a2": {
-      "price": 10.74,
+      "price": 10.6,
       "curr": "div"
     },
     "a3": {
-      "price": 7.0,
+      "price": 9.0,
       "curr": "chaos"
     },
     "a6": {
-      "price": 1.2,
+      "price": 1.36,
       "curr": "div"
     },
     "d1": {
@@ -117,7 +117,7 @@
       "curr": "div"
     },
     "k2": {
-      "price": 43.0,
+      "price": 44.0,
       "curr": "div"
     },
     "k10": {
@@ -137,15 +137,15 @@
       "curr": "div"
     },
     "r4": {
-      "price": 15.0,
+      "price": 10.5,
       "curr": "chaos"
     },
     "x1": {
-      "price": 2.24,
+      "price": 2.4,
       "curr": "div"
     },
     "x2": {
-      "price": 3.0,
+      "price": 2.0,
       "curr": "chaos"
     },
     "r1": {
@@ -173,7 +173,7 @@
       "curr": "chaos"
     },
     "r9": {
-      "price": 144.6,
+      "price": 146.5,
       "curr": "div"
     },
     "a4": {
@@ -189,7 +189,7 @@
       "curr": "chaos"
     },
     "a8": {
-      "price": 12.33,
+      "price": 12.45,
       "curr": "div"
     },
     "d2": {
@@ -245,7 +245,7 @@
       "curr": "div"
     },
     "x9": {
-      "price": 6.15,
+      "price": 6.21,
       "curr": "div"
     },
     "x10": {
@@ -349,7 +349,7 @@
       "curr": "div"
     },
     "k7": {
-      "price": 2.4,
+      "price": 2.41,
       "curr": "div"
     },
     "k8": {
@@ -402,24 +402,24 @@
     }
   },
   "priceSources": {
-    "a1": "trade2:unid:securable:n=4",
-    "a2": "trade2:unid:securable:n=6",
-    "a3": "trade2:unid:securable:n=5",
-    "a6": "trade2:unid:securable:n=7",
+    "a1": "trade2:unid:securable:n=8",
+    "a2": "trade2:unid:securable:n=7",
+    "a3": "trade2:unid:securable:n=8",
+    "a6": "trade2:unid:securable:n=8",
     "d1": "trade2:unid:securable:n=9",
     "d5": "trade2:unid:securable:n=9",
-    "d6": "trade2:unid:securable:n=9",
+    "d6": "trade2:unid:securable:n=8",
     "b1": "trade2:unid:securable:n=10",
     "b2": "trade2:unid:securable:n=8",
     "ab1": "trade2:unid:securable:n=9",
     "k1": "trade2:unid:securable:n=9",
     "k2": "trade2:unid:securable:n=10",
     "k10": "trade2:unid:securable:n=10",
-    "s1": "trade2:unid:securable:n=10",
+    "s1": "trade2:unid:securable:n=8",
     "s2": "trade2:unid:securable:n=10",
     "r6": "trade2:unid:securable:n=10",
-    "r4": "trade2:unid:securable:n=9",
-    "x1": "trade2:unid:securable:n=8",
+    "r4": "trade2:unid:securable:n=5",
+    "x1": "trade2:unid:securable:n=9",
     "x2": "trade2:unid:securable:n=10",
     "r1": "stash:UniqueAccessories:veilpiercer-amethyst-ring",
     "r2": "stash:UniqueWeapons:sadists-mercy-flanged-mace",
@@ -502,20 +502,16 @@
       "price": 0.1,
       "curr": "chaos"
     },
-    "de_gloves": {
-      "price": 0.2,
-      "curr": "chaos"
-    },
     "sp_shadow": {
       "price": 15.0,
       "curr": "div"
     },
     "sp_ranger": {
-      "price": 10.0,
+      "price": 11.0,
       "curr": "div"
     },
     "sp_warrior": {
-      "price": 9.0,
+      "price": 8.0,
       "curr": "div"
     },
     "sp_sorceress": {
@@ -531,7 +527,7 @@
       "curr": "div"
     },
     "hf_raven": {
-      "price": 18.0,
+      "price": 17.0,
       "curr": "div"
     },
     "au_raven": {
@@ -543,7 +539,7 @@
       "curr": "div"
     },
     "cm_verylarge": {
-      "price": 2.0,
+      "price": 1.4,
       "curr": "div"
     },
     "cm_large": {
@@ -555,12 +551,16 @@
       "curr": "div"
     },
     "cm_medium": {
-      "price": 1.4,
+      "price": 1.0,
       "curr": "div"
     },
     "cm_small": {
       "price": 2.0,
       "curr": "div"
+    },
+    "de_gloves": {
+      "price": 0.2,
+      "curr": "chaos"
     }
   },
   "variantPriceSources": {
@@ -568,21 +568,21 @@
     "de_helmet": "trade2:darkness80:securable:n=10",
     "de_boots": "trade2:darkness80:securable:n=10",
     "de_shield": "trade2:darkness80:securable:n=10",
-    "de_gloves": "trade2:darkness80:securable:n=10",
     "sp_shadow": "trade2:variant:securable:n=10",
-    "sp_ranger": "trade2:variant:securable:n=10",
-    "sp_warrior": "trade2:variant:securable:n=9",
+    "sp_ranger": "trade2:variant:securable:n=9",
+    "sp_warrior": "trade2:variant:securable:n=10",
     "sp_sorceress": "trade2:variant:securable:n=10",
     "sp_mercenary": "trade2:variant:securable:n=10",
-    "sp_templar": "trade2:variant:securable:n=7",
+    "sp_templar": "trade2:variant:securable:n=5",
     "hf_raven": "trade2:variant:securable:n=10",
     "au_raven": "trade2:variant:securable:n=10",
     "cm_massive": "trade2:variant:securable:n=10",
-    "cm_verylarge": "trade2:variant:securable:n=9",
+    "cm_verylarge": "trade2:variant:securable:n=10",
     "cm_large": "trade2:variant:securable:n=9",
     "cm_medlarge": "trade2:variant:securable:n=6",
     "cm_medium": "trade2:variant:securable:n=10",
-    "cm_small": "trade2:variant:securable:n=10"
+    "cm_small": "trade2:variant:securable:n=10",
+    "de_gloves": "cached:trade2:darkness80:securable:n=10"
   },
   "variantLinks": {
     "hf_raven": "https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAAClWPwQrCMAxAf2Xk4mUIYzC2HQXFf5AxYhtnoWtLm4lS9u-26mHmlOSRlyRCYOQlQB_BOlbWQA-BxOLxqgnW8sMTvkTgl6NE0Ugo4aY0k_8CJVObnk4roXifB8a66tqqqdumg3VYhxIMznn4bL23fheKk1bTnZPoZz2ayeODZHHwKLJ4syLCrIIYN_UmFcm4OCb598INdUjn53gDIse-4eMAAAA",
@@ -2143,6 +2143,8 @@
   },
   "morior": {
     "league": "Conquerors of Wraeclast",
+    "itemName": "Morior Invictus",
+    "itemType": "Grand Regalia",
     "socketFilter": {
       "group": "equipment_filters",
       "id": "rune_sockets"
@@ -2159,34 +2161,577 @@
       "all_res": {
         "statId": "explicit.stat_2593651571",
         "modText": "+#% to all Elemental Resistances per Socket filled"
+      },
+      "all_attr": {
+        "statId": "explicit.stat_3474271079",
+        "modText": "# to all Attributes per Socket filled"
+      },
+      "life": {
+        "statId": "explicit.stat_2702182380",
+        "modText": "#% increased Maximum Life per Socket filled"
+      },
+      "mana": {
+        "statId": "explicit.stat_911712882",
+        "modText": "#% increased Maximum Mana per Socket filled"
+      },
+      "chaos_res": {
+        "statId": "explicit.stat_1123023256",
+        "modText": "#% to Chaos Resistance per Socket filled"
+      },
+      "stun": {
+        "statId": "explicit.stat_3679769182",
+        "modText": "# to Stun Threshold per Socket filled"
+      },
+      "life_regen": {
+        "statId": "explicit.stat_332337290",
+        "modText": "# Life Regeneration per second per Socket filled"
+      },
+      "crit_red": {
+        "statId": "explicit.stat_701923421",
+        "modText": "Hits against you have #% reduced Critical Damage Bonus per Socket filled"
+      }
+    },
+    "floor": {
+      "u4": {
+        "url": "https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAACnWPywrCMBBFf6XMOktX_QFx4catlBLTqQw2DycTUUL-3aQgVMHZzONwL3cyRNGSIvQZfBDyDnqIaBLry4JQ1MorPmeQV8BKtZtAwUyLIDcwlEGB07axo2fy3B3cg0xzVR_RnqusO-FVL6S38gx4TxQsOhk3x83IyeEYvbmhrLulmnGnwOpn7aXUjJai-aOmqTrTTDh9vSic1u-MZ05Bfuisl1hxqzfdwELfIQEAAA",
+        "price": 3.84,
+        "curr": "div",
+        "src": "trade2:mor_floor_u4:securable:n=1"
+      },
+      "c4": {
+        "url": "https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAACnWPywrCMBBFf6XMOktX_QFx4catlBLTqQw2DycTUUL-3aQgVNDZzONwL3cyRNGSIvQZfBDyDnqIaBLry4JQ1MorPmeQV8BKtZtAwUyLIDcwlEGB07axo2fy3B3cg0xzVR_RnqusO-FVL6S38gx4TxQsOhk3x83IyeEYvbmhrLulmnGnwOpn7aXUjJai-aOmqTrTTDh9vSic1u-MZ05BftJWb6ygt1QgAQAA",
+        "price": 1.0,
+        "curr": "div",
+        "src": "trade2:mor_floor_c4:securable:n=9"
       }
     },
     "combos": [
       {
-        "id": "mor_global_def_spirit_all_res",
-        "label": "Global Def + Spirit + All Res",
+        "id": "mor_spirit_global_def_all_res",
+        "label": "Spirit + Global Def + All Res",
         "mods": [
-          "global_def",
           "spirit",
+          "global_def",
           "all_res"
         ],
         "u4": {
-          "url": "https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAACnVQy2rDMBD8lbBnUVBkOXV-oPTQS64lGFXelKV6RY-QYPTvlVMKLjR72cfs7A4zQ8oqlwT7GXzI5B3sIaEuUX0YhMrueIPfZ8i3gA1VbgIGJzIZ4w9AUxvjNRjSlJ8WwjgIseufpRDtxL8LHe9Fx-XAt482tnIQveRyx6Ee65GBU3b5_-Yj-bh5dRfSi3L2K-wlNmmbA34qQ2otcQY8FwoWXR5Xw1UZi8Mxef2F-d5baj50DKy6tlxr88FS0g_Y2sdYQsbpj4snZVJzcIlvChwDB2YBAAA",
-          "price": 170.0,
+          "url": "https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAACnVQy2rDMBD8lbBnUVBkOXV-oPTQS64lGFXelKV6RY-QYPTvlVMKLjR72cfs7A4zQ8oqlwT7GXzI5B3sIaEuUX0YhMrueIPfZ8i3gA1VbgIGJzIZ4w9AUxvjNRjSlJ8WwtjxXnRcDnzbbvy7MQix65-lEI8WtnIQveRyx6Ee65GBU3b5_-Yj-bh5dRfSi3L2K-wlNmmbA34qQ2otcQY8FwoWXR5Xw1UZi8Mxef2F-d5baj50DKy6tlxr88FS0g_Y2sdYQsbpj4snZVJzcIlv-nnKD2YBAAA",
+          "price": 180.0,
           "curr": "div",
-          "src": "trade2:mor_u4:securable:n=9"
+          "src": "trade2:mor_u4:securable:n=10"
         },
         "c4": {
-          "url": "https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAACnVQy2rDMBD8lbBnUVBkOXV-oOTQS68lGFXelqXWo9KqpBj9e-WUggvNXvYxO7vDLJDZcMlwXCBEpuDhCBltSeZlRqjiijf4eQH-ithQ4ycQ8EozY_oBaGpjvMSZLPHdShgHpQ79vVaqnfh3oZO96qQe5P7Wxl4PqtdSHyTUcz0L8Mat_x9DopB2J_9JdlUufoU9pCZt94RvZiazlbgAfhSKDj2Pm-GmTMXjmIN9R772jpoPnQBnLi3X2nxwlO0Ntg0plcg4_XGRU2kGrvENBK1AGGUBAAA",
-          "price": 79.0,
+          "url": "https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAACnVQy2rDMBD8lbBnUVBkOXV-oOTQS68lGFXelqXWo9KqpBj9e-WUggvNXvYxO7vDLJDZcMlwXCBEpuDhCBltSeZlRqjiijf4eQH-ithQ4ycQ8EozY_oBaGpjvMSZLPHdShg72atO6kHu241_NwalDv29VurWwl4PqtdSHyTUcz0L8Mat_x9DopB2J_9JdlUufoU9pCZt94RvZiazlbgAfhSKDj2Pm-GmTMXjmIN9R772jpoPnQBnLi3X2nxwlO0Ntg0plcg4_XGRU2kGrvENSXAYvGUBAAA",
+          "price": 70.0,
+          "curr": "div",
+          "src": "trade2:mor_c4:securable:n=8"
+        },
+        "c5": {
+          "url": "https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAACnVQTWvDMAz9K0XnMHBdp0v_wNhhl11HCZ6jDbHE9mR5rAT_9zodgxRanaT39PH0ZkhiJSc4zBCiUPBwgIQus30fEUpz4Sv9NoOcIlbW-gEa-KBRkP8IGiqMv3EkR_KwDPQ71eqdMp3a1h03Ozqt9-2j0fpew9Z0ujXK7BWUYzk24O203H8JTIE3z_6H3KK8-Rf2xFXa5hU_7Uh2LXEG_M4UJ_TSr8BVytljn4L7QrnUE1UfTCn1_4mSuzPlAnOOgsOVe8K5GrfEGTGqMmpdAQAA",
+          "price": 388.0,
+          "curr": "div",
+          "src": "trade2:mor_c5:securable:n=10"
+        }
+      },
+      {
+        "id": "mor_spirit_global_def_all_attr",
+        "label": "Spirit + Global Def + All Attr",
+        "mods": [
+          "spirit",
+          "global_def",
+          "all_attr"
+        ],
+        "u4": {
+          "url": "https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAACnVQy04DMQz8lcrnCLFN2mX7AxUHLlxRtQpZF1nkReKgolX-nWwR0iJRX_wYjz2aGTJrLhkOM4TIFDwcIKMpSb9ahCqueINfZuCviA3VfgIBZ7KM6QegqY3xEi0Z4ruFMKpuL1W3G7ptu_HvxiBlv3_YSXlrQapebfvuvh-gnupJgNdu-f8UEoW0efSfZBbl4lfYMTVpm2d805b0WuIM-FEoOvQ8roarMhWPYw7mHfnaO2o-KAFOX1qutfngKJsbbBNSKpFx-uPiWdvcHFziG5FCL4FmAQAA",
+          "price": 19.0,
+          "curr": "div",
+          "src": "trade2:mor_u4:securable:n=8"
+        },
+        "c4": {
+          "url": "https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAACnVQy2rDMBD8lbBnEeJIiev8QOmhl1xLMIq8LUutR6VVSTD698gpBReavexjdnaHmSCx5pzgMIEPTN7BARKaHPV5RCjijlf4bQK-BqyodgMIeKeRMf4ANNQxXsJIhng9E3rV7KVqdl2zrTf-3eikbPdPOykfLUjVqm3bbNoOyqmcBDht5_-vPpKPqxf3TWZWLn6FPccqbXXEDz2SXkqcAL8yBYuO-8VwUcbssE_efCLfe0vVByXA6kvNpVQfLCXzgG18jDkwDn9c5JirgXPcANTizOdlAQAA",
+          "price": 6.0,
           "curr": "div",
           "src": "trade2:mor_c4:securable:n=10"
         },
         "c5": {
-          "url": "https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAACnVQTWvDMAz9K0XnMHBdp0v_wNhhl11HCZ6jDbHE9mR5rAT_9zodgxRanaT39PH0ZkhiJSc4zBCiUPBwgIQus30fEUpz4Sv9NoOcIlbW-gEa-KBRkP8IGiqMv3EkR_KwDPSd1vv20WhdV9xs2KlW75Tp1PZex9Z0ujXK7BWUYzk24O203H8JTIE3z_6H3KK8-Rf2xFXa5hU_7Uh2LXEG_M4UJ_TSr8BVytljn4L7QrnUE1UfTCn1_4mSuzPlAnOOgsOVe8K5GrfEGT0mh-ldAQAA",
-          "price": 400.0,
+          "url": "https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAACnVQTWvDMAz9K0XnMJY6aZb-gbJDL72OEjxHK6KJ7cly6Qj-73M6Bim0Oknv6ePpTRBESwywncB5IWdhCwFNZP05IKTixmf6YwL58ZhZbXso4IsGQf4jqM8wXv1AhuRlHuiqcqOqsm7Ldd7xsKNVqtm81Uo9a1BVU62b8rVpIR3TsQCrx_n-3jE5Xr3bC5lZefEvbMdZ2uqAJz2QXkqcAL8j-RGtdAtwkXK02AVnzii3eqTsQ51S_n-kYJ5MGcccvWB_555wzMbN8Qt2kZVRXQEAAA",
+          "price": 70.0,
+          "curr": "div",
+          "src": "trade2:mor_c5:securable:n=9"
+        }
+      },
+      {
+        "id": "mor_spirit_global_def_life",
+        "label": "Spirit + Global Def + Life",
+        "mods": [
+          "spirit",
+          "global_def",
+          "life"
+        ],
+        "u4": {
+          "url": "https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAACnVQy2rDMBD8lbBnUWLLSZz8QOihl15LMKq8KUv1qrQqKUb_Xjml4ECyl33Mzu4wEyRWnBMcJvCByTs4QEKdo3o3CEVc8Qq_TcA_ASuq3AgCzmQY4x9AYx3jJRjSxE8zYeiareyazb5p6427G3spd9t-I-WjhXa3bpu-lf0ayqmcBDhl5_8vPpKPq2f3TXpWLv6FHWOVtnrFD2VILSVOgF-ZgkXHw2K4KGN2OCSvP5GvvaXqQyfAqkvNpVQfLCX9gK19jDkwjjcunpVJ1cE5fgE2eB_CZgEAAA"
+        },
+        "c4": {
+          "url": "https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAACnVQy2rDQAz8laDzUmKvkzj5gdJDL72WYLZrtYh6H9VqS4rZf-86peBCo4seo5GGmSGJkZzgNEOIQsHDCRLazOZlQijqilf4eQb5ilhR40dQ8EqTIP8ANNYxXuJEluRuIQxds9ddszs2bb3x78ZR68O-32l9a6E9bNumb3W_hXIuZwXeuOX_Y2AKvHnwn2QX5epX2D1XaZsnfDMTmbXEGfAjU3ToZVgNVyVnj0MK9h3l2juqPnQKnLnUXEr1wVGyN9g2MOcoOP5xUThXA5f4BrwvH75lAQAA"
+        },
+        "c5": {
+          "url": "https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAACnVQTWvDMAz9K0XnMJo4adP-gbLDLruOEjxHLaKJ7cny2Aj-73M6Cim0Oknv6ePpTRBESwywn8B5IWdhDwFNZP05IKTiymf6YwL59ZhZbXso4ESDIP8T1GcYf_xAhuRlHujqcqPqstmVVd7xsGOn1HbTNko9a6i266psK9WuIR3TsQCrx_n-m2NyvHq132Rm5cVN2IGztNU7nvVAeilxAvyK5Ee00i3ARcrRYhecuaBc65GyD01K-f-RgnkyZRxz9IL9nXvCMRs3xx-PaQ0SXQEAAA"
+        }
+      },
+      {
+        "id": "mor_spirit_global_def_mana",
+        "label": "Spirit + Global Def + Mana",
+        "mods": [
+          "spirit",
+          "global_def",
+          "mana"
+        ],
+        "u4": {
+          "url": "https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAACnVQy2oCQRD8FenzEBhn1dUfCB68eBVZxtk2NJmX8wiGZf89vUpgA7Ev_aiu7qIGyEWXmmE3QIiFgocdZDQ16YtFGMUDZ_g0QPmOyKj2PQi4ki2YngD1PMZ7tGSovE2ErpFr1cjVVi75xr8bW6U263al1MsFKTdy2bZ84TyeBXjtpveHkCikxd5_kZmEi19d74mVLY74oS3pucIB8FYpOvSlmw1nZaoeuxzMJ5ZH74htaAQ4fec8jmyDo2xesE1IqcaC_R8Tr9pmNnCKH-BQC4xlAQAA"
+        },
+        "c4": {
+          "url": "https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAACnVQy2oDMQz8laCzKTjeJJv8QOmhl1xLWFyvWkTXj9hySVn236tNCGyh0UWP0UjDjFDYci1wGCEmphjgAAVdzfZ9QJjUFRf4bQT-SSioDT0o-KCBMd8A6mWMlzSQI36aCV2jt6bRm71ey41_N_bG7LbtxpiHC1rv9Lpt5cJpOikI1s_vX2OmmFcv4ZvcLFzddT1nUbY64qcdyC4VjoDnSslj4G4xXJS5BuxKdF_I196T2NAo8PYieZrEBk_FPWC7mHNNjP0fEzlX8W-OX16ttK5kAQAA"
+        },
+        "c5": {
+          "url": "https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAACnVQwWrDMAz9laJzKLhu2rQ_MHroZddRgudoQyyxXVkuGyH_PqVjkMGqk6QnPT29EbI4KRmOI8QkFAMcIaMv7F57hKm64wq_jCBfCRV1oYMK3qgX5B-AOm3jZ-rJk6znhXZrdnZr6oPZKMe_Ewdr97umtvbhgDF7s2kaZbhMlwqCG-bz58gUeXUKN_Kz8OpX1xOrstUzvrue3FLhCHgtlAYM0i6ai5RLwDZH_4FyrwdSG-pp0vcHyv7Blo_MJQl2f8wTLurbHN-BvPjKXAEAAA"
+        }
+      },
+      {
+        "id": "mor_spirit_global_def_chaos_res",
+        "label": "Spirit + Global Def + Chaos Res",
+        "mods": [
+          "spirit",
+          "global_def",
+          "chaos_res"
+        ],
+        "u4": {
+          "url": "https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAACnVQy0rEQBD8laXPgziZJLr7A-LBi1dZwjjplcZ5OQ9ZCfPvdlaECG5f-lFd3UUtkIsuNcNhgRALBQ8HyGhq0q8WoYkLzvDLAuUrIqPazyDgRLZg-gFo5jGeoyVD5WYlTL0cVS-Hvez4xr8be6XuxvtBqWsLUnbqtlPdMEI7tqMAr936_ykkCmn36D_JrMrFr7CHxNJ2z_imLemtxAXwo1J06Mu0GW7KVD1OOZh3LJfeEfvQC3D6zLk19sFRNlfYJqRUY8H5j4snbTM7uMY3tyhf-2YBAAA",
+          "price": 26.0,
+          "curr": "div",
+          "src": "trade2:mor_u4:securable:n=9"
+        },
+        "c4": {
+          "url": "https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAACnVQy2rDMBD8lbBnESLLdpv8QOihl15DMKq8LUutR6VVSTH698gpBReavexjdnaHmSGx5pzgMIMPTN7BARKaHPXrhFDEDa_waQb-DlhR7UYQ8EYTY_wBaKxjvISJDPF2IQyt7FUru71s6o1_N_ZKPfSPnVL3FqRs1K5RTddDOZezAKft8v_ZR_Jx8-S-yCzKxa-wY6zSNi_4rifSa4kz4GemYNHxsBquypgdDsmbD-Rbb6n60Aqw-lJzKdUHS8ncYRsfYw6M4x8XOeZq4BJXX2z8_WUBAAA",
+          "price": 8.0,
+          "curr": "div",
+          "src": "trade2:mor_c4:securable:n=9"
+        },
+        "c5": {
+          "url": "https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAACnVQTWvDMAz9K0XnUOa4ydr-gbHDLr2WEjxHLaKJ7cly2Qj-73M6BhmsOknv6ePpTRDFSIqwn8AHIe9gDxFtYvM-IOTqzhf6OIF8BSyscT1UcKZBkH8I6guMn2EgS7KeB7qNavVGNTtVlx3_duy0fm63jdaPGpSq9VOt66aFfMqnCpwZ5_tvnsnz6tXdyM7Kq19hL1ykrQ54MQOZpcQJ8CNRGNFJtwAXKSeHXfT2inKvRyo-NDmX_0eK9sGU9cwpCPZ_3BNOxbg5vgHkkocJXQEAAA",
+          "price": 118.0,
+          "curr": "div",
+          "src": "trade2:mor_c5:securable:n=9"
+        }
+      },
+      {
+        "id": "mor_spirit_all_res_all_attr",
+        "label": "Spirit + All Res + All Attr",
+        "mods": [
+          "spirit",
+          "all_res",
+          "all_attr"
+        ],
+        "u4": {
+          "url": "https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAACnWQy2rDMBBFfyXMWoTIlmOcHyhddNNtCEaRJ2WoXtWjpBj9e-SEggvNbOZxZ4bDnSEmmXKEwwzOJ3IWDhBR5SDPGqGwu17l4wzpx2NVpZ2AwYV0wvAQaKpjvHpNitJ2ORgF37eCdwNv6o9_N5puaPcd73r-bKMVvWh6vusHKKdyYmClWQDeXCAXNq_2m9SCzn7JXkJl27zjh9Qk14wz4Fcmb9CmcTVclSFbHKNTn5juvaFqhGBg5LXmUqoRhqJ6cq1cCNknnP7YeJE6VguXuAG3Pp3FZwEAAA",
+          "price": 65.0,
+          "curr": "div",
+          "src": "trade2:mor_u4:securable:n=10"
+        },
+        "c4": {
+          "url": "https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAACnWQ22rDMAyGX6Xo2ow5cRrSFxi92E1vSwmeow2x-DBbHh3B7z6nY5DBqhsdfkl8_Ask1pwTHBbwgck7OEBCk6N-mRGKuOlVPi_AXwGrqt0EAl5pZow_Ak11jNcwkyF-WA9GJfetkt0gm_rj342mG9p9J7te3ttoVa-aXj72A5RLuQhw2q4Azz6Sj7uj-ySzootfsqdY2XYnfNMz6S3jAviRKVh0PG6GmzJmh2Py5h351luqRigBVl9rLqUaYSmZO9fGx5gD4_THRo65OrjGN7i3nVFmAQAA",
+          "price": 26.0,
+          "curr": "div",
+          "src": "trade2:mor_c4:securable:n=10"
+        },
+        "c5": {
+          "url": "https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAACnWQwWrDMAyGX6XoHEadxA3pC4wddul1lOA62hBLbFeWx0bwu8_pGGSw6iT9vyQ-_gWiGEkRjgv4IOQdHCGiTWwuE0Kubn6xXxaQr4DFNW6ECl5pEuQfg8Yi42eYyJI8rAdDqw5Nq3Sv6vLj341a981BK92pextN27V1p_ZdD_mczxU4M68Az57J8-7JfZBd0atfskcubLsTvpmJzJZxAbwmCjM6GTbipuXkcIjevqPc5plKEDrnEsBM0d65sp45BcHxT3zCqSS31jcN-GI0XgEAAA",
+          "price": 180.0,
           "curr": "div",
           "src": "trade2:mor_c5:securable:n=10"
+        }
+      },
+      {
+        "id": "mor_spirit_all_res_life",
+        "label": "Spirit + All Res + Life",
+        "mods": [
+          "spirit",
+          "all_res",
+          "life"
+        ],
+        "u4": {
+          "url": "https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAACnWQyWoDMQyGXyXobEo8S7YXCD300msJg-tRiqi32nJJGfzu9aQUJpDoouWXxMc_QWLFOcFhAh-YvIMDJNQ5qneDUMRVr_LbBPwTsKrKjSDgTIYx_gk01jFegiFN_DQfDJ3ctJ3s97KpP-5uNP2-3fSy38qHG9t1I3dNu1tDOZWTAKfsDPDiI_m4enbfpGd08U92jJVt9YofypBaMk6AX5mCRcfDYrgoY3Y4JK8_ka-9pWpEJ8CqS82lVCMsJf3gWvsYc2Acb2w8K5OqhXP8AhAErYZnAQAA"
+        },
+        "c4": {
+          "url": "https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAACnWQyUoEQQyGX2XIuZCpXmZ7AfHgxasMTVkdJdi1WJWSkabe3fSI0IKTS5Y_CR__DJkNlwynGUJkCh5OkNGWZF4mhKquusjPM_BXRFGNH0HBK02M6UegUcZ4iRNZ4rvlYOj0ru10f9SN_Ph3o-mP7a7X_V7f3NhvG31o2sMW6rmeFXjjFoDHkCikzYP_JLugq1-y-yRsmyd8MxOZNeMM-FEoOvQ8rIarMhWPQw72HfnaOxIjOgXOXCTXKkY4yvbGtQ0plcg4_rGRUxEHl_gG0HpOCGYBAAA"
+        },
+        "c5": {
+          "url": "https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAACnWQ3WrDMAyFX6XoOow6qfv3AmUXventKMF1tCGW2J4sj5Xgd6_TMshg1ZV0jiQ-zghRjKQI-xF8EPIO9hDRJjaXHiFXd7_YbyPINWBxjeuggnfqBflhUFdk_Ak9WZKX6aBdqXWzUnqn6vLj341a75q1Vnqjnm5slrXa1s12CfmczxU4M0wAR8_kefHqvslO6NUv2YEL2-KEH6YnM2ccAb8ShQGdtDNx1nJy2EZvP1Hu80AlCJ1zCWCgaJ9cWc-cgmD3Jz7hVJKb6gb0APp3XgEAAA"
+        }
+      },
+      {
+        "id": "mor_spirit_all_res_mana",
+        "label": "Spirit + All Res + Mana",
+        "mods": [
+          "spirit",
+          "all_res",
+          "mana"
+        ],
+        "u4": {
+          "url": "https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAACnVQy2rDQAz8laDzUljHTuL8QMmhl15LMNu1UkT31V1tSTH-98opBRcaXfQYjTTMBIUN1wLHCWJiigGOUNDWbF4dwqxuuMAvE_BXQkFNGEHBhRxj_gFolDFekyNL_LAQhlbvtq3uet3IjX83mq7f7jrd7fW9jV7rvW4OBzlxns8KgvHL_6eYKebNKXySXZSrX2GPWaRtnvHNODJriRPgR6XkMfCwGq7KXAMOJdp35FvvSXxoFXhzlTzP4oOnYu-wbcy5Jsbxj4sX44o4uMQ3jAVaOmYBAAA"
+        },
+        "c4": {
+          "url": "https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAACnVQy2rDQAz8laDzEljHTuL8QOmhl15DMJu1WkS9j-5qS4rxv0dOCLjQ6KLHaKRhRshsuGQ4jBAiU_BwgIy2JHMeECZ1wwU-jsC_EQU1vgcFHzQwpjtAvYzxEgeyxOuZ0NV6u6l10-pKbvy7UTXtZtvoZqefbbRa73S138uJ03RS4I2b_7-FRCGtXv0P2Vm5egh7SSJt9Y6fZiCzlDgCfheKDj13i-GiTMVjl4P9Qr71jsSHWoEzF8nTJD44yvYJ24aUSmTs_7jIqYiBc1wBYfzMmWUBAAA"
+        },
+        "c5": {
+          "url": "https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAACnVQwWrDMAz9laJzKDit26Y_MHroZddRgudoQyyxXVkuGyH_PqVjkMGqk6QnPT29EbI4KRmOI8QkFAMcIaMv7F57hKm64wq_jCBfCRV1oYMK3qgX5B-AOm3jZ-rJk6znhXZrdputsY2plePfido2m501dm8eTTTG7E19OCjFZbpUENww3z9HpsirU7iRn5VXv8KeWKWtnvHd9eSWEkfAa6E0YJB20VykXAK2OfoPlHs9kPpgp0n_Hyj7B1s-Mpck2P1xT7iocXN8A9kBSI1dAQAA"
+        }
+      },
+      {
+        "id": "mor_spirit_all_res_chaos_res",
+        "label": "Spirit + All Res + Chaos Res",
+        "mods": [
+          "spirit",
+          "all_res",
+          "chaos_res"
+        ],
+        "u4": {
+          "url": "https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAACnWQy2oDMQxFfyVobUrsGU9JfqBkkU23JQyORymifsWPkjL43-tJKUyh0UaPK4nDnSFllUuC_Qw-ZPIO9pBQl6jOBqGyu97ktxnyV8CmKjcBgwuZjPFHoKmN8RYMacpPy8HY86Hrudxx0X78uyHkrhskl8_80QbnotuKTsgB6qmeGDhlF4Cjj-Tj5uA-SS_o7JfsJTa2zSu-K0NqzTgDXgsFiy6Pq-GqjMXhmLz-wHzvLTUjegZW3VqutRlhKekH19rHWELG6Y-NF2VSs3CJb5FU7b9nAQAA",
+          "price": 82.0,
+          "curr": "div",
+          "src": "trade2:mor_u4:securable:n=10"
+        },
+        "c4": {
+          "url": "https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAACnWQ22rDMAyGX6Xo2pTZiTPaFxi72M1uSwmeow2x-DBbHh3B7z6nY5DBqhsdfkl8_AtkNlwyHBcIkSl4OEJGW5J5mRGquOpNPi3AXxGbavwEAl5pZkw_Ak1tjJc4kyXerwdjL4eul_ogVfvx74bSh27QUt_LWxtSqu5OdUoPUM_1LMAbtwI8hUQh7R79J9kVXfySPaTGtnvGNzOT2TIugB-FokPP42a4KVPxOOZg35GvvaNmRC_AmUvLtTYjHGV749qGlEpknP7YyKk0B9f4BjM5rUtmAQAA",
+          "price": 30.0,
+          "curr": "div",
+          "src": "trade2:mor_c4:securable:n=9"
+        },
+        "c5": {
+          "url": "https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAACnWQwWrDMAyGX6XoHMrs1BntC4wedtl1lOA62hBLbE-Wy0bwu9fpGGSw6iT9vyQ-_hmSWMkJDjOEKBQ8HCChy2zPI0Jpbn61X2eQ74jVtX6ABt5oFOQfg4Yq41ccyZFsl4N-p7p2p8xe6frj3w1t9m1nlHlU9zaU0u2DbrXpoJzKqQFvpwXgOTAF3hz9hdyC3vySPXFl27zgux3JrhlnwM9McUIv_UpctZw99im4D5TbPFENwpRSA5gouTtXLjDnKDj8iU841-SWugKf-3BsXgEAAA",
+          "price": 225.0,
+          "curr": "div",
+          "src": "trade2:mor_c5:securable:n=10"
+        }
+      },
+      {
+        "id": "mor_spirit_all_attr_life",
+        "label": "Spirit + All Attr + Life",
+        "mods": [
+          "spirit",
+          "all_attr",
+          "life"
+        ],
+        "u4": {
+          "url": "https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAACnWQy2oDMQxFfyVobcrY43aS_EDoIptsSxhcj1JE_aofJWXwv9eTUphCo40eVxKHO0PKKpcE-xl8yOQd7CGhLlG9GoTKbnqTX2bIXwGbqtwEDC5kMsYfgaY2xmswpCk_LAej5E-95I87LtqPfzd6OUgx8G7Y3dsQQyf4VvTbDuq5nhk4ZReAo4_k4-bZfZJe0Nkv2SE2ts0J35QhtWacAT8KBYsuj6vhqozF4Zi8fsd86y01IyQDq64t19qMsJT0nWvtYywh4_THxosyqVm4xDd-VDElZwEAAA"
+        },
+        "c4": {
+          "url": "https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAACnWQ20oEMQyGX2XJdZFppzq7-wLihTfeyjLUTpTg9GCbysrQd7ezIozg5iaHPwkf_wKZDZcMxwVCZAoejpDRlmReZoQqLnqTnxfgr4hNNX4CAa80M6YfgaY2xnOcyRLfrAejlne9lrcHqdqPfzd6PWg1yG44XNtQQ6fkXvX7DuqpngR441aAx5AopN2D_yS7ootfsvvU2HZP-GZmMlvGBfCjUHToedwMN2UqHscc7DvypXfUjNACnDm3XGszwlG2V65tSKlExumPjZxKc3CNb7JgHihmAQAA"
+        },
+        "c5": {
+          "url": "https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAACnWQwWrDMAyGX6XoHEbspE3bFxg79LLrKMFztCGW2K4sj43gd6_TMchg1Un6f0l8_DNEMZIiHGfwQcg7OEJEm9i8jgi5uvnFfplBvgMW17gBKnijUZB_DBqKjF9hJEvysBz0rdo1rdoelC4__t1o2q7Vnaq7w70N3dVa7XWzryGf87kCZ6YF4OSZPG-e3CfZBb36JXvkwrZ5xnczklkzzoCXRGFCJ_1KXLWcHPbR2w-U2zxRCWKbcwlgomjvXFnPnILg8Cc-4VSSW-oKJLV6fV4BAAA"
+        }
+      },
+      {
+        "id": "mor_spirit_all_attr_mana",
+        "label": "Spirit + All Attr + Mana",
+        "mods": [
+          "spirit",
+          "all_attr",
+          "mana"
+        ],
+        "u4": {
+          "url": "https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAACnVQy2rDQAz8laDzErrOJo7zA6WHXnItwWzXShHdV_dREoz_PXJKwYVGFz1GIw0zQi661AyHEUIsFDwcIKOpSb9bhEnccYbfRijXiIxqP4CAM9mC6Qeggcd4iZYMlfVM6JXcbZTcdrLhG_9ubFSrmlY-td2jjU7KVjb7PZ84TScBXrv5_2tIFNLqxX-TmZWLX2HPiaWtjvihLemlxBHwq1J06Eu_GC7KVD32OZhPLPfeEfugBDh94TxN7IOjbB6wTUipxoLDHxfP2mZ2cI4b7h8KGmYBAAA"
+        },
+        "c4": {
+          "url": "https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAACnVQy2rDQAz8laDzUrrOto7zA6GHXHItwWzXahH1PrqrLSnG_145peBCo4seo5GGmaCw5VpgP0FMTDHAHgq6mu3LiDCrKy7w8wT8lVBQGwZQ8EojY_4BaJAxXtJIjvhuIfRGP26Nfuh0Izf-3dia1jStvm-7Wxud1q1udjs5cZ7PCoL1y_9jzBTz5il8kluUq19hhyzSNid8syPZtcQJ8KNS8hi4Xw1XZa4B-xLdO_K19yQ-GAXeXiTPs_jgqbgbbBdzrolx-OMi5yoGLvENFC1TpmUBAAA"
+        },
+        "c5": {
+          "url": "https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAACnVQwWrDMAz9laJzGHWaNk1_oOzQS6-jBM_Rhlhie7I8VkL-vUrHIINVJ0lPenp6IySxkhMcRghRKHg4QEKX2b72CFNxxxV-GUGuERW1voMC3qgX5B-AOm3jd-zJkTzNC21ldpvKbBtTKse_E5uqrsrarOvm0URjTG3K_V4pLtOlAG-H-f4pMAVePfsvcrPy4lfYkVXa6ozvtie7lDgCfmaKA3ppF81Fytljm4L7QLnXA6kP22nS_wdK7sGWC8w5CnZ_3BPOatwcN1f2Uw1dAQAA"
+        }
+      },
+      {
+        "id": "mor_spirit_all_attr_chaos_res",
+        "label": "Spirit + All Attr + Chaos Res",
+        "mods": [
+          "spirit",
+          "all_attr",
+          "chaos_res"
+        ],
+        "u4": {
+          "url": "https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAACnWQy2oDMQxFfyVobUrscTIkP1CyyKbbEgbXowRRv-JHSRn87_WkFKaQaKPHlcThTpCyyiXBfgIfMnkHe0ioS1QfBqGyu97k9wnyd8CmKjcCgzOZjPFXoLGN8RYMacov88Eg-baTfLPjov14uNHJXoqer_vdsw3ORbcWndhsoZ7qiYFTdgY4-kg-rg7ui_SMzv7IXmNjW73hRRlSS8YJ8FooWHR5WAwXZSwOh-T1J-Z7b6kZIRlYdWu51maEpaSfXGsfYwkZx382npVJzcI5fgD_BHEcZwEAAA",
+          "price": 11.0,
+          "curr": "div",
+          "src": "trade2:mor_u4:securable:n=8"
+        },
+        "c4": {
+          "url": "https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAACnWQy2oDMQxFfyVobULscTIkP1C66KbbEAbXoxbR8aO2XFIG_3s9KYUpNNrocSVxuDNkNlwynGYIkSl4OEFGW5J5mRCquOlNPs_AXxGbavwIAl5pYkw_Ao1tjNc4kSXeLgeDlodOy_1Rqvbj341O91r1ctcf721Iqbqd6tT-APVSLwK8cQvAU0gU0ubRf5Jd0MUv2UNqbJtnfDMTmTXjDPhRKDr0PKyGqzIVj0MO9h351jtqRmgBzlxbrrUZ4SjbO9c2pFQi4_jHRk6lObjEN1Ej_WtmAQAA",
+          "price": 5.0,
+          "curr": "div",
+          "src": "trade2:mor_c4:securable:n=10"
+        },
+        "c5": {
+          "url": "https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAACnWQwWrDMAyGX6XoHEbtJA3tC4weetl1lOA52hBLbFeWx0bwu89pKWSw6iT9vyQ-_hmiGEkRDjP4IOQdHCCiTWzeRoRcXf1iv84gPwGLa9wAFbzTKMg3g4Yi43cYyZI8LQd9o3Z1o9q90uXHvxt10zW6U9tu_2hDKV1vda3bHeRzPlfgzLQAnDyT583RfZFd0Ks72TMXts0LfpiRzJpxBrwkChM66VfiquXksI_efqJc54lKEG3OJYCJon1wZT1zCoLDn_iEU0luqV9PTvBmXgEAAA",
+          "price": 40.0,
+          "curr": "div",
+          "src": "trade2:mor_c5:securable:n=8"
+        }
+      },
+      {
+        "id": "mor_spirit_life_mana",
+        "label": "Spirit + Life + Mana",
+        "mods": [
+          "spirit",
+          "life",
+          "mana"
+        ],
+        "u4": {
+          "url": "https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAACnVQy2oCQRD8FenzIM64ias_IDl48SqyTGbb0GRemUdQlv13ew2BDcS-9KO6uosaIBddaobdACEWCh52kNHUpN8twigeOMOnAcotIqPa9yDgQrZg-gGo5zFeoyVDZTkRuka-rhv5spWKb_y7oTYrJVu1blfPNrZSbqRqWz5xHs8CvHbT_0NIFNLizX-TmZSLX2H7xNIWR_zQlvRc4gD4VSk69KWbDWdlqh67HMwnlkfviH1oBDh95TyO7IOjbJ6wTUipxoL9Hxcv2mZ2cIo7nSZ1w2YBAAA"
+        },
+        "c4": {
+          "url": "https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAACnVQy2oDMQz8laCzKbGzaTb5gdJDL72WsDhetYiuH7XlkrDsv1ebUNhCo4seo5GGGaGw5VrgMEJMTDHAAQq6mu1pQJjUFRf4bQS-JBTUhh4UvNPAmG8A9TLGcxrIET_MhK7Rj5tGb_fayI1_N8xubXRrNu363sZe6502bSsnjtNRQbB-_v8SM8W8eg7f5Gbl6lfYUxZpq1f8sAPZpcQR8KtS8hi4WwwXZa4BuxLdJ_K19yQ-NAq8PUueJvHBU3F32C7mXBNj_8dFzlUMnOMH_YIwD2UBAAA"
+        },
+        "c5": {
+          "url": "https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAACnVQTWvDMAz9K0XnUGr3K-0fGDvs0usowXW0IZbYniyPjZD_XqVlkMGqk6QnPT29AbI4KRmOA8QkFAMcIaMv7C4dwljdcIVfB5CfhIq60EIFb9QJ8h2gVtv4nTryJMtpodmY3XpjtgdjlePfCbtfWVPbdb16NHEwZm9sXSvFeTxXEFw_3X-JTJEXz-GL_KS8-hX2xCptccJ315GbSxwAPwulHoM0s-Ys5RKwydF_oNzqntSH7Tjq_z1l_2DLR-aSBNs_7gkXNW6KK7vHC89dAQAA"
+        }
+      },
+      {
+        "id": "mor_spirit_life_chaos_res",
+        "label": "Spirit + Life + Chaos Res",
+        "mods": [
+          "spirit",
+          "life",
+          "chaos_res"
+        ],
+        "u4": {
+          "url": "https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAACnWQ20oDMRCGX6XMdZBNdltrX6B44Y23UpaYncpgTiYTqSx5d7MVYQU7N3P4Z4aPf4bMmkuGwwwhMgUPB8hoStKvFqGKq97klxn4K2JTtZ9AwJksY_oRaGpjvERLhvhuORgHuesHuX2Qqv34d0Pdd0ruVb_vbm1IqfpO9Wq7g3qqJwFeuwXgKSQKafPoP8ks6OKX7Jga2-YZ37QlvWacAT8KRYeex9VwVabicczBvCNfe0fNiEGA05eWa21GOMrmxrUJKZXIOP2x8axtbhYu8Q1AW6TVZwEAAA"
+        },
+        "c4": {
+          "url": "https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAACnWQ22rDMAyGX6Xo2pTYSbuuLzB2sZvejhJcRxti8WG2PFqC371OyyCDVTc6_JL4-CdIrDkn2E_gA5N3sIeEJkd9GhGKuOlVfp-ALwGrqt0AAj5oZIx3gYY6xnMYyRCv54O-k9u2k5tnqeqPfzfUU6PkTrW75tGGlKptVKs2WyjHchTgtJ0B3nwkH1ev7ofMjC5-yV5iZVsd8FOPpJeME-B3pmDRcb8YLsqYHfbJmy_kW2-pGtEJsPpccynVCEvJPLg2PsYcGIc_NnLM1cE5riIagrJmAQAA"
+        },
+        "c5": {
+          "url": "https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAACnWQwWrDMAyGX6XoHEbsNF3XFyg79NLrKMF1tCGW2J4sj5Xgd6_TMshg1Un6f0l8_BNEMZIi7CbwQcg72EFEm9icB4Rc3fxiv00gl4DFNa6HCt5pEOS7QX2R8ScMZEme5oNurTbNWrUvSpcf_27o51qrrW629aMNpXRT60a3G8infKrAmXEGOHgmz6tX9012Rq9-yfZc2FZH_DADmSXjBPiVKIzopFuIi5aTwy56-4lym0cqQbQ5lwBGivbBlfXMKQj2f-ITTiW5ua4tuI7PXgEAAA"
+        }
+      },
+      {
+        "id": "mor_spirit_mana_chaos_res",
+        "label": "Spirit + Mana + Chaos Res",
+        "mods": [
+          "spirit",
+          "mana",
+          "chaos_res"
+        ],
+        "u4": {
+          "url": "https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAACnVQy2oDMQz8laCzKbV3kyb5gdBDLrmWsLhepYj6VVsuKYv_vd6UwhYaXfQYjTTMBJk1lwz7CUJkCh72kNGUpF8tQhU3vMEvE_BXxIZqP4KAC1nG9APQ2MZ4jZYM8cNMGHq56Xq53knVbvy7sZPySart9u6ClKp7VJ1ab6Ce61mA127-fwyJQlo9-08ys3LxK-yQmrTVCd-0Jb2UOAF-FIoOPQ-L4aJMxeOQg3lHvvWOmg-9AKevLdfafHCUzR22CSmVyDj-cfGibW4OzvENVzG0hGYBAAA"
+        },
+        "c4": {
+          "url": "https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAACnVQy04DMQz8lcrnCJHstrT9AcSBC1dUrULWIIvNg8RBRav8O94ipEWivvgxHns0MxS2XAscZ4iJKQY4QkFXs32ZEJq64AI_z8BfCQW1YQQFrzQx5h-ARhnjOU3kiG8WwtDrXdfr7UEbufHvxkHrO232-6sLWpvu1nRmu4N2aicFwfrl_2PMFPPmIXySW5SrX2H3WaRtnvDNTmTXEmfAj0rJY-BhNVyVuQYcSnTvyJfek_jQK_D2LLk18cFTcVfYLuZcE-P4x0XOVQxc4hsTN-h8ZQEAAA"
+        },
+        "c5": {
+          "url": "https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAACnVQTWvDMAz9K0XnMGanydr-gbJDL72OEjxHG2KJ7cly6Qj-73MyBhmsOknv6ePpTRDFSIpwmMAHIe_gABFtYvM6IORq4Qv9MoF8BSyscT1U8EaDIP8Q1BcYb2EgS_IwD3Rb1dZb1eyVLjv-7dgr9aT0bne3QSldP-paNy3kS75U4Mw43z95Js-bZ3clOyuvfoUduUjbnPHdDGTWEifAz0RhRCfdClylnBx20dsPlKUeqfjQ5Fz-HynaO1PWM6cg2P9xTzgV4-b4BgBV0UBdAQAA"
+        }
+      },
+      {
+        "id": "mor_global_def_all_res_all_attr",
+        "label": "Global Def + All Res + All Attr",
+        "mods": [
+          "global_def",
+          "all_res",
+          "all_attr"
+        ],
+        "u4": {
+          "url": "https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAACnVQy2rDMBD8lbBnUeLIjur8QMghl1xLMKq8KUv1ih4lxejfI6cUXGj2so_Z2R1mgphkyhF2EzifyFnYQUSVg3zXCIU98Aq_TZC-PVZU2hEYXEgnDD8AjXWMN69JUXqZCUPPudi-dpzXE_8ubLqeb7umE82zDd6KdiOateihnMuZgZVm_n90gVxYHewXqVk5-xW2D1Xa6oQfUpNcSpwAr5m8QZuGxXBRhmxxiE59Ynr0hqoPLQMjbzWXUn0wFNUTtnIhZJ9w_OPiRepYHZzjDga5SFBmAQAA"
+        },
+        "c4": {
+          "url": "https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAACnVQy2rDMBD8lbBnUeLIjur8QOkhl15LMIq8LUutR6RVSTH698opBReavexjdnaHmSGx5pzgMIMPTN7BARKaHPV5Qijihlf4dQb-ClhR7UYQ8EYTY_wBaKxjvIaJDPHDQhh6KdX-sZOynvh3Ydf1ct81nWrubchWtTvVbFUP5VROApy2y_-jj-Tj5tl9klmUi19hT7FK27zgu55IryXOgJdMwaLjYTVclTE7HJI3H8i33lL1oRVg9bXmUqoPlpK5wzY-xhwYxz8ucszVwCW-AXCEUDtlAQAA",
+          "price": 19.0,
+          "curr": "div",
+          "src": "trade2:mor_c4:securable:n=10"
+        },
+        "c5": {
+          "url": "https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAACnVQTU_DMAz9K5PPFaLLstD9gYnDLruiqQqpQRZtEhwHgar8d9IhpCIxn-z3_PH8ZkhiJSc4zBCiUPBwgIQus30eEUpz5Sv9NIN8Rays9QM08EKjIP8QNFQYP-NIjuRuGeg7pcz-QStVV_zbsNWd2utWm_ZWh9qZ3da096aDcimXBrydlvunwBR48-g_yC3Km19hR67SNmd8tSPZtcQZ8D1TnNBLvwJXKWePfQruDeVaT1R90KXU_ydK7saUC8w5Cg5_3BPO1bglvgEQ27hpXQEAAA",
+          "price": 160.0,
+          "curr": "div",
+          "src": "trade2:mor_c5:securable:n=9"
+        }
+      },
+      {
+        "id": "mor_global_def_all_res_life",
+        "label": "Global Def + All Res + Life",
+        "mods": [
+          "global_def",
+          "all_res",
+          "life"
+        ],
+        "u4": {
+          "url": "https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAACnVQy2rDMBD8lbBnUWIrjp38QOmhl1xLMKq8KUv1qrQqKUb_Xjml4EKzl33Mzu4wMyRWnBMcZ_CByTs4QkKdo3o1CEXc8Aq_zMBfASuq3AQCLmQY4w9AUx3jNRjSxA8LYTxI2e-HTsp64t-FtjvIfdd0fXN3o9-2zdDKYQvlXM4CnLLL_2cfycfNk_skvSgXv8IeY5W2OeGbMqTWEmfAj0zBouNxNVyVMTsck9fvyLfeUvVhJ8Cqa82lVB8sJX2HrX2MOTBOf1y8KJOqg0t8A6GDeBNmAQAA"
+        },
+        "c4": {
+          "url": "https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAACnVQy2rDMBD8lbBnUWKrjp38QOghl1xLMIq8LUutR6VVSTD698gJBReavexjdnaHmSCy4hRhN4HzTM7CDiLqFNR5RMjijhf4fQK-eiyosgMI-KCRMTwAGsoYL34kTfwyE_qtlO2ma6QsJ_5dqJut3DRV01ZPN9p1XXW17NaQT_kkwCoz_z-4QC6s3uwP6Vm5-BW2D0Xa6oifaiS1lDgBfifyBi33i-GiDMliH53-Qr73hooPrwKMupScc_HBUNRP2NqFkDzj8MdFDqkYOMcNGEmDYmUBAAA"
+        },
+        "c5": {
+          "url": "https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAACnVQTWvDMAz9K0XnUJoYN2n_wOihl11HCZ6jDbHEdmW5bAT_9zkdgwxWnaT39PH0ZohiJEU4zuCDkHdwhIg2sXkdEXJ15wv9MoN8BSyscQNU8EajIP8QNBQYP8NIlmS7DPQHpdp9p5UqK_5taPRB7XWt2_phR7tr6q5R3Q7yJV8qcGZa7p89k-fNyd3ILsqrX2FPXKRtnvHdjGTWEmfAa6IwoZN-Ba5STg776O0Hyr2eqPigcy7_TxTtgynrmVMQHP64J5yKcUt8A-kjICpdAQAA"
+        }
+      },
+      {
+        "id": "mor_global_def_all_res_mana",
+        "label": "Global Def + All Res + Mana",
+        "mods": [
+          "global_def",
+          "all_res",
+          "mana"
+        ],
+        "u4": {
+          "url": "https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAACnVQy2rDMBD8lbBnUZAVx3Z-oPTQS64hGEXelKV6RY-SYvTvlRMKLjR72cfs7A4zQ0wy5Qj7GZxP5CzsIaLKQZ41QmF3vMLHGdK3x4pKOwGDC-mE4QHQVMd485oUpZeFMA5CdLu-FaKe-HehaQexa3nb8WcbA-cdb_q-gXIqJwZWmuX9uwvkwubNfpFahLNfXa-hKtsc8ENqkmuFM-A1kzdo07garsqQLY7RqU9M995QtWHLwMhbzaVUGwxF9YStXAjZJ5z-mHiROlYDl_gBRDaXUGUBAAA"
+        },
+        "c4": {
+          "url": "https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAACnVQy2rDMBD8lbBnEZBVx3Z-oOTQS68hGFXelqXWo9KqpBj9e-WUggvNXvYxO7vDLJBYc05wXMAHJu_gCAlNjvplRijihlf4vAB_BayodhMIeKWZMf4ANNUxXsNMhni_EsZBqe7Qt0rVE_8uNO2gDq1sO3lvY5Cyk03fN1Au5SLAabu-f_KRfNyd3CeZVbj41fUYq7LdM77pmfRW4QL4kSlYdDxuhpsyZodj8uYd-dZbqjY8CLD6WnMp1QZLydxhGx9jDozTHxM55urfGt9wxt_kZAEAAA"
+        },
+        "c5": {
+          "url": "https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAACnVQy2rEMAz8lUXnUHCMN8n-QOlhL72WJbiOWkQT25Xl0hL873W2FFLo6iTN6DGaFZJYyQlOK4QoFDycIKHLbJ9nhNJc-Uo_rSBfEStr_QQNvNAsyD8ETRXGzziTI7nbBsZB6-7YG63rin8bWjPoo1GmU7c6BqU61fZ9C-VSLg14u2znz4Ep8OHBf5DbhDe_uu65Kjs84qudye4VroDvmeKCXsYduEs5exxTcG8o13qhaoMppb6_UHI3plxgzlFw-mOecK6-bfENIx5wP1wBAAA"
+        }
+      },
+      {
+        "id": "mor_global_def_all_res_chaos_res",
+        "label": "Global Def + All Res + Chaos Res",
+        "mods": [
+          "global_def",
+          "all_res",
+          "chaos_res"
+        ],
+        "u4": {
+          "url": "https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAACnVQy04DMQz8lcrnCLGbZkv7A4gDl15RtQpZF1nkReKgolX-nWwR0iJRX_wYjz2aGTJrLhkOM4TIFDwcIKMpSb9ahCqueINfZuCviA3VfgIBZ7KM6QegqY3xEi0Z4ruFMO6l3A0PSsp24t-FXu3loDq1625tdF0v73vZqwHqqZ4EeO2W_88hUUibJ_9JZlEufoU9piZtc8Q3bUmvJc6AH4WiQ8_jargqU_E45mDeka-9o-bDVoDTl5ZrbT44yuYG24SUSmSc_rh41jY3B5f4BiDTOCpmAQAA",
+          "price": 46.0,
+          "curr": "div",
+          "src": "trade2:mor_u4:securable:n=9"
+        },
+        "c4": {
+          "url": "https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAACnVQy2rDMBD8lbBnUWKrcpr8QOghl1xLMIq8LUutR6VVSTD698gpBReavexjdnaHmSCx5pxgN4EPTN7BDhKaHPV5RCjijlf4bQK-BqyodgMIeKeRMf4ANNQxXsJIhvhpJvRbKTfdi5Kynvh3oVVb2alGbZpHG03TynUrW9VBOZWTAKft_P_gI_m4enXfZGbl4lfYPlZpqyN-6JH0UuIE-JUpWHTcL4aLMmaHffLmE_neW6o-PAuw-lJzKdUHS8k8YBsfYw6Mwx8XOeZq4Bw3-wpgIWUBAAA",
+          "price": 16.0,
+          "curr": "div",
+          "src": "trade2:mor_c4:securable:n=9"
+        },
+        "c5": {
+          "url": "https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAACnVQ22rDMAz9laLnMJYYp5cfKH3Yy15HCZ6jFtHE9mR5bAT_-5yOQgqtnqRzdDk6E0QxkiLsJvBByDvYQUSb2HwOCLm68oX-mEB-AxbWuB4qONEgyP8E9QXGnzCQJXmZB7qtUut2o5UqKx42NHqrWl3rdf2so64b9dqoRreQj_lYgTPjfP_NM3leHdw32Vl5dRO25yJt9Y5nM5BZSpwAvxKFEZ10C3CRcnLYRW8vKNd6pOKDzrn8P1K0T6asZ05BsL9zTzgV4-b4A4LYqjFdAQAA",
+          "price": 140.0,
+          "curr": "div",
+          "src": "trade2:mor_c5:securable:n=8"
+        }
+      },
+      {
+        "id": "mor_global_def_all_attr_life",
+        "label": "Global Def + All Attr + Life",
+        "mods": [
+          "global_def",
+          "all_attr",
+          "life"
+        ],
+        "u4": {
+          "url": "https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAACnVQy2rDMBD8lbBnURzLjZz8QOghl1xLMIq8KUv1qh4lwejfI6cUXGj2so_Z2R1mgphkyhF2EzifyFnYQUSVgzxrhMIeeIXfJ0g3jxWVdgQGF9IJww9AYx3j1WtSlF5mwrDlXGz6V87riX8XeCe6VqwbsX220YqmXfct7xsop3JiYKWZ_x9cIBdWb_ab1Kyc_QrbhyptdcQPqUkuJU6AX5m8QZuGxXBRhmxxiE59Ynr0hqoPHQMjrzWXUn0wFNUTtnIhZJ9w_OPiRepYHZzjDs_T5LBmAQAA"
+        },
+        "c4": {
+          "url": "https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAACnVQy2rDMBD8lbBnURzLjZz8QOkhl15LMKq8LUutR6RVSTH698gpBReavexjdnaHmSGx5pzgMIMPTN7BARKaHPXbhFDEDa_w6wz8HbCi2o0g4J0mxvgD0FjHeAkTGeKHhTDspVS7_lHKeuLfBdmprlXbRu3vbbSqabd9K_sGyqmcBDhtl_9HH8nHzbP7IrMoF7_CnmKVtnnBDz2RXkucAc-ZgkXHw2q4KmN2OCRvPpFvvaXqQyfA6kvNpVQfLCVzh218jDkwjn9c5JirgUtcAXpT00JlAQAA"
+        },
+        "c5": {
+          "url": "https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAACnVQTWvDMAz9K0XnUNK4rdP-gbHDLr2OEjxHG2KJ7cnyaAn-73U6BhmsOknv6ePpTRDFSIpwnMAHIe_gCBFtYvM2IOTqzhf6dQK5BiyscT1U8E6DIP8Q1BcYL2EgS7KeB7qDUnrf7pQqK_5tUFu9bfSm1odHHY2um03bqLaGfM7nCpwZ5_svnsnz6tl9k52VV7_CnrhIW53wwwxklhInwK9EYUQn3QJcpJwcdtHbT5R7PVLxYZdz-X-kaB9MWc-cgmD_xz3hVIyb4wY5lqAgXQEAAA"
+        }
+      },
+      {
+        "id": "mor_global_def_all_attr_mana",
+        "label": "Global Def + All Attr + Mana",
+        "mods": [
+          "global_def",
+          "all_attr",
+          "mana"
+        ],
+        "u4": {
+          "url": "https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAACnVQy2rDMBD8lbBnEWrLiez8QOmhl1xLMKq8KUv1qh4lwejfI6cUXGj2so_Z2R1mhphkyhEOMzifyFk4QESVg3zXCIXd8Qq_zZCuHisq7QQMzqQThh-ApjrGi9ekKG0XwjhwLvb9jvN64t8F3omuFc2TGB5tDE0jmrbvWyincmJgpVnev7pALmxe7DepRTj71fUcqrLNET-kJrlWOAN-ZfIGbRpXw1UZssUxOvWJ6d4bqjZ0DIy81FxKtcFQVA_YyoWQfcLpj4lnqWM1cIkbJizHcGUBAAA"
+        },
+        "c4": {
+          "url": "https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAACnVQy2rDMBD8lbBnUWrLrez8QOghl1xLMKq8LUutR6VVSTH698opBReavexjdnaHWSCx5pxgv4APTN7BHhKaHPXLjFDEFa_w8wL8FbCi2k0g4JVmxvgD0FTHeAkzGeK7lTAOUqrH_kHKeuLfBdmprlXNvRpubQxNo5q271so53IW4LRd3x99JB93T-6TzCpc_Oo6xKpsd8I3PZPeKlwAPzIFi47HzXBTxuxwTN68I197S9WGToDVl5pLqTZYSuYG2_gYc2Cc_pjIMVf_1vgGBRdA22QBAAA"
+        },
+        "c5": {
+          "url": "https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAACnVQTWvDMAz9K0XnUJa4nZP-gbLDLruWEjxHG2KJ7cnyWAn-73U6BhmsOknv6ePpzRDFSIpwmMEHIe_gABFtYvM6IuTqxhf6NINcAhbWuAEqeKNRkH8IGgqM32EkS7JdBvpOKf3Y7pUqK_5tUDu9a3T9oLt7HV1d67pp2wbyOZ8rcGZazj97Js-bJ_dFdhFe_eo6clG2ecF3M5JZK5wBPxOFCZ30K3CVcnLYR28_UG71RMWGfc7l_YmivTNlPXMKgsMf84RT8W2JK63pa79cAQAA"
+        }
+      },
+      {
+        "id": "mor_global_def_all_attr_chaos_res",
+        "label": "Global Def + All Attr + Chaos Res",
+        "mods": [
+          "global_def",
+          "all_attr",
+          "chaos_res"
+        ],
+        "u4": {
+          "url": "https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAACnVQy2rDMBD8lbBnUWLLiZP8QOmhl15LMKq8KUv1qrQqCUb_Hjml4EKyl33Mzu4wEyRWnBMcJvCByTs4QEKdo_owCEXc8Aq_T8CXgBVVbgQBJzKM8RegsY7xHAxp4qeZMOyl7Le7jZT1xN0F2fVd2zfrfv9oo2lauW5lu9lCOZajAKfs_P_VR_Jx9eJ-SM_KxZ-w51ilrd7wUxlSS4kT4HemYNHxsBguypgdDsnrL-Rbb6n60Amw6lxzKdUHS0k_YGsfYw6M4z8XT8qk6uAcV06DpIlmAQAA",
+          "price": 6.0,
+          "curr": "div",
+          "src": "trade2:mor_u4:securable:n=10"
+        },
+        "c4": {
+          "url": "https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAACnVQy2rDQAz8laDzUmKvEzf5gdBDL72WYLZrtYh6H93VlhSz_145peBCo4seo5GGmSGz4ZLhOEOITMHDETLakszLhFDVFRf4eQb-iiio8SMoeKWJMf0ANMoYL3EiS3y3EIaD1v3-fqe1nPh3QXd91_bNtj_c2miaVm9b3e72UM_1rMAbt_x_DIlC2jz4T7KLcvUr7JRE2uYJ38xEZi1xBvwoFB16HlbDVZmKxyEH-4587R2JD50CZy6SaxUfHGV7g21DSiUyjn9c5FTEwCW-AZkQMAFlAQAA",
+          "price": 2.0,
+          "curr": "div",
+          "src": "trade2:mor_c4:securable:n=8"
+        },
+        "c5": {
+          "url": "https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAACnVQTWvDMAz9K0XnUJo4adb-gbHDLr2OEjxHK6KJ7cny2Aj-73NaCim0Oknv6ePpTRBESwywn8B5IWdhDwFNZP05IKTiwmf6YwL585hZbXso4IsGQb4S1GcYf_1AhmQ9D3Q7pdrtS6NUXvGwQdVtXbXlpt096yjLSm0qVTVbSMd0LMDqcb7_7pgcr97sD5lZeXET9spZ2uqAJz2QXkqcAL8j-RGtdAtwkXK02AVnziiXeqTsQ5NS_n-kYJ5MGcccvWB_555wzMbN8Q9SbSo7XQEAAA",
+          "price": 26.0,
+          "curr": "div",
+          "src": "trade2:mor_c5:securable:n=10"
+        }
+      },
+      {
+        "id": "mor_global_def_life_mana",
+        "label": "Global Def + Life + Mana",
+        "mods": [
+          "global_def",
+          "life",
+          "mana"
+        ],
+        "u4": {
+          "url": "https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAACnVQy2oDMQz8laCzKVk77Tr5gdJDLrmWsLhepYj6FT9KwuJ_jzelsIVGFz1GIw0zQcoqlwS7CXzI5B3sIKEuUX0YhMrueIPfJ8jXgA1VbgQGJzIZ4w9AYxvjJRjSlJ9mwrAVon-Rz0K0E_8u8H7NO8mFXD_a2HZd33EpOdRjPTJwys7v9z6Sj6s39016Fs5-db3Gpmx1wE9lSC0VToDnQsGiy8NiuChjcTgkr78w33tLzYYNA6suLdfabLCU9AO29jGWkHH8Y-JJmdQMnOMGVRW4qWUBAAA"
+        },
+        "c4": {
+          "url": "https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAACnVQy04DMQz8lcrnCHUTYNP-QMWhl15RtQpZgyw2DxIHFa3y72SLkBaJ-uLHeOzRzJDZcMmwnyFEpuBhDxltSeZlQqjiijf4eQb-ithQ40cQ8EoTY_oBaGxjvMSJLPHdQhh2SvWP-kGpduLfBdlvZael0ttbG7uu6zuptYR6rmcB3rjl_TEkCmnz5D_JLsLFr65Daso2J3wzE5m1whnwo1B06HlYDVdlKh6HHOw78rV31Gy4F-DMpeVamw2Osr3BtiGlEhnHPyZyKs2_Jb4B7LgjcmQBAAA"
+        },
+        "c5": {
+          "url": "https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAACnVQTWvDMAz9K0XnMBqbLm7_wNhhl15HCa6jDbHEdmV5bAT_9zodgwxWnaT39PH0ZkhiJSc4zBCiUPBwgIQusz2PCKW58ZV-nUG-I1bW-gEaeKNRkH8IGiqMX3EkR_KwDPR7rbtHs9O6rvi3QXVb1RqlzfZex75tu1YZo6CcyqkBb6fl_EtgCrx59p_kFuHNr64nrso2R3y3I9m1whnwkilO6KVfgauUs8c-BfeBcqsnqjbsSqnvT5TcnSkXmHMUHP6YJ5yrb0tcAUHYM31cAQAA"
+        }
+      },
+      {
+        "id": "mor_global_def_life_chaos_res",
+        "label": "Global Def + Life + Chaos Res",
+        "mods": [
+          "global_def",
+          "life",
+          "chaos_res"
+        ],
+        "u4": {
+          "url": "https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAACnVQy0oDQRD8ldDnQXZnTLLmB4IHL14lLONsRxrn5Twkssy_2xsRVjB96Ud1dRc1Qy661AyHGUIsFDwcIKOpSb9ahCauOMMvM5SviIxqP4GAM9mC6Qegicd4iZYMlbuFMD4otd8NW6X4xL8Lct_JfpBq6G5t9L1UnVRyu4N2aicBXrvl_1NIFNLm0X-SWZSLX2HHxNI2z_imLem1xBnwo1J06Mu4Gq7KVD2OOZh3LNfeEftwL8DpC-fW2AdH2dxgm5BSjQWnPy6etc3s4BLf8dxxQGYBAAA"
+        },
+        "c4": {
+          "url": "https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAACnVQy2rDMBD8lbBnUWwpDzc_UHrIJdcSjCJvy1LrEWlVUoz-PXJKwYVmL_uYnd1hJkisOSfYT-ADk3ewh4QmR30eEYq44xV-m4C_A1ZUuwEEvNPIGH8AGuoYr2EkQ_w0E_pnpXbbbqNUPfHvgtw1su2k6ppHG20rVSOV3GyhnMpJgNN2_n_wkXxcvbovMrNy8SvsJVZpqyN-6JH0UuIEeMkULDruF8NFGbPDPnnziXzvLVUf1gKsvtZcSvXBUjIP2MbHmAPj8MdFjrkaOMcN6ilP2GUBAAA"
+        },
+        "c5": {
+          "url": "https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAACnVQTWvDMAz9K0XnUBKbtFn_wNhhl11LCa6jDbHE9mR5rAT_9zotgwxWnaT39PH0ZohiJEU4zOCDkHdwgIg2sTmPCLm68YU-ziCXgIU1boAK3mkU5DtBQ4HxJ4xkSbbLQP-k9X7XtVqXFf82qH2tmk7prn7U0TRK10qrdgf5lE8VODMt9189k-fNi_smuyivfoU9c5G2ecMPM5JZS5wBvxKFCZ30K3CVcnLYR28_UW71RMWHNufy_0TRPpiynjkFweGPe8KpGLfEFTCbVJJdAQAA"
+        }
+      },
+      {
+        "id": "mor_global_def_mana_chaos_res",
+        "label": "Global Def + Mana + Chaos Res",
+        "mods": [
+          "global_def",
+          "mana",
+          "chaos_res"
+        ],
+        "u4": {
+          "url": "https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAACnVQy04DMQz8lcrnCJGEtkt_AHHgwhVVq5B1kUVe5IGKVvl3vEVIi0R98WM89mhmKNXUVuAwQ0yVYoADFLQtm1eH0MUFZ_hlhvqVkFETJhBwIlcx_wA08RjPyZGlerMQxnut97thqzWf-H9Byr1Uw6CuLUip9K3SaruDfuxHAcH45f1TzBTz5jF8kl2Ei19dD5mVbZ7xzTgya4Uz4Eej5DHUcTVclbkFHEu071gvvSe24U6AN2fOvbMNnoq9wrYx55YqTn9MPBlX2MAlvgGfAnnuZQEAAA"
+        },
+        "c4": {
+          "url": "https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAACnVQy2oDMQz8laCzCbGdxzY_EHropdcSFserFtH1o7ZcUhb_e70phS00uugxGmmYCTIbLhmOE4TIFDwcIaMtyVxGhCpueINfJuCviA01fgABrzQyph-AhjbGaxzJEq9nQv-g9WHf7bRuJ_5fkPIgVdepewtSKr1RWu32UM_1LMAbN79_ColCWj36T7KzcPGr65SastUzvpmRzFLhBPhRKDr03C-GizIVj30O9h351jtqNmwFOHNtudZmg6Ns77BtSKlExuGPiZxK82-ObwIN-wFkAQAA"
+        },
+        "c5": {
+          "url": "https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAACnVQTWvDMAz9K0XnMGqbtFn_wOhhl11HCa6jDbHE9mR5bAT_9zotgwxWnaT39PH0ZkhiJSc4zBCiUPBwgIQusz2PCKW58pV-nUF-IlbW-gEaeKNRkG8EDRXG7ziSI3lYBvpHY_a7rjWmrvi_Qam90l2n7zUopc1WG93uoJzKqQFvp-X8c2AKvDn6L3KL8OZX1xNXZZsXfLcj2bXCGfAzU5zQS78CVylnj30K7gPlWk9UbWhLqe9PlNydKReYcxQc_pgnnKtvS1wA-krp8lwBAAA"
         }
       }
     ]
