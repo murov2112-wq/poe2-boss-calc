@@ -1,0 +1,80 @@
+name: Sync Morior Invictus Combos
+
+on:
+  schedule:
+    - cron: "15 */3 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: sync-morior
+  cancel-in-progress: false
+
+jobs:
+  fetch-morior:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        shard_idx: [0, 1, 2, 3, 4, 5, 6, 7]
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Fetch Morior shard (${{ matrix.shard_idx }}/8)
+        env:
+          POESESSID: ${{ secrets.POESESSID }}
+        run: python scripts/sync_morior_shard.py --shard-index ${{ matrix.shard_idx }} --shard-count 8 --out partials/morior_${{ matrix.shard_idx }}.json
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: morior-${{ matrix.shard_idx }}
+          path: partials/morior_${{ matrix.shard_idx }}.json
+          if-no-files-found: warn
+          retention-days: 1
+
+  merge-and-commit:
+    needs: fetch-morior
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - uses: actions/download-artifact@v4
+        with:
+          path: /tmp/morior-partials
+          pattern: morior-*
+          merge-multiple: true
+
+      - name: Merge Morior combos & commit
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+          for attempt in 1 2 3; do
+            git fetch origin main
+            git reset --hard origin/main
+            python scripts/sync_morior_shard.py --merge /tmp/morior-partials
+            git add data/prices.json
+            if git diff --cached --quiet; then
+              echo "No Morior changes to commit"
+              exit 0
+            fi
+            git commit -m "chore: update Morior Invictus combos"
+            if git push origin HEAD:main; then
+              exit 0
+            fi
+            echo "Push conflict on attempt $attempt, retrying on latest main..."
+            sleep 3
+          done
+          echo "Failed to push after 3 attempts"
+          exit 1
