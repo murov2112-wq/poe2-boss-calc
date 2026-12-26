@@ -1,3 +1,4 @@
+# Every 3h full 3-column (4s Uncorr / 4s Corr / 5s Corr) sync for dynamic Top-30 Morior combos
 name: Sync Morior Invictus Combos
 
 on:
@@ -18,7 +19,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        shard_idx: [0, 1, 2, 3, 4, 5, 6, 7]
+        shard_idx: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
     steps:
       - uses: actions/checkout@v4
 
@@ -26,10 +27,10 @@ jobs:
         with:
           python-version: "3.11"
 
-      - name: Fetch Morior shard (${{ matrix.shard_idx }}/8)
+      - name: Fetch Morior Top-30 shard (${{ matrix.shard_idx }}/10)
         env:
           POESESSID: ${{ secrets.POESESSID }}
-        run: python scripts/sync_morior_shard.py --shard-index ${{ matrix.shard_idx }} --shard-count 8 --out partials/morior_${{ matrix.shard_idx }}.json
+        run: python scripts/sync_morior_shard.py --shard-index ${{ matrix.shard_idx }} --shard-count 10 --out partials/morior_${{ matrix.shard_idx }}.json
 
       - uses: actions/upload-artifact@v4
         with:
@@ -55,7 +56,7 @@ jobs:
           pattern: morior-*
           merge-multiple: true
 
-      - name: Merge Morior combos & commit
+      - name: Merge Morior Top-30 combos & commit
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
