@@ -1,4 +1,4 @@
-# Fast 30-min boss sync (Morior combos run separately in sync-morior.yml)
+# Fast 30-min boss sync (preserves dynamic Top-30 Morior block verbatim)
 name: Sync PoE2 Prices
 
 on:
@@ -66,7 +66,7 @@ jobs:
           for attempt in 1 2 3; do
             git fetch origin main
             git reset --hard origin/main
-            python scripts/update_prices.py --merge /tmp/partials
+            python scripts/sync_morior_shard.py --wrap-main-merge /tmp/partials
             git add data/prices.json
             if git diff --cached --quiet; then
               echo "No changes to commit"
