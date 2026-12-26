@@ -1,3 +1,4 @@
+# Fast 30-min boss sync (Morior combos run separately in sync-morior.yml)
 name: Sync PoE2 Prices
 
 on:
@@ -18,7 +19,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        shard: [tangmazu, arbiters, xesht, pinnacles, darkness_1, darkness_2, darkness_3, morior_1, morior_2, morior_3]
+        shard: [tangmazu, arbiters, xesht, pinnacles, darkness_1, darkness_2, darkness_3]
     steps:
       - uses: actions/checkout@v4
 
@@ -51,27 +52,32 @@ jobs:
 
       - uses: actions/download-artifact@v4
         with:
-          path: partials
+          path: /tmp/partials
           pattern: shard-*
           merge-multiple: true
 
-      - name: Merge shards & sync poe.ninja
+      - name: Merge shards, sync poe.ninja & commit
         env:
           POESESSID: ${{ secrets.POESESSID }}
-        run: python scripts/update_prices.py --merge partials
-
-      - name: Commit changes
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          cp data/prices.json /tmp/prices.json
-          git fetch origin main
-          git reset --hard origin/main
-          cp /tmp/prices.json data/prices.json
-          git add data/prices.json
-          if git diff --cached --quiet; then
-            echo "No changes to commit"
-          else
+
+          for attempt in 1 2 3; do
+            git fetch origin main
+            git reset --hard origin/main
+            python scripts/update_prices.py --merge /tmp/partials
+            git add data/prices.json
+            if git diff --cached --quiet; then
+              echo "No changes to commit"
+              exit 0
+            fi
             git commit -m "chore: update prices.json"
-            git push origin HEAD:main
-          fi
+            if git push origin HEAD:main; then
+              exit 0
+            fi
+            echo "Push conflict on attempt $attempt, retrying on latest main..."
+            sleep 3
+          done
+          echo "Failed to push after 3 attempts"
+          exit 1
