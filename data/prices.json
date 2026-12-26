@@ -1,6 +1,6 @@
 {
   "schemaVersion": 6,
-  "updatedAt": "2026-12-26T03:28:44.790592+00:00",
+  "updatedAt": "2026-12-26T03:35:10.121709+00:00",
   "league": "Conquerors of Wraeclast",
   "divRate": 24.99,
   "entryCost": 3.41,
@@ -73,11 +73,11 @@
   },
   "prices": {
     "a1": {
-      "price": 19.31,
+      "price": 19.53,
       "curr": "div"
     },
     "a2": {
-      "price": 10.8,
+      "price": 10.74,
       "curr": "div"
     },
     "a3": {
@@ -85,7 +85,7 @@
       "curr": "chaos"
     },
     "a6": {
-      "price": 1.16,
+      "price": 1.2,
       "curr": "div"
     },
     "d1": {
@@ -141,7 +141,7 @@
       "curr": "chaos"
     },
     "x1": {
-      "price": 2.2,
+      "price": 2.24,
       "curr": "div"
     },
     "x2": {
@@ -402,24 +402,24 @@
     }
   },
   "priceSources": {
-    "a1": "trade2:unid:securable:n=6",
-    "a2": "trade2:unid:securable:n=7",
+    "a1": "trade2:unid:securable:n=4",
+    "a2": "trade2:unid:securable:n=6",
     "a3": "trade2:unid:securable:n=5",
-    "a6": "trade2:unid:securable:n=8",
-    "d1": "trade2:unid:securable:n=10",
-    "d5": "trade2:unid:securable:n=8",
-    "d6": "trade2:unid:securable:n=8",
+    "a6": "trade2:unid:securable:n=7",
+    "d1": "trade2:unid:securable:n=9",
+    "d5": "trade2:unid:securable:n=9",
+    "d6": "trade2:unid:securable:n=9",
     "b1": "trade2:unid:securable:n=10",
-    "b2": "trade2:unid:securable:n=9",
+    "b2": "trade2:unid:securable:n=8",
     "ab1": "trade2:unid:securable:n=9",
     "k1": "trade2:unid:securable:n=9",
     "k2": "trade2:unid:securable:n=10",
     "k10": "trade2:unid:securable:n=10",
     "s1": "trade2:unid:securable:n=10",
     "s2": "trade2:unid:securable:n=10",
-    "r6": "trade2:unid:securable:n=8",
+    "r6": "trade2:unid:securable:n=10",
     "r4": "trade2:unid:securable:n=9",
-    "x1": "trade2:unid:securable:n=9",
+    "x1": "trade2:unid:securable:n=8",
     "x2": "trade2:unid:securable:n=10",
     "r1": "stash:UniqueAccessories:veilpiercer-amethyst-ring",
     "r2": "stash:UniqueWeapons:sadists-mercy-flanged-mace",
@@ -503,7 +503,7 @@
       "curr": "chaos"
     },
     "de_gloves": {
-      "price": 0.3,
+      "price": 0.2,
       "curr": "chaos"
     },
     "sp_shadow": {
@@ -511,15 +511,15 @@
       "curr": "div"
     },
     "sp_ranger": {
-      "price": 11.0,
+      "price": 10.0,
       "curr": "div"
     },
     "sp_warrior": {
-      "price": 8.0,
+      "price": 9.0,
       "curr": "div"
     },
     "sp_sorceress": {
-      "price": 17.0,
+      "price": 16.0,
       "curr": "div"
     },
     "sp_mercenary": {
@@ -527,7 +527,7 @@
       "curr": "div"
     },
     "sp_templar": {
-      "price": 8.0,
+      "price": 9.0,
       "curr": "div"
     },
     "hf_raven": {
@@ -568,10 +568,10 @@
     "de_helmet": "trade2:darkness80:securable:n=10",
     "de_boots": "trade2:darkness80:securable:n=10",
     "de_shield": "trade2:darkness80:securable:n=10",
-    "de_gloves": "trade2:darkness80:securable:n=9",
+    "de_gloves": "trade2:darkness80:securable:n=10",
     "sp_shadow": "trade2:variant:securable:n=10",
     "sp_ranger": "trade2:variant:securable:n=10",
-    "sp_warrior": "trade2:variant:securable:n=8",
+    "sp_warrior": "trade2:variant:securable:n=9",
     "sp_sorceress": "trade2:variant:securable:n=10",
     "sp_mercenary": "trade2:variant:securable:n=10",
     "sp_templar": "trade2:variant:securable:n=7",
@@ -579,8 +579,8 @@
     "au_raven": "trade2:variant:securable:n=10",
     "cm_massive": "trade2:variant:securable:n=10",
     "cm_verylarge": "trade2:variant:securable:n=9",
-    "cm_large": "trade2:variant:securable:n=10",
-    "cm_medlarge": "trade2:variant:securable:n=7",
+    "cm_large": "trade2:variant:securable:n=9",
+    "cm_medlarge": "trade2:variant:securable:n=6",
     "cm_medium": "trade2:variant:securable:n=10",
     "cm_small": "trade2:variant:securable:n=10"
   },
@@ -2172,7 +2172,7 @@
         ],
         "u4": {
           "url": "https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAACnVQy2rDMBD8lbBnUVBkOXV-oPTQS64lGFXelKV6RY-QYPTvlVMKLjR72cfs7A4zQ8oqlwT7GXzI5B3sIaEuUX0YhMrueIPfZ8i3gA1VbgIGJzIZ4w9AUxvjNRjSlJ8WwjgIseufpRDtxL8LHe9Fx-XAt482tnIQveRyx6Ee65GBU3b5_-Yj-bh5dRfSi3L2K-wlNmmbA34qQ2otcQY8FwoWXR5Xw1UZi8Mxef2F-d5baj50DKy6tlxr88FS0g_Y2sdYQsbpj4snZVJzcIlvChwDB2YBAAA",
-          "price": 172.0,
+          "price": 170.0,
           "curr": "div",
           "src": "trade2:mor_u4:securable:n=9"
         },
