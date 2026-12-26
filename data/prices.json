@@ -1,6 +1,6 @@
 {
   "schemaVersion": 6,
-  "updatedAt": "2026-12-26T10:58:37.295255+00:00",
+  "updatedAt": "2026-12-26T11:25:51.013378+00:00",
   "league": "Conquerors of Wraeclast",
   "divRate": 24.53,
   "entryCost": 3.41,
@@ -73,19 +73,19 @@
   },
   "prices": {
     "a1": {
-      "price": 17.08,
+      "price": 16.88,
       "curr": "div"
     },
     "a2": {
-      "price": 10.8,
+      "price": 10.5,
       "curr": "div"
     },
     "a3": {
-      "price": 20.0,
+      "price": 16.0,
       "curr": "chaos"
     },
     "a6": {
-      "price": 1.0,
+      "price": 1.02,
       "curr": "div"
     },
     "d1": {
@@ -117,7 +117,7 @@
       "curr": "div"
     },
     "k2": {
-      "price": 40.0,
+      "price": 37.0,
       "curr": "div"
     },
     "k10": {
@@ -141,7 +141,7 @@
       "curr": "chaos"
     },
     "x1": {
-      "price": 2.85,
+      "price": 2.65,
       "curr": "div"
     },
     "x2": {
@@ -402,25 +402,25 @@
     }
   },
   "priceSources": {
-    "a1": "trade2:unid:securable:n=7",
-    "a2": "trade2:unid:securable:n=7",
-    "a3": "trade2:unid:securable:n=8",
-    "a6": "trade2:unid:securable:n=6",
-    "d1": "trade2:unid:securable:n=10",
+    "a1": "trade2:unid:securable:n=6",
+    "a2": "trade2:unid:securable:n=6",
+    "a3": "trade2:unid:securable:n=4",
+    "a6": "trade2:unid:securable:n=7",
+    "d1": "trade2:unid:securable:n=8",
     "d5": "trade2:unid:securable:n=10",
     "d6": "trade2:unid:securable:n=9",
     "b1": "trade2:unid:securable:n=9",
     "b2": "trade2:unid:securable:n=10",
-    "ab1": "trade2:unid:securable:n=9",
+    "ab1": "trade2:unid:securable:n=10",
     "k1": "trade2:unid:securable:n=8",
     "k2": "trade2:unid:securable:n=10",
     "k10": "trade2:unid:securable:n=10",
-    "s1": "trade2:unid:securable:n=10",
-    "s2": "trade2:unid:securable:n=10",
+    "s1": "trade2:unid:securable:n=9",
+    "s2": "trade2:unid:securable:n=8",
     "r6": "trade2:unid:securable:n=9",
-    "r4": "trade2:unid:securable:n=6",
-    "x1": "trade2:unid:securable:n=8",
-    "x2": "trade2:unid:securable:n=9",
+    "r4": "trade2:unid:securable:n=10",
+    "x1": "trade2:unid:securable:n=7",
+    "x2": "trade2:unid:securable:n=10",
     "r1": "stash:UniqueAccessories:veilpiercer-amethyst-ring",
     "r2": "stash:UniqueWeapons:sadists-mercy-flanged-mace",
     "r3": "stash:UniqueArmours:the-auspex-exquisite-vest",
@@ -507,7 +507,7 @@
       "curr": "chaos"
     },
     "sp_shadow": {
-      "price": 14.0,
+      "price": 13.0,
       "curr": "div"
     },
     "sp_ranger": {
@@ -515,15 +515,15 @@
       "curr": "div"
     },
     "sp_warrior": {
-      "price": 6.0,
+      "price": 7.0,
       "curr": "div"
     },
     "sp_sorceress": {
-      "price": 19.0,
+      "price": 20.0,
       "curr": "div"
     },
     "sp_mercenary": {
-      "price": 8.0,
+      "price": 9.0,
       "curr": "div"
     },
     "sp_templar": {
@@ -543,7 +543,7 @@
       "curr": "div"
     },
     "cm_verylarge": {
-      "price": 1.83,
+      "price": 2.0,
       "curr": "div"
     },
     "cm_large": {
@@ -555,11 +555,11 @@
       "curr": "div"
     },
     "cm_medium": {
-      "price": 1.96,
+      "price": 1.79,
       "curr": "div"
     },
     "cm_small": {
-      "price": 1.22,
+      "price": 1.63,
       "curr": "div"
     }
   },
@@ -569,19 +569,19 @@
     "de_boots": "trade2:darkness80:securable:n=10",
     "de_shield": "trade2:darkness80:securable:n=10",
     "de_gloves": "trade2:darkness80:securable:n=10",
-    "sp_shadow": "trade2:variant:securable:n=8",
+    "sp_shadow": "trade2:variant:securable:n=10",
     "sp_ranger": "trade2:variant:securable:n=10",
     "sp_warrior": "trade2:variant:securable:n=10",
     "sp_sorceress": "trade2:variant:securable:n=10",
     "sp_mercenary": "trade2:variant:securable:n=10",
-    "sp_templar": "trade2:variant:securable:n=10",
+    "sp_templar": "trade2:variant:securable:n=9",
     "hf_raven": "trade2:variant:securable:n=7",
     "au_raven": "trade2:variant:securable:n=10",
     "cm_massive": "trade2:variant:securable:n=10",
     "cm_verylarge": "trade2:variant:securable:n=10",
-    "cm_large": "trade2:variant:securable:n=10",
-    "cm_medlarge": "trade2:variant:securable:n=5",
-    "cm_medium": "trade2:variant:securable:n=10",
+    "cm_large": "trade2:variant:securable:n=9",
+    "cm_medlarge": "trade2:variant:securable:n=6",
+    "cm_medium": "trade2:variant:securable:n=9",
     "cm_small": "trade2:variant:securable:n=10"
   },
   "variantLinks": {
