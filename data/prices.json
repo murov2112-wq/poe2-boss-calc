@@ -1,6 +1,6 @@
 {
   "schemaVersion": 6,
-  "updatedAt": "2026-12-26T05:31:41.029894+00:00",
+  "updatedAt": "2026-12-26T06:11:58.719380+00:00",
   "league": "Conquerors of Wraeclast",
   "divRate": 24.95,
   "entryCost": 3.42,
@@ -73,19 +73,19 @@
   },
   "prices": {
     "a1": {
-      "price": 17.82,
+      "price": 18.6,
       "curr": "div"
     },
     "a2": {
-      "price": 10.62,
+      "price": 10.1,
       "curr": "div"
     },
     "a3": {
-      "price": 1.0,
-      "curr": "div"
+      "price": 8.0,
+      "curr": "chaos"
     },
     "a6": {
-      "price": 1.2,
+      "price": 1.12,
       "curr": "div"
     },
     "d1": {
@@ -100,6 +100,38 @@
       "price": 1.0,
       "curr": "chaos"
     },
+    "b1": {
+      "price": 3.0,
+      "curr": "chaos"
+    },
+    "b2": {
+      "price": 7.0,
+      "curr": "chaos"
+    },
+    "ab1": {
+      "price": 5.0,
+      "curr": "div"
+    },
+    "k1": {
+      "price": 1.2,
+      "curr": "div"
+    },
+    "k2": {
+      "price": 44.0,
+      "curr": "div"
+    },
+    "k10": {
+      "price": 0.3,
+      "curr": "chaos"
+    },
+    "s1": {
+      "price": 32.0,
+      "curr": "div"
+    },
+    "s2": {
+      "price": 0.4,
+      "curr": "chaos"
+    },
     "r6": {
       "price": 11.0,
       "curr": "div"
@@ -109,7 +141,7 @@
       "curr": "chaos"
     },
     "x1": {
-      "price": 2.2,
+      "price": 2.53,
       "curr": "div"
     },
     "x2": {
@@ -228,14 +260,6 @@
       "price": 17.1,
       "curr": "div"
     },
-    "b1": {
-      "price": 1.0,
-      "curr": "chaos"
-    },
-    "b2": {
-      "price": 7.2,
-      "curr": "chaos"
-    },
     "b3": {
       "price": 0.1,
       "curr": "chaos"
@@ -266,10 +290,6 @@
     },
     "b10": {
       "price": 1.3,
-      "curr": "div"
-    },
-    "ab1": {
-      "price": 6.0,
       "curr": "div"
     },
     "ab4": {
@@ -312,24 +332,12 @@
       "price": 1.0,
       "curr": "chaos"
     },
-    "k1": {
-      "price": 1.2,
-      "curr": "div"
-    },
-    "k2": {
-      "price": 45.0,
-      "curr": "div"
-    },
     "k3": {
       "price": 0.2,
       "curr": "chaos"
     },
     "k4": {
       "price": 0.2,
-      "curr": "chaos"
-    },
-    "k10": {
-      "price": 0.3,
       "curr": "chaos"
     },
     "k5": {
@@ -350,14 +358,6 @@
     },
     "k9": {
       "price": 3.6,
-      "curr": "chaos"
-    },
-    "s1": {
-      "price": 32.0,
-      "curr": "div"
-    },
-    "s2": {
-      "price": 0.2,
       "curr": "chaos"
     },
     "s3": {
@@ -402,16 +402,24 @@
     }
   },
   "priceSources": {
-    "a1": "trade2:unid:securable:n=5",
-    "a2": "trade2:unid:securable:n=10",
-    "a3": "trade2:unid:securable:n=8",
-    "a6": "trade2:unid:securable:n=6",
+    "a1": "trade2:unid:securable:n=3",
+    "a2": "trade2:unid:securable:n=3",
+    "a3": "trade2:unid:securable:n=6",
+    "a6": "trade2:unid:securable:n=7",
     "d1": "trade2:unid:securable:n=9",
     "d5": "trade2:unid:securable:n=10",
     "d6": "trade2:unid:securable:n=8",
+    "b1": "trade2:unid:securable:n=10",
+    "b2": "trade2:unid:securable:n=10",
+    "ab1": "trade2:unid:securable:n=7",
+    "k1": "trade2:unid:securable:n=10",
+    "k2": "trade2:unid:securable:n=10",
+    "k10": "trade2:unid:securable:n=10",
+    "s1": "trade2:unid:securable:n=10",
+    "s2": "trade2:unid:securable:n=10",
     "r6": "trade2:unid:securable:n=10",
     "r4": "trade2:unid:securable:n=10",
-    "x1": "trade2:unid:securable:n=8",
+    "x1": "trade2:unid:securable:n=2",
     "x2": "trade2:unid:securable:n=10",
     "r1": "stash:UniqueAccessories:veilpiercer-amethyst-ring",
     "r2": "stash:UniqueWeapons:sadists-mercy-flanged-mace",
@@ -441,8 +449,6 @@
     "x10": "exchange:LineageSupportGems:xophs-pyre",
     "x11": "exchange:LineageSupportGems:tuls-stillness",
     "x12": "exchange:LineageSupportGems:eshs-radiance",
-    "b1": "stash:UniqueWeapons:sylvans-effigy-stoic-sceptre",
-    "b2": "stash:UniqueWeapons:periphery-heartwood-shortbow",
     "b3": "stash:UniqueArmours:forgotten-warden-primal-markings",
     "b4": "stash:UniqueWeapons:liminal-coil-twisted-wand",
     "b5": "stash:UniqueArmours:vestige-of-darkness-tenebrous-crown",
@@ -451,7 +457,6 @@
     "b8": "exchange:Idols:carved-cunning",
     "b9": "exchange:Idols:carved-tenacity",
     "b10": "exchange:LineageSupportGems:mórrigans-insight",
-    "ab1": "stash:UniqueWeapons:twisted-empyrean-aberrant-sledge",
     "ab4": "exchange:Verisium:warding-starlit-ore",
     "ab5": "exchange:Verisium:venerable-starlit-ore",
     "ab6": "exchange:Verisium:revered-starlit-ore",
@@ -462,18 +467,13 @@
     "ab10": "exchange:Runes:emergent-possibility",
     "ab11": "exchange:Runes:emergent-vigour",
     "ab12": "exchange:Runes:emergent-instinct",
-    "k1": "cached:trade2:unid:securable:n=7",
-    "k2": "stash:UniqueArmours:the-masters-reach-tethering-bands",
     "k3": "stash:UniqueWeapons:the-unborn-lich-ravenous-staff",
     "k4": "stash:UniqueAccessories:darkness-enthroned-fine-belt",
-    "k10": "stash:UniqueWeapons:the-watcher-in-the-dark-rotwood-oar",
     "k5": "exchange:Abyss:ancient-jawbone",
     "k6": "exchange:Abyss:ancient-rib",
     "k7": "exchange:Abyss:ancient-collarbone",
     "k8": "stash:UniqueAccessories:grip-of-kulemak-abyssal-signet",
     "k9": "exchange:LineageSupportGems:tecrods-revenge",
-    "s1": "cached:trade2:unid:securable:n=10",
-    "s2": "stash:UniqueAccessories:reins-of-the-lord-scarlet-pendant",
     "s3": "stash:UniqueWeapons:belmunds-bane-winged-dagger",
     "s4": "stash:UniqueAccessories:belmunds-bandolier-loaded-belt",
     "s5": "stash:UniqueFlasks:cradle-of-blood-anemic-flask",
@@ -486,6 +486,14 @@
     "s12": "exchange:LineageSupportGems:silas-hunger"
   },
   "variantPrices": {
+    "de_body_armour": {
+      "price": 1.0,
+      "curr": "chaos"
+    },
+    "de_helmet": {
+      "price": 0.1,
+      "curr": "chaos"
+    },
     "de_boots": {
       "price": 0.1,
       "curr": "chaos"
@@ -499,31 +507,31 @@
       "curr": "chaos"
     },
     "sp_shadow": {
-      "price": 16.0,
+      "price": 15.0,
       "curr": "div"
     },
     "sp_ranger": {
-      "price": 10.0,
+      "price": 9.0,
       "curr": "div"
     },
     "sp_warrior": {
-      "price": 8.0,
+      "price": 9.0,
       "curr": "div"
     },
     "sp_sorceress": {
-      "price": 18.0,
+      "price": 19.0,
       "curr": "div"
     },
     "sp_mercenary": {
-      "price": 8.0,
+      "price": 9.0,
       "curr": "div"
     },
     "sp_templar": {
-      "price": 8.0,
+      "price": 7.0,
       "curr": "div"
     },
     "hf_raven": {
-      "price": 15.0,
+      "price": 16.0,
       "curr": "div"
     },
     "au_raven": {
@@ -535,7 +543,7 @@
       "curr": "div"
     },
     "cm_verylarge": {
-      "price": 1.6,
+      "price": 2.0,
       "curr": "div"
     },
     "cm_large": {
@@ -551,38 +559,30 @@
       "curr": "div"
     },
     "cm_small": {
-      "price": 2.0,
-      "curr": "div"
-    },
-    "de_body_armour": {
       "price": 1.0,
-      "curr": "chaos"
-    },
-    "de_helmet": {
-      "price": 0.3,
-      "curr": "chaos"
+      "curr": "div"
     }
   },
   "variantPriceSources": {
+    "de_body_armour": "trade2:darkness80:securable:n=9",
+    "de_helmet": "trade2:darkness80:securable:n=10",
     "de_boots": "trade2:darkness80:securable:n=10",
     "de_shield": "trade2:darkness80:securable:n=10",
     "de_gloves": "trade2:darkness80:securable:n=10",
-    "sp_shadow": "trade2:variant:securable:n=9",
-    "sp_ranger": "trade2:variant:securable:n=10",
+    "sp_shadow": "trade2:variant:securable:n=10",
+    "sp_ranger": "trade2:variant:securable:n=9",
     "sp_warrior": "trade2:variant:securable:n=9",
-    "sp_sorceress": "trade2:variant:securable:n=10",
+    "sp_sorceress": "trade2:variant:securable:n=9",
     "sp_mercenary": "trade2:variant:securable:n=10",
-    "sp_templar": "trade2:variant:securable:n=8",
-    "hf_raven": "trade2:variant:securable:n=10",
+    "sp_templar": "trade2:variant:securable:n=10",
+    "hf_raven": "trade2:variant:securable:n=9",
     "au_raven": "trade2:variant:securable:n=10",
     "cm_massive": "trade2:variant:securable:n=10",
     "cm_verylarge": "trade2:variant:securable:n=10",
     "cm_large": "trade2:variant:securable:n=10",
     "cm_medlarge": "trade2:variant:securable:n=5",
-    "cm_medium": "trade2:variant:securable:n=9",
-    "cm_small": "trade2:variant:securable:n=7",
-    "de_body_armour": "cached:trade2:darkness80:securable:n=9",
-    "de_helmet": "cached:trade2:darkness80:securable:n=10"
+    "cm_medium": "trade2:variant:securable:n=8",
+    "cm_small": "trade2:variant:securable:n=8"
   },
   "variantLinks": {
     "hf_raven": "https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAAClWPwQrCMAxAf2Xk4mUIYzC2HQXFf5AxYhtnoWtLm4lS9u-26mHmlOSRlyRCYOQlQB_BOlbWQA-BxOLxqgnW8sMTvkTgl6NE0Ugo4aY0k_8CJVObnk4roXifB8a66tqqqdumg3VYhxIMznn4bL23fheKk1bTnZPoZz2ayeODZHHwKLJ4syLCrIIYN_UmFcm4OCb598INdUjn53gDIse-4eMAAAA",
