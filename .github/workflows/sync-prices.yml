@@ -18,7 +18,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        shard: [tangmazu, arbiters, xesht, pinnacles, darkness_1, darkness_2, darkness_3]
+        shard: [tangmazu, arbiters, xesht, pinnacles, darkness_1, darkness_2, darkness_3, morior_1, morior_2, morior_3]
     steps:
       - uses: actions/checkout@v4
 
