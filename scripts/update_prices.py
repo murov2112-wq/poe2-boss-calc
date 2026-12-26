@@ -801,6 +801,14 @@ SHARD_NAMES = ("tangmazu", "arbiters", "xesht", "pinnacles", "darkness_1", "dark
 DARKNESS_MIN_EFFECT_ROLL = 80
 DARKNESS_EFFECT_STAT_ID = "explicit.stat_2081918629"  # #% increased effect of Socketed Augment Items
 DARKNESS_ANCHOR_SLOT_STAT_ID = "explicit.stat_1087787187"  # Verified Body Armours slot stat on Darkness Enthroned
+MORIOR_DEFAULT_SOCKET_FILTER = {"group": "equipment_filters", "id": "rune_sockets"}
+MORIOR_TEST_COMBOS: list[dict] = [
+    {
+        "id": "mor_global_def_spirit_all_res",
+        "label": "Global Def + Spirit + All Res",
+        "mods": ["global_def", "spirit", "all_res"],
+    },
+]
 
 TRADE_CURRENCY_ALIASES: dict[str, list[str]] = {
     "divine": ["divine", "divine-orb"],
@@ -903,6 +911,9 @@ def build_trade2_web_url(
     corrupted: bool | None = None,
     ilvl_min: int | None = None,
     stats_filters: list[dict] | None = None,
+    sockets_min: int | None = None,
+    sockets_max: int | None = None,
+    socket_filter: dict | None = None,
 ) -> str:
     body: dict = {
         "status": {"option": "securable"},
@@ -916,6 +927,16 @@ def build_trade2_web_url(
     filters: dict = {}
     if ilvl_min:
         filters["type_filters"] = {"filters": {"ilvl": {"min": int(ilvl_min)}}}
+    if sockets_min is not None or sockets_max is not None:
+        sf = socket_filter if isinstance(socket_filter, dict) else MORIOR_DEFAULT_SOCKET_FILTER
+        s_grp = str(sf.get("group") or "equipment_filters")
+        s_id = str(sf.get("id") or "rune_sockets")
+        s_val: dict = {}
+        if sockets_min is not None:
+            s_val["min"] = int(sockets_min)
+        if sockets_max is not None:
+            s_val["max"] = int(sockets_max)
+        filters.setdefault(s_grp, {"filters": {}})["filters"][s_id] = s_val
     misc: dict = {}
     if identified is False:
         misc["identified"] = {"option": "false"}
@@ -1121,6 +1142,7 @@ def load_existing() -> dict:
         "itemLinks": {},
         "icons": {},
         "tooltips": {},
+        "morior": {},
     }
 
 
@@ -2021,10 +2043,10 @@ def resolve_darkness_enthroned_stats(
 ) -> tuple[str | None, list[dict]]:
     """
     Discover Darkness Enthroned's exact official GGG Trade2 stat IDs with ZERO garbage:
-      1) effect_stat_id: explicit.stat_2081918629 (#% increased effect of Socketed Augment Items)
-      2) slot_variants: matched by exact prefix/suffix template extracted from the verified
-         anchor stat explicit.stat_1087787187 (Body Armours) in GGG's live /api/trade2/data/stats,
-         with live Trade2 explicitMods sampling as secondary fallback.
+    1) effect_stat_id: explicit.stat_2081918629 (#% increased effect of Socketed Augment Items)
+    2) slot_variants: matched by exact prefix/suffix template extracted from the verified
+       anchor stat explicit.stat_1087787187 (Body Armours) in GGG's live /api/trade2/data/stats,
+       with live Trade2 explicitMods sampling as secondary fallback.
     """
     effect_stat_id: str | None = None
     slot_map: dict[str, dict] = {}
@@ -2197,6 +2219,19 @@ def build_trade2_query(spec: dict, status_option: str = "securable") -> dict:
                 "ilvl": {"min": int(spec["ilvl_min"])},
             }
         }
+
+    s_min = spec.get("sockets_min")
+    s_max = spec.get("sockets_max")
+    if s_min is not None or s_max is not None:
+        sf = spec.get("socket_filter") if isinstance(spec.get("socket_filter"), dict) else MORIOR_DEFAULT_SOCKET_FILTER
+        s_grp = str(sf.get("group") or "equipment_filters")
+        s_id = str(sf.get("id") or "rune_sockets")
+        s_val: dict = {}
+        if s_min is not None:
+            s_val["min"] = int(s_min)
+        if s_max is not None:
+            s_val["max"] = int(s_max)
+        filters.setdefault(s_grp, {"filters": {}})["filters"][s_id] = s_val
 
     stats_filters = list(spec.get("stats_filters") or [])
     query_body: dict = {
@@ -2880,6 +2915,233 @@ def run_darkness_shard(
     }
 
 
+def resolve_trade2_socket_filter() -> dict[str, str]:
+    url = f"{TRADE2_BASE_URL}/api/trade2/data/filters"
+    res, code, _ = fetch_json(url, is_trade2=True)
+    if code == 200 and isinstance(res, dict) and isinstance(res.get("result"), list):
+        best: tuple[int, str, str] | None = None
+        for grp in res["result"]:
+            if not isinstance(grp, dict) or not isinstance(grp.get("filters"), list):
+                continue
+            gid = str(grp.get("id") or "").strip()
+            for flt in grp["filters"]:
+                if not isinstance(flt, dict):
+                    continue
+                fid = str(flt.get("id") or "").strip()
+                ftxt = str(flt.get("text") or "").lower().strip()
+                score = 0
+                if fid == "rune_sockets":
+                    score = 100
+                elif "rune" in fid and "socket" in fid:
+                    score = 95
+                elif "rune" in ftxt and "socket" in ftxt:
+                    score = 90
+                elif "augment" in ftxt and "socket" in ftxt:
+                    score = 88
+                elif fid == "sockets" and gid in ("equipment_filters", "socket_filters"):
+                    score = 75
+                if score > 0 and (best is None or score > best[0]):
+                    best = (score, gid, fid)
+        if best is not None:
+            print(f"[morior:socket_filter] group={best[1]} id={best[2]}")
+            return {"group": best[1], "id": best[2]}
+    return dict(MORIOR_DEFAULT_SOCKET_FILTER)
+
+
+def sample_morior_explicit_mods(league: str, item_name: str, item_type: str | None) -> list[str]:
+    q_league = urllib.parse.quote(league, safe="")
+    search_url = f"{TRADE2_BASE_URL}/api/trade2/search/poe2/{q_league}"
+    probe_spec = {
+        "name": item_name,
+        "type": item_type,
+        "identified": True,
+        "corrupted": False,
+        "stats_filters": [],
+    }
+    res, code, rl_wait = fetch_json(search_url, data=build_trade2_query(probe_spec, status_option="online"), is_trade2=True)
+    time.sleep(max(TRADE2_DELAY_SEC, rl_wait))
+    if code != 200 or not isinstance(res, dict) or not res.get("result"):
+        return []
+    qid = res.get("id")
+    batch = [str(x) for x in res["result"][:10] if x]
+    if not qid or not batch:
+        return []
+    furl = f"{TRADE2_BASE_URL}/api/trade2/fetch/{','.join(batch)}?query={urllib.parse.quote(str(qid), safe='')}&realm=poe2"
+    fres, fcode, rl_wait2 = fetch_json(furl, is_trade2=True)
+    time.sleep(max(TRADE2_DELAY_SEC, rl_wait2))
+    if fcode != 200 or not isinstance(fres, dict):
+        return []
+    mods: list[str] = []
+    for entry in fres.get("result") or []:
+        item = entry.get("item") if isinstance(entry, dict) else None
+        if not isinstance(item, dict):
+            continue
+        for m in item.get("explicitMods") or []:
+            if isinstance(m, str) and m.strip() and m not in mods:
+                mods.append(m.strip())
+    return mods
+
+
+def resolve_morior_stats(stats_payload: dict | list | None, sample_mods: list[str]) -> dict[str, dict]:
+    if not isinstance(stats_payload, dict) or not isinstance(stats_payload.get("result"), list):
+        return {}
+    all_explicit: list[dict] = []
+    for grp in stats_payload["result"]:
+        if not isinstance(grp, dict) or not isinstance(grp.get("entries"), list):
+            continue
+        gid = str(grp.get("id") or "").lower()
+        for e in grp["entries"]:
+            if isinstance(e, dict) and (str(e.get("id") or "").startswith("explicit.") or gid == "explicit"):
+                all_explicit.append(e)
+
+    def to_tpl(s: str) -> str:
+        return re.sub(r"\s+", " ", re.sub(r"[+-]?\d+(?:\.\d+)?", "#", str(s or "").strip().lower()))
+
+    sample_tpls: set[str] = set()
+    suffixes: list[str] = []
+    for raw in sample_mods:
+        ml = raw.strip().lower()
+        m = re.search(r"((?:per|for each)\s+(?:filled\s+|socketed\s+)?(?:rune|soul core|augment|socket)[a-z\s]*)$", ml)
+        if m:
+            sample_tpls.add(to_tpl(raw))
+            suf = m.group(1).strip()
+            if suf not in suffixes:
+                suffixes.append(suf)
+
+    markers = (
+        "per socketed", "for each socketed", "per rune or soul core",
+        "per soul core or rune", "per socketed rune", "per socketed soul core",
+        "per socketed augment", "per socket filled", "per filled socket",
+    )
+    cands: dict[str, list[tuple[int, str, str]]] = {"global_def": [], "spirit": [], "all_res": []}
+    for e in all_explicit:
+        eid = str(e.get("id") or "")
+        txt = str(e.get("text") or "").strip()
+        if not eid or not txt or "|" in eid:
+            continue
+        tl = txt.lower()
+        is_exact = to_tpl(txt) in sample_tpls
+        has_suf = any(tl.endswith(s) or s in tl for s in suffixes)
+        has_mk = any(mk in tl for mk in markers)
+        if not (is_exact or has_suf or has_mk):
+            continue
+        if any(b in tl for b in ("gem", "skill", "abyss", "jewel", "red socket", "green socket", "blue socket", "white socket")):
+            continue
+
+        key = None
+        if "spirit" in tl and not any(b in tl for b in ("reservation", "efficiency", "minion", "cost")):
+            key = "spirit"
+        elif "global defences" in tl or ("armour" in tl and "evasion" in tl and "energy shield" in tl):
+            key = "global_def"
+        elif "all elemental resistance" in tl or "all elemental resistances" in tl:
+            key = "all_res"
+        if not key:
+            continue
+
+        score = (200 if is_exact else 0) + (100 if has_suf else 0) + (50 if has_mk else 0)
+        if any(w in tl for w in ("rune", "soul core", "augment")):
+            score += 25
+        if "#" in txt:
+            score += 10
+        if key == "global_def" and "global defences" in tl:
+            score += 20
+        cands[key].append((score, eid, txt))
+
+    out: dict[str, dict] = {}
+    for k in ("global_def", "spirit", "all_res"):
+        if cands[k]:
+            cands[k].sort(key=lambda x: (-x[0], len(x[2])))
+            _, bid, btxt = cands[k][0]
+            out[k] = {"statId": bid, "modText": btxt}
+            print(f"[morior:mod:{k}] {bid} -> {btxt!r}")
+        else:
+            out[k] = {"statId": "", "modText": ""}
+            print(f"[morior:mod:{k}] MISSING")
+    return out
+
+
+def fetch_morior_combos(
+    active_league: str,
+    catalog: dict[str, dict],
+    div_rate: float,
+    div_per_currency: dict[str, float],
+) -> dict:
+    base = resolve_spec_with_catalog({"name": "Morior Invictus", "type": "Grand Regalia"}, catalog)
+    item_name = base.get("name") or "Morior Invictus"
+    item_type = base.get("type") or "Grand Regalia"
+    socket_filter = resolve_trade2_socket_filter()
+
+    stats_res, stats_code, _ = fetch_json(f"{TRADE2_BASE_URL}/api/trade2/data/stats", is_trade2=True)
+    if stats_code != 200 or not stats_res:
+        print(f"WARNING: Morior stats fetch failed (code={stats_code})")
+        return {}
+
+    sample_mods = sample_morior_explicit_mods(active_league, item_name, item_type)
+    resolved_mods = resolve_morior_stats(stats_res, sample_mods)
+
+    buckets = (
+        ("u4", False, 4, 4),
+        ("c4", True, 4, 4),
+        ("c5", True, 5, None),
+    )
+
+    combos_out: list[dict] = []
+    blocked_all = False
+    for cdef in MORIOR_TEST_COMBOS:
+        stat_ids = [resolved_mods.get(m, {}).get("statId", "") for m in cdef["mods"]]
+        if not all(stat_ids):
+            print(f"[morior:{cdef['id']}] skipped — unresolved stat IDs: {stat_ids}")
+            continue
+        stats_filters = [{"id": sid} for sid in stat_ids]
+        row: dict = {"id": cdef["id"], "label": cdef["label"], "mods": list(cdef["mods"])}
+
+        for bkey, is_corr, s_min, s_max in buckets:
+            b_url = build_trade2_web_url(
+                active_league,
+                name=item_name,
+                item_type=item_type,
+                corrupted=is_corr,
+                stats_filters=stats_filters,
+                sockets_min=s_min,
+                sockets_max=s_max,
+                socket_filter=socket_filter,
+            )
+            cell: dict = {"url": b_url}
+            if not blocked_all:
+                spec = {
+                    "name": item_name,
+                    "type": item_type,
+                    "identified": None,
+                    "corrupted": is_corr,
+                    "sockets_min": s_min,
+                    "sockets_max": s_max,
+                    "socket_filter": socket_filter,
+                    "stats_filters": stats_filters,
+                }
+                fmt, tag, blocked, _ = query_trade2_once(
+                    active_league, spec, div_rate, div_per_currency,
+                    mode=f"mor_{bkey}", allow_online_fallback=True,
+                )
+                if blocked:
+                    blocked_all = True
+                elif fmt:
+                    cell["price"] = fmt["price"]
+                    cell["curr"] = fmt["curr"]
+                    cell["src"] = tag
+                    print(f"[morior:{cdef['id']}:{bkey}] {fmt['price']} {fmt['curr']} ({tag})")
+                else:
+                    print(f"[morior:{cdef['id']}:{bkey}] empty")
+            row[bkey] = cell
+        combos_out.append(row)
+
+    return {
+        "league": active_league,
+        "socketFilter": socket_filter,
+        "mods": resolved_mods,
+        "combos": combos_out,
+    }
+
+
 def run_trade2_subset(
     active_league: str,
     div_rate: float,
@@ -2914,6 +3176,7 @@ def run_trade2_subset(
             "variantPrices": variant_prices, "variantPriceSources": variant_sources,
             "variantLinks": variant_links, "itemVariants": item_variants,
             "itemLinks": item_links, "icons": icons,
+            "morior": {},
             "trade2_matched": 0, "trade2_unid_matched": 0,
             "trade2_total": len(item_specs),
             "variant_matched": 0, "variant_total": len(var_specs),
@@ -3008,6 +3271,10 @@ def run_trade2_subset(
             else:
                 print(f"[var:{var_key}] Trade2 lookup returned no price ({tag or 'empty'})")
 
+    morior_out: dict = {}
+    if not trade2_blocked and shard in (None, "arbiters"):
+        morior_out = fetch_morior_combos(active_league, catalog, div_rate, div_per_currency)
+
     return {
         "shard": shard or "all",
         "prices": prices,
@@ -3018,6 +3285,7 @@ def run_trade2_subset(
         "itemVariants": item_variants,
         "itemLinks": item_links,
         "icons": icons,
+        "morior": morior_out,
         "trade2_matched": trade2_matched,
         "trade2_unid_matched": trade2_unid_matched,
         "trade2_total": len(item_specs),
@@ -3048,6 +3316,8 @@ def merge_and_write(partials: list[dict], snap: dict, prev: dict, t0: float) -> 
     prev_item_links = prev.get("itemLinks") if (same_schema and isinstance(prev.get("itemLinks"), dict)) else {}
     prev_icons = prev.get("icons") if (same_schema and isinstance(prev.get("icons"), dict)) else {}
     prev_tooltips = prev.get("tooltips") if isinstance(prev.get("tooltips"), dict) else {}
+    prev_morior = prev.get("morior") if (same_schema and isinstance(prev.get("morior"), dict)) else {}
+    morior_data: dict = dict(prev_morior)
 
     catalog = fetch_trade2_item_catalog() if ENABLE_TRADE2 else {"uniques": {}, "non_uniques": {}}
 
@@ -3211,6 +3481,9 @@ def merge_and_write(partials: list[dict], snap: dict, prev: dict, t0: float) -> 
         for k, v in (part.get("icons") or {}).items():
             if isinstance(v, str) and v:
                 icons[k] = v
+        pm = part.get("morior")
+        if isinstance(pm, dict) and pm.get("combos"):
+            morior_data = pm
         trade2_matched += int(part.get("trade2_matched") or 0)
         trade2_unid_matched += int(part.get("trade2_unid_matched") or 0)
         variant_matched += int(part.get("variant_matched") or 0)
@@ -3346,6 +3619,7 @@ def merge_and_write(partials: list[dict], snap: dict, prev: dict, t0: float) -> 
         "itemLinks": item_links,
         "icons": icons,
         "tooltips": tooltips,
+        "morior": morior_data,
     }
 
     OUT_PATH.parent.mkdir(parents=True, exist_ok=True)
