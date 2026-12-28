@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>PoE 2 вЂ” Boss Profit Calculator</title>
+  <title>PoE 2 &#8212; Boss Profit Calculator</title>
   <style>
     :root {
       --bg-main: #0c0b0e;
@@ -503,7 +503,7 @@
     .variant-link.cls-de-misc:hover { background: rgba(140, 132, 150, 0.16); border-color: rgba(140, 132, 150, 0.58); color: #e6e0ed; }
 
     .variant-toggle-btn { background: rgba(212, 175, 106, 0.07); border: 1px solid rgba(212, 175, 106, 0.22); color: var(--gold); font-size: 10px; padding: 1px 5px; border-radius: 4px; cursor: pointer; }
-    /* Morior Invictus вЂ” clean minimalist combo table & custom builder */
+    /* Morior Invictus - clean minimalist combo table & custom builder */
     .morior-box { border-left: 2px solid rgba(212, 175, 106, 0.22); padding-left: 10px; display: flex; flex-direction: column; gap: 0; }
     .morior-topbar {
       display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 6px;
@@ -635,7 +635,7 @@
     .morior-price-arrow { font-size: 9.5px; opacity: 0.55; }
     .morior-price-link:hover .morior-price-arrow { opacity: 1; }
 
-    /* Hidden / cheap Morior combos вЂ” styled like low-value boss drops */
+    /* Hidden / cheap Morior combos - styled like low-value boss drops */
     .morior-cheap-toggle {
       margin-top: 5px; padding: 3px 6px; width: 100%; text-align: left;
       display: flex; align-items: center; justify-content: space-between; gap: 6px;
@@ -787,7 +787,7 @@
         <div class="brand-mark">II</div>
         <div>
           <h1>PoE 2 Boss Profit Calc</h1>
-          <span>Conquerors of Wraeclast вЂ” Pinnacle Boss EV &amp; Profit Calculator</span>
+          <span>Conquerors of Wraeclast &#8212; Pinnacle Boss EV &amp; Profit Calculator</span>
         </div>
       </div>
       <div class="topbar-controls">
@@ -796,7 +796,7 @@
           <input type="number" id="divRate" min="1" step="0.1" value="27.6" />
           <span class="chaos-lbl">Chaos</span>
         </div>
-        <button class="btn btn-sync" id="btnSyncPrices" title="Sync live prices from data/prices.json"><span class="sync-icon">&#8635;</span> <span>Sync</span><span class="sync-btn-age" id="syncUpdatedLabel">вЂ”</span></button>
+        <button class="btn btn-sync" id="btnSyncPrices" title="Sync live prices from data/prices.json"><span class="sync-icon">&#8635;</span> <span>Sync</span><span class="sync-btn-age" id="syncUpdatedLabel">&#8212;</span></button>
         <button class="btn btn-danger-soft" id="btnReset">Reset</button>
       </div>
     </div>
@@ -888,7 +888,7 @@
         <div class="masters-wrap">
           <div class="masters-head">
             <span class="masters-head-title">Atlas Master</span>
-            <button type="button" class="auto-master-btn" id="btnAutoMaster" data-ui-title="Auto: Best EV" data-ui-tip="РљРѕРіРґР° РІРєР»СЋС‡РµРЅРѕ вЂ” Р°РІС‚РѕРјР°С‚РёС‡РµСЃРєРё РІС‹Р±РёСЂР°РµС‚ Doryani РёР»Рё Jado РґР»СЏ СЌС‚РѕРіРѕ Р±РѕСЃСЃР° РїРѕ РјР°РєСЃРёРјР°Р»СЊРЅРѕРјСѓ EV/kill СЃ СѓС‡С‘С‚РѕРј С‚РµРєСѓС‰РёС… С†РµРЅ Рё С„РёР»СЊС‚СЂР°.">Auto: Best EV В· OFF</button>
+            <button type="button" class="auto-master-btn" id="btnAutoMaster" data-ui-title="Auto: Best EV" data-ui-tip="&#1050;&#1086;&#1075;&#1076;&#1072; &#1074;&#1082;&#1083;&#1102;&#1095;&#1077;&#1085;&#1086; &#8212; &#1072;&#1074;&#1090;&#1086;&#1084;&#1072;&#1090;&#1080;&#1095;&#1077;&#1089;&#1082;&#1080; &#1074;&#1099;&#1073;&#1080;&#1088;&#1072;&#1077;&#1090; Doryani &#1080;&#1083;&#1080; Jado &#1076;&#1083;&#1103; &#1101;&#1090;&#1086;&#1075;&#1086; &#1073;&#1086;&#1089;&#1089;&#1072; &#1087;&#1086; &#1084;&#1072;&#1082;&#1089;&#1080;&#1084;&#1072;&#1083;&#1100;&#1085;&#1086;&#1084;&#1091; EV/kill &#1089; &#1091;&#1095;&#1105;&#1090;&#1086;&#1084; &#1090;&#1077;&#1082;&#1091;&#1097;&#1080;&#1093; &#1094;&#1077;&#1085; &#1080; &#1092;&#1080;&#1083;&#1100;&#1090;&#1088;&#1072;.">Auto: Best EV &#183; OFF</button>
           </div>
           <div class="masters-stack">
             <button type="button" class="master-btn doryani" id="btnMasterDoryani" data-tooltip-id="master_doryani">
@@ -916,7 +916,7 @@
           <label for="simKills" style="font-size:11.5px;color:var(--text-muted);">Kills:</label>
           <input type="range" id="simRange" min="1" max="1000" step="1" value="100" />
           <input type="number" id="simKills" min="1" max="5000" value="100" />
-          <span class="hint" style="font-size:10px;" id="simDurationHint">в‰€ 3.3 h</span>
+          <span class="hint" style="font-size:10px;" id="simDurationHint">&#8776; 3.3 h</span>
         </div>
         <div class="sim-summary">
           <div><div class="s-lbl">Total Cost</div><div class="s-val" id="simCost">0 Div</div></div>
@@ -926,7 +926,7 @@
         <div class="milestones-wrap">
           <div class="milestones-head">
             <div class="milestones-title">Profit &amp; Win Chance</div>
-            <button type="button" class="formula-btn" id="btnToggleFormula" data-ui-title="Profit Chance Formula" data-ui-tip="РќР°Р¶РјРё, С‡С‚РѕР±С‹ СЂР°СЃРєСЂС‹С‚СЊ С‚РѕС‡РЅС‹Рµ С„РѕСЂРјСѓР»С‹ СЃ СЂР°СЃС€РёС„СЂРѕРІРєР°РјРё Рё Р¶РёРІС‹РјРё С†РёС„СЂР°РјРё, РёР»Рё РЅР°РІРµРґРё РЅР° Р»СЋР±СѓСЋ РєР°СЂС‚РѕС‡РєСѓ Р·Р°Р±РµРіРѕРІ РЅРёР¶Рµ.">? Formula</button>
+            <button type="button" class="formula-btn" id="btnToggleFormula" data-ui-title="Profit Chance Formula" data-ui-tip="&#1053;&#1072;&#1078;&#1084;&#1080;, &#1095;&#1090;&#1086;&#1073;&#1099; &#1088;&#1072;&#1089;&#1082;&#1088;&#1099;&#1090;&#1100; &#1090;&#1086;&#1095;&#1085;&#1099;&#1077; &#1092;&#1086;&#1088;&#1084;&#1091;&#1083;&#1099; &#1089; &#1088;&#1072;&#1089;&#1096;&#1080;&#1092;&#1088;&#1086;&#1074;&#1082;&#1072;&#1084;&#1080; &#1080; &#1078;&#1080;&#1074;&#1099;&#1084;&#1080; &#1094;&#1080;&#1092;&#1088;&#1072;&#1084;&#1080;, &#1080;&#1083;&#1080; &#1085;&#1072;&#1074;&#1077;&#1076;&#1080; &#1085;&#1072; &#1083;&#1102;&#1073;&#1091;&#1102; &#1082;&#1072;&#1088;&#1090;&#1086;&#1095;&#1082;&#1091; &#1079;&#1072;&#1073;&#1077;&#1075;&#1086;&#1074; &#1085;&#1080;&#1078;&#1077;.">? Formula</button>
           </div>
           <div class="formula-box" id="formulaBox"></div>
           <div class="milestones-grid" id="milestonesGrid"></div>
@@ -935,7 +935,7 @@
               <div class="safe-budget-title">Budget to Farm Safely (95%)</div>
               <div class="safe-budget-sub" id="safeBudgetSub">covers cold streak for 95% of players</div>
             </div>
-            <div class="safe-budget-val" id="safeBudgetVal">вЂ”</div>
+            <div class="safe-budget-val" id="safeBudgetVal">&#8212;</div>
           </div>
         </div>
       </div>
@@ -1035,7 +1035,7 @@
       master_doryani: {
         id: "master_doryani", rarity: "unique",
         imgUrl: "https://cdn.poe2db.tw/image/Art/2DArt/UIImages/InGame/AtlasScreen/AtlasIconContent/AtlasIconContentCorruption.webp",
-        name: "Head of the Snake", base: "Doryani's Science", itemClass: "Atlas Master вЂ” Tier 4",
+        name: "Head of the Snake", base: "Doryani's Science", itemClass: "Atlas Master \u2014 Tier 4",
         stats: [
           "Pinnacle Bosses have 25% chance to drop an additional Unique item",
           "Players may not Revive during Pinnacle Boss Encounters",
@@ -1045,7 +1045,7 @@
       master_jado: {
         id: "master_jado", rarity: "gem",
         imgUrl: "https://cdn.poe2db.tw/image/Art/2DArt/UIImages/InGame/AtlasScreen/AtlasIconContent/AtlasIconContentNamelessSeer.webp",
-        name: "Untold Histories", base: "Jado's Spycraft", itemClass: "Atlas Master вЂ” Tier 4",
+        name: "Untold Histories", base: "Jado's Spycraft", itemClass: "Atlas Master \u2014 Tier 4",
         stats: [
           "35% increased chance to find Lineage Supports",
           "Pinnacle Bosses take 35% less Damage",
@@ -1057,27 +1057,27 @@
     const RICH_ITEMS = {
       // 1. Raven
       ef_tang_1: { itemClass: "Map Fragments", props: ["Stack Size: 1 / 10"], implicit: "Bring this to the Mirror in the Withered Willow.", flavour: "Witness the genesis of madness." },
-      r6: { base: "Ruby", itemClass: "Jewel", props: ["Limited to: 1"], stats: ["Can Allocate Passive Skills from the Shadow / Ranger / Warrior / Sorceress / Mercenary / Templar starting point", "Corrupted"], flavour: "\"Try on another life. See how it fits. You'll find that your one life is utterly inadequate.\" вЂ” He of Many Names and Many Faces" },
+      r6: { base: "Ruby", itemClass: "Jewel", props: ["Limited to: 1"], stats: ["Can Allocate Passive Skills from the Shadow / Ranger / Warrior / Sorceress / Mercenary / Templar starting point", "Corrupted"], flavour: "\"Try on another life. See how it fits. You'll find that your one life is utterly inadequate.\" \u2014 He of Many Names and Many Faces" },
       r4: { base: "Engraved Bracers", itemClass: "Gloves", props: ["Evasion Rating: (417-555)", "Runic Ward: 30"], req: "Level 65, Dex 76", implicit: "Grants Skill: Level (18-20) Crushing Fear", stats: ["(200-299)% increased Evasion Rating", "(7-17)% increased Attack Speed", "+(13-23) to Dexterity", "Adds (19-23) to (31-37) Chaos Damage to Attacks", "Gain 1 Fear Incarnate when you Cull a target", "[ Raven-Touched ]"], flavour: "If fear doesn't kill you, I will." },
       r3: { base: "Exquisite Vest", itemClass: "Body Armour", props: ["Evasion Rating: (1581-1734)", "Base Movement Speed: -0.03"], req: "Level 61, 226 Dex", implicit: "Grants Skill: Level 14 Mist Raven", stats: ["Ignore all Movement Penalties from Armour", "(210-240)% increased Evasion Rating", "+(70-120) to maximum Life", "100% increased Attribute Requirements", "Chance to Deflect is Lucky while on Low Life", "Enemies in your Presence gain 1 Gruelling Madness each second", "[ Raven-Touched ]"], flavour: "\"The boy is a bad omen,\" he cried. \"Ravens gather before him!\" That night, a new raven appeared, and shadowed the Auspex for the rest of his days." },
       r5: { base: "Perching Staff", itemClass: "Staff", props: [], req: "Level 65, 114 Int", implicit: "Grants Skill: Spiralling Conspiracy", stats: ["(8-16)% increased Cast Speed", "+(20-30) to Intelligence", "Minions deal (80-120)% increased Damage", "Minions have (10-20)% chance to inflict Gruelling Madness on Hit", "(30-50)% increased Spirit Reservation Efficiency of Skills"], flavour: "\"Where the boy went, ravens gathered, feasting on misery. His vile influence spread, swift as the carnage they wrought.\"" },
       r1: { base: "Amethyst Ring", itemClass: "Ring", props: [], req: "Level 20", implicit: "+(7-13)% to Chaos Resistance", stats: ["+(60-100) to maximum Mana", "+(15-25) to Intelligence", "Curses you inflict can affect Hexproof Enemies", "Curses you inflict spread to enemies within 3 metres when Cursed enemy dies", "Gain 1 Dark Whisper every second there is a Cursed Enemy in your Presence", "(20-40)% increased Damage with Hits against targets in your Presence"], flavour: "The tribe revelled wildly, unaware that each fruit they ate further bound their continuity to the fog's. In time, the merest touch could break their reality." },
       r2: { base: "Flanged Mace", itemClass: "One Hand Mace", props: ["Physical Damage: (196-230) to (294-346)", "Critical Hit Chance: (10-13)%", "Attacks per Second: (1.65-1.77)", "Weapon Range: 1.3"], req: "Level 67, 134 Str", implicit: "Grants Skill: Level 16 Harbinger of Madness", stats: ["(240-300)% increased Physical Damage", "+(5-8)% to Critical Hit Chance", "(14-22)% increased Attack Speed", "Hits with this Weapon inflict (2-5) Gruelling Madness", "Enemies in your Presence have additional Power equal to their Gruelling Madness"], flavour: "\"You mortals are insidious. You repress your evil, or deny it exists. Liars! When I open your heads, that violence floods out.\"" },
       r9: { base: "Congealed Mist", itemClass: "Augment", props: ["Stack Size: 1 / 10", "Limited to: 1"], req: "Level 60", implicit: "Socket-bound", stats: ["Helmets: Raven-Touched", "Place into an empty Augment Socket in a Helmet to apply its effect to that item. Once socketed it cannot be retrieved or replaced."], flavour: "It reached out a long, horrific limb, and touched it to my forehead. Awareness grew there. The truth. A window into limitless darkness... and loneliness." },
-      r8: { base: "Lineage Support", itemClass: "Support вЂ” Lineage, Spell, Trigger, AoE, Duration", props: ["Category: Spell Echo"], req: "Level 65", implicit: "Supports non-instant Spells you cast yourself. Supported Spells will Trigger Fragment Self, creating a Fractured Mimic.", stats: ["Supported Spells Trigger Fragment Self", "Supported Spells deal 50% less Damage when cast by Fractured Mimics", "Fractured Mimics are created within 1.5 metres", "Fractured Mimic duration is 5 seconds", "Limit 4 Fractured Mimics"], flavour: "Upon his return, their fear was his weapon." },
-      r7: { base: "Lineage Support", itemClass: "Support вЂ” Lineage, Minion, Persistent", props: ["Category: Hulking Minions", "Additional Reservation: 30 Spirit"], req: "Level 65", implicit: "Supports Skills which summon Companions, causing them to be Gigantic and gain Evasion and Deflection based on your own.", stats: ["Companions from Supported Skills are Gigantic", "Companions from Supported Skills have +4 to Evasion Rating per 10 Evasion Rating you have", "Companions from Supported Skills have +4 to Deflection Rating per 10 Deflection Rating you have"], flavour: "In his roiling fog, their fear becomes form. Dark truths unveiled by a shroud. They see only their perception of him, and thus, he is remade." },
+      r8: { base: "Lineage Support", itemClass: "Support \u2014 Lineage, Spell, Trigger, AoE, Duration", props: ["Category: Spell Echo"], req: "Level 65", implicit: "Supports non-instant Spells you cast yourself. Supported Spells will Trigger Fragment Self, creating a Fractured Mimic.", stats: ["Supported Spells Trigger Fragment Self", "Supported Spells deal 50% less Damage when cast by Fractured Mimics", "Fractured Mimics are created within 1.5 metres", "Fractured Mimic duration is 5 seconds", "Limit 4 Fractured Mimics"], flavour: "Upon his return, their fear was his weapon." },
+      r7: { base: "Lineage Support", itemClass: "Support \u2014 Lineage, Minion, Persistent", props: ["Category: Hulking Minions", "Additional Reservation: 30 Spirit"], req: "Level 65", implicit: "Supports Skills which summon Companions, causing them to be Gigantic and gain Evasion and Deflection based on your own.", stats: ["Companions from Supported Skills are Gigantic", "Companions from Supported Skills have +4 to Evasion Rating per 10 Evasion Rating you have", "Companions from Supported Skills have +4 to Deflection Rating per 10 Deflection Rating you have"], flavour: "In his roiling fog, their fear becomes form. Dark truths unveiled by a shroud. They see only their perception of him, and thus, he is remade." },
 
       // 2. The Arbiter of Ash
       ef_arb_1: { itemClass: "Pinnacle Keys", props: ["Used in: The Burning Monolith"], implicit: "Can be placed in a door in The Burning Monolith.", flavour: "A carved piece of something older than the Vaal." },
       ef_arb_2: { itemClass: "Pinnacle Keys", props: ["Used in: The Burning Monolith"], implicit: "Can be placed in a door in The Burning Monolith.", flavour: "The carvings it holds are too worn to decipher." },
       ef_arb_3: { itemClass: "Pinnacle Keys", props: ["Used in: The Burning Monolith"], implicit: "Can be placed in a door in The Burning Monolith.", flavour: "Pictographs seem to convey a dire warning." },
       a1: { base: "Diamond", itemClass: "Jewel", props: ["Limited to: 1"], stats: ["+(1-3) to Level of all <Random Skill> Skills", "Corrupted"], flavour: "Even entropy cannot erode absolute conviction." },
-      a2: { base: "Grand Regalia", itemClass: "Body Armour", props: ["Base Movement Speed: -0.04", "Has 4 Augment Sockets"], req: "Level 65, 41 Str, 41 Dex, 41 Int", stats: ["(300-400)% increased Armour, Evasion and Energy Shield", "3 Random Modifiers per Socket filled: (9-12)% Global Armour/Ev/ES В· +(10-14) Spirit В· +(8-10)% All Ele Res В· +(10-13)% Chaos Res В· +(5-7) All Attr В· +(45-60) Life В· +(50-60) Mana В· +(70-90) Stun Thresh В· (8-12) Life Regen/s В· (15-20)% Red. Crit Bonus"] },
+      a2: { base: "Grand Regalia", itemClass: "Body Armour", props: ["Base Movement Speed: -0.04", "Has 4 Augment Sockets"], req: "Level 65, 41 Str, 41 Dex, 41 Int", stats: ["(300-400)% increased Armour, Evasion and Energy Shield", "3 Random Modifiers per Socket filled: (9-12)% Global Armour/Ev/ES \u00b7 +(10-14) Spirit \u00b7 +(8-10)% All Ele Res \u00b7 +(10-13)% Chaos Res \u00b7 +(5-7) All Attr \u00b7 +(45-60) Life \u00b7 +(50-60) Mana \u00b7 +(70-90) Stun Thresh \u00b7 (8-12) Life Regen/s \u00b7 (15-20)% Red. Crit Bonus"] },
       a3: { base: "Shrine Sceptre", itemClass: "Sceptre", props: [], req: "Level 55, 17 Str, 38 Int", implicit: "Grants Skill: Purity of Fire", stats: ["50% reduced Spirit", "Gain (40-60)% of Damage as Extra Fire Damage", "Allies in your Presence Regenerate (2-3)% of their Maximum Life per second", "Allies in your Presence Gain (20-30)% of Damage as Extra Fire Damage", "Enemies in your Presence Resist Elemental Damage based on their Lowest Resistance"], flavour: "Fire destroys, yet fire also purifies. Always, life is born anew." },
       a4: { base: "Grand Visage", itemClass: "Helmet", props: [], req: "Level 65, 36 Str, 36 Dex, 36 Int", stats: ["(150-200)% increased Armour, Evasion and Energy Shield", "+(60-100) to maximum Mana", "25% increased Light Radius", "Equipment and Skill Gems have 25% increased Attribute Requirements", "You can Socket 2 additional copies of each Lineage Support Gem, in different Skills"] },
       a5: { base: "Grand Cuisses", itemClass: "Boots", props: [], req: "Level 65, 34 Str, 34 Dex, 34 Int", stats: ["30% increased Movement Speed", "(200-250)% increased Armour, Evasion and Energy Shield", "Dodge Roll avoids all Hits", "Gain Overencumbrance for 4 seconds when you Dodge Roll", "Your speed is unaffected by Slows while Sprinting"] },
       a6: { base: "Grand Manchettes", itemClass: "Gloves", props: [], req: "Level 65, 32 Str, 32 Dex, 32 Int", stats: ["(10-15)% increased Skill Speed", "(150-200)% increased Armour, Evasion and Energy Shield", "Immobilise enemies at 50% buildup instead of 100%", "(30-50)% increased Damage against Immobilised Enemies"] },
-      a7: { base: "Lineage Support", itemClass: "Support вЂ” Lineage, Spell, Fire", props: ["Affected by Jado (+85%)"], req: "Level 52", implicit: "Supports Fire Spells, causing you to gain Elemental Archon when Igniting with them.", stats: ["100% chance to gain Elemental Archon on Igniting an Enemy with Supported Skills"] },
+      a7: { base: "Lineage Support", itemClass: "Support \u2014 Lineage, Spell, Fire", props: ["Affected by Jado (+85%)"], req: "Level 52", implicit: "Supports Fire Spells, causing you to gain Elemental Archon when Igniting with them.", stats: ["100% chance to gain Elemental Archon on Igniting an Enemy with Supported Skills"] },
       a8: { itemClass: "Vault Keys", props: ["Single-use Vault Key"], implicit: "Open a Reliquary portal by using this item at The Reliquary Vault.", stats: ["Can only be used once"], flavour: "They knew the truth, but had no choice. Generations hence, perhaps, one day, there would be a chance." },
 
       // 3-8. New bosses: base & class defaults; full stats/mods/flavour load live from poe2wiki.net via prices.json
@@ -1288,7 +1288,7 @@
           { id: "b7", group: "extra", rarity: "currency", imgUrl: "", name: "Carved Mischief", wikiUrl: getWikiUrl("Carved Mischief"), ninjaUrl: "https://poe.ninja/poe2/economy/conquerorsofwraeclast/idols/carved-mischief", priceChaos: 15, curr: "chaos", chance: 6.0, manualState: null },
           { id: "b9", group: "extra", rarity: "currency", imgUrl: "", name: "Carved Tenacity", wikiUrl: getWikiUrl("Carved Tenacity"), ninjaUrl: "https://poe.ninja/poe2/economy/conquerorsofwraeclast/idols/carved-tenacity", priceChaos: 15, curr: "chaos", chance: 1.0, manualState: null },
           { id: "b8", group: "extra", rarity: "currency", imgUrl: "", name: "Carved Cunning", wikiUrl: getWikiUrl("Carved Cunning"), ninjaUrl: "https://poe.ninja/poe2/economy/conquerorsofwraeclast/idols/carved-cunning", priceChaos: 15, curr: "chaos", chance: 0.5, manualState: null },
-          { id: "b10", group: "extra", rarity: "gem", imgUrl: "", name: "MГіrrigan's Insight", wikiUrl: getWikiUrl("MГіrrigan's Insight"), ninjaUrl: "https://poe.ninja/poe2/economy/conquerorsofwraeclast/lineage-support-gems/morrigans-insight", priceChaos: 15, curr: "chaos", chance: 5.0, manualState: null },
+          { id: "b10", group: "extra", rarity: "gem", imgUrl: "", name: "M\u00f3rrigan's Insight", wikiUrl: getWikiUrl("M\u00f3rrigan's Insight"), ninjaUrl: "https://poe.ninja/poe2/economy/conquerorsofwraeclast/lineage-support-gems/morrigans-insight", priceChaos: 15, curr: "chaos", chance: 5.0, manualState: null },
           { id: "b11", group: "extra", rarity: "gem", imgUrl: "", name: "Catha's Brilliance", wikiUrl: getWikiUrl("Catha's Brilliance"), ninjaUrl: "https://poe.ninja/poe2/economy/conquerorsofwraeclast/lineage-support-gems/cathas-brilliance", priceChaos: 15, curr: "chaos", chance: 5.0, manualState: null }
         ]
       },
@@ -1331,7 +1331,7 @@
         items: [
           { id: "k1", group: "unique", rarity: "unique", imgUrl: "", name: "Undying Hate", nameNote: "(Unid)", wikiUrl: getWikiUrl("Undying Hate"), tradeUrl: "https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAAClXOMQ6DMAwF0KtUf84JOAEX6FShyiVOZSkYhM2AIu7ehCn9k7-eh19gTn4YhoJ1c1kVA4znY6dPZlzh9sqvAj83rkoaEZAkO-8NpmsKUFqaPTWeot_HSM79U8EiNr-73p0SWV2ScPxbkShbXdDyA1scSWymAAAA", priceChaos: 5 * 27.6, curr: "div", chance: 4.0, manualState: null },
           { id: "k2", group: "unique", rarity: "unique", imgUrl: "", name: "The Master's Reach", nameNote: "(Unid)", wikiUrl: getWikiUrl("The Master's Reach"), tradeUrl: "https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAAClXOMQrDMAwF0KuEv3TxCXKHLqVbCUW1ZSJwnBApQzG5e-xO7p_0eRp-gRrZoRgL1s1kzRih7I-dPolxup9XfhXYd-OqlAMcoiTjvcF0Tg6ZlmbPmYc7aZWbDg8mP_evBYuof3e9OyVwNonC4W9LpKR1R8sF3iLDyawAAAA", priceChaos: 2 * 27.6, curr: "div", chance: 2.0, manualState: null },
-          { id: "k10", group: "unique", rarity: "unique", imgUrl: "", name: "The Watcher in the Dark", nameNote: "(Unid В· ?%)", wikiUrl: getWikiUrl("The Watcher in the Dark"), tradeUrl: "https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAAClXOMQ7DIAwF0KugP3OCzD1CpQ5VVLlgFKuEROAMFcrdA52oJ3-9P_yKoqRHwVSx7SpbwoTC7sj0jozT_rzxs0K_Ozel5GERJCrnDvM5WyRau90XNg9St3A2koy2eKP8GfsVqxT3GvLwiuekEoT936BAsbQx_S73bNmbsQAAAA", priceChaos: 5 * 27.6, curr: "div", chance: 0.5, manualState: null },
+          { id: "k10", group: "unique", rarity: "unique", imgUrl: "", name: "The Watcher in the Dark", nameNote: "(Unid \u00b7 ?%)", wikiUrl: getWikiUrl("The Watcher in the Dark"), tradeUrl: "https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAAClXOMQ7DIAwF0KugP3OCzD1CpQ5VVLlgFKuEROAMFcrdA52oJ3-9P_yKoqRHwVSx7SpbwoTC7sj0jozT_rzxs0K_Ozel5GERJCrnDvM5WyRau90XNg9St3A2koy2eKP8GfsVqxT3GvLwiuekEoT936BAsbQx_S73bNmbsQAAAA", priceChaos: 5 * 27.6, curr: "div", chance: 0.5, manualState: null },
           { id: "k3", group: "unique", rarity: "unique", imgUrl: "", name: "The Unborn Lich", nameNote: "(Unid)", wikiUrl: getWikiUrl("The Unborn Lich"), tradeUrl: "https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAAClXOMQ7DIAwF0KtEf-YEOUPHdqqiioBRLBETgTNUKHcvZKJ_8tfz8CuKWj0L5op0KCfBjELuzHaNhMvc3vhdod-DmlrxMAgclXKH5VoMxO7dnhtNL1lTlunBbhv_KnYu7jP04WRPohyY_N-QYGNpI3p-8ZAcJ6kAAAA", priceChaos: 3, curr: "chaos", chance: 38.0, manualState: null },
           { id: "k4", group: "unique", rarity: "unique", imgUrl: "", name: "Darkness Enthroned", nameNote: "(Unid)", wikiUrl: getWikiUrl("Darkness Enthroned"), tradeUrl: "https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAAClXOMQrDMAwF0KuUP_sEmdtTlFDURKaijhwsZSgmd6_dydUk8b7gV5iTH4apIu8uWTHBeDkKPRPjDD9vfK_wz85NSVcEREnOpcN8zgFKW7crlbey2eWm_ipZ-S9asYktj-EeVllZXaK0l7FLpGStR58vhcRuuawAAAA", priceChaos: 2, curr: "chaos", chance: 56.0, manualState: null, variantsOpen: true, keepVariantsOpen: true, variants: DEFAULT_DARKNESS_VARIANTS },
           { id: "k5", group: "guaranteed", guaranteedPool: true, rarity: "currency", imgUrl: "", name: "Ancient Jawbone", wikiUrl: getWikiUrl("Ancient Jawbone"), ninjaUrl: "https://poe.ninja/poe2/economy/conquerorsofwraeclast/abyssal-bones/ancient-jawbone", priceChaos: 1.5 * 27.6, curr: "div", chance: 33.3, manualState: null },
@@ -1606,13 +1606,13 @@
     const formatVariantPriceHtml = (vid) => {
       const vp = state.variantPrices && state.variantPrices[vid];
       if (!vp || !Number.isFinite(parseFloat(vp.price))) {
-        return `<span class="variant-price is-empty" data-variant-price="${esc(vid)}" title="Price-check only (РЅРµ РІС…РѕРґРёС‚ РІ EV)">вЂ”</span>`;
+        return `<span class="variant-price is-empty" data-variant-price="${esc(vid)}" title="Price-check only (\u043d\u0435 \u0432\u0445\u043e\u0434\u0438\u0442 \u0432 EV)">\u2014</span>`;
       }
       const c = normCurr(vp.curr);
       const val = round1(vp.price);
       const cls = c === "chaos" ? "is-chaos" : "is-div";
       const lbl = c === "chaos" ? `${val} Chaos` : `${val} Div`;
-      return `<span class="variant-price ${cls}" data-variant-price="${esc(vid)}" title="Live price-check СЃ Trade (РЅРµ СЃС‡РёС‚Р°РµС‚СЃСЏ РІ РїСЂРѕС„РёС‚)">${lbl}</span>`;
+      return `<span class="variant-price ${cls}" data-variant-price="${esc(vid)}" title="Live price-check \u0441 Trade (\u043d\u0435 \u0441\u0447\u0438\u0442\u0430\u0435\u0442\u0441\u044f \u0432 \u043f\u0440\u043e\u0444\u0438\u0442)">${lbl}</span>`;
     };
 
     const MORIOR_MODS_UI = [
@@ -1704,10 +1704,10 @@
       const rawP = cell && Number.isFinite(parseFloat(cell.price)) ? round1(cell.price) : null;
       const c = cell ? normCurr(cell.curr) : "div";
       const cls = rawP === null ? "is-empty" : (c === "chaos" ? "is-chaos" : "is-div");
-      const txt = rawP === null ? "вЂ”" : (c === "chaos" ? `${rawP}c` : `${rawP} Div`);
+      const txt = rawP === null ? "\u2014" : (c === "chaos" ? `${rawP}c` : `${rawP} Div`);
       const cellC = moriorCellChaos(cell);
       const diffHint = baseChaos >= 0 ? formatMoriorDiffHint(cellC, baseChaos, baseLabel) : "";
-      const tip = `${bucketTitle}${diffHint}${url ? " вЂ” РѕС‚РєСЂС‹С‚СЊ Trade" : ""}`;
+      const tip = `${bucketTitle}${diffHint}${url ? " \u2014 \u043e\u0442\u043a\u0440\u044b\u0442\u044c Trade" : ""}`;
       if (!url) {
         return `<span class="morior-price-link ${cls}" title="${esc(tip)}">${txt}</span>`;
       }
@@ -1739,7 +1739,7 @@
       if (picked.length === 0) {
         linkEl.classList.add("disabled");
         linkEl.href = "#";
-        linkEl.textContent = "Pick 1вЂ“3 mods";
+        linkEl.textContent = "Pick 1\u20133 mods";
         return;
       }
       if (statIds.length !== picked.length) {
@@ -1768,7 +1768,7 @@
       const url = await buildTrade2GzipUrlClient(league, body);
       linkEl.href = url;
       linkEl.classList.remove("disabled");
-      linkEl.innerHTML = `Open Trade В· ${moriorBucketLabel(b)} (${picked.length}/3) &#8599;`;
+      linkEl.innerHTML = `Open Trade \u00b7 ${moriorBucketLabel(b)} (${picked.length}/3) &#8599;`;
     }
 
     const renderMoriorRowHtml = (c, isLowCombo = false) => {
@@ -1824,7 +1824,7 @@
           matchBody.innerHTML = renderMoriorRowHtml(hit, false);
         } else {
           const pickedLabels = moriorUiState.selectedMods.map(k => (MORIOR_MOD_MAP[k] && MORIOR_MOD_MAP[k].label) || k).join(" + ");
-          matchBody.innerHTML = `<div class="morior-match-empty">${esc(pickedLabels)} вЂ” not in Top-30 (check via Open Trade above)</div>`;
+          matchBody.innerHTML = `<div class="morior-match-empty">${esc(pickedLabels)} \u2014 not in Top-30 (check via Open Trade above)</div>`;
         }
       }
       if (matchCol) matchCol.classList.toggle("is-collapsed", !isMatchMode);
@@ -1956,7 +1956,7 @@
           matchInnerHtml = renderMoriorRowHtml(hit, false);
         } else {
           const pickedLabels = moriorUiState.selectedMods.map(k => (MORIOR_MOD_MAP[k] && MORIOR_MOD_MAP[k].label) || k).join(" + ");
-          matchInnerHtml = `<div class="morior-match-empty">${esc(pickedLabels)} вЂ” not in Top-30 (check via Open Trade above)</div>`;
+          matchInnerHtml = `<div class="morior-match-empty">${esc(pickedLabels)} \u2014 not in Top-30 (check via Open Trade above)</div>`;
         }
       }
 
@@ -1980,7 +1980,7 @@
                   <button type="button" class="morior-bucket-btn${moriorUiState.bucket === "c5" ? " active" : ""}" data-morior-bucket="c5">5S-cor</button>
                 </div>
                 <div class="morior-trade-row">
-                  <a class="morior-custom-open${selCount === 0 ? " disabled" : ""}" id="moriorCustomOpen" href="#" target="_blank" rel="noopener noreferrer">Pick 1вЂ“3 mods</a>
+                  <a class="morior-custom-open${selCount === 0 ? " disabled" : ""}" id="moriorCustomOpen" href="#" target="_blank" rel="noopener noreferrer">Pick 1\u20133 mods</a>
                   <button type="button" class="morior-clear-btn" id="moriorClearBtn" data-morior-action="clearMods" style="${selCount > 0 ? "" : "display:none"}">Clear</button>
                 </div>
               </div>
@@ -2306,12 +2306,12 @@
       const totalChaos = (parseFloat(entry.priceChaos) || 0) * qty;
       if (qty > 1) {
         return entry.curr === "chaos"
-          ? `${qty}Г— в‰€ ${round1(chaosToDiv(totalChaos))} Div`
-          : `${qty}Г— = ${round1(chaosToDiv(totalChaos))} Div`;
+          ? `${qty}\u00d7 \u2248 ${round1(chaosToDiv(totalChaos))} Div`
+          : `${qty}\u00d7 = ${round1(chaosToDiv(totalChaos))} Div`;
       }
       return entry.curr === "chaos"
-        ? `в‰€ ${round1(chaosToDiv(entry.priceChaos))} Div`
-        : `в‰€ ${round1(entry.priceChaos)} Chaos`;
+        ? `\u2248 ${round1(chaosToDiv(entry.priceChaos))} Div`
+        : `\u2248 ${round1(entry.priceChaos)} Chaos`;
     }
 
     function renderBossHeader() {
@@ -2326,7 +2326,7 @@
         const isDivHint = qty > 1 || entry.curr === "chaos";
         const linkHtml = getItemActionLink(entry);
         return `<div class="entry-row" data-entry-id="${entry.id}">
-          <span class="entry-qty">${qty}Г—</span>
+          <span class="entry-qty">${qty}\u00d7</span>
           <a class="item-cell" href="${esc(entry.wikiUrl)}" target="_blank" rel="noopener noreferrer" data-tooltip-id="${entry.id}">
             <div class="item-thumb">${imgHtml(entry)}</div>
             <span class="item-name-text rarity-currency">${esc(entry.name)}</span>
@@ -2360,14 +2360,14 @@
       const btnAuto = document.getElementById("btnAutoMaster");
       if (btnAuto) {
         const best = computeBestMaster(bs);
-        const winName = best.winner === "jado" ? "Jado" : (best.winner === "doryani" ? "Doryani" : "вЂ”");
+        const winName = best.winner === "jado" ? "Jado" : (best.winner === "doryani" ? "Doryani" : "\u2014");
         btnAuto.classList.toggle("active", Boolean(bs.autoMaster));
-        btnAuto.textContent = bs.autoMaster ? "Auto: Best EV В· ON" : "Auto: Best EV В· OFF";
+        btnAuto.textContent = bs.autoMaster ? "Auto: Best EV \u00b7 ON" : "Auto: Best EV \u00b7 OFF";
         btnAuto.dataset.uiTip = [
-          "РђРІС‚РѕРјР°С‚РёС‡РµСЃРєРё РІРєР»СЋС‡Р°РµС‚ СЃР°РјРѕРіРѕ РІС‹РіРѕРґРЅРѕРіРѕ РјР°СЃС‚РµСЂР° РїРѕ EV/kill СЃ СѓС‡С‘С‚РѕРј С‚РµРєСѓС‰РёС… С†РµРЅ Рё С„РёР»СЊС‚СЂР°.",
+          "\u0410\u0432\u0442\u043e\u043c\u0430\u0442\u0438\u0447\u0435\u0441\u043a\u0438 \u0432\u043a\u043b\u044e\u0447\u0430\u0435\u0442 \u0441\u0430\u043c\u043e\u0433\u043e \u0432\u044b\u0433\u043e\u0434\u043d\u043e\u0433\u043e \u043c\u0430\u0441\u0442\u0435\u0440\u0430 \u043f\u043e EV/kill \u0441 \u0443\u0447\u0451\u0442\u043e\u043c \u0442\u0435\u043a\u0443\u0449\u0438\u0445 \u0446\u0435\u043d \u0438 \u0444\u0438\u043b\u044c\u0442\u0440\u0430.",
           `Doryani (+25% Uniques): +${best.gainDor.toFixed(2)} Div/kill`,
           `Jado (+85% Lineage): +${best.gainJad.toFixed(2)} Div/kill`,
-          `Р’С‹РіРѕРґРЅРµРµ СЃРµР№С‡Р°СЃ: ${winName}`
+          `\u0412\u044b\u0433\u043e\u0434\u043d\u0435\u0435 \u0441\u0435\u0439\u0447\u0430\u0441: ${winName}`
         ].join("\n");
       }
       btnD.classList.toggle("active", m.doryani);
@@ -2404,7 +2404,7 @@
           tr.className = "item-row" + (low ? " low-value" : "") + (openVar ? " has-variants" : "");
           tr.dataset.id = item.id;
           const curDisp = `${displayPrice(item.priceChaos, item.curr)} ${item.curr === "chaos" ? "Chaos" : "Div"}`;
-          const uiTip = low ? `Р’РєР»СЋС‡РёС‚СЊ РѕР±СЂР°С‚РЅРѕ РІ СЂР°СЃС‡С‘С‚ (${curDisp})` : `РСЃРєР»СЋС‡РёС‚СЊ РёР· СЂР°СЃС‡С‘С‚Р° (С†РµРЅР° ${curDisp} СЃРѕС…СЂР°РЅРёС‚СЃСЏ)`;
+          const uiTip = low ? `\u0412\u043a\u043b\u044e\u0447\u0438\u0442\u044c \u043e\u0431\u0440\u0430\u0442\u043d\u043e \u0432 \u0440\u0430\u0441\u0447\u0451\u0442 (${curDisp})` : `\u0418\u0441\u043a\u043b\u044e\u0447\u0438\u0442\u044c \u0438\u0437 \u0440\u0430\u0441\u0447\u0451\u0442\u0430 (\u0446\u0435\u043d\u0430 ${curDisp} \u0441\u043e\u0445\u0440\u0430\u043d\u0438\u0442\u0441\u044f)`;
           const actionLink = getItemActionLink(item);
           const varLabel = isMorior
             ? `${getMoriorCombos().length} combos`
@@ -2459,26 +2459,26 @@
 
       addGroup(m.doryani ? `Main Boss Unique Pool (<span class="group-boost-inline">1 + 25% bonus unique</span>)` : `Main Boss Unique Pool (1 unique / kill)`, uniqueItems);
       addGroup(`Guaranteed Drops (No Doryani / Jado boost)`, guarItems);
-      addGroup(m.jado ? `Additional Drops (<span class="group-boost-inline">${JADO_MULT}Г— Lineage Supports</span>)` : `Additional Drops`, extraItems);
+      addGroup(m.jado ? `Additional Drops (<span class="group-boost-inline">${JADO_MULT}\u00d7 Lineage Supports</span>)` : `Additional Drops`, extraItems);
     }
 
     function renderFormulaBox(n, entryDiv, st) {
       const box = document.getElementById("formulaBox");
       if (!box) return;
       box.innerHTML = `
-        <div><strong>1. РЎСЂРµРґРЅРёР№ РґРѕС…РѕРґ Р·Р° 1 РєРёР»Р»:</strong></div>
+        <div><strong>1. \u0421\u0440\u0435\u0434\u043d\u0438\u0439 \u0434\u043e\u0445\u043e\u0434 \u0437\u0430 1 \u043a\u0438\u043b\u043b:</strong></div>
         <div><code>EV = EV_pool + EV_extra</code> = <strong>${st.poolMeanPerKill.toFixed(2)} + ${st.extraMeanPerKill.toFixed(2)} = ${st.evPerKill.toFixed(2)} Div</strong></div>
-        <div class="formula-note">EV_pool вЂ” РѕСЃРЅ. РїСѓР» СѓРЅРёРєРѕРІ (Doryani: Г—${st.doryaniMult.toFixed(2)}); EV_extra вЂ” РіР°СЂР°РЅС‚. Рё РґРѕРї. РґСЂРѕРї (Jado: Г—${st.jadoMult.toFixed(2)} С‚РѕР»СЊРєРѕ РЅР° Lineage-РіРµРјС‹).</div>
-        <div><code>Net = EV в€’ Entry</code> = ${st.evPerKill.toFixed(2)} в€’ ${entryDiv.toFixed(2)} = <strong>${(st.evPerKill - entryDiv) >= 0 ? "+" : ""}${(st.evPerKill - entryDiv).toFixed(2)} Div</strong></div>
-        <div class="formula-row"><strong>2. Р Р°Р·Р±СЂРѕСЃ РґСЂРѕРїР° (РґРёСЃРїРµСЂСЃРёСЏ Var):</strong></div>
+        <div class="formula-note">EV_pool \u2014 \u043e\u0441\u043d. \u043f\u0443\u043b \u0443\u043d\u0438\u043a\u043e\u0432 (Doryani: \u00d7${st.doryaniMult.toFixed(2)}); EV_extra \u2014 \u0433\u0430\u0440\u0430\u043d\u0442. \u0438 \u0434\u043e\u043f. \u0434\u0440\u043e\u043f (Jado: \u00d7${st.jadoMult.toFixed(2)} \u0442\u043e\u043b\u044c\u043a\u043e \u043d\u0430 Lineage-\u0433\u0435\u043c\u044b).</div>
+        <div><code>Net = EV \u2212 Entry</code> = ${st.evPerKill.toFixed(2)} \u2212 ${entryDiv.toFixed(2)} = <strong>${(st.evPerKill - entryDiv) >= 0 ? "+" : ""}${(st.evPerKill - entryDiv).toFixed(2)} Div</strong></div>
+        <div class="formula-row"><strong>2. \u0420\u0430\u0437\u0431\u0440\u043e\u0441 \u0434\u0440\u043e\u043f\u0430 (\u0434\u0438\u0441\u043f\u0435\u0440\u0441\u0438\u044f Var):</strong></div>
         <div><code>Var = Var_pool + Var_extra</code> = ${st.poolVarPerKill.toFixed(2)} + ${st.extraVarPerKill.toFixed(2)} = ${st.varPerKill.toFixed(2)}</div>
-        <div><code>Пѓв‚Ѓ = в€љVar</code> = <strong>${Math.sqrt(st.varPerKill).toFixed(2)} Div</strong></div>
-        <div class="formula-note">Пѓв‚Ѓ вЂ” РЅР° СЃРєРѕР»СЊРєРѕ Div РѕР±С‹С‡РЅРѕ В«СЃРєР°С‡РµС‚В» Р»СѓС‚ Р·Р° 1 РєРёР»Р» РёР·-Р·Р° СЂРµРґРєРѕРіРѕ РґРѕСЂРѕРіРѕРіРѕ РґСЂРѕРїР°.</div>
-        <div class="formula-row"><strong>3. РЁР°РЅСЃ РїР»СЋСЃР° Р·Р° N = ${n} Р·Р°Р±РµРіРѕРІ:</strong></div>
-        <div><code>Пѓ_N = в€љN Г— Пѓв‚Ѓ</code> = в€љ${n} Г— ${Math.sqrt(st.varPerKill).toFixed(2)} = <strong>${st.totalSd.toFixed(2)} Div</strong></div>
-        <div><code>Z = (Cost в€’ Loot) / Пѓ_N</code> = (${st.totalCost.toFixed(1)} в€’ ${st.totalMean.toFixed(1)}) / ${st.totalSd.toFixed(2)} = <strong>${st.z.toFixed(2)}</strong></div>
-        <div><code>Win % = (1 в€’ О¦(Z)) Г— 100%</code> = <strong>${st.winPct.toFixed(1)}%</strong></div>
-        <div class="formula-note">Z вЂ” РЅР° СЃРєРѕР»СЊРєРѕ СЂР°Р·Р±СЂРѕСЃРѕРІ Р±РµР·СѓР±С‹С‚РѕС‡РЅРѕСЃС‚СЊ РґР°Р»РµРєРѕ РѕС‚ СЃСЂРµРґРЅРµРіРѕ Р»СѓС‚Р° (РјРёРЅСѓСЃ = РІ РїР»СЋСЃРµ). О¦(Z) вЂ” С„СѓРЅРєС†РёСЏ РЅРѕСЂРј. СЂР°СЃРїСЂРµРґРµР»РµРЅРёСЏ. РќР° 1вЂ“20 СЂР°РЅР°С… РѕС†РµРЅРєР° РїСЂРёРјРµСЂРЅР°СЏ РёР·-Р·Р° СЂРµРґРєРѕРіРѕ РґР¶РµРєРїРѕС‚Р°.</div>
+        <div><code>\u03c3\u2081 = \u221aVar</code> = <strong>${Math.sqrt(st.varPerKill).toFixed(2)} Div</strong></div>
+        <div class="formula-note">\u03c3\u2081 \u2014 \u043d\u0430 \u0441\u043a\u043e\u043b\u044c\u043a\u043e Div \u043e\u0431\u044b\u0447\u043d\u043e \u00ab\u0441\u043a\u0430\u0447\u0435\u0442\u00bb \u043b\u0443\u0442 \u0437\u0430 1 \u043a\u0438\u043b\u043b \u0438\u0437-\u0437\u0430 \u0440\u0435\u0434\u043a\u043e\u0433\u043e \u0434\u043e\u0440\u043e\u0433\u043e\u0433\u043e \u0434\u0440\u043e\u043f\u0430.</div>
+        <div class="formula-row"><strong>3. \u0428\u0430\u043d\u0441 \u043f\u043b\u044e\u0441\u0430 \u0437\u0430 N = ${n} \u0437\u0430\u0431\u0435\u0433\u043e\u0432:</strong></div>
+        <div><code>\u03c3_N = \u221aN \u00d7 \u03c3\u2081</code> = \u221a${n} \u00d7 ${Math.sqrt(st.varPerKill).toFixed(2)} = <strong>${st.totalSd.toFixed(2)} Div</strong></div>
+        <div><code>Z = (Cost \u2212 Loot) / \u03c3_N</code> = (${st.totalCost.toFixed(1)} \u2212 ${st.totalMean.toFixed(1)}) / ${st.totalSd.toFixed(2)} = <strong>${st.z.toFixed(2)}</strong></div>
+        <div><code>Win % = (1 \u2212 \u03a6(Z)) \u00d7 100%</code> = <strong>${st.winPct.toFixed(1)}%</strong></div>
+        <div class="formula-note">Z \u2014 \u043d\u0430 \u0441\u043a\u043e\u043b\u044c\u043a\u043e \u0440\u0430\u0437\u0431\u0440\u043e\u0441\u043e\u0432 \u0431\u0435\u0437\u0443\u0431\u044b\u0442\u043e\u0447\u043d\u043e\u0441\u0442\u044c \u0434\u0430\u043b\u0435\u043a\u043e \u043e\u0442 \u0441\u0440\u0435\u0434\u043d\u0435\u0433\u043e \u043b\u0443\u0442\u0430 (\u043c\u0438\u043d\u0443\u0441 = \u0432 \u043f\u043b\u044e\u0441\u0435). \u03a6(Z) \u2014 \u0444\u0443\u043d\u043a\u0446\u0438\u044f \u043d\u043e\u0440\u043c. \u0440\u0430\u0441\u043f\u0440\u0435\u0434\u0435\u043b\u0435\u043d\u0438\u044f. \u041d\u0430 1\u201320 \u0440\u0430\u043d\u0430\u0445 \u043e\u0446\u0435\u043d\u043a\u0430 \u043f\u0440\u0438\u043c\u0435\u0440\u043d\u0430\u044f \u0438\u0437-\u0437\u0430 \u0440\u0435\u0434\u043a\u043e\u0433\u043e \u0434\u0436\u0435\u043a\u043f\u043e\u0442\u0430.</div>
       `;
     }
 
@@ -2526,7 +2526,7 @@
       });
       const totalLine = document.getElementById("entryTotalLine");
       if (totalLine) {
-        totalLine.textContent = `${fmtDiv(entryDiv)} (в‰€ ${round1(entryChaos)} Chaos)`;
+        totalLine.textContent = `${fmtDiv(entryDiv)} (\u2248 ${round1(entryChaos)} Chaos)`;
       }
 
       const pool = bs.items.filter(i => i.group === "unique");
@@ -2576,7 +2576,7 @@
           btn.innerHTML = low ? EYE_OFF_SVG : EYE_OPEN_SVG;
           btn.dataset.action = low ? "enableItem" : "disableItem";
           btn.dataset.uiTitle = low ? "Show / Include Drop" : "Hide / Exclude Drop";
-          btn.dataset.uiTip = low ? `Р’РєР»СЋС‡РёС‚СЊ РѕР±СЂР°С‚РЅРѕ РІ СЂР°СЃС‡С‘С‚ (${curDisp})` : `РСЃРєР»СЋС‡РёС‚СЊ РёР· СЂР°СЃС‡С‘С‚Р° (С†РµРЅР° ${curDisp} СЃРѕС…СЂР°РЅРёС‚СЃСЏ)`;
+          btn.dataset.uiTip = low ? `\u0412\u043a\u043b\u044e\u0447\u0438\u0442\u044c \u043e\u0431\u0440\u0430\u0442\u043d\u043e \u0432 \u0440\u0430\u0441\u0447\u0451\u0442 (${curDisp})` : `\u0418\u0441\u043a\u043b\u044e\u0447\u0438\u0442\u044c \u0438\u0437 \u0440\u0430\u0441\u0447\u0451\u0442\u0430 (\u0446\u0435\u043d\u0430 ${curDisp} \u0441\u043e\u0445\u0440\u0430\u043d\u0438\u0442\u0441\u044f)`;
           btn.setAttribute("aria-label", low ? "Enable item" : "Disable item");
           btn.classList.toggle("enable-mode", low);
           const cm = tr.querySelector("[data-chance-main]"), cb = tr.querySelector("[data-chance-base]");
@@ -2627,7 +2627,7 @@
       else { banner.classList.add("neutral"); document.getElementById("verdictPill").textContent = "Break-even"; }
 
       document.getElementById("divPerHourVal").textContent = `${fmtDivS(dph, true)}/h`;
-      document.getElementById("hourlyTotalCostLine").textContent = `Pace: ${kph.toFixed(1)} kills/h В· Entry: ${hourlyEntryCost.toFixed(1)} Div/h`;
+      document.getElementById("hourlyTotalCostLine").textContent = `Pace: ${kph.toFixed(1)} kills/h \u00b7 Entry: ${hourlyEntryCost.toFixed(1)} Div/h`;
 
       const nk = document.getElementById("netProfitVal");
       nk.textContent = fmtDiv(netPerKill, true);
@@ -2635,7 +2635,7 @@
       document.getElementById("grossEvSub").textContent = `Gross: ${fmtDiv(evTotal)}`;
       document.getElementById("entryCostPerKillVal").textContent = fmtDiv(entryDiv);
 
-      document.getElementById("simDurationHint").textContent = `в‰€ ${fmtSec(n * sec)}`;
+      document.getElementById("simDurationHint").textContent = `\u2248 ${fmtSec(n * sec)}`;
       document.getElementById("simCost").textContent = `${totalSessionCost.toFixed(1)} Div`;
       document.getElementById("simRev").textContent = `${totalSessionLoot.toFixed(1)} Div`;
       const sn = document.getElementById("simNet");
@@ -2654,15 +2654,15 @@
           const pCls = st.winPct > 80 ? "pos" : (st.winPct < 80 ? "neg" : "");
           const isAct = runs === n ? " active" : "";
           const tip = [
-            `Cost = ${runs} Г— ${entryDiv.toFixed(2)} = ${st.totalCost.toFixed(1)} Div`,
-            `Expected Loot = ${runs} Г— ${st.evPerKill.toFixed(2)} = ${st.totalMean.toFixed(1)} Div`,
+            `Cost = ${runs} \u00d7 ${entryDiv.toFixed(2)} = ${st.totalCost.toFixed(1)} Div`,
+            `Expected Loot = ${runs} \u00d7 ${st.evPerKill.toFixed(2)} = ${st.totalMean.toFixed(1)} Div`,
             `Net = ${st.totalNet >= 0 ? "+" : ""}${st.totalNet.toFixed(1)} Div`,
-            `SD (Пѓ) = в€љ(${runs} Г— ${st.varPerKill.toFixed(2)}) = ${st.totalSd.toFixed(2)} Div`,
-            `Z = (${st.totalCost.toFixed(1)} в€’ ${st.totalMean.toFixed(1)}) / ${st.totalSd.toFixed(2)} = ${st.z.toFixed(2)}`,
-            `Win % = (1 в€’ О¦(${st.z.toFixed(2)})) Г— 100 = ${st.winPct.toFixed(1)}%`
+            `SD (\u03c3) = \u221a(${runs} \u00d7 ${st.varPerKill.toFixed(2)}) = ${st.totalSd.toFixed(2)} Div`,
+            `Z = (${st.totalCost.toFixed(1)} \u2212 ${st.totalMean.toFixed(1)}) / ${st.totalSd.toFixed(2)} = ${st.z.toFixed(2)}`,
+            `Win % = (1 \u2212 \u03a6(${st.z.toFixed(2)})) \u00d7 100 = ${st.winPct.toFixed(1)}%`
           ].join("\n");
-          return `<div class="milestone-card${isAct}" data-runs="${runs}" data-ui-title="${runs} ${runs === 1 ? "run" : "runs"} вЂ” СЂР°СЃС‡С‘С‚" data-ui-tip="${esc(tip)}">
-            <div class="milestone-top">${runs} В· ${fmtSec(runs * sec)}</div>
+          return `<div class="milestone-card${isAct}" data-runs="${runs}" data-ui-title="${runs} ${runs === 1 ? "run" : "runs"} \u2014 \u0440\u0430\u0441\u0447\u0451\u0442" data-ui-tip="${esc(tip)}">
+            <div class="milestone-top">${runs} \u00b7 ${fmtSec(runs * sec)}</div>
             <div class="milestone-net ${cls}">${st.totalNet >= 0 ? "+" : ""}${st.totalNet.toFixed(1)} Div</div>
             <div class="milestone-prob ${pCls}">Win ${st.winPct.toFixed(0)}%</div>
           </div>`;
@@ -2678,11 +2678,11 @@
         if (safeDiv === null) {
           sbBox.classList.add("is-unsafe");
           sbVal.textContent = "Unsafe";
-          sbSub.textContent = "Negative EV вЂ” unsafe to farm";
+          sbSub.textContent = "Negative EV \u2014 unsafe to farm";
           sbBox.dataset.uiTitle = "Budget to Farm Safely (95%)";
           sbBox.dataset.uiTip = [
-            `EV Р·Р° РєРёР»Р» (${evTotal.toFixed(2)} Div) в‰¤ Entry (${entryDiv.toFixed(2)} Div).`,
-            "РџСЂРё РЅСѓР»РµРІРѕРј РёР»Рё РѕС‚СЂРёС†Р°С‚РµР»СЊРЅРѕРј EV Р±РµР·РѕРїР°СЃРЅРѕРіРѕ Р±Р°РЅРєР° РЅРµ СЃСѓС‰РµСЃС‚РІСѓРµС‚ вЂ” РЅР° РґРёСЃС‚Р°РЅС†РёРё Р±Р°Р»Р°РЅСЃ СѓС…РѕРґРёС‚ РІ РјРёРЅСѓСЃ."
+            `EV \u0437\u0430 \u043a\u0438\u043b\u043b (${evTotal.toFixed(2)} Div) \u2264 Entry (${entryDiv.toFixed(2)} Div).`,
+            "\u041f\u0440\u0438 \u043d\u0443\u043b\u0435\u0432\u043e\u043c \u0438\u043b\u0438 \u043e\u0442\u0440\u0438\u0446\u0430\u0442\u0435\u043b\u044c\u043d\u043e\u043c EV \u0431\u0435\u0437\u043e\u043f\u0430\u0441\u043d\u043e\u0433\u043e \u0431\u0430\u043d\u043a\u0430 \u043d\u0435 \u0441\u0443\u0449\u0435\u0441\u0442\u0432\u0443\u0435\u0442 \u2014 \u043d\u0430 \u0434\u0438\u0441\u0442\u0430\u043d\u0446\u0438\u0438 \u0431\u0430\u043b\u0430\u043d\u0441 \u0443\u0445\u043e\u0434\u0438\u0442 \u0432 \u043c\u0438\u043d\u0443\u0441."
           ].join("\n");
         } else {
           const safeRuns = entryDiv > 1e-6 ? Math.max(1, Math.round(safeDiv / entryDiv)) : 0;
@@ -2691,13 +2691,13 @@
             ? `${safeDiv} Div <span class="safe-budget-runs">(${safeRuns} runs)</span>`
             : `${safeDiv} Div`;
           sbSub.textContent = "covers cold streak for 95% of players";
-          sbBox.dataset.uiTitle = "Budget to Farm Safely (95%) вЂ” С„РѕСЂРјСѓР»Р°";
+          sbBox.dataset.uiTitle = "Budget to Farm Safely (95%) \u2014 \u0444\u043e\u0440\u043c\u0443\u043b\u0430";
           sbBox.dataset.uiTip = [
-            "РњРµС‚РѕРґ: РњРѕРЅС‚Рµ-РљР°СЂР»Рѕ вЂ” 3 000 СЃРёРјСѓР»СЏС†РёР№ РїРѕ 300 Р·Р°Р±РµРіРѕРІ.",
-            `РќР° РєР°Р¶РґРѕРј Р·Р°Р±РµРіРµ: Р±Р°Р»Р°РЅСЃ в€’ Entry (${entryDiv.toFixed(2)} Div) + СЃР»СѓС‡Р°Р№РЅС‹Р№ РґСЂРѕРї РїРѕ С‚РµРєСѓС‰РёРј С€Р°РЅСЃР°Рј Рё С†РµРЅР°Рј (EV = ${evTotal.toFixed(2)} Div, Net = +${netPerKill.toFixed(2)} Div/kill).`,
-            "Р’ РєР°Р¶РґРѕР№ СЃРёРјСѓР»СЏС†РёРё С„РёРєСЃРёСЂСѓРµС‚СЃСЏ РјР°РєСЃРёРјР°Р»СЊРЅР°СЏ РїСЂРѕСЃР°РґРєР°: MaxDrawdown = в€’min(balance).",
-            `95-Р№ РїРµСЂС†РµРЅС‚РёР»СЊ РїСЂРѕСЃР°РґРѕРє = ${safeDiv} Div вЂ” СЌС‚РѕРіРѕ Р·Р°РїР°СЃР° С…РІР°С‚РёС‚, С‡С‚РѕР±С‹ РїРµСЂРµР¶РёС‚СЊ Р»СѓР·СЃС‚СЂРёРє РІ 95% СЃС†РµРЅР°СЂРёРµРІ.`,
-            safeRuns > 0 ? `Р’ Р·Р°Р±РµРіР°С…: ${safeDiv} / ${entryDiv.toFixed(2)} в‰€ ${safeRuns} runs.` : ""
+            "\u041c\u0435\u0442\u043e\u0434: \u041c\u043e\u043d\u0442\u0435-\u041a\u0430\u0440\u043b\u043e \u2014 3 000 \u0441\u0438\u043c\u0443\u043b\u044f\u0446\u0438\u0439 \u043f\u043e 300 \u0437\u0430\u0431\u0435\u0433\u043e\u0432.",
+            `\u041d\u0430 \u043a\u0430\u0436\u0434\u043e\u043c \u0437\u0430\u0431\u0435\u0433\u0435: \u0431\u0430\u043b\u0430\u043d\u0441 \u2212 Entry (${entryDiv.toFixed(2)} Div) + \u0441\u043b\u0443\u0447\u0430\u0439\u043d\u044b\u0439 \u0434\u0440\u043e\u043f \u043f\u043e \u0442\u0435\u043a\u0443\u0449\u0438\u043c \u0448\u0430\u043d\u0441\u0430\u043c \u0438 \u0446\u0435\u043d\u0430\u043c (EV = ${evTotal.toFixed(2)} Div, Net = +${netPerKill.toFixed(2)} Div/kill).`,
+            "\u0412 \u043a\u0430\u0436\u0434\u043e\u0439 \u0441\u0438\u043c\u0443\u043b\u044f\u0446\u0438\u0438 \u0444\u0438\u043a\u0441\u0438\u0440\u0443\u0435\u0442\u0441\u044f \u043c\u0430\u043a\u0441\u0438\u043c\u0430\u043b\u044c\u043d\u0430\u044f \u043f\u0440\u043e\u0441\u0430\u0434\u043a\u0430: MaxDrawdown = \u2212min(balance).",
+            `95-\u0439 \u043f\u0435\u0440\u0446\u0435\u043d\u0442\u0438\u043b\u044c \u043f\u0440\u043e\u0441\u0430\u0434\u043e\u043a = ${safeDiv} Div \u2014 \u044d\u0442\u043e\u0433\u043e \u0437\u0430\u043f\u0430\u0441\u0430 \u0445\u0432\u0430\u0442\u0438\u0442, \u0447\u0442\u043e\u0431\u044b \u043f\u0435\u0440\u0435\u0436\u0438\u0442\u044c \u043b\u0443\u0437\u0441\u0442\u0440\u0438\u043a \u0432 95% \u0441\u0446\u0435\u043d\u0430\u0440\u0438\u0435\u0432.`,
+            safeRuns > 0 ? `\u0412 \u0437\u0430\u0431\u0435\u0433\u0430\u0445: ${safeDiv} / ${entryDiv.toFixed(2)} \u2248 ${safeRuns} runs.` : ""
           ].filter(Boolean).join("\n");
         }
       }
@@ -2857,7 +2857,7 @@
       if (bs.autoMaster) {
         applyAutoMasterIfEnabled(bs);
         const m = getBossMasters(bs);
-        const who = m.jado ? "Jado" : (m.doryani ? "Doryani" : "вЂ”");
+        const who = m.jado ? "Jado" : (m.doryani ? "Doryani" : "\u2014");
         showToast(`Auto EV: ON (${who})`);
       } else {
         showToast("Auto EV: OFF");
@@ -3208,14 +3208,14 @@
       if (!el) return;
       const raw = state.updatedAt;
       if (!raw) {
-        el.textContent = "вЂ”";
+        el.textContent = "\u2014";
         el.className = "sync-btn-age";
         if (btn) btn.title = "Sync Prices (no sync data yet)";
         return;
       }
       const ts = Date.parse(raw);
       if (!Number.isFinite(ts)) {
-        el.textContent = "вЂ”";
+        el.textContent = "\u2014";
         el.className = "sync-btn-age";
         if (btn) btn.title = `Sync Prices (${String(raw)})`;
         return;
@@ -3231,7 +3231,7 @@
       }
       el.textContent = ago;
       el.className = "sync-btn-age " + (diffMin <= 45 ? "is-fresh" : (diffMin >= 90 ? "is-stale" : ""));
-      if (btn) btn.title = `Sync Prices В· Updated ${ago} ago (${new Date(ts).toLocaleString()})`;
+      if (btn) btn.title = `Sync Prices \u00b7 Updated ${ago} ago (${new Date(ts).toLocaleString()})`;
     }
 
     async function syncLivePrices(silent = false) {
