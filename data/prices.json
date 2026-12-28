@@ -1,6 +1,6 @@
 {
   "schemaVersion": 6,
-  "updatedAt": "2026-12-28T19:40:21.616510+00:00",
+  "updatedAt": "2026-12-28T20:30:01.442083+00:00",
   "league": "Conquerors of Wraeclast",
   "divRate": 19.96,
   "entryCost": 3.87,
@@ -73,19 +73,19 @@
   },
   "prices": {
     "a1": {
-      "price": 20.79,
+      "price": 21.54,
       "curr": "div"
     },
     "a2": {
-      "price": 13.48,
+      "price": 12.93,
       "curr": "div"
     },
     "a3": {
-      "price": 12.0,
+      "price": 10.0,
       "curr": "chaos"
     },
     "a6": {
-      "price": 17.5,
+      "price": 19.0,
       "curr": "chaos"
     },
     "d1": {
@@ -125,7 +125,7 @@
       "curr": "chaos"
     },
     "s1": {
-      "price": 38.53,
+      "price": 38.28,
       "curr": "div"
     },
     "s2": {
@@ -133,15 +133,15 @@
       "curr": "chaos"
     },
     "r6": {
-      "price": 12.0,
+      "price": 13.0,
       "curr": "div"
     },
     "r4": {
-      "price": 8.0,
+      "price": 6.5,
       "curr": "chaos"
     },
     "x1": {
-      "price": 2.0,
+      "price": 2.3,
       "curr": "div"
     },
     "x2": {
@@ -201,7 +201,7 @@
       "curr": "chaos"
     },
     "d4": {
-      "price": 0.5,
+      "price": 0.6,
       "curr": "chaos"
     },
     "d7": {
@@ -369,7 +369,7 @@
       "curr": "chaos"
     },
     "s5": {
-      "price": 1.73,
+      "price": 1.7,
       "curr": "div"
     },
     "s6": {
@@ -402,25 +402,25 @@
     }
   },
   "priceSources": {
-    "a1": "trade2:unid:securable:n=7",
+    "a1": "trade2:unid:securable:n=3",
     "a2": "trade2:unid:securable:n=1",
-    "a3": "trade2:unid:securable:n=8",
-    "a6": "trade2:unid:securable:n=2",
+    "a3": "trade2:unid:securable:n=6",
+    "a6": "trade2:unid:securable:n=7",
     "d1": "trade2:unid:securable:n=10",
     "d5": "trade2:unid:securable:n=10",
     "d6": "trade2:unid:securable:n=10",
     "b1": "trade2:unid:securable:n=10",
-    "b2": "trade2:unid:securable:n=7",
-    "ab1": "trade2:unid:securable:n=9",
+    "b2": "trade2:unid:securable:n=9",
+    "ab1": "trade2:unid:securable:n=8",
     "k1": "trade2:unid:securable:n=9",
     "k2": "trade2:unid:securable:n=9",
     "k10": "trade2:unid:securable:n=10",
     "s1": "trade2:unid:securable:n=10",
-    "s2": "trade2:unid:securable:n=9",
-    "r6": "trade2:unid:securable:n=7",
+    "s2": "trade2:unid:securable:n=10",
+    "r6": "trade2:unid:securable:n=9",
     "r4": "trade2:unid:securable:n=5",
-    "x1": "trade2:unid:securable:n=10",
-    "x2": "trade2:unid:securable:n=10",
+    "x1": "trade2:unid:securable:n=4",
+    "x2": "trade2:unid:securable:n=8",
     "r1": "stash:UniqueAccessories:veilpiercer-amethyst-ring",
     "r2": "stash:UniqueWeapons:sadists-mercy-flanged-mace",
     "r3": "stash:UniqueArmours:the-auspex-exquisite-vest",
@@ -515,7 +515,7 @@
       "curr": "div"
     },
     "sp_warrior": {
-      "price": 5.0,
+      "price": 6.0,
       "curr": "div"
     },
     "sp_sorceress": {
@@ -523,11 +523,11 @@
       "curr": "div"
     },
     "sp_mercenary": {
-      "price": 7.0,
+      "price": 8.0,
       "curr": "div"
     },
     "sp_templar": {
-      "price": 7.0,
+      "price": 8.0,
       "curr": "div"
     },
     "hf_raven": {
@@ -555,12 +555,12 @@
       "curr": "div"
     },
     "cm_medium": {
-      "price": 1.0,
-      "curr": "div"
+      "price": 18.5,
+      "curr": "chaos"
     },
     "cm_small": {
-      "price": 1.0,
-      "curr": "div"
+      "price": 18.5,
+      "curr": "chaos"
     }
   },
   "variantPriceSources": {
@@ -572,17 +572,17 @@
     "sp_shadow": "trade2:variant:securable:n=8",
     "sp_ranger": "trade2:variant:securable:n=10",
     "sp_warrior": "trade2:variant:securable:n=10",
-    "sp_sorceress": "trade2:variant:securable:n=8",
-    "sp_mercenary": "trade2:variant:securable:n=9",
-    "sp_templar": "trade2:variant:securable:n=10",
-    "hf_raven": "trade2:variant:securable:n=9",
+    "sp_sorceress": "trade2:variant:securable:n=9",
+    "sp_mercenary": "trade2:variant:securable:n=10",
+    "sp_templar": "trade2:variant:securable:n=9",
+    "hf_raven": "trade2:variant:securable:n=8",
     "au_raven": "trade2:variant:securable:n=10",
     "cm_massive": "trade2:variant:securable:n=10",
     "cm_verylarge": "trade2:variant:securable:n=10",
-    "cm_large": "trade2:variant:securable:n=10",
+    "cm_large": "trade2:variant:securable:n=9",
     "cm_medlarge": "trade2:variant:securable:n=10",
     "cm_medium": "trade2:variant:securable:n=10",
-    "cm_small": "trade2:variant:securable:n=9"
+    "cm_small": "trade2:variant:securable:n=10"
   },
   "variantLinks": {
     "hf_raven": "https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAAClWPwQrCMAxAf2Xk4mUIYzC2HQXFf5AxYhtnoWtLm4lS9u-26mHmlOSRlyRCYOQlQB_BOlbWQA-BxOLxqgnW8sMTvkTgl6NE0Ugo4aY0k_8CJVObnk4roXifB8a66tqqqdumg3VYhxIMznn4bL23fheKk1bTnZPoZz2ayeODZHHwKLJ4syLCrIIYN_UmFcm4OCb598INdUjn53gDIse-4eMAAAA",
