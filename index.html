@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>PoE 2 — Boss Profit Calculator</title>
+  <title>PoE 2 вЂ” Boss Profit Calculator</title>
   <style>
     :root {
       --bg-main: #0c0b0e;
@@ -89,15 +89,16 @@
       white-space: nowrap;
     }
     .btn:hover { border-color: var(--gold); color: var(--gold-bright); background: #24202c; }
-    .btn-sync { background: linear-gradient(180deg, #213748, #162431); border-color: #4d88b5; color: #a8dcff; font-weight: 600; }
+    .btn-sync { background: linear-gradient(180deg, #213748, #162431); border-color: #4d88b5; color: #a8dcff; font-weight: 600; gap: 6px; }
     .btn-sync .sync-icon { display: inline-block; transition: transform 0.35s ease; }
     .btn-sync.spinning .sync-icon { transform: rotate(360deg); }
-    .sync-updated {
-      font-size: 11px; color: var(--text-muted); font-variant-numeric: tabular-nums;
-      white-space: nowrap; padding: 0 2px;
+    .sync-btn-age {
+      font-size: 10.5px; font-weight: 600; color: rgba(168, 220, 255, 0.72);
+      font-variant-numeric: tabular-nums; white-space: nowrap;
+      padding-left: 6px; border-left: 1px solid rgba(168, 220, 255, 0.24);
     }
-    .sync-updated.is-fresh { color: var(--profit); opacity: 0.88; }
-    .sync-updated.is-stale { color: var(--warn); }
+    .sync-btn-age.is-fresh { color: #6be8a5; }
+    .sync-btn-age.is-stale { color: var(--warn); }
     .btn-danger-soft { background: rgba(242, 92, 84, 0.06); border: 1px solid rgba(242, 92, 84, 0.42); color: #e29691; }
     .btn-danger-soft:hover { background: rgba(242, 92, 84, 0.16); border-color: rgba(242, 92, 84, 0.75); color: #ffb4af; }
 
@@ -357,10 +358,21 @@
     .price-cell-wrap input { width: 48px; padding: 4px 5px; font-size: 12.5px; text-align: right; }
 
     .disable-btn {
-      background: rgba(242, 92, 84, 0.05); border: 1px solid rgba(242, 92, 84, 0.42); color: #df8e89;
-      font-size: 10px; font-weight: 600; padding: 3px 6px; border-radius: 5px; cursor: pointer;
+      display: inline-flex; align-items: center; justify-content: center;
+      width: 26px; height: 26px; padding: 0; flex-shrink: 0;
+      background: rgba(255, 255, 255, 0.035); border: 1px solid rgba(170, 162, 180, 0.28); color: #bfb8c7;
+      border-radius: 6px; cursor: pointer; transition: all 0.14s ease;
     }
-    .disable-btn.enable-mode { background: rgba(61, 220, 132, 0.06); border-color: rgba(61, 220, 132, 0.36); color: #7cd8a5; }
+    .disable-btn svg { width: 14px; height: 14px; display: block; pointer-events: none; }
+    .disable-btn:hover { background: rgba(242, 92, 84, 0.14); border-color: rgba(242, 92, 84, 0.58); color: #ff9f99; }
+    .disable-btn.enable-mode {
+      background: rgba(255, 255, 255, 0.02); border-color: rgba(130, 123, 116, 0.3); color: #7e7770;
+    }
+    .disable-btn.enable-mode:hover {
+      background: rgba(61, 220, 132, 0.14); border-color: rgba(61, 220, 132, 0.55); color: #7ce4aa;
+    }
+    tbody tr.item-row.low-value .disable-btn { width: 22px; height: 22px; }
+    tbody tr.item-row.low-value .disable-btn svg { width: 13px; height: 13px; }
 
     .td-chance { width: 78px; text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
     .chance-main { font-size: 12.5px; font-weight: 600; color: var(--text); }
@@ -408,11 +420,32 @@
     .variant-trade-lbl { font-size: 10.5px; color: var(--text-muted); }
     .variants-collapse {
       display: grid; grid-template-rows: 1fr; opacity: 1; transform: translateY(0);
-      transition: grid-template-rows 0.26s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.22s ease, transform 0.26s cubic-bezier(0.22, 1, 0.36, 1), padding 0.26s ease;
+      transition: grid-template-rows 0.3s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.24s ease, transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), padding 0.28s ease;
       padding: 2px 0 8px;
     }
-    .variants-collapse.is-collapsed { grid-template-rows: 0fr; opacity: 0; transform: translateY(-6px); padding: 0; pointer-events: none; }
+    .variants-collapse.is-collapsed { grid-template-rows: 0fr; opacity: 0; transform: translateY(-5px); padding: 0; pointer-events: none; }
     .variants-collapse-inner { overflow: hidden; }
+
+    .smooth-collapse {
+      display: grid; grid-template-rows: 1fr; opacity: 1;
+      transition: grid-template-rows 0.28s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.22s ease, margin 0.24s ease;
+    }
+    .smooth-collapse.is-collapsed { grid-template-rows: 0fr; opacity: 0; margin: 0 !important; pointer-events: none; }
+    .smooth-collapse-inner { overflow: hidden; }
+
+    .list-pager {
+      display: flex; align-items: center; gap: 6px; margin-top: 4px;
+    }
+    .list-pager-btn {
+      background: rgba(212, 175, 106, 0.08); border: 1px solid rgba(212, 175, 106, 0.28); color: var(--gold);
+      font-size: 10px; font-weight: 600; padding: 3px 9px; border-radius: 4px; cursor: pointer;
+      transition: all 0.14s ease;
+    }
+    .list-pager-btn:hover { background: rgba(212, 175, 106, 0.18); border-color: var(--gold); color: var(--gold-bright); }
+    .list-pager-btn.is-muted {
+      background: rgba(255, 255, 255, 0.025); border-color: rgba(130, 123, 116, 0.3); color: var(--text-muted);
+    }
+    .list-pager-btn.is-muted:hover { color: var(--text); border-color: rgba(212, 175, 106, 0.35); }
     .variants-list { display: flex; flex-direction: column; gap: 2px; border-left: 2px solid rgba(212, 175, 106, 0.25); padding-left: 9px; }
     .variant-link {
       display: flex; align-items: center; justify-content: space-between; gap: 10px;
@@ -470,58 +503,79 @@
     .variant-link.cls-de-misc:hover { background: rgba(140, 132, 150, 0.16); border-color: rgba(140, 132, 150, 0.58); color: #e6e0ed; }
 
     .variant-toggle-btn { background: rgba(212, 175, 106, 0.07); border: 1px solid rgba(212, 175, 106, 0.22); color: var(--gold); font-size: 10px; padding: 1px 5px; border-radius: 4px; cursor: pointer; }
-    /* Morior Invictus — clean minimalist combo table & custom builder */
+    /* Morior Invictus вЂ” clean minimalist combo table & custom builder */
     .morior-box { border-left: 2px solid rgba(212, 175, 106, 0.22); padding-left: 10px; display: flex; flex-direction: column; gap: 0; }
     .morior-topbar {
       display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 6px;
-      padding: 2px 2px 6px; border-bottom: 1px solid rgba(46, 40, 54, 0.55); margin-bottom: 2px;
+      padding: 2px 2px 5px; border-bottom: 1px solid rgba(46, 40, 54, 0.5); margin-bottom: 3px;
     }
-    .morior-floor-info { display: inline-flex; align-items: center; flex-wrap: wrap; gap: 8px; font-size: 10.5px; color: var(--text-muted); }
-    .morior-floor-lbl { font-weight: 600; text-transform: uppercase; letter-spacing: 0.4px; font-size: 9.5px; color: var(--text-muted); }
-    .morior-floor-chip {
-      display: inline-flex; align-items: center; gap: 3px; text-decoration: none;
-      font-size: 10.5px; font-weight: 600; font-variant-numeric: tabular-nums;
-      color: var(--div-color); opacity: 0.9; transition: opacity 0.12s, color 0.12s;
-    }
-    .morior-floor-chip:hover { opacity: 1; color: var(--gold-bright); text-decoration: underline; }
-    .morior-floor-chip.is-chaos { color: var(--chaos-color); }
-    .morior-floor-chip.is-empty { color: var(--text-muted); opacity: 0.55; }
+    .morior-topbar-left { display: inline-flex; align-items: center; flex-wrap: wrap; gap: 8px; }
     .morior-updated-lbl { font-size: 9.5px; color: var(--text-muted); opacity: 0.72; white-space: nowrap; font-variant-numeric: tabular-nums; }
     .morior-builder-toggle {
-      background: transparent; border: 1px solid rgba(212, 175, 106, 0.24); color: var(--gold);
+      display: inline-flex; align-items: center; gap: 4px;
+      background: rgba(212, 175, 106, 0.08); border: 1px solid rgba(212, 175, 106, 0.32); color: var(--gold-bright);
       font-size: 10px; font-weight: 600; padding: 2px 7px; border-radius: 4px; cursor: pointer;
       transition: all 0.14s ease; white-space: nowrap;
     }
-    .morior-builder-toggle:hover, .morior-builder-toggle.active { background: rgba(212, 175, 106, 0.14); border-color: var(--gold); color: var(--gold-bright); }
+    .morior-builder-toggle:hover, .morior-builder-toggle.active {
+      background: rgba(212, 175, 106, 0.2); border-color: var(--gold-bright); color: #fff0c7;
+    }
 
     .morior-builder {
-      display: none; flex-direction: column; gap: 6px;
-      padding: 7px 8px; margin: 4px 0; border-radius: 6px;
-      background: rgba(14, 12, 18, 0.9); border: 1px solid rgba(94, 75, 44, 0.45);
+      display: flex; flex-direction: column; gap: 7px;
+      padding: 8px 9px; margin: 4px 0 6px; border-radius: 6px;
+      background: rgba(12, 10, 16, 0.94); border: 1px solid rgba(94, 75, 44, 0.48);
     }
-    .morior-builder.open { display: flex; }
-    .morior-builder-pills { display: flex; flex-wrap: wrap; gap: 4px; }
+    .morior-builder-hint { font-size: 10px; color: var(--text-muted); }
+    .morior-builder-pills { display: flex; flex-wrap: wrap; gap: 5px; }
     .morior-pick-pill {
-      padding: 2px 7px; border-radius: 4px; font-size: 10.5px; font-weight: 600; cursor: pointer;
-      border: 1px solid rgba(255, 255, 255, 0.1); background: rgba(255, 255, 255, 0.03);
-      opacity: 0.58; transition: all 0.12s ease;
+      display: inline-flex; align-items: center; gap: 4px;
+      padding: 3px 8px; border-radius: 5px; font-size: 10.5px; font-weight: 600; cursor: pointer;
+      border: 1px solid rgba(255, 255, 255, 0.08); background: rgba(255, 255, 255, 0.02);
+      opacity: 0.34; filter: saturate(0.45);
+      transition: opacity 0.14s ease, filter 0.14s ease, transform 0.12s ease, box-shadow 0.14s ease, border-color 0.14s ease, background 0.14s ease;
     }
-    .morior-pick-pill:hover { opacity: 0.92; }
-    .morior-pick-pill.selected { opacity: 1; }
-    .morior-builder-actions { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 6px; }
-    .morior-bucket-group { display: inline-flex; gap: 3px; }
+    .morior-pick-pill:hover { opacity: 0.8; filter: saturate(0.9); }
+    .morior-pick-pill .pill-check { display: none; font-size: 10px; font-weight: 800; }
+    .morior-pick-pill.selected {
+      opacity: 1; filter: saturate(1.18) brightness(1.12);
+      border-width: 1.5px; border-color: currentColor;
+      box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.16), 0 0 10px rgba(212, 175, 106, 0.22);
+      transform: translateY(-1px);
+    }
+    .morior-pick-pill.selected .pill-check { display: inline; }
+
+    .morior-builder-actions {
+      display: flex; flex-direction: column; align-items: flex-start; gap: 7px;
+      padding-top: 4px; border-top: 1px solid rgba(46, 40, 54, 0.55);
+    }
+    .morior-bucket-group { display: inline-flex; flex-wrap: wrap; gap: 5px; }
     .morior-bucket-btn {
-      background: var(--bg-card); border: 1px solid var(--border); color: var(--text-muted);
-      font-size: 10px; font-weight: 600; padding: 2px 7px; border-radius: 4px; cursor: pointer;
+      background: #1b1822; border: 1px solid #484057; color: #cbc3b8;
+      font-size: 11px; font-weight: 700; letter-spacing: 0.25px;
+      padding: 4px 10px; border-radius: 5px; cursor: pointer;
+      transition: all 0.14s ease;
     }
-    .morior-bucket-btn.active { background: rgba(212, 175, 106, 0.16); border-color: var(--gold); color: var(--gold-bright); }
+    .morior-bucket-btn:hover { border-color: var(--gold); color: var(--gold-bright); background: #262130; }
+    .morior-bucket-btn.active {
+      background: linear-gradient(180deg, rgba(212, 175, 106, 0.28), rgba(145, 112, 54, 0.22));
+      border-color: var(--gold-bright); color: #fff2cc;
+      box-shadow: 0 0 8px rgba(212, 175, 106, 0.22);
+    }
+    .morior-trade-row { display: inline-flex; align-items: center; gap: 7px; }
     .morior-custom-open {
-      display: inline-flex; align-items: center; gap: 4px; text-decoration: none;
-      padding: 3px 9px; border-radius: 4px; font-size: 10.5px; font-weight: 600;
-      background: linear-gradient(180deg, #2b3f52, #1b2a38); border: 1px solid #4d88b5; color: #bfe4ff;
+      display: inline-flex; align-items: center; gap: 5px; text-decoration: none;
+      padding: 5px 12px; border-radius: 5px; font-size: 11px; font-weight: 700;
+      background: linear-gradient(180deg, #2d465c, #1b2d3d); border: 1px solid #5998c9; color: #d6eeff;
+      transition: filter 0.14s ease, opacity 0.14s ease;
     }
-    .morior-custom-open:hover { filter: brightness(1.12); }
-    .morior-custom-open.disabled { opacity: 0.42; pointer-events: none; }
+    .morior-custom-open:hover { filter: brightness(1.14); }
+    .morior-custom-open.disabled { opacity: 0.4; pointer-events: none; }
+    .morior-clear-btn {
+      background: transparent; border: 1px solid rgba(242, 92, 84, 0.38); color: #df9590;
+      font-size: 10px; font-weight: 600; padding: 4px 8px; border-radius: 5px; cursor: pointer;
+    }
+    .morior-clear-btn:hover { background: rgba(242, 92, 84, 0.14); color: #ffb9b4; }
 
     .morior-head, .morior-row {
       display: grid;
@@ -531,8 +585,8 @@
     }
     .morior-head {
       padding: 4px 4px 3px;
-      font-size: 9.5px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.45px;
-      color: var(--text-muted);
+      font-size: 9.5px; font-weight: 700; letter-spacing: 0.35px;
+      color: #b4aba0;
       border-bottom: 1px solid rgba(46, 40, 54, 0.55);
     }
     .morior-head span:not(:first-child) { text-align: right; }
@@ -544,6 +598,10 @@
     }
     .morior-row:last-child { border-bottom: none; }
     .morior-row:hover { background: rgba(255, 255, 255, 0.032); }
+    .morior-match-empty {
+      padding: 7px 6px; font-size: 11px; color: var(--text-muted); font-style: italic;
+      background: rgba(255, 255, 255, 0.02); border-radius: 4px; margin-top: 3px;
+    }
     .morior-mods-cell { display: flex; align-items: center; flex-wrap: wrap; gap: 4px; min-width: 0; }
     .morior-mod-tag {
       display: inline-flex; align-items: center; padding: 1px 6px; border-radius: 3px;
@@ -552,16 +610,16 @@
     }
 
     /* Calm Morior Mod Color Palette */
-    .mmod-spirit { color: #f0b26d; background: rgba(240, 154, 67, 0.11); border-color: rgba(240, 154, 67, 0.34); }
-    .mmod-global_def { color: #84d2f2; background: rgba(88, 196, 246, 0.10); border-color: rgba(88, 196, 246, 0.32); }
-    .mmod-all_res { color: #ebd494; background: rgba(230, 198, 119, 0.10); border-color: rgba(230, 198, 119, 0.34); }
-    .mmod-all_attr { color: #7cd89f; background: rgba(70, 196, 120, 0.10); border-color: rgba(70, 196, 120, 0.32); }
-    .mmod-life { color: #ee928e; background: rgba(224, 93, 93, 0.10); border-color: rgba(224, 93, 93, 0.32); }
-    .mmod-mana { color: #95b9f5; background: rgba(91, 147, 240, 0.10); border-color: rgba(91, 147, 240, 0.32); }
-    .mmod-chaos_res { color: #c8a2f0; background: rgba(168, 112, 224, 0.10); border-color: rgba(168, 112, 224, 0.32); }
-    .mmod-stun { color: #d8d4ce; background: rgba(220, 215, 207, 0.08); border-color: rgba(220, 215, 207, 0.24); }
-    .mmod-life_regen { color: #d8d4ce; background: rgba(220, 215, 207, 0.08); border-color: rgba(220, 215, 207, 0.24); }
-    .mmod-crit_red { color: #aeb5bf; background: rgba(156, 163, 175, 0.08); border-color: rgba(156, 163, 175, 0.22); }
+    .mmod-spirit { color: #f0b26d; background: rgba(240, 154, 67, 0.13); border-color: rgba(240, 154, 67, 0.38); }
+    .mmod-global_def { color: #84d2f2; background: rgba(88, 196, 246, 0.12); border-color: rgba(88, 196, 246, 0.36); }
+    .mmod-all_res { color: #ebd494; background: rgba(230, 198, 119, 0.12); border-color: rgba(230, 198, 119, 0.38); }
+    .mmod-all_attr { color: #7cd89f; background: rgba(70, 196, 120, 0.12); border-color: rgba(70, 196, 120, 0.36); }
+    .mmod-life { color: #ee928e; background: rgba(224, 93, 93, 0.12); border-color: rgba(224, 93, 93, 0.36); }
+    .mmod-mana { color: #95b9f5; background: rgba(91, 147, 240, 0.12); border-color: rgba(91, 147, 240, 0.36); }
+    .mmod-chaos_res { color: #c8a2f0; background: rgba(168, 112, 224, 0.12); border-color: rgba(168, 112, 224, 0.36); }
+    .mmod-stun { color: #e2ded8; background: rgba(220, 215, 207, 0.10); border-color: rgba(220, 215, 207, 0.30); }
+    .mmod-life_regen { color: #e2ded8; background: rgba(220, 215, 207, 0.10); border-color: rgba(220, 215, 207, 0.30); }
+    .mmod-crit_red { color: #bcc3cd; background: rgba(156, 163, 175, 0.10); border-color: rgba(156, 163, 175, 0.28); }
 
     .morior-price-link {
       display: inline-flex; align-items: center; justify-content: flex-end; gap: 2px;
@@ -577,17 +635,15 @@
     .morior-price-arrow { font-size: 9.5px; opacity: 0.55; }
     .morior-price-link:hover .morior-price-arrow { opacity: 1; }
 
-    /* Hidden / cheap Morior combos — styled like low-value boss drops */
+    /* Hidden / cheap Morior combos вЂ” styled like low-value boss drops */
     .morior-cheap-toggle {
-      margin-top: 3px; padding: 3px 6px; width: 100%; text-align: left;
+      margin-top: 5px; padding: 3px 6px; width: 100%; text-align: left;
       display: flex; align-items: center; justify-content: space-between; gap: 6px;
       background: rgba(7, 6, 10, 0.45); border: 1px solid rgba(46, 40, 54, 0.45); border-radius: 4px;
       color: #827b74; font-size: 10px; font-weight: 600; cursor: pointer;
       transition: color 0.12s, border-color 0.12s, background 0.12s;
     }
     .morior-cheap-toggle:hover { color: var(--text); border-color: rgba(212, 175, 106, 0.35); background: rgba(255, 255, 255, 0.03); }
-    .morior-cheap-list { display: none; flex-direction: column; margin-top: 2px; }
-    .morior-cheap-list.open { display: flex; }
     .morior-row.is-low-combo {
       padding: 2px 4px;
       background: rgba(7, 6, 10, 0.58);
@@ -600,7 +656,6 @@
     }
     .morior-row.is-low-combo .morior-price-link { font-size: 10px; font-weight: 500; color: #827b74; }
     .morior-row.is-low-combo:hover .morior-price-link.is-div { color: var(--div-color); }
-
     .hint { font-size: 12px; color: var(--text-muted); }
 
     .verdict-banner { border-radius: 9px; padding: 8px 10px; display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 8px; border: 1px solid var(--border); }
@@ -674,7 +729,10 @@
       margin-top: 7px; padding: 7px 9px; border-radius: 7px;
       background: var(--bg-card); border: 1px solid var(--border);
       display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      cursor: help; transition: border-color 0.14s ease, background 0.14s ease;
     }
+    .safe-budget-box:hover { border-color: var(--gold); }
+    .safe-budget-runs { font-size: 10.5px; font-weight: 600; color: var(--text-muted); margin-left: 2px; }
     .safe-budget-box.is-safe { border-color: rgba(212, 175, 106, 0.35); background: rgba(212, 175, 106, 0.06); }
     .safe-budget-box.is-unsafe { border-color: rgba(242, 92, 84, 0.38); background: rgba(242, 92, 84, 0.08); }
     .safe-budget-title { font-size: 9px; text-transform: uppercase; letter-spacing: 0.5px; color: var(--text-muted); font-weight: 700; }
@@ -729,7 +787,7 @@
         <div class="brand-mark">II</div>
         <div>
           <h1>PoE 2 Boss Profit Calc</h1>
-          <span>Conquerors of Wraeclast — Pinnacle Boss EV &amp; Profit Calculator</span>
+          <span>Conquerors of Wraeclast вЂ” Pinnacle Boss EV &amp; Profit Calculator</span>
         </div>
       </div>
       <div class="topbar-controls">
@@ -738,8 +796,7 @@
           <input type="number" id="divRate" min="1" step="0.1" value="27.6" />
           <span class="chaos-lbl">Chaos</span>
         </div>
-        <button class="btn btn-sync" id="btnSyncPrices"><span class="sync-icon">&#8635;</span> Sync Prices</button>
-        <span class="sync-updated" id="syncUpdatedLabel" title="Last prices.json update">Updated: —</span>
+        <button class="btn btn-sync" id="btnSyncPrices" title="Sync live prices from data/prices.json"><span class="sync-icon">&#8635;</span> <span>Sync</span><span class="sync-btn-age" id="syncUpdatedLabel">вЂ”</span></button>
         <button class="btn btn-danger-soft" id="btnReset">Reset</button>
       </div>
     </div>
@@ -831,7 +888,7 @@
         <div class="masters-wrap">
           <div class="masters-head">
             <span class="masters-head-title">Atlas Master</span>
-            <button type="button" class="auto-master-btn" id="btnAutoMaster" data-ui-title="Auto: Best EV" data-ui-tip="Когда включено — автоматически выбирает Doryani или Jado для этого босса по максимальному EV/kill с учётом текущих цен и фильтра.">Auto: Best EV · OFF</button>
+            <button type="button" class="auto-master-btn" id="btnAutoMaster" data-ui-title="Auto: Best EV" data-ui-tip="РљРѕРіРґР° РІРєР»СЋС‡РµРЅРѕ вЂ” Р°РІС‚РѕРјР°С‚РёС‡РµСЃРєРё РІС‹Р±РёСЂР°РµС‚ Doryani РёР»Рё Jado РґР»СЏ СЌС‚РѕРіРѕ Р±РѕСЃСЃР° РїРѕ РјР°РєСЃРёРјР°Р»СЊРЅРѕРјСѓ EV/kill СЃ СѓС‡С‘С‚РѕРј С‚РµРєСѓС‰РёС… С†РµРЅ Рё С„РёР»СЊС‚СЂР°.">Auto: Best EV В· OFF</button>
           </div>
           <div class="masters-stack">
             <button type="button" class="master-btn doryani" id="btnMasterDoryani" data-tooltip-id="master_doryani">
@@ -859,7 +916,7 @@
           <label for="simKills" style="font-size:11.5px;color:var(--text-muted);">Kills:</label>
           <input type="range" id="simRange" min="1" max="1000" step="1" value="100" />
           <input type="number" id="simKills" min="1" max="5000" value="100" />
-          <span class="hint" style="font-size:10px;" id="simDurationHint">≈ 3.3 h</span>
+          <span class="hint" style="font-size:10px;" id="simDurationHint">в‰€ 3.3 h</span>
         </div>
         <div class="sim-summary">
           <div><div class="s-lbl">Total Cost</div><div class="s-val" id="simCost">0 Div</div></div>
@@ -869,16 +926,16 @@
         <div class="milestones-wrap">
           <div class="milestones-head">
             <div class="milestones-title">Profit &amp; Win Chance</div>
-            <button type="button" class="formula-btn" id="btnToggleFormula" data-ui-title="Profit Chance Formula" data-ui-tip="Нажми, чтобы раскрыть точные формулы с расшифровками и живыми цифрами, или наведи на любую карточку забегов ниже.">? Formula</button>
+            <button type="button" class="formula-btn" id="btnToggleFormula" data-ui-title="Profit Chance Formula" data-ui-tip="РќР°Р¶РјРё, С‡С‚РѕР±С‹ СЂР°СЃРєСЂС‹С‚СЊ С‚РѕС‡РЅС‹Рµ С„РѕСЂРјСѓР»С‹ СЃ СЂР°СЃС€РёС„СЂРѕРІРєР°РјРё Рё Р¶РёРІС‹РјРё С†РёС„СЂР°РјРё, РёР»Рё РЅР°РІРµРґРё РЅР° Р»СЋР±СѓСЋ РєР°СЂС‚РѕС‡РєСѓ Р·Р°Р±РµРіРѕРІ РЅРёР¶Рµ.">? Formula</button>
           </div>
           <div class="formula-box" id="formulaBox"></div>
           <div class="milestones-grid" id="milestonesGrid"></div>
-          <div class="safe-budget-box" id="safeBudgetBox">
+          <div class="safe-budget-box" id="safeBudgetBox" data-ui-title="Budget to Farm Safely (95%)" data-ui-tip="">
             <div>
               <div class="safe-budget-title">Budget to Farm Safely (95%)</div>
               <div class="safe-budget-sub" id="safeBudgetSub">covers cold streak for 95% of players</div>
             </div>
-            <div class="safe-budget-val" id="safeBudgetVal">—</div>
+            <div class="safe-budget-val" id="safeBudgetVal">вЂ”</div>
           </div>
         </div>
       </div>
@@ -889,8 +946,10 @@
   <div class="toast" id="toast"></div>
 
   <script>
-    const STORAGE_KEY = "poe2_boss_calc_v55_k4_catha";
+    const STORAGE_KEY = "poe2_boss_calc_v56_prod";
     const PREV_STORAGE_KEYS = [
+      "poe2_boss_calc_v56_trial",
+      "poe2_boss_calc_v55_k4_catha",
       "poe2_boss_calc_v54_ninja_k4_clean",
       "poe2_boss_calc_v53_themed_k4_auto",
       "poe2_boss_calc_v52_perboss_links",
@@ -919,6 +978,22 @@
       kulemak:    { doryani: true,  jado: false },
       sevira:     { doryani: false, jado: true  }
     };
+
+    // Default kill timers per boss (seconds). Manual edits persist across reloads/syncs;
+    // Reset button restores the active boss back to this default timer.
+    const DEFAULT_BOSS_TIMERS = {
+      tangmazu:   120,
+      arbiter:    150,
+      divinity:   150,
+      xesht:      120,
+      bodach:     120,
+      aberration: 120,
+      kulemak:    120,
+      sevira:     150
+    };
+
+    const EYE_OPEN_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>';
+    const EYE_OFF_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.88 9.88a3 3 0 1 0 4.24 4.24"/><path d="M10.73 5.08A10.43 10.43 0 0 1 12 5c6.5 0 10 7 10 7a13.16 13.16 0 0 1-1.67 2.68"/><path d="M6.61 6.61A13.526 13.526 0 0 0 2 12s3.5 7 10 7a9.74 9.74 0 0 0 5.39-1.61"/><line x1="2" y1="2" x2="22" y2="22"/></svg>';
 
     function getWikiUrl(name) {
       return `https://www.poe2wiki.net/wiki/${encodeURIComponent(String(name || "").trim().replace(/\s+/g, "_")).replace(/'/g, "%27")}`;
@@ -960,7 +1035,7 @@
       master_doryani: {
         id: "master_doryani", rarity: "unique",
         imgUrl: "https://cdn.poe2db.tw/image/Art/2DArt/UIImages/InGame/AtlasScreen/AtlasIconContent/AtlasIconContentCorruption.webp",
-        name: "Head of the Snake", base: "Doryani's Science", itemClass: "Atlas Master — Tier 4",
+        name: "Head of the Snake", base: "Doryani's Science", itemClass: "Atlas Master вЂ” Tier 4",
         stats: [
           "Pinnacle Bosses have 25% chance to drop an additional Unique item",
           "Players may not Revive during Pinnacle Boss Encounters",
@@ -970,7 +1045,7 @@
       master_jado: {
         id: "master_jado", rarity: "gem",
         imgUrl: "https://cdn.poe2db.tw/image/Art/2DArt/UIImages/InGame/AtlasScreen/AtlasIconContent/AtlasIconContentNamelessSeer.webp",
-        name: "Untold Histories", base: "Jado's Spycraft", itemClass: "Atlas Master — Tier 4",
+        name: "Untold Histories", base: "Jado's Spycraft", itemClass: "Atlas Master вЂ” Tier 4",
         stats: [
           "35% increased chance to find Lineage Supports",
           "Pinnacle Bosses take 35% less Damage",
@@ -982,27 +1057,27 @@
     const RICH_ITEMS = {
       // 1. Raven
       ef_tang_1: { itemClass: "Map Fragments", props: ["Stack Size: 1 / 10"], implicit: "Bring this to the Mirror in the Withered Willow.", flavour: "Witness the genesis of madness." },
-      r6: { base: "Ruby", itemClass: "Jewel", props: ["Limited to: 1"], stats: ["Can Allocate Passive Skills from the Shadow / Ranger / Warrior / Sorceress / Mercenary / Templar starting point", "Corrupted"], flavour: "\"Try on another life. See how it fits. You'll find that your one life is utterly inadequate.\" — He of Many Names and Many Faces" },
+      r6: { base: "Ruby", itemClass: "Jewel", props: ["Limited to: 1"], stats: ["Can Allocate Passive Skills from the Shadow / Ranger / Warrior / Sorceress / Mercenary / Templar starting point", "Corrupted"], flavour: "\"Try on another life. See how it fits. You'll find that your one life is utterly inadequate.\" вЂ” He of Many Names and Many Faces" },
       r4: { base: "Engraved Bracers", itemClass: "Gloves", props: ["Evasion Rating: (417-555)", "Runic Ward: 30"], req: "Level 65, Dex 76", implicit: "Grants Skill: Level (18-20) Crushing Fear", stats: ["(200-299)% increased Evasion Rating", "(7-17)% increased Attack Speed", "+(13-23) to Dexterity", "Adds (19-23) to (31-37) Chaos Damage to Attacks", "Gain 1 Fear Incarnate when you Cull a target", "[ Raven-Touched ]"], flavour: "If fear doesn't kill you, I will." },
       r3: { base: "Exquisite Vest", itemClass: "Body Armour", props: ["Evasion Rating: (1581-1734)", "Base Movement Speed: -0.03"], req: "Level 61, 226 Dex", implicit: "Grants Skill: Level 14 Mist Raven", stats: ["Ignore all Movement Penalties from Armour", "(210-240)% increased Evasion Rating", "+(70-120) to maximum Life", "100% increased Attribute Requirements", "Chance to Deflect is Lucky while on Low Life", "Enemies in your Presence gain 1 Gruelling Madness each second", "[ Raven-Touched ]"], flavour: "\"The boy is a bad omen,\" he cried. \"Ravens gather before him!\" That night, a new raven appeared, and shadowed the Auspex for the rest of his days." },
       r5: { base: "Perching Staff", itemClass: "Staff", props: [], req: "Level 65, 114 Int", implicit: "Grants Skill: Spiralling Conspiracy", stats: ["(8-16)% increased Cast Speed", "+(20-30) to Intelligence", "Minions deal (80-120)% increased Damage", "Minions have (10-20)% chance to inflict Gruelling Madness on Hit", "(30-50)% increased Spirit Reservation Efficiency of Skills"], flavour: "\"Where the boy went, ravens gathered, feasting on misery. His vile influence spread, swift as the carnage they wrought.\"" },
       r1: { base: "Amethyst Ring", itemClass: "Ring", props: [], req: "Level 20", implicit: "+(7-13)% to Chaos Resistance", stats: ["+(60-100) to maximum Mana", "+(15-25) to Intelligence", "Curses you inflict can affect Hexproof Enemies", "Curses you inflict spread to enemies within 3 metres when Cursed enemy dies", "Gain 1 Dark Whisper every second there is a Cursed Enemy in your Presence", "(20-40)% increased Damage with Hits against targets in your Presence"], flavour: "The tribe revelled wildly, unaware that each fruit they ate further bound their continuity to the fog's. In time, the merest touch could break their reality." },
       r2: { base: "Flanged Mace", itemClass: "One Hand Mace", props: ["Physical Damage: (196-230) to (294-346)", "Critical Hit Chance: (10-13)%", "Attacks per Second: (1.65-1.77)", "Weapon Range: 1.3"], req: "Level 67, 134 Str", implicit: "Grants Skill: Level 16 Harbinger of Madness", stats: ["(240-300)% increased Physical Damage", "+(5-8)% to Critical Hit Chance", "(14-22)% increased Attack Speed", "Hits with this Weapon inflict (2-5) Gruelling Madness", "Enemies in your Presence have additional Power equal to their Gruelling Madness"], flavour: "\"You mortals are insidious. You repress your evil, or deny it exists. Liars! When I open your heads, that violence floods out.\"" },
       r9: { base: "Congealed Mist", itemClass: "Augment", props: ["Stack Size: 1 / 10", "Limited to: 1"], req: "Level 60", implicit: "Socket-bound", stats: ["Helmets: Raven-Touched", "Place into an empty Augment Socket in a Helmet to apply its effect to that item. Once socketed it cannot be retrieved or replaced."], flavour: "It reached out a long, horrific limb, and touched it to my forehead. Awareness grew there. The truth. A window into limitless darkness... and loneliness." },
-      r8: { base: "Lineage Support", itemClass: "Support — Lineage, Spell, Trigger, AoE, Duration", props: ["Category: Spell Echo"], req: "Level 65", implicit: "Supports non-instant Spells you cast yourself. Supported Spells will Trigger Fragment Self, creating a Fractured Mimic.", stats: ["Supported Spells Trigger Fragment Self", "Supported Spells deal 50% less Damage when cast by Fractured Mimics", "Fractured Mimics are created within 1.5 metres", "Fractured Mimic duration is 5 seconds", "Limit 4 Fractured Mimics"], flavour: "Upon his return, their fear was his weapon." },
-      r7: { base: "Lineage Support", itemClass: "Support — Lineage, Minion, Persistent", props: ["Category: Hulking Minions", "Additional Reservation: 30 Spirit"], req: "Level 65", implicit: "Supports Skills which summon Companions, causing them to be Gigantic and gain Evasion and Deflection based on your own.", stats: ["Companions from Supported Skills are Gigantic", "Companions from Supported Skills have +4 to Evasion Rating per 10 Evasion Rating you have", "Companions from Supported Skills have +4 to Deflection Rating per 10 Deflection Rating you have"], flavour: "In his roiling fog, their fear becomes form. Dark truths unveiled by a shroud. They see only their perception of him, and thus, he is remade." },
+      r8: { base: "Lineage Support", itemClass: "Support вЂ” Lineage, Spell, Trigger, AoE, Duration", props: ["Category: Spell Echo"], req: "Level 65", implicit: "Supports non-instant Spells you cast yourself. Supported Spells will Trigger Fragment Self, creating a Fractured Mimic.", stats: ["Supported Spells Trigger Fragment Self", "Supported Spells deal 50% less Damage when cast by Fractured Mimics", "Fractured Mimics are created within 1.5 metres", "Fractured Mimic duration is 5 seconds", "Limit 4 Fractured Mimics"], flavour: "Upon his return, their fear was his weapon." },
+      r7: { base: "Lineage Support", itemClass: "Support вЂ” Lineage, Minion, Persistent", props: ["Category: Hulking Minions", "Additional Reservation: 30 Spirit"], req: "Level 65", implicit: "Supports Skills which summon Companions, causing them to be Gigantic and gain Evasion and Deflection based on your own.", stats: ["Companions from Supported Skills are Gigantic", "Companions from Supported Skills have +4 to Evasion Rating per 10 Evasion Rating you have", "Companions from Supported Skills have +4 to Deflection Rating per 10 Deflection Rating you have"], flavour: "In his roiling fog, their fear becomes form. Dark truths unveiled by a shroud. They see only their perception of him, and thus, he is remade." },
 
       // 2. The Arbiter of Ash
       ef_arb_1: { itemClass: "Pinnacle Keys", props: ["Used in: The Burning Monolith"], implicit: "Can be placed in a door in The Burning Monolith.", flavour: "A carved piece of something older than the Vaal." },
       ef_arb_2: { itemClass: "Pinnacle Keys", props: ["Used in: The Burning Monolith"], implicit: "Can be placed in a door in The Burning Monolith.", flavour: "The carvings it holds are too worn to decipher." },
       ef_arb_3: { itemClass: "Pinnacle Keys", props: ["Used in: The Burning Monolith"], implicit: "Can be placed in a door in The Burning Monolith.", flavour: "Pictographs seem to convey a dire warning." },
       a1: { base: "Diamond", itemClass: "Jewel", props: ["Limited to: 1"], stats: ["+(1-3) to Level of all <Random Skill> Skills", "Corrupted"], flavour: "Even entropy cannot erode absolute conviction." },
-      a2: { base: "Grand Regalia", itemClass: "Body Armour", props: ["Base Movement Speed: -0.04", "Has 4 Augment Sockets"], req: "Level 65, 41 Str, 41 Dex, 41 Int", stats: ["(300-400)% increased Armour, Evasion and Energy Shield", "3 Random Modifiers per Socket filled: (9-12)% Global Armour/Ev/ES · +(10-14) Spirit · +(8-10)% All Ele Res · +(10-13)% Chaos Res · +(5-7) All Attr · +(45-60) Life · +(50-60) Mana · +(70-90) Stun Thresh · (8-12) Life Regen/s · (15-20)% Red. Crit Bonus"] },
+      a2: { base: "Grand Regalia", itemClass: "Body Armour", props: ["Base Movement Speed: -0.04", "Has 4 Augment Sockets"], req: "Level 65, 41 Str, 41 Dex, 41 Int", stats: ["(300-400)% increased Armour, Evasion and Energy Shield", "3 Random Modifiers per Socket filled: (9-12)% Global Armour/Ev/ES В· +(10-14) Spirit В· +(8-10)% All Ele Res В· +(10-13)% Chaos Res В· +(5-7) All Attr В· +(45-60) Life В· +(50-60) Mana В· +(70-90) Stun Thresh В· (8-12) Life Regen/s В· (15-20)% Red. Crit Bonus"] },
       a3: { base: "Shrine Sceptre", itemClass: "Sceptre", props: [], req: "Level 55, 17 Str, 38 Int", implicit: "Grants Skill: Purity of Fire", stats: ["50% reduced Spirit", "Gain (40-60)% of Damage as Extra Fire Damage", "Allies in your Presence Regenerate (2-3)% of their Maximum Life per second", "Allies in your Presence Gain (20-30)% of Damage as Extra Fire Damage", "Enemies in your Presence Resist Elemental Damage based on their Lowest Resistance"], flavour: "Fire destroys, yet fire also purifies. Always, life is born anew." },
       a4: { base: "Grand Visage", itemClass: "Helmet", props: [], req: "Level 65, 36 Str, 36 Dex, 36 Int", stats: ["(150-200)% increased Armour, Evasion and Energy Shield", "+(60-100) to maximum Mana", "25% increased Light Radius", "Equipment and Skill Gems have 25% increased Attribute Requirements", "You can Socket 2 additional copies of each Lineage Support Gem, in different Skills"] },
       a5: { base: "Grand Cuisses", itemClass: "Boots", props: [], req: "Level 65, 34 Str, 34 Dex, 34 Int", stats: ["30% increased Movement Speed", "(200-250)% increased Armour, Evasion and Energy Shield", "Dodge Roll avoids all Hits", "Gain Overencumbrance for 4 seconds when you Dodge Roll", "Your speed is unaffected by Slows while Sprinting"] },
       a6: { base: "Grand Manchettes", itemClass: "Gloves", props: [], req: "Level 65, 32 Str, 32 Dex, 32 Int", stats: ["(10-15)% increased Skill Speed", "(150-200)% increased Armour, Evasion and Energy Shield", "Immobilise enemies at 50% buildup instead of 100%", "(30-50)% increased Damage against Immobilised Enemies"] },
-      a7: { base: "Lineage Support", itemClass: "Support — Lineage, Spell, Fire", props: ["Affected by Jado (+85%)"], req: "Level 52", implicit: "Supports Fire Spells, causing you to gain Elemental Archon when Igniting with them.", stats: ["100% chance to gain Elemental Archon on Igniting an Enemy with Supported Skills"] },
+      a7: { base: "Lineage Support", itemClass: "Support вЂ” Lineage, Spell, Fire", props: ["Affected by Jado (+85%)"], req: "Level 52", implicit: "Supports Fire Spells, causing you to gain Elemental Archon when Igniting with them.", stats: ["100% chance to gain Elemental Archon on Igniting an Enemy with Supported Skills"] },
       a8: { itemClass: "Vault Keys", props: ["Single-use Vault Key"], implicit: "Open a Reliquary portal by using this item at The Reliquary Vault.", stats: ["Can only be used once"], flavour: "They knew the truth, but had no choice. Generations hence, perhaps, one day, there would be a chance." },
 
       // 3-8. New bosses: base & class defaults; full stats/mods/flavour load live from poe2wiki.net via prices.json
@@ -1186,10 +1261,10 @@
           { id: "x6", group: "unique", rarity: "unique", imgUrl: "", name: "Skin of the Loyal", nameNote: "(Unid)", wikiUrl: getWikiUrl("Skin of the Loyal"), tradeUrl: "https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAAClXOMQ7DIAwF0KugP3OCnKFbxyqq3GBUqwSi2BkilLsXOtE_-et5-BVqZIdiqiibScmYoLwcO70S4_I_b_yosHPjppQDPKIk473DfM0emdZu949kV6KzN7tbOSmNnxWr6PIc-nBK4GwShcPflEhJ24yeL8Dxsu2rAAAA", priceChaos: 2, curr: "chaos", chance: 5.8, manualState: null },
           { id: "x7", group: "unique", rarity: "unique", imgUrl: "", name: "Beyond Reach", nameNote: "(Unid)", wikiUrl: getWikiUrl("Beyond Reach"), tradeUrl: "https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAAClXOMQrDMAwF0KuUP_sEGXOEriUU1ZapwJFDrAzB5O61M7l_0udp-BXFyI6CqSJvJlkxobA_dvokxuVub_yqsHPjpqQBDlGS8d5huRYHpbXbzGfW8Hgy-e_4VLFK8e-hD6cEVpMoHP5WREqlLej5ARkZI5SmAAAA", priceChaos: 1, curr: "chaos", chance: 20.8, manualState: null },
           { id: "x9", group: "extra", rarity: "currency", imgUrl: "", name: "Xesht's Reliquary Key", wikiUrl: getWikiUrl("Xesht's Reliquary Key"), ninjaUrl: "https://poe.ninja/poe2/economy/conquerorsofwraeclast/fragments/xeshts-reliquary-key", priceChaos: 5 * 27.6, curr: "div", chance: 1.2, manualState: null },
-          { id: "x8", group: "extra", rarity: "gem", imgUrl: "", name: "Uul-Netol's Embrace", wikiUrl: getWikiUrl("Uul-Netol's Embrace"), ninjaUrl: "https://poe.ninja/poe2/economy/conquerorsofwraeclast/lineage-support-gems/uul-netols-embrace", priceChaos: 15, curr: "chaos", chance: 1.51, manualState: null },
-          { id: "x11", group: "extra", rarity: "gem", imgUrl: "", name: "Tul's Stillness", wikiUrl: getWikiUrl("Tul's Stillness"), ninjaUrl: "https://poe.ninja/poe2/economy/conquerorsofwraeclast/lineage-support-gems/tuls-stillness", priceChaos: 15, curr: "chaos", chance: 1.73, manualState: null },
-          { id: "x10", group: "extra", rarity: "gem", imgUrl: "", name: "Xoph's Pyre", wikiUrl: getWikiUrl("Xoph's Pyre"), ninjaUrl: "https://poe.ninja/poe2/economy/conquerorsofwraeclast/lineage-support-gems/xophs-pyre", priceChaos: 15, curr: "chaos", chance: 0.97, manualState: null },
-          { id: "x12", group: "extra", rarity: "gem", imgUrl: "", name: "Esh's Radiance", wikiUrl: getWikiUrl("Esh's Radiance"), ninjaUrl: "https://poe.ninja/poe2/economy/conquerorsofwraeclast/lineage-support-gems/eshs-radiance", priceChaos: 15, curr: "chaos", chance: 1.08, manualState: null }
+          { id: "x8", group: "extra", rarity: "gem", imgUrl: "", name: "Uul-Netol's Embrace", wikiUrl: getWikiUrl("Uul-Netol's Embrace"), ninjaUrl: "https://poe.ninja/poe2/economy/conquerorsofwraeclast/lineage-support-gems/uul-netols-embrace", priceChaos: 15, curr: "chaos", chance: 1.5, manualState: null },
+          { id: "x11", group: "extra", rarity: "gem", imgUrl: "", name: "Tul's Stillness", wikiUrl: getWikiUrl("Tul's Stillness"), ninjaUrl: "https://poe.ninja/poe2/economy/conquerorsofwraeclast/lineage-support-gems/tuls-stillness", priceChaos: 15, curr: "chaos", chance: 1.5, manualState: null },
+          { id: "x10", group: "extra", rarity: "gem", imgUrl: "", name: "Xoph's Pyre", wikiUrl: getWikiUrl("Xoph's Pyre"), ninjaUrl: "https://poe.ninja/poe2/economy/conquerorsofwraeclast/lineage-support-gems/xophs-pyre", priceChaos: 15, curr: "chaos", chance: 1.0, manualState: null },
+          { id: "x12", group: "extra", rarity: "gem", imgUrl: "", name: "Esh's Radiance", wikiUrl: getWikiUrl("Esh's Radiance"), ninjaUrl: "https://poe.ninja/poe2/economy/conquerorsofwraeclast/lineage-support-gems/eshs-radiance", priceChaos: 15, curr: "chaos", chance: 1.0, manualState: null }
         ]
       },
       bodach: {
@@ -1213,7 +1288,7 @@
           { id: "b7", group: "extra", rarity: "currency", imgUrl: "", name: "Carved Mischief", wikiUrl: getWikiUrl("Carved Mischief"), ninjaUrl: "https://poe.ninja/poe2/economy/conquerorsofwraeclast/idols/carved-mischief", priceChaos: 15, curr: "chaos", chance: 6.0, manualState: null },
           { id: "b9", group: "extra", rarity: "currency", imgUrl: "", name: "Carved Tenacity", wikiUrl: getWikiUrl("Carved Tenacity"), ninjaUrl: "https://poe.ninja/poe2/economy/conquerorsofwraeclast/idols/carved-tenacity", priceChaos: 15, curr: "chaos", chance: 1.0, manualState: null },
           { id: "b8", group: "extra", rarity: "currency", imgUrl: "", name: "Carved Cunning", wikiUrl: getWikiUrl("Carved Cunning"), ninjaUrl: "https://poe.ninja/poe2/economy/conquerorsofwraeclast/idols/carved-cunning", priceChaos: 15, curr: "chaos", chance: 0.5, manualState: null },
-          { id: "b10", group: "extra", rarity: "gem", imgUrl: "", name: "Mórrigan's Insight", wikiUrl: getWikiUrl("Mórrigan's Insight"), ninjaUrl: "https://poe.ninja/poe2/economy/conquerorsofwraeclast/lineage-support-gems/morrigans-insight", priceChaos: 15, curr: "chaos", chance: 5.0, manualState: null },
+          { id: "b10", group: "extra", rarity: "gem", imgUrl: "", name: "MГіrrigan's Insight", wikiUrl: getWikiUrl("MГіrrigan's Insight"), ninjaUrl: "https://poe.ninja/poe2/economy/conquerorsofwraeclast/lineage-support-gems/morrigans-insight", priceChaos: 15, curr: "chaos", chance: 5.0, manualState: null },
           { id: "b11", group: "extra", rarity: "gem", imgUrl: "", name: "Catha's Brilliance", wikiUrl: getWikiUrl("Catha's Brilliance"), ninjaUrl: "https://poe.ninja/poe2/economy/conquerorsofwraeclast/lineage-support-gems/cathas-brilliance", priceChaos: 15, curr: "chaos", chance: 5.0, manualState: null }
         ]
       },
@@ -1256,7 +1331,7 @@
         items: [
           { id: "k1", group: "unique", rarity: "unique", imgUrl: "", name: "Undying Hate", nameNote: "(Unid)", wikiUrl: getWikiUrl("Undying Hate"), tradeUrl: "https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAAClXOMQ6DMAwF0KtUf84JOAEX6FShyiVOZSkYhM2AIu7ehCn9k7-eh19gTn4YhoJ1c1kVA4znY6dPZlzh9sqvAj83rkoaEZAkO-8NpmsKUFqaPTWeot_HSM79U8EiNr-73p0SWV2ScPxbkShbXdDyA1scSWymAAAA", priceChaos: 5 * 27.6, curr: "div", chance: 4.0, manualState: null },
           { id: "k2", group: "unique", rarity: "unique", imgUrl: "", name: "The Master's Reach", nameNote: "(Unid)", wikiUrl: getWikiUrl("The Master's Reach"), tradeUrl: "https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAAClXOMQrDMAwF0KuEv3TxCXKHLqVbCUW1ZSJwnBApQzG5e-xO7p_0eRp-gRrZoRgL1s1kzRih7I-dPolxup9XfhXYd-OqlAMcoiTjvcF0Tg6ZlmbPmYc7aZWbDg8mP_evBYuof3e9OyVwNonC4W9LpKR1R8sF3iLDyawAAAA", priceChaos: 2 * 27.6, curr: "div", chance: 2.0, manualState: null },
-          { id: "k10", group: "unique", rarity: "unique", imgUrl: "", name: "The Watcher in the Dark", nameNote: "(Unid · ?%)", wikiUrl: getWikiUrl("The Watcher in the Dark"), tradeUrl: "https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAAClXOMQ7DIAwF0KugP3OCzD1CpQ5VVLlgFKuEROAMFcrdA52oJ3-9P_yKoqRHwVSx7SpbwoTC7sj0jozT_rzxs0K_Ozel5GERJCrnDvM5WyRau90XNg9St3A2koy2eKP8GfsVqxT3GvLwiuekEoT936BAsbQx_S73bNmbsQAAAA", priceChaos: 5 * 27.6, curr: "div", chance: 0.5, manualState: null },
+          { id: "k10", group: "unique", rarity: "unique", imgUrl: "", name: "The Watcher in the Dark", nameNote: "(Unid В· ?%)", wikiUrl: getWikiUrl("The Watcher in the Dark"), tradeUrl: "https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAAClXOMQ7DIAwF0KugP3OCzD1CpQ5VVLlgFKuEROAMFcrdA52oJ3-9P_yKoqRHwVSx7SpbwoTC7sj0jozT_rzxs0K_Ozel5GERJCrnDvM5WyRau90XNg9St3A2koy2eKP8GfsVqxT3GvLwiuekEoT936BAsbQx_S73bNmbsQAAAA", priceChaos: 5 * 27.6, curr: "div", chance: 0.5, manualState: null },
           { id: "k3", group: "unique", rarity: "unique", imgUrl: "", name: "The Unborn Lich", nameNote: "(Unid)", wikiUrl: getWikiUrl("The Unborn Lich"), tradeUrl: "https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAAClXOMQ7DIAwF0KtEf-YEOUPHdqqiioBRLBETgTNUKHcvZKJ_8tfz8CuKWj0L5op0KCfBjELuzHaNhMvc3vhdod-DmlrxMAgclXKH5VoMxO7dnhtNL1lTlunBbhv_KnYu7jP04WRPohyY_N-QYGNpI3p-8ZAcJ6kAAAA", priceChaos: 3, curr: "chaos", chance: 38.0, manualState: null },
           { id: "k4", group: "unique", rarity: "unique", imgUrl: "", name: "Darkness Enthroned", nameNote: "(Unid)", wikiUrl: getWikiUrl("Darkness Enthroned"), tradeUrl: "https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAAClXOMQrDMAwF0KuUP_sEmdtTlFDURKaijhwsZSgmd6_dydUk8b7gV5iTH4apIu8uWTHBeDkKPRPjDD9vfK_wz85NSVcEREnOpcN8zgFKW7crlbey2eWm_ipZ-S9asYktj-EeVllZXaK0l7FLpGStR58vhcRuuawAAAA", priceChaos: 2, curr: "chaos", chance: 56.0, manualState: null, variantsOpen: true, keepVariantsOpen: true, variants: DEFAULT_DARKNESS_VARIANTS },
           { id: "k5", group: "guaranteed", guaranteedPool: true, rarity: "currency", imgUrl: "", name: "Ancient Jawbone", wikiUrl: getWikiUrl("Ancient Jawbone"), ninjaUrl: "https://poe.ninja/poe2/economy/conquerorsofwraeclast/abyssal-bones/ancient-jawbone", priceChaos: 1.5 * 27.6, curr: "div", chance: 33.3, manualState: null },
@@ -1317,13 +1392,18 @@
     };
     const getDefaultMasters = (bossId) => normMasters(DEFAULT_BOSS_MASTERS[bossId] || { doryani: true, jado: false });
 
+    function getDefaultKillTime(bossId) {
+      const t = DEFAULT_BOSS_TIMERS[bossId];
+      return Math.max(1, parseInt(t, 10) || (BOSS_DEFS[bossId] && BOSS_DEFS[bossId].killTimeSec) || 120);
+    }
+
     function buildDefaultBossState(bossId) {
       const def = BOSS_DEFS[bossId];
       return {
-        killTimeSec: def.killTimeSec,
+        killTimeSec: getDefaultKillTime(bossId),
         simKills: def.simKills,
         masters: getDefaultMasters(bossId),
-        autoMaster: false,
+        autoMaster: true,
         entries: clone(def.entries),
         items: clone(def.items)
       };
@@ -1378,15 +1458,14 @@
           variants: dynVars
         };
       });
-      // On migration from v52 or older, apply the new per-boss Jado/Doryani defaults!
       const masters = isMigration
         ? getDefaultMasters(bossId)
         : (sb.masters ? normMasters(sb.masters) : getDefaultMasters(bossId));
       return {
-        killTimeSec: Math.max(1, parseInt(sb.killTimeSec, 10) || def.killTimeSec),
+        killTimeSec: Math.max(1, parseInt(sb.killTimeSec, 10) || getDefaultKillTime(bossId)),
         simKills: Math.max(1, parseInt(sb.simKills, 10) || def.simKills),
         masters,
-        autoMaster: isMigration ? false : Boolean(sb.autoMaster),
+        autoMaster: isMigration ? true : (typeof sb.autoMaster === "boolean" ? sb.autoMaster : true),
         entries,
         items
       };
@@ -1396,26 +1475,27 @@
       try {
         const raw = localStorage.getItem(STORAGE_KEY);
         let prevRaw = null;
+        let prevKey = "";
         if (!raw) {
           for (const k of PREV_STORAGE_KEYS) {
             const val = localStorage.getItem(k);
-            if (val) { prevRaw = val; break; }
+            if (val) { prevRaw = val; prevKey = k; break; }
           }
         }
         if (raw || prevRaw) {
-          const isMigration = Boolean(prevRaw);
+          const isMigration = Boolean(prevRaw && prevKey !== "poe2_boss_calc_v56_trial");
           const p = JSON.parse(raw || prevRaw);
           const rate = Math.max(1, round1(p.divRate) || 27.6);
           const dimThresholdChaos = round1(p.dimThresholdChaos ?? 5);
-          const variantPrices = (!isMigration && p.variantPrices && typeof p.variantPrices === "object") ? { ...p.variantPrices } : {};
+          const variantPrices = (p.variantPrices && typeof p.variantPrices === "object") ? { ...p.variantPrices } : {};
           delete variantPrices.rf_raven;
-          const variantLinks = (!isMigration && p.variantLinks && typeof p.variantLinks === "object") ? { ...p.variantLinks } : {};
-          const itemVariants = (!isMigration && p.itemVariants && typeof p.itemVariants === "object") ? { ...p.itemVariants } : {};
-          const itemLinks = (!isMigration && p.itemLinks && typeof p.itemLinks === "object") ? { ...p.itemLinks } : {};
+          const variantLinks = (p.variantLinks && typeof p.variantLinks === "object") ? { ...p.variantLinks } : {};
+          const itemVariants = (p.itemVariants && typeof p.itemVariants === "object") ? { ...p.itemVariants } : {};
+          const itemLinks = (p.itemLinks && typeof p.itemLinks === "object") ? { ...p.itemLinks } : {};
           const icons = (p.icons && typeof p.icons === "object") ? { ...p.icons } : {};
           const tooltips = (p.tooltips && typeof p.tooltips === "object") ? { ...p.tooltips } : {};
           const updatedAt = typeof p.updatedAt === "string" ? p.updatedAt : null;
-          const morior = (!isMigration && p.morior && typeof p.morior === "object") ? p.morior : null;
+          const morior = (p.morior && typeof p.morior === "object") ? p.morior : null;
           const bosses = {};
           BOSS_ORDER.forEach(id => {
             bosses[id] = mergeBossState(id, p.bosses && p.bosses[id], rate, itemVariants, isMigration);
@@ -1526,13 +1606,13 @@
     const formatVariantPriceHtml = (vid) => {
       const vp = state.variantPrices && state.variantPrices[vid];
       if (!vp || !Number.isFinite(parseFloat(vp.price))) {
-        return `<span class="variant-price is-empty" data-variant-price="${esc(vid)}" title="Price-check only (не входит в EV)">—</span>`;
+        return `<span class="variant-price is-empty" data-variant-price="${esc(vid)}" title="Price-check only (РЅРµ РІС…РѕРґРёС‚ РІ EV)">вЂ”</span>`;
       }
       const c = normCurr(vp.curr);
       const val = round1(vp.price);
       const cls = c === "chaos" ? "is-chaos" : "is-div";
       const lbl = c === "chaos" ? `${val} Chaos` : `${val} Div`;
-      return `<span class="variant-price ${cls}" data-variant-price="${esc(vid)}" title="Live price-check с Trade (не считается в профит)">${lbl}</span>`;
+      return `<span class="variant-price ${cls}" data-variant-price="${esc(vid)}" title="Live price-check СЃ Trade (РЅРµ СЃС‡РёС‚Р°РµС‚СЃСЏ РІ РїСЂРѕС„РёС‚)">${lbl}</span>`;
     };
 
     const MORIOR_MODS_UI = [
@@ -1568,10 +1648,15 @@
       return out;
     })();
 
+    const PAGE_SIZE = 10;
+    const variantShownChunks = {}; // itemId -> number of 10-item chunks visible (default 1)
+    const getShownChunks = (id) => Math.max(1, variantShownChunks[id] || 1);
+
     const moriorUiState = {
       builderOpen: false,
       showCheap: false,
-      selectedMods: ["spirit", "global_def", "all_res"],
+      shownChunks: 1,
+      selectedMods: [],
       bucket: "u4"
     };
 
@@ -1619,24 +1704,14 @@
       const rawP = cell && Number.isFinite(parseFloat(cell.price)) ? round1(cell.price) : null;
       const c = cell ? normCurr(cell.curr) : "div";
       const cls = rawP === null ? "is-empty" : (c === "chaos" ? "is-chaos" : "is-div");
-      const txt = rawP === null ? "—" : (c === "chaos" ? `${rawP}c` : `${rawP} Div`);
+      const txt = rawP === null ? "вЂ”" : (c === "chaos" ? `${rawP}c` : `${rawP} Div`);
       const cellC = moriorCellChaos(cell);
       const diffHint = baseChaos >= 0 ? formatMoriorDiffHint(cellC, baseChaos, baseLabel) : "";
-      const tip = `${bucketTitle}${diffHint}${url ? " — открыть Trade" : ""}`;
+      const tip = `${bucketTitle}${diffHint}${url ? " вЂ” РѕС‚РєСЂС‹С‚СЊ Trade" : ""}`;
       if (!url) {
         return `<span class="morior-price-link ${cls}" title="${esc(tip)}">${txt}</span>`;
       }
       return `<a class="morior-price-link ${cls}" href="${esc(url)}" target="_blank" rel="noopener noreferrer" title="${esc(tip)}">${txt}<span class="morior-price-arrow">&#8599;</span></a>`;
-    };
-
-    const renderMoriorFloorChip = (cell, prefix) => {
-      const url = cell && typeof cell.url === "string" && cell.url.startsWith("https://") ? cell.url : "";
-      const rawP = cell && Number.isFinite(parseFloat(cell.price)) ? round1(cell.price) : null;
-      const c = cell ? normCurr(cell.curr) : "div";
-      const cls = rawP === null ? "is-empty" : (c === "chaos" ? "is-chaos" : "");
-      const txt = rawP === null ? "—" : (c === "chaos" ? `${rawP}c` : `${rawP} Div`);
-      if (!url) return `<span class="morior-floor-chip ${cls}">${esc(prefix)}: ${txt}</span>`;
-      return `<a class="morior-floor-chip ${cls}" href="${esc(url)}" target="_blank" rel="noopener noreferrer" title="Базовый флор Morior Invictus (без фильтра модов)">${esc(prefix)}: ${txt} &#8599;</a>`;
     };
 
     async function buildTrade2GzipUrlClient(league, queryBody) {
@@ -1651,16 +1726,26 @@
       return `https://www.pathofexile.com/trade2/search/poe2/${encodeURIComponent(league)}/${token}`;
     }
 
+    const moriorBucketLabel = (b) => b === "c4" ? "4S-cor" : (b === "c5" ? "5S-cor" : "4S-non-c");
+
     async function refreshMoriorCustomTradeLink() {
       const linkEl = document.getElementById("moriorCustomOpen");
       if (!linkEl) return;
       const picked = moriorUiState.selectedMods.slice(0, 3);
       const modsMeta = (state.morior && state.morior.mods) || {};
       const statIds = picked.map(k => modsMeta[k] && modsMeta[k].statId).filter(Boolean);
-      if (picked.length === 0 || statIds.length !== picked.length) {
+      const clearBtn = document.getElementById("moriorClearBtn");
+      if (clearBtn) clearBtn.style.display = picked.length > 0 ? "inline-flex" : "none";
+      if (picked.length === 0) {
         linkEl.classList.add("disabled");
         linkEl.href = "#";
-        linkEl.textContent = statIds.length < picked.length ? "Sync needed for stat IDs" : "Pick 1–3 mods";
+        linkEl.textContent = "Pick 1вЂ“3 mods";
+        return;
+      }
+      if (statIds.length !== picked.length) {
+        linkEl.classList.add("disabled");
+        linkEl.href = "#";
+        linkEl.textContent = "Sync needed for stat IDs";
         return;
       }
       const league = (state.morior && state.morior.league) || "Conquerors of Wraeclast";
@@ -1683,7 +1768,7 @@
       const url = await buildTrade2GzipUrlClient(league, body);
       linkEl.href = url;
       linkEl.classList.remove("disabled");
-      linkEl.innerHTML = `Open Trade (${picked.length}/3) &#8599;`;
+      linkEl.innerHTML = `Open Trade В· ${moriorBucketLabel(b)} (${picked.length}/3) &#8599;`;
     }
 
     const renderMoriorRowHtml = (c, isLowCombo = false) => {
@@ -1693,10 +1778,93 @@
       }).join("");
       return `<div class="morior-row${isLowCombo ? " is-low-combo" : ""}">
         <div class="morior-mods-cell">${modTags}</div>
-        ${renderMoriorCellHtml(c.u4, "4 sockets, Uncorrupted")}
-        ${renderMoriorCellHtml(c.c4, "4 sockets, Corrupted", c._u4c, "4s Uncorr")}
-        ${renderMoriorCellHtml(c.c5, "5+ sockets, Corrupted", c._u4c, "4s Uncorr")}
+        ${renderMoriorCellHtml(c.u4, "4S-non-c (4 sockets, Uncorrupted)")}
+        ${renderMoriorCellHtml(c.c4, "4S-cor (4 sockets, Corrupted)", c._u4c, "4S-non-c")}
+        ${renderMoriorCellHtml(c.c5, "5S-cor (5+ sockets, Corrupted)", c._u4c, "4S-non-c")}
       </div>`;
+    };
+
+    const findMoriorComboMatch = (selectedMods) => {
+      if (!Array.isArray(selectedMods) || selectedMods.length !== 3) return null;
+      const targetKey = selectedMods.slice().sort().join("|");
+      const all = getMoriorCombos();
+      return all.find(c => Array.isArray(c.mods) && c.mods.length === 3 && c.mods.slice().sort().join("|") === targetKey) || null;
+    };
+
+    const syncMoriorDomInPlace = () => {
+      const box = document.getElementById("moriorBox");
+      if (!box) return;
+
+      const toggleBtn = document.getElementById("moriorBuilderToggle");
+      const builderCol = document.getElementById("moriorBuilderCollapse");
+      const matchCol = document.getElementById("moriorMatchCollapse");
+      const matchBody = document.getElementById("moriorMatchBody");
+      const mainCol = document.getElementById("moriorMainListCollapse");
+      const bOpen = moriorUiState.builderOpen;
+      const selCount = moriorUiState.selectedMods.length;
+      const isMatchMode = bOpen && selCount === 3;
+
+      if (toggleBtn) {
+        toggleBtn.classList.toggle("active", bOpen);
+        const cntTxt = selCount > 0 ? ` (${selCount}/3)` : "";
+        toggleBtn.innerHTML = `Pick mods${cntTxt} ${bOpen ? "&#9662;" : "&#9656;"}`;
+      }
+      if (builderCol) builderCol.classList.toggle("is-collapsed", !bOpen);
+
+      box.querySelectorAll("[data-morior-pick]").forEach(btn => {
+        btn.classList.toggle("selected", moriorUiState.selectedMods.includes(btn.dataset.moriorPick));
+      });
+      box.querySelectorAll("[data-morior-bucket]").forEach(btn => {
+        btn.classList.toggle("active", moriorUiState.bucket === btn.dataset.moriorBucket);
+      });
+
+      if (matchBody && isMatchMode) {
+        const hit = findMoriorComboMatch(moriorUiState.selectedMods);
+        if (hit) {
+          matchBody.innerHTML = renderMoriorRowHtml(hit, false);
+        } else {
+          const pickedLabels = moriorUiState.selectedMods.map(k => (MORIOR_MOD_MAP[k] && MORIOR_MOD_MAP[k].label) || k).join(" + ");
+          matchBody.innerHTML = `<div class="morior-match-empty">${esc(pickedLabels)} вЂ” not in Top-30 (check via Open Trade above)</div>`;
+        }
+      }
+      if (matchCol) matchCol.classList.toggle("is-collapsed", !isMatchMode);
+      if (mainCol) mainCol.classList.toggle("is-collapsed", isMatchMode);
+
+      // Update chunked pagination smoothly in-place
+      const totalChunks = parseInt(box.dataset.totalChunks || "1", 10);
+      const shown = Math.max(1, Math.min(totalChunks, moriorUiState.shownChunks || 1));
+      moriorUiState.shownChunks = shown;
+      box.querySelectorAll("[data-morior-chunk]").forEach(ch => {
+        const ci = parseInt(ch.dataset.moriorChunk, 10);
+        ch.classList.toggle("is-collapsed", ci >= shown);
+      });
+      const totalMain = parseInt(box.dataset.totalMain || "0", 10);
+      const remaining = Math.max(0, totalMain - shown * PAGE_SIZE);
+      const moreBtn = box.querySelector('[data-morior-action="showMore"]');
+      const lessBtn = box.querySelector('[data-morior-action="showLess"]');
+      if (moreBtn) {
+        if (remaining > 0) {
+          moreBtn.style.display = "";
+          moreBtn.innerHTML = `Show ${Math.min(PAGE_SIZE, remaining)} more (${remaining} left) &#9662;`;
+        } else {
+          moreBtn.style.display = "none";
+        }
+      }
+      if (lessBtn) {
+        lessBtn.style.display = shown > 1 ? "" : "none";
+      }
+
+      // Cheap combos smooth toggle
+      const cheapCol = document.getElementById("moriorCheapCollapse");
+      const cheapBtn = document.getElementById("moriorCheapToggle");
+      if (cheapCol) cheapCol.classList.toggle("is-collapsed", !moriorUiState.showCheap);
+      if (cheapBtn) {
+        const cnt = cheapBtn.dataset.cheapCount || "0";
+        const thr = cheapBtn.dataset.cheapThr || "8";
+        cheapBtn.innerHTML = `<span>${moriorUiState.showCheap ? "&#9662;" : "&#9656;"} ${cnt} cheap / floor combos (&lt; ${thr} Div)</span><span>${moriorUiState.showCheap ? "Hide" : "Show"}</span>`;
+      }
+
+      refreshMoriorCustomTradeLink();
     };
 
     const renderMoriorVariantsHtml = () => {
@@ -1704,12 +1872,12 @@
       const rate = getRate();
       const floorChaos = getMoriorFloorChaos(combos);
       const floorDiv = floorChaos / rate;
-      // Hide combos near floor (< max(8 Div, 2x floor)) unless 5s Corr >= 35 Div
       const hideUnderDiv = Math.max(8, Math.ceil(floorDiv * 2));
       const hideUnderChaos = hideUnderDiv * rate;
       const c5KeepChaos = 35 * rate;
-      const fl = (state.morior && state.morior.floor) || {};
       const bOpen = moriorUiState.builderOpen;
+      const selCount = moriorUiState.selectedMods.length;
+      const isMatchMode = bOpen && selCount === 3;
 
       const anyPriced = combos.some(c => c._sort >= 0);
       const mainCombos = [];
@@ -1736,57 +1904,143 @@
           const scanTip = scanUpdRaw && Number.isFinite(Date.parse(scanUpdRaw))
             ? ` | 120-scan: ${new Date(Date.parse(scanUpdRaw)).toLocaleString()}`
             : "";
-          morUpdHtml = `<span class="morior-updated-lbl" title="Prices: ${esc(new Date(mts).toLocaleString())}${esc(scanTip)}">· ${esc(mago)}</span>`;
+          morUpdHtml = `<span class="morior-updated-lbl" title="Morior synced: ${esc(new Date(mts).toLocaleString())}${esc(scanTip)}">Synced ${esc(mago)}</span>`;
         }
       }
 
-      const mainRowsHtml = mainCombos.map(c => renderMoriorRowHtml(c, false)).join("");
+      // Build chunks of 10 with smooth collapse containers
+      const totalChunks = Math.max(1, Math.ceil(mainCombos.length / PAGE_SIZE));
+      const shownChunks = Math.max(1, Math.min(totalChunks, moriorUiState.shownChunks || 1));
+      moriorUiState.shownChunks = shownChunks;
+      let chunksHtml = "";
+      for (let ci = 0; ci < totalChunks; ci++) {
+        const slice = mainCombos.slice(ci * PAGE_SIZE, (ci + 1) * PAGE_SIZE);
+        const rows = slice.map(c => renderMoriorRowHtml(c, false)).join("");
+        if (ci === 0) {
+          chunksHtml += `<div class="morior-chunk">${rows}</div>`;
+        } else {
+          const isCol = ci >= shownChunks ? " is-collapsed" : "";
+          chunksHtml += `<div class="smooth-collapse${isCol}" data-morior-chunk="${ci}"><div class="smooth-collapse-inner">${rows}</div></div>`;
+        }
+      }
+      const remaining = Math.max(0, mainCombos.length - shownChunks * PAGE_SIZE);
+      const pagerHtml = totalChunks > 1 ? `
+        <div class="list-pager">
+          <button type="button" class="list-pager-btn" data-morior-action="showMore" style="${remaining > 0 ? "" : "display:none"}">Show ${Math.min(PAGE_SIZE, remaining)} more (${remaining} left) &#9662;</button>
+          <button type="button" class="list-pager-btn is-muted" data-morior-action="showLess" style="${shownChunks > 1 ? "" : "display:none"}">Collapse &#9652;</button>
+        </div>
+      ` : "";
+
       const cheapOpen = moriorUiState.showCheap;
       const cheapSectionHtml = cheapCombos.length ? `
-        <button type="button" class="morior-cheap-toggle" data-morior-action="toggleCheap">
+        <button type="button" class="morior-cheap-toggle" id="moriorCheapToggle" data-morior-action="toggleCheap" data-cheap-count="${cheapCombos.length}" data-cheap-thr="${hideUnderDiv}">
           <span>${cheapOpen ? "&#9662;" : "&#9656;"} ${cheapCombos.length} cheap / floor combos (&lt; ${hideUnderDiv} Div)</span>
           <span>${cheapOpen ? "Hide" : "Show"}</span>
         </button>
-        <div class="morior-cheap-list${cheapOpen ? " open" : ""}">
-          ${cheapCombos.map(c => renderMoriorRowHtml(c, true)).join("")}
+        <div class="smooth-collapse${cheapOpen ? "" : " is-collapsed"}" id="moriorCheapCollapse">
+          <div class="smooth-collapse-inner">
+            ${cheapCombos.map(c => renderMoriorRowHtml(c, true)).join("")}
+          </div>
         </div>
       ` : "";
 
       const builderPills = MORIOR_MODS_UI.map(m => {
         const sel = moriorUiState.selectedMods.includes(m.key) ? " selected" : "";
-        return `<button type="button" class="morior-pick-pill ${m.cls}${sel}" data-morior-pick="${m.key}">${esc(m.label)}</button>`;
+        return `<button type="button" class="morior-pick-pill ${m.cls}${sel}" data-morior-pick="${m.key}"><span class="pill-check">&#10003;</span>${esc(m.label)}</button>`;
       }).join("");
 
-      return `<div class="morior-box">
+      let matchInnerHtml = "";
+      if (isMatchMode) {
+        const hit = findMoriorComboMatch(moriorUiState.selectedMods);
+        if (hit) {
+          matchInnerHtml = renderMoriorRowHtml(hit, false);
+        } else {
+          const pickedLabels = moriorUiState.selectedMods.map(k => (MORIOR_MOD_MAP[k] && MORIOR_MOD_MAP[k].label) || k).join(" + ");
+          matchInnerHtml = `<div class="morior-match-empty">${esc(pickedLabels)} вЂ” not in Top-30 (check via Open Trade above)</div>`;
+        }
+      }
+
+      const cntTxt = selCount > 0 ? ` (${selCount}/3)` : "";
+      return `<div class="morior-box" id="moriorBox" data-total-chunks="${totalChunks}" data-total-main="${mainCombos.length}">
         <div class="morior-topbar">
-          <div class="morior-floor-info">
-            <span class="morior-floor-lbl">Floor:</span>
-            ${renderMoriorFloorChip(fl.u4, "4s Uncorr")}
-            ${renderMoriorFloorChip(fl.c4, "4s Corr")}
-            ${morUpdHtml}
+          <div class="morior-topbar-left">
+            <button type="button" class="morior-builder-toggle${bOpen ? " active" : ""}" id="moriorBuilderToggle" data-morior-action="toggleBuilder">Pick mods${cntTxt} ${bOpen ? "&#9662;" : "&#9656;"}</button>
           </div>
-          <button type="button" class="morior-builder-toggle${bOpen ? " active" : ""}" data-morior-action="toggleBuilder">Any 3 of 10 mods &#8599; ${bOpen ? "&#9662;" : "&#9656;"}</button>
+          ${morUpdHtml}
         </div>
-        <div class="morior-builder${bOpen ? " open" : ""}" id="moriorBuilder">
-          <div class="morior-builder-pills">${builderPills}</div>
-          <div class="morior-builder-actions">
-            <div class="morior-bucket-group">
-              <button type="button" class="morior-bucket-btn${moriorUiState.bucket === "u4" ? " active" : ""}" data-morior-bucket="u4">4s Uncorr</button>
-              <button type="button" class="morior-bucket-btn${moriorUiState.bucket === "c4" ? " active" : ""}" data-morior-bucket="c4">4s Corr</button>
-              <button type="button" class="morior-bucket-btn${moriorUiState.bucket === "c5" ? " active" : ""}" data-morior-bucket="c5">5s Corr</button>
+        <div class="smooth-collapse${bOpen ? "" : " is-collapsed"}" id="moriorBuilderCollapse">
+          <div class="smooth-collapse-inner">
+            <div class="morior-builder">
+              <div class="morior-builder-hint">Pick 3 of 10 mods to filter Top-30 or search directly on Trade:</div>
+              <div class="morior-builder-pills">${builderPills}</div>
+              <div class="morior-builder-actions">
+                <div class="morior-bucket-group">
+                  <button type="button" class="morior-bucket-btn${moriorUiState.bucket === "u4" ? " active" : ""}" data-morior-bucket="u4">4S-non-c</button>
+                  <button type="button" class="morior-bucket-btn${moriorUiState.bucket === "c4" ? " active" : ""}" data-morior-bucket="c4">4S-cor</button>
+                  <button type="button" class="morior-bucket-btn${moriorUiState.bucket === "c5" ? " active" : ""}" data-morior-bucket="c5">5S-cor</button>
+                </div>
+                <div class="morior-trade-row">
+                  <a class="morior-custom-open${selCount === 0 ? " disabled" : ""}" id="moriorCustomOpen" href="#" target="_blank" rel="noopener noreferrer">Pick 1вЂ“3 mods</a>
+                  <button type="button" class="morior-clear-btn" id="moriorClearBtn" data-morior-action="clearMods" style="${selCount > 0 ? "" : "display:none"}">Clear</button>
+                </div>
+              </div>
             </div>
-            <a class="morior-custom-open" id="moriorCustomOpen" href="#" target="_blank" rel="noopener noreferrer">Open Trade &#8599;</a>
           </div>
         </div>
-        <div class="morior-head">
-          <span>${scanTotal > 0 ? `Top-${combos.length} of ${scanTotal} (${mainCombos.length} shown)` : `Combos (${mainCombos.length} / ${combos.length})`}</span>
-          <span>4s Uncorr</span>
-          <span>4s Corr</span>
-          <span>5s Corr</span>
+        <div class="smooth-collapse${isMatchMode ? "" : " is-collapsed"}" id="moriorMatchCollapse">
+          <div class="smooth-collapse-inner">
+            <div class="morior-head">
+              <span>Selected 3-mod match</span>
+              <span>4S-non-c</span>
+              <span>4S-cor</span>
+              <span>5S-cor</span>
+            </div>
+            <div id="moriorMatchBody">${matchInnerHtml}</div>
+          </div>
         </div>
-        ${mainRowsHtml}
-        ${cheapSectionHtml}
+        <div class="smooth-collapse${isMatchMode ? " is-collapsed" : ""}" id="moriorMainListCollapse">
+          <div class="smooth-collapse-inner">
+            <div class="morior-head">
+              <span>${scanTotal > 0 ? `Top-${combos.length} of ${scanTotal} (${mainCombos.length} shown)` : `Combos (${mainCombos.length} / ${combos.length})`}</span>
+              <span>4S-non-c</span>
+              <span>4S-cor</span>
+              <span>5S-cor</span>
+            </div>
+            ${chunksHtml}
+            ${pagerHtml}
+            ${cheapSectionHtml}
+          </div>
+        </div>
       </div>`;
+    };
+
+    const renderStandardVariantsHtml = (item) => {
+      const sortedVariants = item.variants
+        .map((v, idx) => ({ v, idx, p: variantPriceChaos(v.id) }))
+        .sort((a, b) => b.p - a.p || a.idx - b.idx)
+        .map(x => x.v);
+      const totalChunks = Math.max(1, Math.ceil(sortedVariants.length / PAGE_SIZE));
+      const shownChunks = Math.max(1, Math.min(totalChunks, getShownChunks(item.id)));
+      variantShownChunks[item.id] = shownChunks;
+      let chunksHtml = "";
+      for (let ci = 0; ci < totalChunks; ci++) {
+        const slice = sortedVariants.slice(ci * PAGE_SIZE, (ci + 1) * PAGE_SIZE);
+        const rows = slice.map(v => `<a class="variant-link ${v.cls}" href="${esc(getVariantTradeUrl(v))}" target="_blank" rel="noopener noreferrer" title="${esc(v.modStat || v.label)}"><span>${esc(v.label)}</span><span class="variant-right">${formatVariantPriceHtml(v.id)}<span class="variant-trade-lbl">Trade &#8599;</span></span></a>`).join("");
+        if (ci === 0) {
+          chunksHtml += `<div class="variants-list">${rows}</div>`;
+        } else {
+          const isCol = ci >= shownChunks ? " is-collapsed" : "";
+          chunksHtml += `<div class="smooth-collapse${isCol}" data-var-chunk="${ci}"><div class="smooth-collapse-inner"><div class="variants-list" style="margin-top:2px;">${rows}</div></div></div>`;
+        }
+      }
+      const remaining = Math.max(0, sortedVariants.length - shownChunks * PAGE_SIZE);
+      const pagerHtml = totalChunks > 1 ? `
+        <div class="list-pager" data-var-pager="${esc(item.id)}">
+          <button type="button" class="list-pager-btn" data-var-page-action="more" data-var-parent="${esc(item.id)}" style="${remaining > 0 ? "" : "display:none"}">Show ${Math.min(PAGE_SIZE, remaining)} more (${remaining} left) &#9662;</button>
+          <button type="button" class="list-pager-btn is-muted" data-var-page-action="less" data-var-parent="${esc(item.id)}" style="${shownChunks > 1 ? "" : "display:none"}">Collapse &#9652;</button>
+        </div>
+      ` : "";
+      return `<div class="var-paginated-wrap" data-var-total="${sortedVariants.length}" data-var-chunks="${totalChunks}">${chunksHtml}${pagerHtml}</div>`;
     };
     const esc = (s) => String(s || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
     const getInitials = (name) => {
@@ -1879,7 +2133,7 @@
       const evJad = computeEvWithMasters(bossState, { doryani: false, jado: true  }).evTotal;
       const gainDor = Math.max(0, evDor - evOff);
       const gainJad = Math.max(0, evJad - evOff);
-      const winner = gainJad > gainDor + 1e-6 ? "jado" : (gainDor > gainJad + 1e-6 ? "doryani" : null);
+      const winner = gainJad > gainDor + 1e-6 ? "jado" : (gainDor > 1e-6 ? "doryani" : (gainJad > 1e-6 ? "jado" : null));
       return { evOff, evDor, evJad, gainDor, gainJad, winner };
     }
 
@@ -2052,12 +2306,12 @@
       const totalChaos = (parseFloat(entry.priceChaos) || 0) * qty;
       if (qty > 1) {
         return entry.curr === "chaos"
-          ? `${qty}× ≈ ${round1(chaosToDiv(totalChaos))} Div`
-          : `${qty}× = ${round1(chaosToDiv(totalChaos))} Div`;
+          ? `${qty}Г— в‰€ ${round1(chaosToDiv(totalChaos))} Div`
+          : `${qty}Г— = ${round1(chaosToDiv(totalChaos))} Div`;
       }
       return entry.curr === "chaos"
-        ? `≈ ${round1(chaosToDiv(entry.priceChaos))} Div`
-        : `≈ ${round1(entry.priceChaos)} Chaos`;
+        ? `в‰€ ${round1(chaosToDiv(entry.priceChaos))} Div`
+        : `в‰€ ${round1(entry.priceChaos)} Chaos`;
     }
 
     function renderBossHeader() {
@@ -2072,7 +2326,7 @@
         const isDivHint = qty > 1 || entry.curr === "chaos";
         const linkHtml = getItemActionLink(entry);
         return `<div class="entry-row" data-entry-id="${entry.id}">
-          <span class="entry-qty">${qty}×</span>
+          <span class="entry-qty">${qty}Г—</span>
           <a class="item-cell" href="${esc(entry.wikiUrl)}" target="_blank" rel="noopener noreferrer" data-tooltip-id="${entry.id}">
             <div class="item-thumb">${imgHtml(entry)}</div>
             <span class="item-name-text rarity-currency">${esc(entry.name)}</span>
@@ -2105,8 +2359,16 @@
       const btnJ = document.getElementById("btnMasterJado");
       const btnAuto = document.getElementById("btnAutoMaster");
       if (btnAuto) {
+        const best = computeBestMaster(bs);
+        const winName = best.winner === "jado" ? "Jado" : (best.winner === "doryani" ? "Doryani" : "вЂ”");
         btnAuto.classList.toggle("active", Boolean(bs.autoMaster));
-        btnAuto.textContent = bs.autoMaster ? "Auto: Best EV · ON" : "Auto: Best EV · OFF";
+        btnAuto.textContent = bs.autoMaster ? "Auto: Best EV В· ON" : "Auto: Best EV В· OFF";
+        btnAuto.dataset.uiTip = [
+          "РђРІС‚РѕРјР°С‚РёС‡РµСЃРєРё РІРєР»СЋС‡Р°РµС‚ СЃР°РјРѕРіРѕ РІС‹РіРѕРґРЅРѕРіРѕ РјР°СЃС‚РµСЂР° РїРѕ EV/kill СЃ СѓС‡С‘С‚РѕРј С‚РµРєСѓС‰РёС… С†РµРЅ Рё С„РёР»СЊС‚СЂР°.",
+          `Doryani (+25% Uniques): +${best.gainDor.toFixed(2)} Div/kill`,
+          `Jado (+85% Lineage): +${best.gainJad.toFixed(2)} Div/kill`,
+          `Р’С‹РіРѕРґРЅРµРµ СЃРµР№С‡Р°СЃ: ${winName}`
+        ].join("\n");
       }
       btnD.classList.toggle("active", m.doryani);
       document.getElementById("statusDoryani").textContent = m.doryani ? "ON" : "OFF";
@@ -2142,7 +2404,7 @@
           tr.className = "item-row" + (low ? " low-value" : "") + (openVar ? " has-variants" : "");
           tr.dataset.id = item.id;
           const curDisp = `${displayPrice(item.priceChaos, item.curr)} ${item.curr === "chaos" ? "Chaos" : "Div"}`;
-          const uiTip = low ? `Включить обратно в расчёт (${curDisp})` : `Исключить из расчёта (цена ${curDisp} сохранится)`;
+          const uiTip = low ? `Р’РєР»СЋС‡РёС‚СЊ РѕР±СЂР°С‚РЅРѕ РІ СЂР°СЃС‡С‘С‚ (${curDisp})` : `РСЃРєР»СЋС‡РёС‚СЊ РёР· СЂР°СЃС‡С‘С‚Р° (С†РµРЅР° ${curDisp} СЃРѕС…СЂР°РЅРёС‚СЃСЏ)`;
           const actionLink = getItemActionLink(item);
           const varLabel = isMorior
             ? `${getMoriorCombos().length} combos`
@@ -2166,7 +2428,7 @@
                 <input type="text" inputmode="decimal" autocomplete="off" value="${displayPrice(item.priceChaos, item.curr)}" data-field="price" />
                 <button type="button" class="curr-toggle ${item.curr === "chaos" ? "chaos" : ""}" data-action="toggleCurr">${item.curr === "chaos" ? "Chaos" : "Div"}</button>
               </div>
-              <button type="button" class="disable-btn ${low ? "enable-mode" : ""}" data-action="${low ? "enableItem" : "disableItem"}" data-ui-tip="${esc(uiTip)}">${low ? "Enable" : "Disable"}</button>
+              <button type="button" class="disable-btn ${low ? "enable-mode" : ""}" data-action="${low ? "enableItem" : "disableItem"}" data-ui-title="${low ? "Show / Include Drop" : "Hide / Exclude Drop"}" data-ui-tip="${esc(uiTip)}" aria-label="${low ? "Enable item" : "Disable item"}">${low ? EYE_OFF_SVG : EYE_OPEN_SVG}</button>
             </div></td>
             <td class="td-chance"><span class="chance-main" data-chance-main>${fmtPct(item.chance)}</span><span class="chance-base" data-chance-base style="display:none"></span></td>
             <td class="td-ev"><span class="ev-main" data-ev-val>0.00 Div</span><span class="ev-ignored" data-ev-ignored style="display:none">ignored</span></td>
@@ -2181,11 +2443,7 @@
             if (isMorior) {
               innerHtml = renderMoriorVariantsHtml();
             } else {
-              const sortedVariants = item.variants
-                .map((v, idx) => ({ v, idx, p: variantPriceChaos(v.id) }))
-                .sort((a, b) => b.p - a.p || a.idx - b.idx)
-                .map(x => x.v);
-              innerHtml = `<div class="variants-list">${sortedVariants.map(v => `<a class="variant-link ${v.cls}" href="${esc(getVariantTradeUrl(v))}" target="_blank" rel="noopener noreferrer" title="${esc(v.modStat || v.label)}"><span>${esc(v.label)}</span><span class="variant-right">${formatVariantPriceHtml(v.id)}<span class="variant-trade-lbl">Trade &#8599;</span></span></a>`).join("")}</div>`;
+              innerHtml = renderStandardVariantsHtml(item);
             }
             vr.innerHTML = `<td colspan="4"><div class="variants-collapse${collapseCls}"><div class="variants-collapse-inner">${innerHtml}</div></div></td>`;
             elLootBody.appendChild(vr);
@@ -2201,26 +2459,26 @@
 
       addGroup(m.doryani ? `Main Boss Unique Pool (<span class="group-boost-inline">1 + 25% bonus unique</span>)` : `Main Boss Unique Pool (1 unique / kill)`, uniqueItems);
       addGroup(`Guaranteed Drops (No Doryani / Jado boost)`, guarItems);
-      addGroup(m.jado ? `Additional Drops (<span class="group-boost-inline">${JADO_MULT}× Lineage Supports</span>)` : `Additional Drops`, extraItems);
+      addGroup(m.jado ? `Additional Drops (<span class="group-boost-inline">${JADO_MULT}Г— Lineage Supports</span>)` : `Additional Drops`, extraItems);
     }
 
     function renderFormulaBox(n, entryDiv, st) {
       const box = document.getElementById("formulaBox");
       if (!box) return;
       box.innerHTML = `
-        <div><strong>1. Средний доход за 1 килл:</strong></div>
+        <div><strong>1. РЎСЂРµРґРЅРёР№ РґРѕС…РѕРґ Р·Р° 1 РєРёР»Р»:</strong></div>
         <div><code>EV = EV_pool + EV_extra</code> = <strong>${st.poolMeanPerKill.toFixed(2)} + ${st.extraMeanPerKill.toFixed(2)} = ${st.evPerKill.toFixed(2)} Div</strong></div>
-        <div class="formula-note">EV_pool — осн. пул уников (Doryani: ×${st.doryaniMult.toFixed(2)}); EV_extra — гарант. и доп. дроп (Jado: ×${st.jadoMult.toFixed(2)} только на Lineage-гемы).</div>
-        <div><code>Net = EV − Entry</code> = ${st.evPerKill.toFixed(2)} − ${entryDiv.toFixed(2)} = <strong>${(st.evPerKill - entryDiv) >= 0 ? "+" : ""}${(st.evPerKill - entryDiv).toFixed(2)} Div</strong></div>
-        <div class="formula-row"><strong>2. Разброс дропа (дисперсия Var):</strong></div>
+        <div class="formula-note">EV_pool вЂ” РѕСЃРЅ. РїСѓР» СѓРЅРёРєРѕРІ (Doryani: Г—${st.doryaniMult.toFixed(2)}); EV_extra вЂ” РіР°СЂР°РЅС‚. Рё РґРѕРї. РґСЂРѕРї (Jado: Г—${st.jadoMult.toFixed(2)} С‚РѕР»СЊРєРѕ РЅР° Lineage-РіРµРјС‹).</div>
+        <div><code>Net = EV в€’ Entry</code> = ${st.evPerKill.toFixed(2)} в€’ ${entryDiv.toFixed(2)} = <strong>${(st.evPerKill - entryDiv) >= 0 ? "+" : ""}${(st.evPerKill - entryDiv).toFixed(2)} Div</strong></div>
+        <div class="formula-row"><strong>2. Р Р°Р·Р±СЂРѕСЃ РґСЂРѕРїР° (РґРёСЃРїРµСЂСЃРёСЏ Var):</strong></div>
         <div><code>Var = Var_pool + Var_extra</code> = ${st.poolVarPerKill.toFixed(2)} + ${st.extraVarPerKill.toFixed(2)} = ${st.varPerKill.toFixed(2)}</div>
-        <div><code>σ₁ = √Var</code> = <strong>${Math.sqrt(st.varPerKill).toFixed(2)} Div</strong></div>
-        <div class="formula-note">σ₁ — на сколько Div обычно «скачет» лут за 1 килл из-за редкого дорогого дропа.</div>
-        <div class="formula-row"><strong>3. Шанс плюса за N = ${n} забегов:</strong></div>
-        <div><code>σ_N = √N × σ₁</code> = √${n} × ${Math.sqrt(st.varPerKill).toFixed(2)} = <strong>${st.totalSd.toFixed(2)} Div</strong></div>
-        <div><code>Z = (Cost − Loot) / σ_N</code> = (${st.totalCost.toFixed(1)} − ${st.totalMean.toFixed(1)}) / ${st.totalSd.toFixed(2)} = <strong>${st.z.toFixed(2)}</strong></div>
-        <div><code>Win % = (1 − Φ(Z)) × 100%</code> = <strong>${st.winPct.toFixed(1)}%</strong></div>
-        <div class="formula-note">Z — на сколько разбросов безубыточность далеко от среднего лута (минус = в плюсе). Φ(Z) — функция норм. распределения. На 1–20 ранах оценка примерная из-за редкого джекпота.</div>
+        <div><code>Пѓв‚Ѓ = в€љVar</code> = <strong>${Math.sqrt(st.varPerKill).toFixed(2)} Div</strong></div>
+        <div class="formula-note">Пѓв‚Ѓ вЂ” РЅР° СЃРєРѕР»СЊРєРѕ Div РѕР±С‹С‡РЅРѕ В«СЃРєР°С‡РµС‚В» Р»СѓС‚ Р·Р° 1 РєРёР»Р» РёР·-Р·Р° СЂРµРґРєРѕРіРѕ РґРѕСЂРѕРіРѕРіРѕ РґСЂРѕРїР°.</div>
+        <div class="formula-row"><strong>3. РЁР°РЅСЃ РїР»СЋСЃР° Р·Р° N = ${n} Р·Р°Р±РµРіРѕРІ:</strong></div>
+        <div><code>Пѓ_N = в€љN Г— Пѓв‚Ѓ</code> = в€љ${n} Г— ${Math.sqrt(st.varPerKill).toFixed(2)} = <strong>${st.totalSd.toFixed(2)} Div</strong></div>
+        <div><code>Z = (Cost в€’ Loot) / Пѓ_N</code> = (${st.totalCost.toFixed(1)} в€’ ${st.totalMean.toFixed(1)}) / ${st.totalSd.toFixed(2)} = <strong>${st.z.toFixed(2)}</strong></div>
+        <div><code>Win % = (1 в€’ О¦(Z)) Г— 100%</code> = <strong>${st.winPct.toFixed(1)}%</strong></div>
+        <div class="formula-note">Z вЂ” РЅР° СЃРєРѕР»СЊРєРѕ СЂР°Р·Р±СЂРѕСЃРѕРІ Р±РµР·СѓР±С‹С‚РѕС‡РЅРѕСЃС‚СЊ РґР°Р»РµРєРѕ РѕС‚ СЃСЂРµРґРЅРµРіРѕ Р»СѓС‚Р° (РјРёРЅСѓСЃ = РІ РїР»СЋСЃРµ). О¦(Z) вЂ” С„СѓРЅРєС†РёСЏ РЅРѕСЂРј. СЂР°СЃРїСЂРµРґРµР»РµРЅРёСЏ. РќР° 1вЂ“20 СЂР°РЅР°С… РѕС†РµРЅРєР° РїСЂРёРјРµСЂРЅР°СЏ РёР·-Р·Р° СЂРµРґРєРѕРіРѕ РґР¶РµРєРїРѕС‚Р°.</div>
       `;
     }
 
@@ -2268,7 +2526,7 @@
       });
       const totalLine = document.getElementById("entryTotalLine");
       if (totalLine) {
-        totalLine.textContent = `${fmtDiv(entryDiv)} (≈ ${round1(entryChaos)} Chaos)`;
+        totalLine.textContent = `${fmtDiv(entryDiv)} (в‰€ ${round1(entryChaos)} Chaos)`;
       }
 
       const pool = bs.items.filter(i => i.group === "unique");
@@ -2315,9 +2573,11 @@
           tr.classList.toggle("has-variants", openVar);
           const btn = tr.querySelector(".disable-btn");
           const curDisp = `${displayPrice(item.priceChaos, item.curr)} ${item.curr === "chaos" ? "Chaos" : "Div"}`;
-          btn.textContent = low ? "Enable" : "Disable";
+          btn.innerHTML = low ? EYE_OFF_SVG : EYE_OPEN_SVG;
           btn.dataset.action = low ? "enableItem" : "disableItem";
-          btn.dataset.uiTip = low ? `Включить обратно в расчёт (${curDisp})` : `Исключить из расчёта (цена ${curDisp} сохранится)`;
+          btn.dataset.uiTitle = low ? "Show / Include Drop" : "Hide / Exclude Drop";
+          btn.dataset.uiTip = low ? `Р’РєР»СЋС‡РёС‚СЊ РѕР±СЂР°С‚РЅРѕ РІ СЂР°СЃС‡С‘С‚ (${curDisp})` : `РСЃРєР»СЋС‡РёС‚СЊ РёР· СЂР°СЃС‡С‘С‚Р° (С†РµРЅР° ${curDisp} СЃРѕС…СЂР°РЅРёС‚СЃСЏ)`;
+          btn.setAttribute("aria-label", low ? "Enable item" : "Disable item");
           btn.classList.toggle("enable-mode", low);
           const cm = tr.querySelector("[data-chance-main]"), cb = tr.querySelector("[data-chance-base]");
           cm.textContent = fmtPct(effChance); cm.classList.toggle("boosted", boosted);
@@ -2367,7 +2627,7 @@
       else { banner.classList.add("neutral"); document.getElementById("verdictPill").textContent = "Break-even"; }
 
       document.getElementById("divPerHourVal").textContent = `${fmtDivS(dph, true)}/h`;
-      document.getElementById("hourlyTotalCostLine").textContent = `Pace: ${kph.toFixed(1)} kills/h · Entry: ${hourlyEntryCost.toFixed(1)} Div/h`;
+      document.getElementById("hourlyTotalCostLine").textContent = `Pace: ${kph.toFixed(1)} kills/h В· Entry: ${hourlyEntryCost.toFixed(1)} Div/h`;
 
       const nk = document.getElementById("netProfitVal");
       nk.textContent = fmtDiv(netPerKill, true);
@@ -2375,7 +2635,7 @@
       document.getElementById("grossEvSub").textContent = `Gross: ${fmtDiv(evTotal)}`;
       document.getElementById("entryCostPerKillVal").textContent = fmtDiv(entryDiv);
 
-      document.getElementById("simDurationHint").textContent = `≈ ${fmtSec(n * sec)}`;
+      document.getElementById("simDurationHint").textContent = `в‰€ ${fmtSec(n * sec)}`;
       document.getElementById("simCost").textContent = `${totalSessionCost.toFixed(1)} Div`;
       document.getElementById("simRev").textContent = `${totalSessionLoot.toFixed(1)} Div`;
       const sn = document.getElementById("simNet");
@@ -2394,15 +2654,15 @@
           const pCls = st.winPct > 80 ? "pos" : (st.winPct < 80 ? "neg" : "");
           const isAct = runs === n ? " active" : "";
           const tip = [
-            `Cost = ${runs} × ${entryDiv.toFixed(2)} = ${st.totalCost.toFixed(1)} Div`,
-            `Expected Loot = ${runs} × ${st.evPerKill.toFixed(2)} = ${st.totalMean.toFixed(1)} Div`,
+            `Cost = ${runs} Г— ${entryDiv.toFixed(2)} = ${st.totalCost.toFixed(1)} Div`,
+            `Expected Loot = ${runs} Г— ${st.evPerKill.toFixed(2)} = ${st.totalMean.toFixed(1)} Div`,
             `Net = ${st.totalNet >= 0 ? "+" : ""}${st.totalNet.toFixed(1)} Div`,
-            `SD (σ) = √(${runs} × ${st.varPerKill.toFixed(2)}) = ${st.totalSd.toFixed(2)} Div`,
-            `Z = (${st.totalCost.toFixed(1)} − ${st.totalMean.toFixed(1)}) / ${st.totalSd.toFixed(2)} = ${st.z.toFixed(2)}`,
-            `Win % = (1 − Φ(${st.z.toFixed(2)})) × 100 = ${st.winPct.toFixed(1)}%`
+            `SD (Пѓ) = в€љ(${runs} Г— ${st.varPerKill.toFixed(2)}) = ${st.totalSd.toFixed(2)} Div`,
+            `Z = (${st.totalCost.toFixed(1)} в€’ ${st.totalMean.toFixed(1)}) / ${st.totalSd.toFixed(2)} = ${st.z.toFixed(2)}`,
+            `Win % = (1 в€’ О¦(${st.z.toFixed(2)})) Г— 100 = ${st.winPct.toFixed(1)}%`
           ].join("\n");
-          return `<div class="milestone-card${isAct}" data-runs="${runs}" data-ui-title="${runs} ${runs === 1 ? "run" : "runs"} — расчёт" data-ui-tip="${esc(tip)}">
-            <div class="milestone-top">${runs} · ${fmtSec(runs * sec)}</div>
+          return `<div class="milestone-card${isAct}" data-runs="${runs}" data-ui-title="${runs} ${runs === 1 ? "run" : "runs"} вЂ” СЂР°СЃС‡С‘С‚" data-ui-tip="${esc(tip)}">
+            <div class="milestone-top">${runs} В· ${fmtSec(runs * sec)}</div>
             <div class="milestone-net ${cls}">${st.totalNet >= 0 ? "+" : ""}${st.totalNet.toFixed(1)} Div</div>
             <div class="milestone-prob ${pCls}">Win ${st.winPct.toFixed(0)}%</div>
           </div>`;
@@ -2418,11 +2678,27 @@
         if (safeDiv === null) {
           sbBox.classList.add("is-unsafe");
           sbVal.textContent = "Unsafe";
-          sbSub.textContent = "Negative EV — unsafe to farm";
+          sbSub.textContent = "Negative EV вЂ” unsafe to farm";
+          sbBox.dataset.uiTitle = "Budget to Farm Safely (95%)";
+          sbBox.dataset.uiTip = [
+            `EV Р·Р° РєРёР»Р» (${evTotal.toFixed(2)} Div) в‰¤ Entry (${entryDiv.toFixed(2)} Div).`,
+            "РџСЂРё РЅСѓР»РµРІРѕРј РёР»Рё РѕС‚СЂРёС†Р°С‚РµР»СЊРЅРѕРј EV Р±РµР·РѕРїР°СЃРЅРѕРіРѕ Р±Р°РЅРєР° РЅРµ СЃСѓС‰РµСЃС‚РІСѓРµС‚ вЂ” РЅР° РґРёСЃС‚Р°РЅС†РёРё Р±Р°Р»Р°РЅСЃ СѓС…РѕРґРёС‚ РІ РјРёРЅСѓСЃ."
+          ].join("\n");
         } else {
+          const safeRuns = entryDiv > 1e-6 ? Math.max(1, Math.round(safeDiv / entryDiv)) : 0;
           sbBox.classList.add("is-safe");
-          sbVal.textContent = `${safeDiv} Div`;
+          sbVal.innerHTML = safeRuns > 0
+            ? `${safeDiv} Div <span class="safe-budget-runs">(${safeRuns} runs)</span>`
+            : `${safeDiv} Div`;
           sbSub.textContent = "covers cold streak for 95% of players";
+          sbBox.dataset.uiTitle = "Budget to Farm Safely (95%) вЂ” С„РѕСЂРјСѓР»Р°";
+          sbBox.dataset.uiTip = [
+            "РњРµС‚РѕРґ: РњРѕРЅС‚Рµ-РљР°СЂР»Рѕ вЂ” 3 000 СЃРёРјСѓР»СЏС†РёР№ РїРѕ 300 Р·Р°Р±РµРіРѕРІ.",
+            `РќР° РєР°Р¶РґРѕРј Р·Р°Р±РµРіРµ: Р±Р°Р»Р°РЅСЃ в€’ Entry (${entryDiv.toFixed(2)} Div) + СЃР»СѓС‡Р°Р№РЅС‹Р№ РґСЂРѕРї РїРѕ С‚РµРєСѓС‰РёРј С€Р°РЅСЃР°Рј Рё С†РµРЅР°Рј (EV = ${evTotal.toFixed(2)} Div, Net = +${netPerKill.toFixed(2)} Div/kill).`,
+            "Р’ РєР°Р¶РґРѕР№ СЃРёРјСѓР»СЏС†РёРё С„РёРєСЃРёСЂСѓРµС‚СЃСЏ РјР°РєСЃРёРјР°Р»СЊРЅР°СЏ РїСЂРѕСЃР°РґРєР°: MaxDrawdown = в€’min(balance).",
+            `95-Р№ РїРµСЂС†РµРЅС‚РёР»СЊ РїСЂРѕСЃР°РґРѕРє = ${safeDiv} Div вЂ” СЌС‚РѕРіРѕ Р·Р°РїР°СЃР° С…РІР°С‚РёС‚, С‡С‚РѕР±С‹ РїРµСЂРµР¶РёС‚СЊ Р»СѓР·СЃС‚СЂРёРє РІ 95% СЃС†РµРЅР°СЂРёРµРІ.`,
+            safeRuns > 0 ? `Р’ Р·Р°Р±РµРіР°С…: ${safeDiv} / ${entryDiv.toFixed(2)} в‰€ ${safeRuns} runs.` : ""
+          ].filter(Boolean).join("\n");
         }
       }
 
@@ -2581,7 +2857,7 @@
       if (bs.autoMaster) {
         applyAutoMasterIfEnabled(bs);
         const m = getBossMasters(bs);
-        const who = m.jado ? "Jado" : (m.doryani ? "Doryani" : "—");
+        const who = m.jado ? "Jado" : (m.doryani ? "Doryani" : "вЂ”");
         showToast(`Auto EV: ON (${who})`);
       } else {
         showToast("Auto EV: OFF");
@@ -2656,7 +2932,7 @@
     });
     killTimeEl.addEventListener("blur", e => {
       const bs = getBossState();
-      bs.killTimeSec = Math.max(1, parseInt(bs.killTimeSec, 10) || getBossDef().killTimeSec);
+      bs.killTimeSec = Math.max(1, parseInt(bs.killTimeSec, 10) || getDefaultKillTime(state.activeBoss));
       e.target.value = String(bs.killTimeSec);
       recalc();
     });
@@ -2720,17 +2996,58 @@
       if (e.key === "Enter" && e.target.matches('input[data-field="price"]')) { sortBossItems(getBossState()); renderTable(); recalc(); }
     });
     elLootBody.addEventListener("click", e => {
+      const varPageBtn = e.target.closest("[data-var-page-action]");
+      if (varPageBtn) {
+        const pid = varPageBtn.dataset.varParent;
+        const act = varPageBtn.dataset.varPageAction;
+        const wrap = varPageBtn.closest(".var-paginated-wrap");
+        if (pid && wrap) {
+          const totalChunks = parseInt(wrap.dataset.varChunks || "1", 10);
+          const totalItems = parseInt(wrap.dataset.varTotal || "0", 10);
+          let cur = getShownChunks(pid);
+          cur = act === "more" ? Math.min(totalChunks, cur + 1) : 1;
+          variantShownChunks[pid] = cur;
+          wrap.querySelectorAll("[data-var-chunk]").forEach(ch => {
+            const ci = parseInt(ch.dataset.varChunk, 10);
+            ch.classList.toggle("is-collapsed", ci >= cur);
+          });
+          const rem = Math.max(0, totalItems - cur * PAGE_SIZE);
+          const mBtn = wrap.querySelector('[data-var-page-action="more"]');
+          const lBtn = wrap.querySelector('[data-var-page-action="less"]');
+          if (mBtn) {
+            mBtn.style.display = rem > 0 ? "" : "none";
+            if (rem > 0) mBtn.innerHTML = `Show ${Math.min(PAGE_SIZE, rem)} more (${rem} left) &#9662;`;
+          }
+          if (lBtn) lBtn.style.display = cur > 1 ? "" : "none";
+        }
+        return;
+      }
       const morAct = e.target.closest("[data-morior-action]");
       if (morAct) {
-        if (morAct.dataset.moriorAction === "toggleBuilder") {
+        const act = morAct.dataset.moriorAction;
+        if (act === "toggleBuilder") {
           moriorUiState.builderOpen = !moriorUiState.builderOpen;
-          renderTable();
-          if (moriorUiState.builderOpen) refreshMoriorCustomTradeLink();
+          syncMoriorDomInPlace();
           return;
         }
-        if (morAct.dataset.moriorAction === "toggleCheap") {
+        if (act === "toggleCheap") {
           moriorUiState.showCheap = !moriorUiState.showCheap;
-          renderTable();
+          syncMoriorDomInPlace();
+          return;
+        }
+        if (act === "clearMods") {
+          moriorUiState.selectedMods = [];
+          syncMoriorDomInPlace();
+          return;
+        }
+        if (act === "showMore") {
+          moriorUiState.shownChunks = (moriorUiState.shownChunks || 1) + 1;
+          syncMoriorDomInPlace();
+          return;
+        }
+        if (act === "showLess") {
+          moriorUiState.shownChunks = 1;
+          syncMoriorDomInPlace();
           return;
         }
       }
@@ -2746,15 +3063,13 @@
           moriorUiState.selectedMods.shift();
           moriorUiState.selectedMods.push(key);
         }
-        renderTable();
-        refreshMoriorCustomTradeLink();
+        syncMoriorDomInPlace();
         return;
       }
       const morBucket = e.target.closest("[data-morior-bucket]");
       if (morBucket) {
         moriorUiState.bucket = morBucket.dataset.moriorBucket;
-        renderTable();
-        refreshMoriorCustomTradeLink();
+        syncMoriorDomInPlace();
         return;
       }
       const btn = e.target.closest("button[data-action]"); if (!btn) return;
@@ -2849,8 +3164,16 @@
         if (p > 0 && v > 0) indep.push({ p, v });
       });
 
+      let rngState = 0x20261228;
+      const nextRand = () => {
+        rngState = (rngState + 0x6D2B79F5) | 0;
+        let t = Math.imul(rngState ^ (rngState >>> 15), 1 | rngState);
+        t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+        return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+      };
+
       const pickPool = (cdf) => {
-        const r = Math.random();
+        const r = nextRand();
         for (let i = 0; i < cdf.length; i++) {
           if (r <= cdf[i].cum) return cdf[i].val;
         }
@@ -2865,11 +3188,11 @@
           balance -= entryDiv;
           if (poolCdf.length) {
             balance += pickPool(poolCdf);
-            if (m.doryani && Math.random() < 0.25) balance += pickPool(poolCdf);
+            if (m.doryani && nextRand() < 0.25) balance += pickPool(poolCdf);
           }
           if (gCdf.length) balance += pickPool(gCdf);
           for (let i = 0; i < indep.length; i++) {
-            if (Math.random() < indep[i].p) balance += indep[i].v;
+            if (nextRand() < indep[i].p) balance += indep[i].v;
           }
           if (balance < minBalance) minBalance = balance;
         }
@@ -2881,33 +3204,34 @@
 
     function renderSyncUpdated() {
       const el = document.getElementById("syncUpdatedLabel");
+      const btn = document.getElementById("btnSyncPrices");
       if (!el) return;
       const raw = state.updatedAt;
       if (!raw) {
-        el.textContent = "Updated: —";
-        el.title = "No sync data yet";
-        el.className = "sync-updated";
+        el.textContent = "вЂ”";
+        el.className = "sync-btn-age";
+        if (btn) btn.title = "Sync Prices (no sync data yet)";
         return;
       }
       const ts = Date.parse(raw);
       if (!Number.isFinite(ts)) {
-        el.textContent = "Updated: —";
-        el.title = String(raw);
-        el.className = "sync-updated";
+        el.textContent = "вЂ”";
+        el.className = "sync-btn-age";
+        if (btn) btn.title = `Sync Prices (${String(raw)})`;
         return;
       }
       const diffMin = Math.max(0, Math.floor((Date.now() - ts) / 60000));
       let ago = "";
-      if (diffMin < 1) ago = "just now";
-      else if (diffMin < 60) ago = `${diffMin}m ago`;
+      if (diffMin < 1) ago = "now";
+      else if (diffMin < 60) ago = `${diffMin}m`;
       else {
         const h = Math.floor(diffMin / 60);
         const m = diffMin % 60;
-        ago = h < 24 ? (m > 0 ? `${h}h ${m}m ago` : `${h}h ago`) : `${Math.floor(h / 24)}d ago`;
+        ago = h < 24 ? (m > 0 ? `${h}h ${m}m` : `${h}h`) : `${Math.floor(h / 24)}d`;
       }
-      el.textContent = `Updated ${ago}`;
-      el.title = `Last prices.json update: ${new Date(ts).toLocaleString()} (UTC: ${raw})`;
-      el.className = "sync-updated " + (diffMin <= 45 ? "is-fresh" : (diffMin >= 90 ? "is-stale" : ""));
+      el.textContent = ago;
+      el.className = "sync-btn-age " + (diffMin <= 45 ? "is-fresh" : (diffMin >= 90 ? "is-stale" : ""));
+      if (btn) btn.title = `Sync Prices В· Updated ${ago} ago (${new Date(ts).toLocaleString()})`;
     }
 
     async function syncLivePrices(silent = false) {
@@ -3055,6 +3379,7 @@
       const bid = state.activeBoss;
       state.bosses[bid] = buildDefaultBossState(bid);
       applyDynamicVariants();
+      applyAutoMasterIfEnabled(state.bosses[bid]);
       sortBossItems(getBossState()); renderBossTabs(); renderBossHeader(); syncTop(); renderTable(); recalc();
       showToast(`Reset ${getBossDef().shortName} to defaults`);
     });
