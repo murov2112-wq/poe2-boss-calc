@@ -1,0 +1,60 @@
+# Standalone Split Personality x2 price spike watcher -> private Telegram alerts
+# Uses GitHub Actions cache for rolling history (0 git commits, never touches data/prices.json)
+name: Watch Split Personality (TG)
+
+on:
+  schedule:
+    - cron: "7,22,37,52 * * * *"
+  workflow_dispatch:
+    inputs:
+      send_test:
+        description: "Send current Split Personality prices to Telegram (test)"
+        type: boolean
+        default: true
+
+concurrency:
+  group: watch-splits-tg
+  cancel-in-progress: false
+
+jobs:
+  check-splits:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Restore rolling price history
+        uses: actions/cache/restore@v4
+        with:
+          path: state/splits_history.json
+          key: splits-history-${{ github.run_id }}
+          restore-keys: |
+            splits-history-
+
+      - name: Check Split Personality prices & notify Telegram on x2 spike
+        env:
+          POESESSID: ${{ secrets.POESESSID }}
+          TG_BOT_TOKEN: ${{ secrets.TG_BOT_TOKEN }}
+          TG_CHAT_ID: ${{ secrets.TG_CHAT_ID }}
+          SPIKE_MULT: "2.0"
+          WINDOW_HOURS: "6"
+          MIN_GAIN_DIV: "4"
+          MIN_PRICE_DIV: "6"
+          COOLDOWN_HOURS: "3"
+          RE_ALERT_MULT: "1.35"
+        run: |
+          if [ "${{ github.event_name == 'workflow_dispatch' && inputs.send_test }}" = "true" ]; then
+            python scripts/watch_splits_tg.py --state state/splits_history.json --test-notify
+          else
+            python scripts/watch_splits_tg.py --state state/splits_history.json
+          fi
+
+      - name: Save rolling price history
+        if: success()
+        uses: actions/cache/save@v4
+        with:
+          path: state/splits_history.json
+          key: splits-history-${{ github.run_id }}
